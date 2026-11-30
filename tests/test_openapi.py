@@ -35,6 +35,14 @@ def provider(tmp_path, monkeypatch):
     spec["paths"]["/other"] = {"get": {"operationId": "elsewhere", "servers": [{"url": "https://example.invalid"}]}}
 
     class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = self.rfile.read(int(self.headers["Content-Length"]))
+            events.append((self.path, self.headers.get("Content-Type"), parse_qs(body.decode())))
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b"{}")
+
         def do_GET(self):
             url = urlsplit(self.path)
             events.append((url.path, parse_qs(url.query), self.headers.get("Authorization")))
@@ -80,8 +88,8 @@ def install(base, name="sample"):
 
 def test_public_catalog_when_offline_then_all_bindings_are_safe():
     data = catalog()
-    assert len(data) == 257
-    assert sum(bool(tool.base) for tool, _ in providers().values()) == 235
+    assert len(data) == 258
+    assert sum(bool(tool.base) for tool, _ in providers().values()) == 236
     from clitwy.openapi.upgrade import RETIRED
 
     assert len(RETIRED) == 14 and not (set(RETIRED) & data.keys())
@@ -92,6 +100,9 @@ def test_public_catalog_when_offline_then_all_bindings_are_safe():
         "mcx-g-analyticsdata-apio",
     } <= data.keys()
     assert "mcx-archive-wayback-api" in data and "mcx-elevenlabs-apik" in data
+    magnific, _ = providers()["mcx-magnific-apik"]
+    assert magnific.base == "https://api.magnific.com"
+    assert magnific.auth == "x-magnific-api-key:env:MAGNIFIC_API_KEY"
     for name, (tool, read) in providers().items():
         assert name.startswith("mcx-")
         assert tool.source == "package:wayback.json" or valid_url(tool.source)
@@ -121,6 +132,33 @@ def test_install_and_native_execution_when_authenticated_then_protect_source_and
     snapshot.write_text("{}")
     assert subprocess.run([*exe, "metadata"], check=False, capture_output=True).returncode == 2
     assert len(events) == count
+
+
+def test_native_post_when_body_is_a_text_form_then_sends_urlencoded_data(provider):
+    base, events, spec = provider
+    spec["paths"]["/remove-background"] = {
+        "post": {
+            "operationId": "remove_image_background",
+            "requestBody": {
+                "content": {
+                    "application/x-www-form-urlencoded": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {"image_url": {"type": "string", "format": "uri"}},
+                        }
+                    }
+                }
+            },
+        }
+    }
+    assert install(base) == 0
+    image = "https://example.test/image?x=a+b&y=2"
+    subprocess.run(
+        [*provider_argv("mcx-sample-apik"), "remove-image-background", "--image-url", image],
+        check=True,
+        capture_output=True,
+    )
+    assert events[-1] == ("/remove-background", "application/x-www-form-urlencoded", {"image_url": [image]})
 
 
 def test_try_when_provider_error_inside_http_200_then_fails_without_bodies(provider, tmp_path):

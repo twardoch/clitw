@@ -2048,6 +2048,18 @@
       "mcx-logfare-api"
     ]
   },
+  "mcx-magnific-apik": {
+    "source": "https://storage.googleapis.com/fc-freepik-pro-rev1-eu-api-specs/magnific-api-v1-openapi.yaml",
+    "base": "https://api.magnific.com",
+    "auth": "x-magnific-api-key:env:MAGNIFIC_API_KEY",
+    "description": "Magnific API for creative assets and AI media tools",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/resources",
+      "arguments": ["--limit", "1"]
+    },
+    "legacy": []
+  },
   "mcx-mailchimp-api": {
     "source": "https://api.mailchimp.com/schema/3.0/Swagger.json?expand",
     "base": "",

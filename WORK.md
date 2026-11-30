@@ -4,6 +4,10 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-11-30 — Magnific OpenAPI CLI
+
+Installed `mcx-magnific-apik` on PATH. The launcher lists all 534 operations in the published spec. The authenticated resource search returned HTTP 200, and a loopback test verified the form encoding used by background removal. All 171 tests passed, and the source distribution and wheel built successfully.
+
 ## 2026-11-30 — clitwy 2.0.0 release preparation
 
 Updated the upgrade guide, MCP installation reference and packaged agent skill. The strict documentation build produced five HTML pages with 110 verified local references, the Pagefind index and matching sitemap files. All 170 tests passed, including the distribution tests. The source archive and wheel built successfully.

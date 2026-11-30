@@ -151,6 +151,22 @@ def prepare_body(operation: dict, method: str, spec: dict) -> bool:
         if content is not body["content"][media] or len(body["content"]) != 1:
             operation["requestBody"] = {**body, "content": {media: content}}
         return True
+    content = body.get("content", {}).get("application/x-www-form-urlencoded")
+    if not isinstance(content, dict):
+        return False
+    schema = reference_target(content.get("schema", {}), spec)
+    fields = schema.get("properties", {})
+    if (
+        fields
+        and not content.get("encoding")
+        and all(
+            field.get("type") == "string" and field.get("format") != "binary"
+            for field in (reference_target(prop, spec) for prop in fields.values())
+        )
+    ):
+        # shortcut: flat text forms use mcp2cli's data= branch, until it supports URL-encoded bodies natively.
+        operation["requestBody"] = {**body, "content": {"multipart/form-data": content}}
+        return True
     return False
 
 

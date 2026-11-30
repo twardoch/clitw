@@ -619,6 +619,9 @@ mcx-llm7-apik:
   tags: [language-models, inference]
 mcx-logfare-apik:
   tags: [ai, infrastructure]
+mcx-magnific-apik:
+  tags: [images, editing, video, audio]
+  url: https://docs.magnific.com/quickstart
 mcx-magnific-mcpo:
   tags: [images, editing]
 mcx-mailchimp-api:

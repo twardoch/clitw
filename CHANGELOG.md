@@ -4,6 +4,10 @@ this_file: CHANGELOG.md
 
 # Changelog
 
+## Unreleased
+
+- Added the Magnific OpenAPI preset as `mcx-magnific-apik`, including support for the URL-encoded background removal request.
+
 ## 2.0.0
 
 - Added `clitwy mcp install --stdio NAME EXECUTABLE` for local MCP executables.
