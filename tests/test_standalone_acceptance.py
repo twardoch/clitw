@@ -9,7 +9,7 @@ import sysconfig
 from pathlib import Path
 
 
-def test_exported_openapi_command_runs_without_tw_or_state_environment(tmp_path: Path) -> None:
+def test_exported_openapi_command_runs_without_clitwy_or_state_environment(tmp_path: Path) -> None:
     home = tmp_path / "empty home"
     home.mkdir()
     state = tmp_path / "private state"
@@ -29,7 +29,7 @@ def test_exported_openapi_command_runs_without_tw_or_state_environment(tmp_path:
     assert built.returncode == 0, built.stderr
     env.pop("CLITW_HOME")
     env["PATH"] = str(public) + os.pathsep + os.defpath
-    assert shutil.which("tw", path=env["PATH"]) is None
+    assert shutil.which("clitwy", path=env["PATH"]) is None
     assert shutil.which("mcx-archive-wayback", path=str(public)) is None
     exported = shutil.which("mcx-archive-wayback-api", path=str(public))
     assert exported

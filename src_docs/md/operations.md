@@ -6,21 +6,22 @@ this_file: src_docs/md/operations.md
 
 ## Inspect an MCP proxy group
 
-The group commands operate on a local MCPProxy bridge configuration. Pass the directory that contains your own configuration. Use `list` to see each server’s current state and `tag` without arguments to inspect groups.
+The group commands operate on a local MCPProxy bridge configuration. Pass `--bridge-dir` once and `clitwy groups` remembers it for later runs, as long as the directory holds `mcp_config.json`. `CLITW_MCPROXY_DIR` overrides the remembered directory without replacing it. With neither, the commands use `~/.mcpproxy` if it holds `mcp_config.json`. Otherwise they stop and ask for `--bridge-dir`. If a remembered directory loses its configuration, the commands warn and fall back. To forget it, delete `groups.json` from the clitw data directory. `--config` and `--tags` name files directly; the other paths then come from `CLITW_MCPROXY_DIR` or the directory of the given file. A bare `clitwy groups` lists each server’s current state, and `tag` without arguments shows the groups. Add `--md` to give each listed server or tag its own Markdown section.
 
 ```sh
-tw groups --bridge-dir ./bridge list
-tw groups --bridge-dir ./bridge tag
+clitwy groups
+clitwy groups --bridge-dir ./bridge tag
+clitwy groups --md tag
 ```
 
-Use `scan` to add newly discovered servers to the local tag file. To enable a named group, pass its tag to `on`, for example `tw groups --bridge-dir ./bridge on @research` for a group named `research`.
+Use `scan` to add newly discovered servers to the local tag file. To enable a named group, pass its tag to `on`, for example `clitwy groups --bridge-dir ./bridge on @research` for a group named `research`.
 
 ## Diagnose one installed provider
 
 Use `--kind` and `--only` to narrow the check, and `--timeout` to bound how long it can wait on a provider.
 
 ```sh
-tw doctor --kind openapi --only archive-wayback-api --limit 1 --timeout 30
+clitwy doctor --kind openapi --only archive-wayback-api --limit 1 --timeout 30
 ```
 
-If shell lookup fails for a `mcx-*` launcher, run `tw run NAME --list --json` using the same `CLITW_HOME` that you used to install it. If an installed command reports HTTP 401 or 403, check the provider's credential variable and account permissions. For a live read with a useful exit status, select the provider's `try` command from the [integration guide](integrations.md).
+If shell lookup fails for a `mcx-*` launcher, run `clitwy run NAME --list --json` using the same `CLITW_HOME` that you used to install it. If an installed command reports HTTP 401 or 403, check the provider's credential variable and account permissions. For a live read with a useful exit status, select the provider's `try` command from the [integration guide](integrations.md).

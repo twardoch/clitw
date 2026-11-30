@@ -19,7 +19,7 @@ from pathlib import Path
 from dotenv import dotenv_values
 
 from clitwy.names import UnknownProvider, resolve_provider
-from clitwy.paths import home, install_lock, provider_path, registry_dir
+from clitwy.paths import home, install_lock, provider_path, registry_dir, uninstalled_names
 
 
 def saved_values() -> dict[str, str]:
@@ -78,7 +78,7 @@ def save_key(name: str, value: str) -> None:
 
 
 def reviewed_openapi(name: str, entry: dict) -> bool:
-    from clitwy.openapi.catalogue import providers
+    from clitwy.openapi._catalog import providers
 
     pair = providers().get(name)
     if not pair or entry.get("preset") is not True or entry.get("customized"):
@@ -122,15 +122,14 @@ def oauth_client_variables(name: str, preset: dict) -> dict[str, str]:
 @lru_cache(maxsize=1)
 def bundled_variables() -> set[str]:
     """Names reserved for the published provider endpoints in the user-wide dotenv."""
-    from clitwy.mcp.config import presets
-    from clitwy.openapi.catalogue import providers
+    from clitwy.mcp.config import auth_variables, presets
+    from clitwy.openapi._catalog import providers
 
     names = set()
     for tool, probe in providers().values():
         names.update(binding_variables(tool.auth), binding_variables(probe.auth))
     for name, preset in presets().items():
-        if variable := preset.get("auth_env"):
-            names.add(variable)
+        names.update(auth_variables(preset))
         names.update(oauth_client_variables(name, preset).values())
     return names
 
@@ -145,14 +144,15 @@ def custom_mcp_value(name: str, conf: dict) -> str | None:
 
 
 def installed_keys() -> dict[str, set[str]]:
-    from clitwy.mcp.config import load, presets
+    from clitwy.mcp.config import auth_variables, load, presets
     from clitwy.mcp.install import owned
-    from clitwy.openapi.catalogue import providers
+    from clitwy.openapi._catalog import providers
     from clitwy.openapi.state import registry
 
     result = {}
+    removed = uninstalled_names()
     for name, entry in registry().items():
-        if not isinstance(entry, dict) or not reviewed_openapi(name, entry):
+        if name in removed or not isinstance(entry, dict) or not reviewed_openapi(name, entry):
             continue
         launcher = provider_path(name)
         if launcher.is_symlink() or not launcher.is_file() or launcher.stat().st_size > 16384:
@@ -164,13 +164,13 @@ def installed_keys() -> dict[str, set[str]]:
     if baked.is_file():
         catalogue = presets()
         for name, entry in load(baked).items():
-            if not isinstance(entry, dict) or not isinstance(entry.get("clitw_mcp"), dict):
+            if name in removed or not isinstance(entry, dict) or not isinstance(entry.get("clitw_mcp"), dict):
                 continue
             preset = catalogue.get(name, {})
             meta = entry.get("clitw_mcp") or {}
             variables = set(oauth_client_variables(name, preset).values())
-            if preset.get("auth_mode") == "key" and (variable := preset.get("auth_env")):
-                variables.add(variable)
+            if preset.get("auth_mode") == "key":
+                variables.update(auth_variables(preset))
             if (
                 preset
                 and meta.get("config") == "catalog"
@@ -184,9 +184,9 @@ def installed_keys() -> dict[str, set[str]]:
     return result
 
 
-def cli_keys(argv: list[str]) -> int:
+def cli_keys(argv: list[str], *, after_key: str | None = None) -> int:
     """List credential bindings or offer to save missing keys from a terminal."""
-    parser = argparse.ArgumentParser(prog="tw auth keys", description=cli_keys.__doc__)
+    parser = argparse.ArgumentParser(prog="clitwy auth keys", description=cli_keys.__doc__)
     parser.add_argument("names", nargs="*", metavar="NAME", help="restrict to named installed providers")
     parser.add_argument(
         "--list", action="store_true", help="show variable names and configuration status without prompting"
@@ -197,7 +197,7 @@ def cli_keys(argv: list[str]) -> int:
         selected = set(installed)
         if args.names:
             from clitwy.mcp.config import legacy_aliases as mcp_aliases
-            from clitwy.openapi.catalogue import legacy_aliases as openapi_aliases
+            from clitwy.openapi._catalog import legacy_aliases as openapi_aliases
 
             aliases = {**mcp_aliases(), **openapi_aliases()}
             selected = set()
@@ -209,7 +209,8 @@ def cli_keys(argv: list[str]) -> int:
         by_key = defaultdict(list)
         for name in selected:
             for key in installed[name]:
-                by_key[key].append(name)
+                if after_key is None or key > after_key:
+                    by_key[key].append(name)
         if not by_key:
             print("No reviewed API-key bindings found for the selected installed providers.")
             return 0

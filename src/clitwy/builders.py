@@ -122,7 +122,14 @@ def migrate_exports(kind: str, renamed: dict[str, str]) -> None:
         raise ValueError("one or more provider exports are occupied or modified")
 
 
-def _export(kind: str, installed: set[str], directory: Path | None, renamed: dict[str, str] | None = None) -> int:
+def _export(
+    kind: str,
+    installed: set[str],
+    directory: Path | None,
+    renamed: dict[str, str] | None = None,
+    *,
+    only: str | None = None,
+) -> int:
     """Publish this run's successes; reconcile only recorded exports whose native binding disappeared."""
     ledger = registry_dir() / (kind + "-exports.json")
     if not installed and not ledger.exists():
@@ -144,6 +151,8 @@ def _export(kind: str, installed: set[str], directory: Path | None, renamed: dic
         try:
             for folder, entries in list(exports.items()):
                 for name, identity in list(entries.items()):
+                    if only is not None and name != only:
+                        continue
                     if not (
                         NAME.fullmatch(name)
                         and Path(folder).is_absolute()
@@ -160,7 +169,8 @@ def _export(kind: str, installed: set[str], directory: Path | None, renamed: dic
                     ):
                         continue
                     if (
-                        (new_name := renamed.get(name))
+                        only is None
+                        and (new_name := renamed.get(name))
                         and new_name in registry
                         and new_name != name
                         and (kind != "mcp" or registry[new_name].get("clitw_mcp", {}).get("mode") != "held")
@@ -226,31 +236,35 @@ def _export(kind: str, installed: set[str], directory: Path | None, renamed: dic
     return int(bool(errors))
 
 
-def _run(kind: str, argv: list[str] | None) -> int:
+def _run(kind: str, argv: list[str] | None, *, probe: bool = True) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    options = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    options = argparse.ArgumentParser(add_help=False, allow_abbrev=not probe)
     options.add_argument(
         "--bin-dir", type=Path, default=_default_bin(), help="directory for generated mcx-NAME executables"
     )
-    if kind == "mcp":
+    if kind == "mcp" and probe:
         options.add_argument("--jobs", type=int, default=6, help="maximum concurrent schema checks")
         options.add_argument("--timeout", type=float, default=18, help="seconds per MCP schema check")
     args, _ = options.parse_known_args(argv)
     parser = argparse.ArgumentParser(
-        prog="mcxadmin-build-" + kind, parents=[options], allow_abbrev=False, description=__doc__
+        prog="mcxadmin-build-" + kind if probe else "clitwy mcp install",
+        parents=[options],
+        allow_abbrev=not probe,
+        description=__doc__ if probe else "Install MCP wrappers and export their commands.",
     )
     installed = set()
     if kind == "mcp":
         from .build_discovery import discover
         from .mcp.install import cli_install
 
-        if not 1 <= args.jobs <= 32 or not math.isfinite(args.timeout) or args.timeout <= 0:
+        if probe and (not 1 <= args.jobs <= 32 or not math.isfinite(args.timeout) or args.timeout <= 0):
             parser.error("use 1–32 jobs and a positive finite timeout")
         result = cli_install(
             argv,
             parser=parser,
             installed=installed,
-            discover=lambda s, c, r: discover(s, c, r, args.jobs, args.timeout),
+            discover=(lambda s, c, r: discover(s, c, r, args.jobs, args.timeout)) if probe else None,
+            export_migrated=probe,
         )
     else:
         from .openapi.install import main
@@ -269,6 +283,11 @@ def _run(kind: str, argv: list[str] | None) -> int:
 def mcp_main(argv: list[str] | None = None) -> int:
     """Console entry point for mcxadmin-build-mcp."""
     return _run("mcp", argv)
+
+
+def mcp_install_main(argv: list[str]) -> int:
+    """Install and export MCP wrappers without contacting the servers."""
+    return _run("mcp", argv, probe=False)
 
 
 def openapi_main(argv: list[str] | None = None) -> int:

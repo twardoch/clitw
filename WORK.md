@@ -4,6 +4,42 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-11-30 — clitwy 2.0.0 release preparation
+
+Updated the upgrade guide, MCP installation reference and packaged agent skill. The strict documentation build produced five HTML pages with 110 verified local references, the Pagefind index and matching sitemap files. All 170 tests passed, including the distribution tests. The source archive and wheel built successfully.
+
+## 2026-11-30 — Default bin export for MCP installs
+
+`clitwy mcp install` now exports managed launchers using the standalone builder's default bin directory. Verified that a fresh install exported ResolveMCP and that the command on PATH listed 18 tools and reported Resolve 21.2. Reinstalling was idempotent. CLI tests cover custom export directories, occupied destinations, and offline migration. All 170 tests, targeted Ruff checks, and the strict documentation build passed.
+
+## 2026-11-30 — Local stdio MCP installation
+
+Added `clitwy mcp install --stdio NAME EXECUTABLE`. Using a temporary registry, the installed DaVinci Resolve MCP executable listed 18 tools, passed `clitwy mcp try`, and reported Resolve 21.2 through `get-resolve-status`. The standalone builder also exported a working launcher. All 168 tests passed with `uv run --no-sync python -m pytest -q`. Targeted Ruff checks, the source and wheel build, and the strict documentation build passed.
+
+## 2026-11-30 — Neural Analog MCP
+
+Added `mcx-neuralanalog-mcpo` to the bundled catalog. Verified CLI lookup and installation in an isolated registry, live OAuth discovery, and the expected HTTP 401 from unsigned tool discovery. All 165 tests passed.
+
+## 2026-11-28 — ElevenLabs MCP retirement
+
+Removed `mcx-elevenlabs-tools-mcpo` from the local registry, PATH and bundled catalog. Verified that importing an older config cannot reinstall the MCP binding and that the ElevenLabs OpenAPI launcher is available. All 165 tests and Ruff checks passed.
+
+## 2026-11-28 — CLI rename, auth resume and uninstall
+
+Refreshed the existing editable installation. The shell resolves `clitwy` and the wheel exposes the new entry point. Verified single-provider auth and inclusive bulk resume in temporary state, including resume after uninstalling the named marker. Uninstalled `mcx-mailersend-mcpo` from the active registry and verified that reimporting the existing MCPProxy configuration cannot reinstall it. The bundled MCP catalog and generated wheel omit that binding. All 164 tests passed, along with Ruff and the strict ProperDocs build.
+
+## 2026-11-27 — MCP provider research
+
+Added 102 public hosted MCP presets and extended the local proxy inventory with 104 registrations. Discovery checks through the installed proxy reported 74 ready connections and 30 OAuth sign-ins pending. Reviewed 652 environment records and preserved the original fields and registrations. Added multiple named authentication headers, Basic authentication, provider-specific authorization prefixes and OAuth metadata discovery at the same-origin parent path. New presets with overlapping service shortcuts use distinct legacy aliases. All 160 tests passed, including wheel metadata and catalog integrity checks. Direct `tw run --list --json` discovery passed for fal, Cloudinary Video, EmailListVerify, Treg and UnoRouter with an explicit dotenv source.
+
+## 2026-11-27 — OpenAPI JSON catalog
+
+Migrated all 257 OpenAPI presets to `src/clitwy/openapi/catalog.json`. Compared every provider and probe field, provider order, and 259 legacy aliases against the original loader. All 152 tests passed. Built a wheel from the source distribution and installed it in a fresh environment. Its Python catalog matched the baseline and `tw catalog openapi --json` listed all 257 entries.
+
+## Markdown output
+
+Verified per-tool headings on catalog, info and search, including price details and sorted results, and checked the group and tag listings. The strict documentation build passed.
+
 ## 2026-11-24 — clitwy package rename
 
 Updated installation instructions, Python examples and the agent skill for the `clitwy` package. Existing shell examples use `tw`. Service metadata stays under `com.twardoch.clitw`, and the repository and documentation URLs retain the `clitw` path. Verified `clitwy.catalog`, `clitwy.run` and the bundled pricing example through the renamed source package. The strict ProperDocs build passed. Checked the five generated pages, 68 local asset and navigation links, search index, compressed sitemap and links to the renamed skill.

@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 
 from clitwy.openapi import catalog, cli_install, cli_try
-from clitwy.openapi.catalogue import providers
+from clitwy.openapi._catalog import providers
 from clitwy.openapi.state import header_args, registry, valid_url
 from clitwy.paths import provider_argv, provider_path, registry_dir
 
@@ -78,7 +78,7 @@ def install(base, name="sample"):
     )
 
 
-def test_public_catalogue_when_offline_then_all_bindings_are_safe():
+def test_public_catalog_when_offline_then_all_bindings_are_safe():
     data = catalog()
     assert len(data) == 257
     assert sum(bool(tool.base) for tool, _ in providers().values()) == 235
@@ -205,7 +205,7 @@ def test_customer_base_when_missing_then_discovery_is_explicitly_skipped(provide
 
 def _select_presets(monkeypatch, rows):
     from clitwy.openapi import install as installer
-    from clitwy.openapi.catalogue import Probe
+    from clitwy.openapi._catalog import Probe
 
     monkeypatch.setattr(
         installer, "providers", lambda: {tool.name: (tool, Probe("-", "-", "fixture")) for tool in rows}
@@ -225,7 +225,7 @@ def _select_presets(monkeypatch, rows):
     ],
 )
 def test_unusable_preset_when_selected_then_skip_without_any_install_state(tmp_path, monkeypatch, capsys, document):
-    from clitwy.openapi.catalogue import Tool
+    from clitwy.openapi._catalog import Tool
 
     root = tmp_path / "private"
     monkeypatch.setenv("CLITW_HOME", str(root))
@@ -241,7 +241,7 @@ def test_unusable_preset_when_selected_then_skip_without_any_install_state(tmp_p
 
 
 def test_bulk_skips_bad_schema_and_refresh_preserves_last_working_snapshot(provider, monkeypatch, tmp_path, capsys):
-    from clitwy.openapi.catalogue import Tool
+    from clitwy.openapi._catalog import Tool
     from clitwy.paths import home
 
     base, events, spec = provider
@@ -264,10 +264,10 @@ def test_bulk_skips_bad_schema_and_refresh_preserves_last_working_snapshot(provi
     assert events[-1][0] == "/meta" and not provider_path(bad.name).exists()
 
 
-def test_bulk_preserves_explicit_base_and_custom_name_even_if_the_catalogue_has_a_default(
+def test_bulk_preserves_explicit_base_and_custom_name_even_if_the_catalog_has_a_default(
     provider, monkeypatch, tmp_path
 ):
-    from clitwy.openapi.catalogue import Tool
+    from clitwy.openapi._catalog import Tool
 
     base, events, _ = provider
     needs_base = Tool("mcx-tenant-api", base + "/spec", "", "", "tenant")
@@ -285,7 +285,7 @@ def test_bulk_preserves_explicit_base_and_custom_name_even_if_the_catalogue_has_
 
 
 def test_obsolete_default_needs_both_receipts_and_preserves_custom_and_modified_files(provider, monkeypatch, tmp_path):
-    from clitwy.openapi.catalogue import Tool
+    from clitwy.openapi._catalog import Tool
     from clitwy.openapi.state import wrapper
     from clitwy.paths import home
 
@@ -319,7 +319,7 @@ def test_obsolete_default_needs_both_receipts_and_preserves_custom_and_modified_
 
 def test_no_durable_state_when_native_rejects_an_apparently_valid_schema(provider, monkeypatch, capsys):
     from clitwy.openapi import schema
-    from clitwy.openapi.catalogue import Tool
+    from clitwy.openapi._catalog import Tool
     from clitwy.paths import home
 
     base, _, _ = provider
@@ -335,7 +335,7 @@ def test_no_durable_state_when_native_rejects_an_apparently_valid_schema(provide
 
 
 def test_documentation_only_refs_and_missing_release_metadata_allow_working_commands(provider):
-    from clitwy.openapi.catalogue import Tool
+    from clitwy.openapi._catalog import Tool
     from clitwy.openapi.schema import normalized
 
     base, _, spec = provider
@@ -397,9 +397,9 @@ def test_offline_rename_keeps_custom_bindings_and_user_files(provider):
     assert cli_install(["--migrate-names"]) == 0 and data == registry()
 
 
-def test_catalogue_and_auth_names_match_the_shipped_wrapper_binding():
+def test_catalog_and_auth_names_match_the_shipped_wrapper_binding():
     from clitwy.names import provider_name
-    from clitwy.openapi.catalogue import auth_kind, legacy_aliases
+    from clitwy.openapi._catalog import auth_kind, legacy_aliases
 
     for tool, _ in providers().values():
         assert tool.name == provider_name(tool.name, "api", auth_kind(tool.auth))

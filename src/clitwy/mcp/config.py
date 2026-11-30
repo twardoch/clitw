@@ -1,11 +1,12 @@
 # this_file: src/clitwy/mcp/config.py
-"""Read the bundled public MCP catalogue or an explicitly supplied MCP configuration."""
+"""Read the bundled public MCP catalog or an explicitly supplied MCP configuration."""
 
 from __future__ import annotations
 
 import hashlib
 import ipaddress
 import json
+import os
 import re
 from importlib.resources import files
 from pathlib import Path
@@ -14,6 +15,10 @@ from urllib.parse import parse_qsl, urlsplit
 from clitwy.names import provider_name, resolve_provider
 
 SAFE_PATH = re.compile(r"/(?:mcp|sse|mcp-oauth|v[0-9]+)(?:/(?:mcp|sse|v[0-9]+))?/?|/?")
+HEADER_NAME = re.compile(r"[!#$%&'*+.^_`|~A-Za-z0-9-]+")
+ENV_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+STDIO_SOURCE = "stdio:"
+DIRECT_SOURCES = ("https://", "http://", STDIO_SOURCE)
 PROTOCOLS = {
     "http": "streamable",
     "streamable-http": "streamable",
@@ -41,6 +46,8 @@ def slug(name: str) -> str:
 
 AUTH_CODES = {"anonymous": "", "key": "k", "oauth": "o"}
 PUBLIC_OAUTH_URLS = frozenset({"https://mcp.context7.com/mcp/oauth", "https://huggingface.co/mcp?login"})
+# Keep old configurations on the canonical name recorded by uninstall.
+RETIRED_OAUTH_URLS = frozenset({"https://mcp.mailersend.com/mcp", "https://api.elevenlabs.io/v1/mcp"})
 
 
 def legacy_aliases() -> dict[str, str]:
@@ -64,13 +71,29 @@ def resolve_name(value: str, rows: dict) -> str:
     return resolve_provider(value, rows, {**legacy_aliases(), **unique})
 
 
+def auth_variables(row: dict) -> set[str]:
+    """Return the variable names used by a key binding."""
+    headers = row.get("auth_headers", {})
+    scalar = row.get("auth_env")
+    if not isinstance(headers, dict) or any(
+        not isinstance(header, str) or not HEADER_NAME.fullmatch(header) for header in headers
+    ):
+        raise ValueError("auth_headers must map valid header names to environment variables")
+    if headers and (scalar or len({header.lower() for header in headers}) != len(headers)):
+        raise ValueError("auth_headers requires distinct header names and no auth_env")
+    variables = [*headers.values(), *([scalar] if scalar else [])]
+    if any(not isinstance(name, str) or not ENV_NAME.fullmatch(name) for name in variables):
+        raise ValueError("invalid MCP credential variable name")
+    return set(variables)
+
+
 def binding_auth(row: dict, url: str) -> str:
     """Classify the installed service binding independently of the proxy transport key."""
     mode = row.get("auth_mode")
     key_names = [*(row.get("headers") or {}), *(row.get("env") or {})]
     key_names.extend(key for key, _ in parse_qsl(urlsplit(url).query, keep_blank_values=True))
     key_bound = (
-        row.get("auth_env")
+        auth_variables(row)
         or "${" in url
         or any(
             re.search(r"(?i)(api[-_]?key|token|secret|credential|^(authorization|cookie|key)$)", key)
@@ -99,7 +122,7 @@ def binding_auth(row: dict, url: str) -> str:
         )
     ):
         return "oauth"
-    if url in PUBLIC_OAUTH_URLS:
+    if url in PUBLIC_OAUTH_URLS or url.rstrip("/") in RETIRED_OAUTH_URLS:
         return "oauth"
     return next((p["auth_mode"] for p in presets().values() if p["url"] == url), "anonymous")
 
@@ -116,15 +139,21 @@ def load(path: Path) -> dict:
 
 
 def read_config(source: str, direct_name: str = "", *, auth_mode: str | None = None) -> tuple[dict, dict[str, dict]]:
-    """The source is 'catalog', an absolute configuration path, or a public endpoint URL."""
+    """Read the catalog, a configuration file, or an explicit HTTP or stdio binding."""
     if source == "catalog":
         conf = {}
         rows = [dict(row, name=row["legacy"].removeprefix("mcx-"), enabled=True) for row in presets().values()]
-    elif source.startswith(("https://", "http://")):
+    elif source.startswith(DIRECT_SOURCES):
         conf = {}
-        u = parts(source)
-        if source not in PUBLIC_OAUTH_URLS and (u.query or not SAFE_PATH.fullmatch(u.path)):
-            raise ValueError("use --config for endpoint URLs with custom paths or query parameters")
+        local = source.startswith(STDIO_SOURCE)
+        if local:
+            path = Path(source.removeprefix(STDIO_SOURCE))
+            if not path.is_absolute() or not path.is_file() or not os.access(path, os.X_OK):
+                raise ValueError("--stdio requires an executable file")
+        else:
+            u = parts(source)
+            if source not in PUBLIC_OAUTH_URLS and (u.query or not SAFE_PATH.fullmatch(u.path)):
+                raise ValueError("use --config for endpoint URLs with custom paths or query parameters")
         service = direct_name.removeprefix("mcx-")
         if qualified := re.search(r"-mcp([ko]?)$", service):
             by_code = {code: mode for mode, code in AUTH_CODES.items()}
@@ -133,7 +162,9 @@ def read_config(source: str, direct_name: str = "", *, auth_mode: str | None = N
                 raise ValueError("the endpoint name and --auth option specify different credential methods")
             auth_mode = selected
             service = service[: qualified.start()]
-        rows = [{"name": service, "url": source, "enabled": True, "auth_mode": auth_mode}]
+        if local and auth_mode not in (None, "anonymous"):
+            raise ValueError("a local MCP executable uses an anonymous -mcp binding")
+        rows = [{"name": service, "url": "" if local else source, "enabled": True, "auth_mode": auth_mode}]
     else:
         conf = load(Path(source))
         entries = conf.get("mcpServers")
@@ -195,7 +226,9 @@ def remote_stdio_url(row: dict) -> str | None:
     return None
 
 
-def endpoint(row: dict, conf: dict) -> tuple[str, str, str]:
+def endpoint(row: dict, conf: dict, *, source: str = "") -> tuple[str, str, str]:
+    if source.startswith(STDIO_SOURCE):
+        return "stdio", source.removeprefix(STDIO_SOURCE), "stdio"
     protocol = row.get("protocol", row.get("type", "stdio" if "command" in row else "http"))
     managed_trust = row.get("trust_mode") not in (None, "", "auto")
     if protocol == "stdio" and (remote := remote_stdio_url(row)):

@@ -11,7 +11,7 @@ import pytest
 
 from clitwy import credentials
 from clitwy.mcp.install import cli_install
-from clitwy.openapi.catalogue import providers
+from clitwy.openapi._catalog import providers
 from clitwy.openapi.install import publish
 from clitwy.openapi.native import execute
 from clitwy.paths import home, registry_dir
@@ -30,6 +30,36 @@ def bindings(tmp_path, monkeypatch):
     tool = providers()["mcx-aimlapi-apik"][0]
     assert publish(tool, staged, 1, True, False)
     return tool, staged
+
+
+def test_list_keys_for_multi_header_catalog_binding(tmp_path, monkeypatch, capsys):
+    from clitwy.mcp import config
+
+    name = "mcx-fixture-mcpk"
+    monkeypatch.setattr(
+        config,
+        "presets",
+        lambda: {
+            name: {
+                "legacy": "mcx-fixture",
+                "auth_mode": "key",
+                "auth_headers": {"X-User": "FIXTURE_MCP_USER", "X-Key": "FIXTURE_MCP_KEY"},
+                "description": "Fixture service",
+                "url": "https://example.com/mcp",
+            }
+        },
+    )
+    monkeypatch.setenv("CLITW_HOME", str(tmp_path))
+    monkeypatch.delenv("CLITW_DOTENV", raising=False)
+    monkeypatch.delenv("FIXTURE_MCP_KEY", raising=False)
+    monkeypatch.setenv("FIXTURE_MCP_USER", "fixture-user")
+    assert cli_install([name]) == 0
+    capsys.readouterr()
+    assert credentials.cli_keys(["--list", name]) == 0
+    assert capsys.readouterr().out.splitlines() == [
+        f"FIXTURE_MCP_KEY\tmissing\t{name}",
+        f"FIXTURE_MCP_USER\tconfigured\t{name}",
+    ]
 
 
 def test_listing_noninteractive_and_opt_in(bindings, monkeypatch, capsys):

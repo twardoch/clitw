@@ -21,7 +21,7 @@ from pathlib import Path
 from clitwy.credentials import available_keys, reviewed_openapi
 from clitwy.paths import provider_path
 
-from .catalogue import Probe, Tool, providers
+from ._catalog import Probe, Tool, providers
 from .install import canonical
 from .schema import prepare
 from .state import HEADER, NO_BASE, header_args, launcher, registry, scoped_environment
@@ -185,7 +185,7 @@ def check(name: str, entry: dict, secrets: dict, explicit: str | None, timeout: 
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(prog="tw openapi try", description=__doc__)
+    parser = argparse.ArgumentParser(prog="clitwy openapi try", description=__doc__)
     parser.add_argument("names", nargs="*")
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--timeout", type=float, default=60)

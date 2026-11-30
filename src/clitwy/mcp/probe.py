@@ -141,7 +141,7 @@ def probe(name: str, row: dict, timeout: float) -> dict:
             return dict(result, status="skipped", reason="removed")
         if reason := held(configured):
             return dict(result, status="skipped", reason=reason)
-        mode, url, transport = endpoint(configured, conf)
+        mode, url, transport = endpoint(configured, conf, source=meta["config"])
         if meta["pin"] != connection_pin(mode, url, transport):
             return dict(result, reason="endpoint_changed")
     except (OSError, KeyError, ValueError):
@@ -192,7 +192,7 @@ def probe(name: str, row: dict, timeout: float) -> dict:
 
 
 def cli_try(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(prog="tw mcp try", description=__doc__)
+    parser = argparse.ArgumentParser(prog="clitwy mcp try", description=__doc__)
     parser.add_argument("names", nargs="*", metavar="NAME")
     parser.add_argument("--output", type=Path, help="Write JSON Lines to a file (default: stdout)")
     parser.add_argument(
@@ -234,5 +234,7 @@ def cli_try(argv: list[str]) -> int:
         file=sys.stderr,
     )
     if counts["auth_required"]:
-        print(f"{counts['auth_required']} require authentication. Run tw auth to configure access.", file=sys.stderr)
+        print(
+            f"{counts['auth_required']} require authentication. Run clitwy auth to configure access.", file=sys.stderr
+        )
     return 1 if counts["failed"] else 0

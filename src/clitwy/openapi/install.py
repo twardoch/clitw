@@ -1,5 +1,5 @@
 # this_file: src/clitwy/openapi/install.py
-"""Install selected catalogue or user-defined API wrappers under CLITW_HOME."""
+"""Install selected catalog or user-defined API wrappers under CLITW_HOME."""
 
 from __future__ import annotations
 
@@ -15,9 +15,9 @@ from pathlib import Path
 from urllib.error import URLError
 
 from clitwy.names import provider_name, resolve_provider
-from clitwy.paths import home, install_lock, provider_path, registry_dir
+from clitwy.paths import home, install_lock, provider_path, registry_dir, uninstalled_names
 
-from .catalogue import Tool, auth_kind, legacy_aliases, providers
+from ._catalog import Tool, auth_kind, legacy_aliases, providers
 from .schema import UnusableSchema, prepare
 from .state import NAME, atomic, header_args, registry, valid_url, wrapper
 
@@ -45,6 +45,8 @@ def customized(entry: dict | None, tool: Tool) -> bool:
 def publish(tool: Tool, staged: Path, commands: int, preset: bool, bulk: bool) -> bool:
     """Replace only files whose contents match our preceding successful publication."""
     with install_lock():
+        if tool.name in uninstalled_names():
+            return False
         entries = registry()
         dest = provider_path(tool.name)
         previous = entries.get(tool.name)
@@ -117,8 +119,8 @@ def install_one(tool: Tool, preset: bool, bulk: bool = False) -> tuple[str, bool
 
 
 def main(argv: list[str], *, installed: set[str] | None = None, parser: argparse.ArgumentParser | None = None) -> int:
-    parser = parser or argparse.ArgumentParser(prog="tw openapi install", description=__doc__)
-    parser.add_argument("names", nargs="*", help="named providers (default: entire catalogue)")
+    parser = parser or argparse.ArgumentParser(prog="clitwy openapi install", description=__doc__)
+    parser.add_argument("names", nargs="*", help="named providers (default: entire catalog)")
     parser.add_argument("--migrate-names", action="store_true", help="rename owned installed OpenAPI wrappers offline")
     parser.add_argument("--name", help="name for a user-defined wrapper")
     parser.add_argument("--spec", help="OpenAPI file or public HTTPS URL")
@@ -128,7 +130,7 @@ def main(argv: list[str], *, installed: set[str] | None = None, parser: argparse
     parser.add_argument("--jobs", type=int, default=3)
     opts = parser.parse_args(argv)
     names = opts.names
-    catalogue = providers()
+    catalog = providers()
     if opts.jobs < 1:
         parser.error("--jobs must be positive")
     from .upgrade import migrate_for_cli
@@ -161,10 +163,10 @@ def main(argv: list[str], *, installed: set[str] | None = None, parser: argparse
         if opts.name:
             parser.error("--name is for a user-defined --spec")
         try:
-            names = [resolve_provider(n, catalogue, legacy_aliases()) for n in names]
+            names = [resolve_provider(n, catalog, legacy_aliases()) for n in names]
         except ValueError as error:
             parser.error(str(error))
-        selected = [catalogue[n][0] for n in dict.fromkeys(names or catalogue)]
+        selected = [catalog[n][0] for n in dict.fromkeys(names or catalog)]
         if (opts.base_url or opts.auth_header is not None) and len(selected) != 1:
             parser.error("select one wrapper to configure its origin or credentials")
         if opts.base_url or opts.auth_header is not None:
@@ -181,6 +183,11 @@ def main(argv: list[str], *, installed: set[str] | None = None, parser: argparse
                 )
             ]
         preset = True
+    excluded = uninstalled_names()
+    blocked = {tool.name for tool in selected} & excluded
+    if blocked and (names or not preset or opts.base_url or opts.auth_header is not None):
+        parser.error(f"{', '.join(sorted(blocked))}: previously uninstalled")
+    selected = [tool for tool in selected if tool.name not in excluded]
     if migrate_for_cli([t.name for t in selected] if opts.spec else names) is None:
         return 1
     if not names and preset:

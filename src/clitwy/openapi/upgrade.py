@@ -12,9 +12,9 @@ import sys
 from pathlib import Path
 
 from clitwy.names import provider_name
-from clitwy.paths import home, install_lock, provider_path, registry_dir
+from clitwy.paths import home, install_lock, provider_path, registry_dir, uninstalled_names
 
-from .catalogue import auth_kind, legacy_aliases, providers
+from ._catalog import auth_kind, legacy_aliases, providers
 from .state import NAME, atomic, registry, wrapper
 
 # LMNT announced its shutdown at https://www.lmnt.com/. Both stock names used this exact snapshot.
@@ -202,10 +202,13 @@ def migrate_names(names=None, *, require_exports: bool = True) -> dict[str, str]
         entries = registry()
         baked = registry_dir() / "baked.json"
         other = json.loads(baked.read_bytes()) if baked.exists() else {}
+        excluded = uninstalled_names()
         for old, entry in list(entries.items()):
             if not NAME.fullmatch(old) or old in LMNT_NAMES or former_default(old, entry):
                 continue
             new = _target(old, entry)
+            if old in excluded or new in excluded:
+                continue
             if selected and not selected.intersection((old, new, new.rsplit("-", 1)[0], legacy_aliases().get(old))):
                 continue
             if new == old:

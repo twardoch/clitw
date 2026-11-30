@@ -1,8 +1,11 @@
 # this_file: tests/test_mcp.py
-"""Exercise installation and real mcp2cli discovery against a local streamable HTTP server."""
+"""Exercise installation and mcp2cli discovery against local HTTP and stdio servers."""
 
 import json
+import os
+import shlex
 import subprocess
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -139,6 +142,69 @@ def test_endpoint_probe_reports_fresh_discovery_without_guessing_operation(isola
     assert "tools/list" in [m for _, m, _, _ in calls]
     assert "tools/call" not in [m for _, m, _, _ in calls]
     assert mcp.cli_install(["--endpoint", "questionable", base + "/private?credential=fixture"]) == 1
+
+
+@pytest.mark.skipif(os.name == "nt", reason="the executable fixture uses a POSIX script")
+def test_stdio_install_discovers_and_calls_local_tools(isolated, monkeypatch):
+    server = isolated / "fixture.py"
+    server.write_text(
+        "from mcp.server.mcpserver import MCPServer\n"
+        "mcp = MCPServer('local fixture')\n"
+        "@mcp.tool()\n"
+        "def ping() -> str:\n"
+        "    return 'pong'\n"
+        "mcp.run()\n"
+    )
+    executable = isolated / "Local server's executable"
+    executable.write_text("#!/bin/sh\nexec " + shlex.join([sys.executable, str(server)]) + "\n")
+    executable.chmod(0o755)
+    monkeypatch.chdir(isolated)
+    exported = isolated / "bin"
+    monkeypatch.setenv("XDG_BIN_HOME", str(exported))
+    cli = [sys.executable, "-m", "clitwy"]
+    subprocess.run([*cli, "mcp", "install", "--stdio", "local", executable.name], check=True, timeout=15)
+    monkeypatch.chdir(isolated.parent)
+
+    name = "mcx-local-mcp"
+    monkeypatch.setenv("PATH", str(exported) + os.pathsep + os.environ["PATH"])
+    launcher = subprocess.run([name, "ping"], capture_output=True, check=True, text=True, timeout=15)
+    assert launcher.stdout.strip() == "pong"
+    listing = invoke(name, "--list", "--compact", "--json")
+    assert listing.returncode == 0, listing.stderr
+    assert json.loads(listing.stdout) == ["ping"]
+    call = subprocess.run([*cli, "run", name, "--json", "ping"], capture_output=True, check=True, timeout=15)
+    assert [block["text"] for block in json.loads(call.stdout)["content"]] == ["pong"]
+    override = invoke(name, "--mcp-stdio", "other-executable", "--list")
+    assert override.returncode and "pins its endpoint" in override.stderr
+
+    report = isolated / "stdio-probe.jsonl"
+    assert mcp.cli_try([name, "--output", str(report)]) == 0
+    assert json.loads(report.read_text())["reason"] == "discovery_only"
+    assert mcp.cli_install(["--stdio", "local-alt", str(executable)]) == 0
+    provider_path(name).unlink()
+    assert mcp.cli_install(["--migrate-names", name]) == 0
+    assert provider_path(name).is_file()
+    executable.unlink()
+    assert invoke(name, "--list").returncode
+
+
+def test_stdio_install_rejects_missing_executable_and_http_auth(isolated, capsys):
+    missing = str(isolated / "missing")
+    assert mcp.cli_install(["--stdio", "local", missing]) == 1
+    assert "--stdio requires an executable file" in capsys.readouterr().err
+    with pytest.raises(SystemExit) as exc:
+        mcp.cli_install(["--stdio", "local", missing, "--auth", "oauth"])
+    assert exc.value.code == 2
+    assert "--auth requires --endpoint" in capsys.readouterr().err
+    assert not (registry_dir() / "baked.json").exists()
+
+
+@pytest.mark.skipif(os.name == "nt", reason="symlink creation may require additional Windows privileges")
+def test_stdio_install_rejects_symlink_loop(isolated, capsys):
+    executable = isolated / "loop"
+    executable.symlink_to(executable)
+    assert mcp.cli_install(["--stdio", "local", str(executable)]) == 1
+    assert "--stdio requires an executable file" in capsys.readouterr().err
 
 
 def test_explicit_hold_prevents_automatic_preset_and_owned_cleanup(isolated):

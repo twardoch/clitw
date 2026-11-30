@@ -498,38 +498,39 @@
                   
 
 <h1 id="get-started-with-clitwy">Get started with clitwy</h1>
-<p>Use <code>tw</code> to turn an OpenAPI operation or an MCP tool into a shell command. This example finds an archived snapshot of a public web page. It uses a bundled OpenAPI schema and needs no account.</p>
+<p>Use <code>clitwy</code> to turn an OpenAPI operation or an MCP tool into a shell command. This example finds an archived snapshot of a public web page. It uses a bundled OpenAPI schema and needs no account.</p>
 <h2 id="install-clitwy">Install clitwy</h2>
 <p>Install the <code>clitwy</code> package in a dedicated tool environment. To install from a checkout, run <code>uv tool install .</code> in the repository root.</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>clitwy
-tw<span class="w"> </span>--help
+clitwy<span class="w"> </span>--help
 </code></pre></div>
+<p>If you already installed the <code>clitwy</code> package, run <code>uv tool upgrade clitwy</code>.</p>
 <p>If uv reports a command conflict and your old <code>clitw</code> tool came from this project, uninstall it before installing <code>clitwy</code>. Run both offline migrations with your previous <code>CLITW_HOME</code> setting to update existing provider launchers.</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>tool<span class="w"> </span>uninstall<span class="w"> </span>clitw
 uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>clitwy
-tw<span class="w"> </span>openapi<span class="w"> </span>install<span class="w"> </span>--migrate-names
-tw<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>--migrate-names
+clitwy<span class="w"> </span>openapi<span class="w"> </span>install<span class="w"> </span>--migrate-names
+clitwy<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>--migrate-names
 </code></pre></div>
-<p>Update Python imports to <code>clitwy</code>. Continue using <code>tw</code> in shell commands.</p>
+<p>Update Python imports to <code>clitwy</code>. Use <code>clitwy</code> in place of <code>tw</code> in shell commands.</p>
 <p>For an isolated first run, set the state directory before installing a provider. Keep the same shell open for the following commands.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">CLITW_HOME</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-tw<span class="w"> </span>catalog<span class="w"> </span>openapi
-tw<span class="w"> </span>openapi<span class="w"> </span>install<span class="w"> </span>mcx-archive-wayback-api
-tw<span class="w"> </span>run<span class="w"> </span>archive-wayback-api<span class="w"> </span>--list<span class="w"> </span>--json
+clitwy<span class="w"> </span>catalog<span class="w"> </span>openapi
+clitwy<span class="w"> </span>openapi<span class="w"> </span>install<span class="w"> </span>mcx-archive-wayback-api
+clitwy<span class="w"> </span>run<span class="w"> </span>archive-wayback-api<span class="w"> </span>--list<span class="w"> </span>--json
 </code></pre></div>
-<p>The package installs a shell command for each ready-to-use catalog name, including <code>mcx-archive-wayback-api</code>. It shares the installed binding with <code>tw run archive-wayback-api</code>. Both forms can install a bundled provider on first use. The explicit install above keeps setup output separate from the JSON command listing.</p>
+<p>The package installs a shell command for each ready-to-use catalog name, including <code>mcx-archive-wayback-api</code>. It shares the installed binding with <code>clitwy run archive-wayback-api</code>. Both forms can install a bundled provider on first use. The explicit install above keeps setup output separate from the JSON command listing.</p>
 <h2 id="find-a-provider-by-task">Find a provider by task</h2>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>search<span class="w"> </span>archive
-tw<span class="w"> </span>info<span class="w"> </span>mcx-archive-wayback-api
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>search<span class="w"> </span>archive
+clitwy<span class="w"> </span>info<span class="w"> </span>mcx-archive-wayback-api
 </code></pre></div>
 <p>Search the service descriptions when you know the task but not the command name. Inspect a match for its tags, service links and available pricing. <a href="integrations/#service-metadata">Service metadata and personal overlays</a></p>
 <h2 id="look-up-an-archived-snapshot">Look up an archived snapshot</h2>
 <p>Show the operation's arguments, then ask the Internet Archive about <code>https://example.com/</code>. The second command contacts the service.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>run<span class="w"> </span>archive-wayback-api<span class="w"> </span>get-wayback-v1-available<span class="w"> </span>--help
-tw<span class="w"> </span>run<span class="w"> </span>archive-wayback-api<span class="w"> </span>get-wayback-v1-available<span class="w"> </span>--url<span class="w"> </span>https://example.com/
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>run<span class="w"> </span>archive-wayback-api<span class="w"> </span>get-wayback-v1-available<span class="w"> </span>--help
+clitwy<span class="w"> </span>run<span class="w"> </span>archive-wayback-api<span class="w"> </span>get-wayback-v1-available<span class="w"> </span>--url<span class="w"> </span>https://example.com/
 </code></pre></div>
 <p>Look for <code>archived_snapshots.closest</code> in the response. When a snapshot exists, <code>url</code> is the archived copy and <code>timestamp</code> is the capture time. An empty <code>archived_snapshots</code> object means the service returned no matching capture.</p>
-<p>The same package installation that provides <code>tw</code> also puts the provider launcher on your path.</p>
+<p>The same package installation that provides <code>clitwy</code> also puts the provider launcher on your path.</p>
 <div class="highlight"><pre><span></span><code>mcx-archive-wayback-api<span class="w"> </span>--list<span class="w"> </span>--json
 </code></pre></div>
 <p><a href="integrations/">Configure OpenAPI and MCP integrations</a> · <a href="automation/">Use clitwy from Python or an agent</a> · <a href="operations/">Manage MCP groups</a></p>

@@ -1,4 +1,4 @@
-# this_file: src/clitwy/openapi/catalogue.py
+# this_file: src/clitwy/openapi/_catalog.py
 """Read the shipped provider bindings without accessing the network or local configuration."""
 
 from __future__ import annotations
@@ -7,7 +7,7 @@ import json
 import re
 from dataclasses import dataclass
 from functools import lru_cache
-from pathlib import Path
+from importlib.resources import files
 
 
 @dataclass(frozen=True)
@@ -41,25 +41,24 @@ def auth_kind(binding: str) -> str:
 
 
 @lru_cache(maxsize=1)
-def _rows() -> tuple[list[str], ...]:
-    lines = Path(__file__).with_name("catalogue.tsv").read_text(encoding="utf-8").splitlines()
-    return tuple(row.split("\t") for row in lines if row and not row.startswith("#"))
+def _presets() -> dict[str, dict]:
+    return json.loads(files(__package__).joinpath("catalog.json").read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)
 def legacy_aliases() -> dict[str, str]:
-    return {old: row[0] for row in _rows() for old in row[-1].split()}
+    return {old: name for name, preset in _presets().items() for old in preset["legacy"]}
 
 
 @lru_cache(maxsize=1)
 def providers() -> dict[str, tuple[Tool, Probe]]:
-    result = {}
-    for name, src, base, auth, desc, method, path, args, source, target, probe_auth, _ in _rows():
-        result[name] = (
-            Tool(name, src, base, auth, desc),
-            Probe(method, path, json.loads(args), source, target, probe_auth),
+    return {
+        name: (
+            Tool(name, preset["source"], preset["base"], preset["auth"], preset["description"]),
+            Probe(**preset["probe"]),
         )
-    return result
+        for name, preset in _presets().items()
+    }
 
 
 def catalog() -> dict[str, str]:

@@ -45,7 +45,7 @@ include = ["/src/clitwy", "/skills", "/src_docs", "/tests", "/scripts", "/hatch_
 [tool.uv]
 cache-keys = [
   { file = "pyproject.toml" }, { file = "hatch_build.py" },
-  { file = "src/clitwy/openapi/catalogue.tsv" }, { file = "src/clitwy/mcp/catalog.json" },
+  { file = "src/clitwy/openapi/catalog.json" }, { file = "src/clitwy/mcp/catalog.json" },
   { git = { commit = true, tags = true } },
 ]
 

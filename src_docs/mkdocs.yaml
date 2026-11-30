@@ -4,6 +4,8 @@ site_url: https://twardoch.github.io/clitw/
 site_description: Find a service, install its command, and call it from a shell or Python.
 docs_dir: md
 site_dir: ../docs
+exclude_docs: |
+  !/.nojekyll
 theme:
   name: materialx
   font: false

@@ -1,5 +1,5 @@
 # this_file: tests/test_service_info.py
-"""Offline catalogue, provenance and private metadata mapping tests."""
+"""Offline catalog, provenance and private metadata mapping tests."""
 
 import json
 import os
@@ -9,7 +9,7 @@ import yaml
 
 from clitwy import service_info as si
 from clitwy.mcp.config import presets
-from clitwy.openapi.catalogue import providers
+from clitwy.openapi._catalog import providers
 
 
 @pytest.fixture

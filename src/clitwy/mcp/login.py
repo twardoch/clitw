@@ -103,7 +103,9 @@ def advertises_oauth(url: str, timeout: float) -> bool | None:
     u = urlsplit(url)
     origin = f"{u.scheme}://{u.netloc}"
     rp = "/.well-known/oauth-protected-resource"
-    paths = dict.fromkeys((rp + u.path.rstrip("/"), rp, "/.well-known/oauth-authorization-server"))
+    path = u.path.rstrip("/")
+    # A service can publish metadata for the parent resource of its MCP endpoint.
+    paths = dict.fromkeys((rp + path, rp + path.rpartition("/")[0], rp, "/.well-known/oauth-authorization-server"))
     deadline = time.monotonic() + timeout
     for path in paths:
         remaining = deadline - time.monotonic()
@@ -455,7 +457,7 @@ def packaged_bindings() -> list[Binding]:
     from clitwy.mcp.config import SAFE_PATH, connection_pin, endpoint, held, load, presets, read_config
     from clitwy.mcp.install import owned
     from clitwy.mcp.runtime import expand
-    from clitwy.paths import home, provider_argv, provider_path, registry_dir
+    from clitwy.paths import home, provider_argv, provider_path, registry_dir, uninstalled_names
 
     registry = registry_dir() / "baked.json"
     if not registry.is_file():
@@ -463,8 +465,14 @@ def packaged_bindings() -> list[Binding]:
     catalog = presets()
     public = {p["url"]: p for p in catalog.values()}
     bindings = []
+    removed = uninstalled_names()
     for name, row in load(registry).items():
-        if not re.fullmatch(r"mcx-[a-z0-9-]+", name) or not isinstance(row, dict) or "clitw_mcp" not in row:
+        if (
+            name in removed
+            or not re.fullmatch(r"mcx-[a-z0-9-]+", name)
+            or not isinstance(row, dict)
+            or "clitw_mcp" not in row
+        ):
             continue
         meta = row["clitw_mcp"]
         if not isinstance(meta, dict):
@@ -480,9 +488,11 @@ def packaged_bindings() -> list[Binding]:
                 if server is None or (reason := held(server)):
                     skip = "removed" if server is None else reason
                 else:
-                    mode, url, transport = endpoint(server, conf)
+                    mode, url, transport = endpoint(server, conf, source=meta["config"])
                     if connection_pin(mode, url, transport) != meta["pin"]:
                         skip = "endpoint changed"
+                    elif mode == "stdio":
+                        skip = "local executable"
                     elif mode != "direct":
                         skip = "proxy group"
                     elif not public_https(url):
@@ -509,7 +519,9 @@ def packaged_bindings() -> list[Binding]:
             if meta["config"] == "catalog" and catalog.get(name) == preset:
                 if url in GOOGLE_READS and oauth_client_variables(name, preset):
                     stored = available_keys()
-                    client_hint = f"run tw auth keys {name[4:]} to configure a registered Google OAuth desktop client"
+                    client_hint = (
+                        f"run clitwy auth keys {name[4:]} to configure a registered Google OAuth desktop client"
+                    )
                     client_configured = bool(
                         stored.get("GOOGLE_MCP_CLIENT_ID") and stored.get("GOOGLE_MCP_CLIENT_SECRET")
                     )

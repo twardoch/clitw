@@ -8,6 +8,7 @@ from textwrap import shorten
 
 from yaml import YAMLError
 
+from . import markdown
 from .service_info import resolve_service, service_catalog, user_metadata_path
 
 LABELS = {
@@ -52,10 +53,12 @@ def filter_text(value: str) -> str:
 
 
 def parser_for(command: str, description: str) -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog=f"tw {command}", description=description, allow_abbrev=False)
+    parser = argparse.ArgumentParser(prog=f"clitwy {command}", description=description, allow_abbrev=False)
     parser.add_argument("--file", type=Path, metavar="FILE", help="select a local service metadata overlay")
     parser.add_argument("--data-path", action="store_true", help="print the selected metadata file path and exit")
-    parser.add_argument("--json", action="store_true", help="write a JSON object keyed by provider name")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="write a JSON object keyed by provider name")
+    output.add_argument("--md", action="store_true", help="write a Markdown section for each provider")
     return parser
 
 
@@ -87,7 +90,41 @@ def pricing(row: dict) -> str:
     return f"{price} · {model}" if model else price
 
 
-def render(rows: list[dict], *, as_json: bool, detail: bool = False, sort_field: str = "key") -> None:
+def details(row: dict) -> list[tuple[str, str]]:
+    """Label/value pairs shown for one provider, in display order."""
+    pairs = [("Price", pricing(row))]
+    for key, label in LABELS.items():
+        if (value := row.get(key)) not in ("", None, []):
+            pairs.append((label, ", ".join(value) if isinstance(value, list) else value))
+    if row.get("sources"):
+        fields = (f"{k}={v}" for k, v in sorted(row["sources"].items()) if k in PUBLIC_FIELDS)
+        pairs.append(("Field sources", ", ".join(fields)))
+    return pairs
+
+
+def provider_section(row: dict) -> str:
+    """Keep the complete description, billing terms and links together for each search or info result."""
+    description = markdown.text(row.get("info") or "Description unavailable")
+    links = {LABELS[k] for k in ("url", "openapi", "docs", "pricing_url")}
+    fields = []
+    references = []
+    for label, value in details(row):
+        if label in links:
+            references.append(markdown.link(label, value))
+        elif label != "Description":
+            fields.append(f"- **{label}:** {markdown.text(value)}")
+    paragraphs = [description, "\n".join(fields)]
+    if references:
+        paragraphs.append(" · ".join(references))
+    return markdown.section(row["name"], "\n\n".join(paragraphs))
+
+
+def render(
+    rows: list[dict], *, as_json: bool, as_md: bool = False, detail: bool = False, sort_field: str = "key"
+) -> None:
+    if as_md:
+        markdown.listing((provider_section(row) for row in rows), "No matching providers.")
+        return
     if as_json:
         print(
             json.dumps(
@@ -110,14 +147,8 @@ def render(rows: list[dict], *, as_json: bool, detail: bool = False, sort_field:
         if i:
             print()
         print(row["name"])
-        print(f"  Price\t{pricing(row)}")
-        for key, label in LABELS.items():
-            if (value := row.get(key)) not in ("", None, []):
-                text = ", ".join(value) if isinstance(value, list) else value
-                print(f"  {label}\t{text}")
-        if row.get("sources"):
-            fields = (f"{k}={v}" for k, v in sorted(row["sources"].items()) if k in PUBLIC_FIELDS)
-            print(f"  Field sources\t{', '.join(fields)}")
+        for label, text in details(row):
+            print(f"  {label}\t{text}")
 
 
 def info(argv: list[str]) -> int:
@@ -137,7 +168,7 @@ def info(argv: list[str]) -> int:
         rows = list({row["name"]: row for row in selected}.values())
     else:
         rows = [catalogue[name] for name in sorted(catalogue, key=str.casefold)]
-    render(rows, as_json=args.json, detail=bool(args.names))
+    render(rows, as_json=args.json, as_md=args.md, detail=bool(args.names))
     return 0
 
 
@@ -181,5 +212,5 @@ def search(argv: list[str]) -> int:
         return 0
     terms = args.words + ([args.substring] if args.substring else [])
     rows = [r for r in catalogue.values() if matches(r, args.tag, terms)]
-    render(sorted(rows, key=lambda r: sort_value(r, args.sort)), as_json=args.json, sort_field=args.sort)
+    render(sorted(rows, key=lambda r: sort_value(r, args.sort)), as_json=args.json, as_md=args.md, sort_field=args.sort)
     return 0

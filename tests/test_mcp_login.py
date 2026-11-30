@@ -188,6 +188,24 @@ def test_metadata_requires_matching_resource_and_public_issuer(monkeypatch):
     assert all("/.well-known/" in u for u in seen)
 
 
+def test_oauth_metadata_discovers_same_origin_parent_resource(monkeypatch):
+    origin = "https://fixture.example"
+    url = origin + "/workspace/mcp"
+    well_known = origin + "/.well-known/oauth-protected-resource"
+    document = {"resource": origin + "/workspace", "authorization_servers": [origin + "/workspace"]}
+    seen = []
+
+    def get(endpoint, timeout):
+        seen.append(endpoint)
+        return document if endpoint == well_known + "/workspace" else {}
+
+    monkeypatch.setattr(login, "metadata", get)
+    assert login.advertises_oauth(url, 1)
+    assert seen == [well_known + "/workspace/mcp", well_known + "/workspace"]
+    document["resource"] += "-other"
+    assert not login.advertises_oauth(url, 1)
+
+
 def test_installed_adapter_checks_config_pins_and_ownership(tmp_path, monkeypatch):
     monkeypatch.setenv("CLITW_HOME", str(tmp_path))
     assert login.packaged_bindings() == []
@@ -345,7 +363,7 @@ def test_bundled_google_clients_share_saved_app_keys_but_distinct_scopes(tmp_pat
         monkeypatch.delenv(key, raising=False)
     assert mcp.cli_install(["mcx-gmail-mcpo", "mcx-google-drive-mcpo"]) == 0
     before = login.packaged_bindings()
-    assert len(before) == 2 and all(not b.client_configured and "tw auth keys" in b.client_hint for b in before)
+    assert len(before) == 2 and all(not b.client_configured and "clitwy auth keys" in b.client_hint for b in before)
     credentials.save_key("GOOGLE_MCP_CLIENT_ID", "fixture-google-id")
     credentials.save_key("GOOGLE_MCP_CLIENT_SECRET", "fixture-google-secret")
     bindings = login.packaged_bindings()
@@ -429,3 +447,65 @@ def test_custom_key_reads_only_explicit_configured_credential(tmp_path, monkeypa
     runtime.invoke(
         str(tmp_path), str(source), "mcx-custom-mcpk", config.connection_pin("direct", url, "streamable"), ["--list"]
     )
+
+
+@pytest.mark.parametrize(
+    ("binding", "expected"),
+    [
+        (
+            {"auth_headers": {"X-User": "FIXTURE_USER", "X-Key": "FIXTURE_KEY"}},
+            {"X-User": "fixture-user", "X-Key": "fixture-key"},
+        ),
+        ({"auth_env": "FIXTURE_BASIC", "auth_style": "basic"}, {"Authorization": "Basic dXNlcjpwYXNz"}),
+        ({"auth_env": "FIXTURE_TOKEN", "auth_style": "basic-token"}, {"Authorization": "Basic dXNlcjpwYXNz"}),
+        ({"auth_env": "FIXTURE_KEY", "auth_style": "authorization:Key"}, {"Authorization": "Key fixture-key"}),
+        ({"auth_env": "FIXTURE_KEY", "auth_style": "authorization:token"}, {"Authorization": "token fixture-key"}),
+    ],
+)
+def test_catalog_key_binding_uses_only_its_own_credentials(tmp_path, monkeypatch, capsys, binding, expected):
+    import logging
+    import os
+
+    import mcp2cli
+
+    from clitwy.mcp import config, runtime
+
+    monkeypatch.setattr(os, "environ", os.environ.copy())
+    monkeypatch.setattr(logging, "disable", lambda *_: None)
+    monkeypatch.setattr(runtime, "safe_transport", lambda *_: None)
+    url = "https://example.com/mcp"
+    name = "mcx-fixture-mcpk"
+    preset = {"url": url, **binding}
+    row = {"name": "fixture", "auth_mode": "key", **preset}
+    monkeypatch.setattr(runtime, "read_config", lambda *_: ({}, {name: row}))
+    monkeypatch.setattr(runtime, "presets", lambda: {"other": {"url": url, "auth_env": "WRONG"}, name: preset})
+    keys = {
+        "FIXTURE_USER": "fixture-user",
+        "FIXTURE_KEY": "fixture-key",
+        "FIXTURE_BASIC": "user:pass",
+        "FIXTURE_TOKEN": "dXNlcjpwYXNz",
+        "WRONG": "fixture-wrong",
+    }
+    monkeypatch.setattr(runtime, "available_keys", lambda: keys)
+
+    def native(args, **_):
+        headers = {}
+        for index, flag in enumerate(args):
+            if flag == "--auth-header":
+                header, _, ref = args[index + 1].split(":")
+                headers[header] = os.environ[ref]
+        assert headers == expected
+        assert all(value not in json.dumps(args) for value in keys.values())
+        print(*keys.values(), *headers.values(), file=sys.stderr)
+
+    monkeypatch.setattr(mcp2cli, "_main_impl", native)
+    pin = config.connection_pin("direct", url, "streamable")
+    runtime.invoke(str(tmp_path), "catalog", name, pin, ["--list"])
+    diagnostic = capsys.readouterr().err
+    assert diagnostic.count("[redacted]") >= len(expected)
+    for value in (*expected.values(), *(keys[key] for key in config.auth_variables(binding))):
+        assert value not in diagnostic
+    if "auth_headers" in binding:
+        keys.pop("FIXTURE_KEY")
+        with pytest.raises(ValueError, match="missing configured environment variable FIXTURE_KEY"):
+            runtime.invoke(str(tmp_path), "catalog", name, pin, ["--list"])

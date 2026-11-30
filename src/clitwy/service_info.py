@@ -16,11 +16,11 @@ from urllib.parse import unquote, urlsplit
 import yaml
 from platformdirs import user_data_path
 
+from .mcp.config import auth_variables, presets
 from .mcp.config import legacy_aliases as mcp_aliases
-from .mcp.config import presets
 from .names import resolve_provider
-from .openapi.catalogue import legacy_aliases as api_aliases
-from .openapi.catalogue import providers
+from .openapi._catalog import legacy_aliases as api_aliases
+from .openapi._catalog import providers
 from .paths import bin_dir, registry_dir
 
 TYPED = re.compile(r"mcx-[a-z0-9]+(?:-[a-z0-9]+)*-(api|mcp)([ko]?)")
@@ -301,8 +301,8 @@ def service_catalog(path: Path | None = None, *, include_user: bool = True, incl
     for name, row in presets().items():
         rec = records[name] = _record(name, "bundled", "bundled")
         _merge(rec, _fields({"info": row["description"], "url": row["url"], "docs": row.get("docs")}), "bundled")
-        if row.get("auth_env"):
-            variables[row["auth_env"]].add(name)
+        for variable in auth_variables(row):
+            variables[variable].add(name)
     for aliases in (api_aliases(), mcp_aliases()):
         for old, name in aliases.items():
             _register_alias(records[name], old)

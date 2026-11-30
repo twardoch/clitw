@@ -18,7 +18,7 @@ from urllib.request import HTTPRedirectHandler, build_opener
 
 import yaml
 
-from .catalogue import Tool
+from ._catalog import Tool
 from .state import NO_BASE, atomic, scoped_environment, valid_url
 
 METHODS = {"get", "post", "put", "delete", "patch"}

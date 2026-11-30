@@ -4,6 +4,21 @@ this_file: CHANGELOG.md
 
 # Changelog
 
+## 2.0.0
+
+- Added `clitwy mcp install --stdio NAME EXECUTABLE` for local MCP executables.
+- `clitwy mcp install` now exports installed commands to the default bin directory. Use `--bin-dir DIR` to override it.
+- Added the Neural Analog OAuth MCP preset as `mcx-neuralanalog-mcpo`.
+- Renamed the main executable to `clitwy`. Use `clitwy auth NAME` for one provider or `clitwy auth all --skip-through NAME` to resume a bulk run after the named service.
+- Added `clitwy uninstall NAME` to remove a local binding and exclude it from future setup, including when older configurations are imported.
+
+- Added 100 more hosted MCP presets, with distinct aliases where a service already has an OpenAPI shortcut. Bundled MCP bindings support Basic authentication, multiple credential headers and provider-specific authorization prefixes. OAuth discovery handles metadata published at the same-origin parent path.
+
+- Moved the bundled OpenAPI presets from TSV to JSON. Both MCP and OpenAPI now ship their definitions in a file named `catalog.json`.
+
+- `clitwy groups` needs no arguments: it lists servers by default, and it finds the MCPProxy directory itself. It checks `--bridge-dir`, then `CLITW_MCPROXY_DIR`, then the last `--bridge-dir` that held an `mcp_config.json` (remembered in the clitw data directory), then `~/.mcpproxy`. A remembered directory that has lost its configuration is ignored with a warning.
+- Added `--md` Markdown output to `clitwy info`, `clitwy search`, `clitwy catalog`, `clitwy groups list` and `clitwy groups tag`. Each result has its own heading and labeled details.
+
 ## 1.0.4
 
 - Keep disabled MCP bindings disabled when updating their stored launcher to the renamed package.

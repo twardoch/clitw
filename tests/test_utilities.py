@@ -40,6 +40,91 @@ def test_groups_disk_round_trip_and_wildcard(tmp_path, capsys):
     assert "fixture-value" not in capsys.readouterr().out
 
 
+def _proxy(directory, name="a", enabled=True):
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "mcp_config.json").write_text(json.dumps({"mcpServers": [{"name": name, "enabled": enabled}]}))
+    return directory
+
+
+@pytest.fixture
+def no_discovery(tmp_path, monkeypatch):
+    from clitwy.utilities import groups
+
+    monkeypatch.delenv("CLITW_MCPROXY_DIR", raising=False)
+    monkeypatch.setattr(groups, "DEFAULT_BRIDGE", tmp_path / "absent")
+
+
+def test_groups_without_any_directory_explains_how_to_supply_one(no_discovery, capsys):
+    assert cli(["groups"]) == 2
+    assert "supply --bridge-dir once" in capsys.readouterr().err
+
+
+def test_groups_remembers_a_valid_bridge_dir_for_bare_runs(tmp_path, no_discovery, capsys):
+    bridge = _proxy(tmp_path / "proxy")
+    assert cli(["groups", "--bridge-dir", str(bridge), "tag"]) == 0
+    capsys.readouterr()
+    assert cli(["groups"]) == 0
+    assert capsys.readouterr().out == "a\ton\n"
+
+
+def test_groups_does_not_remember_a_directory_without_configuration(tmp_path, no_discovery):
+    assert cli(["groups", "--bridge-dir", str(tmp_path / "typo")]) == 1
+    assert not (paths.home() / "groups.json").exists()
+
+
+def test_groups_ignores_stale_or_corrupt_memory_and_uses_default(tmp_path, monkeypatch, capsys):
+    from clitwy.utilities import groups
+
+    monkeypatch.delenv("CLITW_MCPROXY_DIR", raising=False)
+    monkeypatch.setattr(groups, "DEFAULT_BRIDGE", _proxy(tmp_path / "default", "b", False))
+    paths.home().mkdir(parents=True, exist_ok=True)
+    memory = paths.home() / "groups.json"
+    memory.write_text(json.dumps({"bridge_dir": str(tmp_path / "gone")}))
+    assert cli(["groups"]) == 0
+    captured = capsys.readouterr()
+    assert captured.out == "b\toff\n" and "Ignoring remembered" in captured.err
+    memory.write_text("{")
+    assert cli(["groups"]) == 0 and capsys.readouterr().out == "b\toff\n"
+
+
+def test_groups_environment_wins_over_memory_and_is_not_stored(tmp_path, monkeypatch, capsys, no_discovery):
+    remembered = _proxy(tmp_path / "remembered", "r")
+    assert cli(["groups", "--bridge-dir", str(remembered)]) == 0
+    monkeypatch.setenv("CLITW_MCPROXY_DIR", str(_proxy(tmp_path / "env", "e")))
+    capsys.readouterr()
+    assert cli(["groups"]) == 0 and capsys.readouterr().out == "e\ton\n"
+    assert json.loads((paths.home() / "groups.json").read_text())["bridge_dir"] == str(remembered.resolve())
+
+
+def test_groups_environment_still_supplies_tags_with_explicit_config(tmp_path, monkeypatch, capsys):
+    env = _proxy(tmp_path / "env")
+    (env / "mcpp.yaml").write_text("a: [web]\n")
+    other = _proxy(tmp_path / "other")
+    monkeypatch.setenv("CLITW_MCPROXY_DIR", str(env))
+    assert cli(["groups", "--config", str(other / "mcp_config.json"), "tag"]) == 0
+    assert capsys.readouterr().out == "web: a\n"
+
+
+def test_groups_md_flag_works_after_subcommand_and_rejects_writes(tmp_path, no_discovery, capsys):
+    bridge = _proxy(tmp_path / "proxy")
+    assert cli(["groups", "--bridge-dir", str(bridge), "list", "--md"]) == 0
+    assert capsys.readouterr().out == "## a\n\n- **State:** on\n"
+    assert cli(["groups", "--md", "on", "a"]) == 2
+    assert cli(["groups", "--bridge-dir", str(bridge), "tag", "--md", "web"]) == 2
+
+
+def test_groups_empty_listing_prints_nothing(tmp_path, no_discovery, capsys):
+    bridge = tmp_path / "empty"
+    bridge.mkdir()
+    (bridge / "mcp_config.json").write_text(json.dumps({"mcpServers": []}))
+    assert cli(["groups", "--bridge-dir", str(bridge)]) == 0
+    assert capsys.readouterr().out == ""
+    assert cli(["groups", "--bridge-dir", str(bridge), "--md"]) == 0
+    assert capsys.readouterr().out == "No servers configured.\n"
+    assert cli(["groups", "--bridge-dir", str(bridge), "tag", "--md"]) == 0
+    assert capsys.readouterr().out == "No tags defined.\n"
+
+
 def test_doctor_checks_command_help_without_executing_command(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("CLITW_HOME", str(tmp_path))
     paths.registry_dir().mkdir()
@@ -97,3 +182,12 @@ def test_groups_unix_socket_get_and_patch(tmp_path, monkeypatch, capsys):
             finally:
                 server.shutdown()
                 thread.join()
+
+
+def test_groups_markdown_list_and_tags(tmp_path, capsys):
+    (tmp_path / "mcp_config.json").write_text(json.dumps({"mcpServers": [{"name": "a|b", "enabled": True}]}))
+    (tmp_path / "mcpp.yaml").write_text("a|b: [web]\n")
+    assert cli(["groups", "--bridge-dir", str(tmp_path), "--md", "list"]) == 0
+    assert capsys.readouterr().out == "## a\\|b\n\n- **State:** on\n"
+    assert cli(["groups", "--bridge-dir", str(tmp_path), "--md", "tag"]) == 0
+    assert capsys.readouterr().out == "## web\n\n- a\\|b\n"

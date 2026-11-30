@@ -477,16 +477,17 @@
 
 <h1 id="mcp-groups-and-diagnostics">MCP groups and diagnostics</h1>
 <h2 id="inspect-an-mcp-proxy-group">Inspect an MCP proxy group</h2>
-<p>The group commands operate on a local MCPProxy bridge configuration. Pass the directory that contains your own configuration. Use <code>list</code> to see each server’s current state and <code>tag</code> without arguments to inspect groups.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>groups<span class="w"> </span>--bridge-dir<span class="w"> </span>./bridge<span class="w"> </span>list
-tw<span class="w"> </span>groups<span class="w"> </span>--bridge-dir<span class="w"> </span>./bridge<span class="w"> </span>tag
+<p>The group commands operate on a local MCPProxy bridge configuration. Pass <code>--bridge-dir</code> once and <code>clitwy groups</code> remembers it for later runs, as long as the directory holds <code>mcp_config.json</code>. <code>CLITW_MCPROXY_DIR</code> overrides the remembered directory without replacing it. With neither, the commands use <code>~/.mcpproxy</code> if it holds <code>mcp_config.json</code>. Otherwise they stop and ask for <code>--bridge-dir</code>. If a remembered directory loses its configuration, the commands warn and fall back. To forget it, delete <code>groups.json</code> from the clitw data directory. <code>--config</code> and <code>--tags</code> name files directly; the other paths then come from <code>CLITW_MCPROXY_DIR</code> or the directory of the given file. A bare <code>clitwy groups</code> lists each server’s current state, and <code>tag</code> without arguments shows the groups. Add <code>--md</code> to give each listed server or tag its own Markdown section.</p>
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>groups
+clitwy<span class="w"> </span>groups<span class="w"> </span>--bridge-dir<span class="w"> </span>./bridge<span class="w"> </span>tag
+clitwy<span class="w"> </span>groups<span class="w"> </span>--md<span class="w"> </span>tag
 </code></pre></div>
-<p>Use <code>scan</code> to add newly discovered servers to the local tag file. To enable a named group, pass its tag to <code>on</code>, for example <code>tw groups --bridge-dir ./bridge on @research</code> for a group named <code>research</code>.</p>
+<p>Use <code>scan</code> to add newly discovered servers to the local tag file. To enable a named group, pass its tag to <code>on</code>, for example <code>clitwy groups --bridge-dir ./bridge on @research</code> for a group named <code>research</code>.</p>
 <h2 id="diagnose-one-installed-provider">Diagnose one installed provider</h2>
 <p>Use <code>--kind</code> and <code>--only</code> to narrow the check, and <code>--timeout</code> to bound how long it can wait on a provider.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>doctor<span class="w"> </span>--kind<span class="w"> </span>openapi<span class="w"> </span>--only<span class="w"> </span>archive-wayback-api<span class="w"> </span>--limit<span class="w"> </span><span class="m">1</span><span class="w"> </span>--timeout<span class="w"> </span><span class="m">30</span>
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>doctor<span class="w"> </span>--kind<span class="w"> </span>openapi<span class="w"> </span>--only<span class="w"> </span>archive-wayback-api<span class="w"> </span>--limit<span class="w"> </span><span class="m">1</span><span class="w"> </span>--timeout<span class="w"> </span><span class="m">30</span>
 </code></pre></div>
-<p>If shell lookup fails for a <code>mcx-*</code> launcher, run <code>tw run NAME --list --json</code> using the same <code>CLITW_HOME</code> that you used to install it. If an installed command reports HTTP 401 or 403, check the provider's credential variable and account permissions. For a live read with a useful exit status, select the provider's <code>try</code> command from the <a href="../integrations/">integration guide</a>.</p>
+<p>If shell lookup fails for a <code>mcx-*</code> launcher, run <code>clitwy run NAME --list --json</code> using the same <code>CLITW_HOME</code> that you used to install it. If an installed command reports HTTP 401 or 403, check the provider's credential variable and account permissions. For a live read with a useful exit status, select the provider's <code>try</code> command from the <a href="../integrations/">integration guide</a>.</p>
 
 
 

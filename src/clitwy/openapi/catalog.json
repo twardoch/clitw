@@ -1,0 +1,3949 @@
+{
+  "mcx-adyen-api": {
+    "source": "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/yaml/CheckoutService-v71.yaml",
+    "base": "",
+    "auth": "",
+    "description": "Adyen — Checkout / payments (v71)",
+    "probe": {
+      "method": "GET",
+      "route": "/me",
+      "arguments": [],
+      "source": "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/ManagementService-v3.json",
+      "base": "https://management-live.adyen.com/v3",
+      "auth": "X-API-Key:env:ADYEN_API_KEY"
+    },
+    "legacy": [
+      "mcx-adyen"
+    ]
+  },
+  "mcx-agno-api": {
+    "source": "https://raw.githubusercontent.com/agno-agi/docs/7f85d82deeb903583d53d9dcb48043a3db49f26a/reference-api/openapi.json",
+    "base": "",
+    "auth": "",
+    "description": "Agno — agent cloud (runs, teams, memory)",
+    "probe": {
+      "method": "GET",
+      "route": "/health",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-agno"
+    ]
+  },
+  "mcx-aihorde-apik": {
+    "source": "https://aihorde.net/api/swagger.json",
+    "base": "https://aihorde.net/api",
+    "auth": "apikey:env:AIHORDE_KEY",
+    "description": "AI Horde — crowdsourced text & image gen",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/status/heartbeat",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-aihorde"
+    ]
+  },
+  "mcx-aimlapi-apik": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/aimlapi.com/aiml-api/1.0.0/openapi.json",
+    "base": "https://api.aimlapi.com",
+    "auth": "Authorization:Bearer env:AIMLAPI_KEY",
+    "description": "AI/ML API inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-aimlapi-api"
+    ]
+  },
+  "mcx-anthropic-apik": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/anthropic.com/anthropic-api/2023-06-01/openapi.json",
+    "base": "https://api.anthropic.com",
+    "auth": "x-api-key:env:ANTHROPIC_CLAUDE_API_KEY,anthropic-version:2023-06-01",
+    "description": "Anthropic Claude — messages, batches, files, skills",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": [],
+      "auth": "x-api-key:env:ANTHROPIC_CLAUDE_API_KEY,anthropic-version:2023-06-01"
+    },
+    "legacy": [
+      "mcx-anthropic"
+    ]
+  },
+  "mcx-anyapi-apik": {
+    "source": "https://docs.anyapi.ai/openapi.json",
+    "base": "https://api.anyapi.ai/v1",
+    "auth": "Authorization:Bearer env:ANYAPI_API_KEY",
+    "description": "AnyAPI model gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-anyapi-api"
+    ]
+  },
+  "mcx-api-ninjas-apik": {
+    "source": "https://api-ninjas.com/openapi.json",
+    "base": "https://api.api-ninjas.com",
+    "auth": "X-Api-Key:env:APININJAS_API_KEY",
+    "description": "API Ninjas data APIs",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/advice",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-api-ninjas-api"
+    ]
+  },
+  "mcx-apify-apik": {
+    "source": "https://unpkg.com/@apify/openapi@0.0.123/openapi.yaml",
+    "base": "https://api.apify.com",
+    "auth": "Authorization:Bearer env:APIFY_API_KEY",
+    "description": "Apify — actors, datasets, web scraping",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/users/me",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:APIFY_API_KEY"
+    },
+    "legacy": [
+      "mcx-apify"
+    ]
+  },
+  "mcx-apisguru-api": {
+    "source": "https://oapis.org/openapi/apisguru/",
+    "base": "https://api.apis.guru/v2",
+    "auth": "",
+    "description": "APIs.guru — directory of public OpenAPI specs",
+    "probe": {
+      "method": "GET",
+      "route": "/metrics.json",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-apisguru"
+    ]
+  },
+  "mcx-apivideo-apik": {
+    "source": "https://api.apis.guru/v2/specs/api.video/1/openapi.json",
+    "base": "https://ws.api.video",
+    "auth": "Authorization:Bearer env:APIVIDEO_TOKEN",
+    "description": "api.video — video hosting & delivery",
+    "probe": {
+      "method": "GET",
+      "route": "/account",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:APIVIDEO_TOKEN"
+    },
+    "legacy": [
+      "mcx-apivideo"
+    ]
+  },
+  "mcx-archive-search-api": {
+    "source": "https://api.apis.guru/v2/specs/archive.org/search/1.0.0/openapi.json",
+    "base": "https://archive.org/services",
+    "auth": "",
+    "description": "Archive.org — search",
+    "probe": {
+      "method": "GET",
+      "route": "/search/v1/scrape",
+      "arguments": [
+        "--q",
+        "identifier:internetarchive"
+      ],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-archive-search"
+    ]
+  },
+  "mcx-archive-wayback-api": {
+    "source": "package:wayback.json",
+    "base": "https://archive.org",
+    "auth": "",
+    "description": "Wayback Machine — snapshot availability",
+    "probe": {
+      "method": "GET",
+      "route": "/wayback/available",
+      "arguments": [
+        "--url",
+        "https://example.com/"
+      ],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-archive-wayback"
+    ]
+  },
+  "mcx-artificial-analysis-apik": {
+    "source": "https://artificialanalysis.ai/api/v2/openapi",
+    "base": "https://artificialanalysis.ai",
+    "auth": "x-api-key:env:ARTIFICIALANALYSIS_API_KEY",
+    "description": "Artificial Analysis model benchmarks",
+    "probe": {
+      "method": "GET",
+      "route": "/api/v2/language/models/free",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-artificial-analysis-api"
+    ]
+  },
+  "mcx-asana-apik": {
+    "source": "https://cdn.jsdelivr.net/gh/Asana/openapi@master/defs/asana_oas.yaml",
+    "base": "https://app.asana.com/api/1.0",
+    "auth": "Authorization:Bearer env:ASANA_TOKEN",
+    "description": "Asana — tasks, projects, portfolios",
+    "probe": {
+      "method": "GET",
+      "route": "/users/{user_gid}",
+      "arguments": [
+        "--user-gid",
+        "me"
+      ],
+      "auth": "Authorization:Bearer env:ASANA_TOKEN"
+    },
+    "legacy": [
+      "mcx-asana"
+    ]
+  },
+  "mcx-assemblyai-apik": {
+    "source": "https://oapis.org/openapi/assemblyai/",
+    "base": "https://api.assemblyai.com",
+    "auth": "Authorization:env:ASSEMBLYAI_API_KEY",
+    "description": "AssemblyAI — speech-to-text, audio intelligence",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/transcript",
+      "arguments": [
+        "--limit",
+        "1"
+      ],
+      "auth": "Authorization:env:ASSEMBLYAI_API_KEY"
+    },
+    "legacy": [
+      "mcx-assemblyai"
+    ]
+  },
+  "mcx-astra-apik": {
+    "source": "https://artifacts.apis.io/datastax/openapi/datastax-database-operations-api-openapi.yml",
+    "base": "https://api.astra.datastax.com/",
+    "auth": "Authorization:Bearer env:ASTRA_TOKEN",
+    "description": "Astra database management",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/databases",
+      "arguments": [
+        "--limit",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-astra-api"
+    ]
+  },
+  "mcx-atlascloud-apik": {
+    "source": "https://artifacts.apis.io/atlas-cloud/openapi/atlas-cloud-chat-completions-api-openapi.yml",
+    "base": "https://api.atlascloud.ai",
+    "auth": "Authorization:Bearer env:ATLASCLOUD_API_KEY",
+    "description": "Atlas Cloud chat",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-atlascloud-api"
+    ]
+  },
+  "mcx-authentiq-api": {
+    "source": "https://api.apis.guru/v2/specs/6-dot-authentiqio.appspot.com/6/openapi.yaml",
+    "base": "",
+    "auth": "",
+    "description": "Authentiq — passwordless identity",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Identity verification requires a public key or existing job identifier",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-authentiq"
+    ]
+  },
+  "mcx-autoenhance-apik": {
+    "source": "https://api.autoenhance.ai/docs/openapi.spec",
+    "base": "https://api.autoenhance.ai",
+    "auth": "Authorization:Bearer env:AUTOENHANCE_API_KEY",
+    "description": "Autoenhance.ai — image enhancement",
+    "probe": {
+      "method": "GET",
+      "route": "/v3/orders/",
+      "arguments": [
+        "--per-page",
+        "1"
+      ],
+      "auth": "Authorization:Bearer env:AUTOENHANCE_API_KEY"
+    },
+    "legacy": [
+      "mcx-autoenhance"
+    ]
+  },
+  "mcx-autom-apik": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/autom.dev/main/1.0.0/openapi.json",
+    "base": "https://api.autom.dev",
+    "auth": "x-api-key:env:AUTOMDEV_API_KEY",
+    "description": "Autom web search",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/usage",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-autom-api"
+    ]
+  },
+  "mcx-azure-cognitive-api": {
+    "source": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/cognitiveservices/data-plane/ComputerVision/stable/v3.2/Ocr.json",
+    "base": "",
+    "auth": "",
+    "description": "Azure Vision — OCR (Read v3.2)",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": [],
+      "source": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/cognitiveservices/data-plane/ComputerVision/stable/v3.2/ComputerVision.json",
+      "base": "https://westcentralus.api.cognitive.microsoft.com/vision/v3.2",
+      "auth": "Ocp-Apim-Subscription-Key:env:AZURE_COGNITIVE_API_KEY"
+    },
+    "legacy": [
+      "mcx-azure-cognitive"
+    ]
+  },
+  "mcx-azure-computervision-api": {
+    "source": "https://api.apis.guru/v2/specs/azure.com/cognitiveservices-ComputerVision/1.0/swagger.json",
+    "base": "",
+    "auth": "",
+    "description": "Azure Computer Vision — analyze/describe/OCR",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": [],
+      "source": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/cognitiveservices/data-plane/ComputerVision/stable/v3.2/ComputerVision.json",
+      "base": "https://westcentralus.api.cognitive.microsoft.com/vision/v3.2",
+      "auth": "Ocp-Apim-Subscription-Key:env:AZURE_COGNITIVE_API_KEY"
+    },
+    "legacy": [
+      "mcx-azure-computervision"
+    ]
+  },
+  "mcx-azure-textanalytics-api": {
+    "source": "https://api.apis.guru/v2/specs/azure.com/cognitiveservices-TextAnalytics/v2.1-preview/swagger.json",
+    "base": "",
+    "auth": "",
+    "description": "Azure Text Analytics — sentiment/entities/lang",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The text analysis routes process supplied content",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-azure-textanalytics"
+    ]
+  },
+  "mcx-baseten-apik": {
+    "source": "https://docs.baseten.co/reference/inference-api/llm-openapi-spec.json",
+    "base": "https://inference.baseten.co",
+    "auth": "Authorization:Bearer env:BASETEN_API_KEY",
+    "description": "Baseten — model inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/regions",
+      "arguments": [],
+      "source": "https://api.baseten.co/v1/spec",
+      "base": "https://api.baseten.co",
+      "auth": "Authorization:Bearer env:BASETEN_API_KEY"
+    },
+    "legacy": [
+      "mcx-baseten"
+    ]
+  },
+  "mcx-bazaarlink-apik": {
+    "source": "https://api.bazaarlink.ai/openapi.json",
+    "base": "https://api.bazaarlink.ai",
+    "auth": "Authorization:Bearer env:BAZAARLINKAI_API_KEY",
+    "description": "BazaarLink data and inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/credits",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-bazaarlink-api"
+    ]
+  },
+  "mcx-bfl-apik": {
+    "source": "https://api.bfl.ai/openapi.json",
+    "base": "https://api.bfl.ai",
+    "auth": "x-key:env:BFL_API_KEY",
+    "description": "Black Forest Labs FLUX — image generation",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/credits",
+      "arguments": [],
+      "auth": "x-key:env:BFL_API_KEY"
+    },
+    "legacy": [
+      "mcx-bfl"
+    ]
+  },
+  "mcx-bitbucket-apik": {
+    "source": "https://api.apis.guru/v2/specs/bitbucket.org/2.0/openapi.json",
+    "base": "https://api.bitbucket.org/2.0",
+    "auth": "Authorization:Bearer env:BITBUCKET_TOKEN",
+    "description": "Bitbucket Cloud — repos, PRs, pipelines",
+    "probe": {
+      "method": "GET",
+      "route": "/user",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:BITBUCKET_TOKEN"
+    },
+    "legacy": [
+      "mcx-bitbucket"
+    ]
+  },
+  "mcx-brave-search-apik": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/brave.com/main/1.0/openapi.json",
+    "base": "https://api.search.brave.com/res/v1",
+    "auth": "X-Subscription-Token:env:BRAVE_API_KEY",
+    "description": "Brave Search",
+    "probe": {
+      "method": "GET",
+      "route": "/web/search",
+      "arguments": [
+        "--q",
+        "OpenAPI Specification",
+        "--count",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-brave-search-api"
+    ]
+  },
+  "mcx-brevo-apik": {
+    "source": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+    "base": "https://api.brevo.com/v3",
+    "auth": "api-key:env:BREVO_API_KEY",
+    "description": "Brevo email and contact management",
+    "probe": {
+      "method": "GET",
+      "route": "/account",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-brevo-api"
+    ]
+  },
+  "mcx-bria-apik": {
+    "source": "https://docs.bria.ai/_bundle/image-generation.json",
+    "base": "https://engine.prod.bria-api.com/v2",
+    "auth": "api_token:env:BRIA_API_KEY",
+    "description": "Bria image generation",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Installed spec exposes only image or structured prompt generation."
+    },
+    "legacy": [
+      "mcx-bria-api"
+    ]
+  },
+  "mcx-browse-ai-apik": {
+    "source": "https://raw.githubusercontent.com/konfig-sdks/openapi-examples/main/browse-ai/openapi.yaml",
+    "base": "https://api.browse.ai/v2",
+    "auth": "Authorization:Bearer env:BROWSEAI_API_KEY",
+    "description": "Browse AI robots and runs",
+    "probe": {
+      "method": "GET",
+      "route": "/status",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-browse-ai-api"
+    ]
+  },
+  "mcx-browser-use-apik": {
+    "source": "https://api.browser-use.com/api/v4/openapi.json",
+    "base": "https://api.browser-use.com/api/v4",
+    "auth": "X-Browser-Use-API-Key:env:BROWSER_USE_API_KEY",
+    "description": "Browser Use cloud",
+    "probe": {
+      "method": "GET",
+      "route": "/integrations/categories",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-browser-use-api"
+    ]
+  },
+  "mcx-bunq-apik": {
+    "source": "https://oapis.org/openapi/bunq/",
+    "base": "https://api.bunq.com/v1",
+    "auth": "X-Bunq-Client-Authentication:env:BUNQ_SESSION_TOKEN",
+    "description": "bunq — banking API",
+    "probe": {
+      "method": "GET",
+      "route": "/health-check",
+      "arguments": [
+        "--user-agent",
+        "mcx-openapi-try/1.0"
+      ],
+      "auth": "X-Bunq-Client-Authentication:env:BUNQ_SESSION_TOKEN"
+    },
+    "legacy": [
+      "mcx-bunq"
+    ]
+  },
+  "mcx-capturekit-apik": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/capturekit.dev/main/1.0.0/openapi.json",
+    "base": "https://api.capturekit.dev",
+    "auth": "x-api-key:env:CAPTUREKIT_API_KEY",
+    "description": "CaptureKit web capture",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/usage",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-capturekit-api"
+    ]
+  },
+  "mcx-cartesia-apik": {
+    "source": "https://raw.githubusercontent.com/tryAGI/Cartesia/main/src/libs/Cartesia/openapi.yaml",
+    "base": "https://api.cartesia.ai",
+    "auth": "Authorization:Bearer env:CARTESIA_API_KEY,Cartesia-Version:2026-08-14",
+    "description": "Cartesia speech synthesis and transcription",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-cartesia-api"
+    ]
+  },
+  "mcx-cellcog-apik": {
+    "source": "https://cellcog.ai/openapi.json",
+    "base": "https://cellcog.ai",
+    "auth": "X-API-Key:env:CELLCOG_API_KEY",
+    "description": "CellCog agent chats",
+    "probe": {
+      "method": "GET",
+      "route": "/api/cellcog/ai-employees",
+      "arguments": [
+        "--view",
+        "agent"
+      ]
+    },
+    "legacy": [
+      "mcx-cellcog-api"
+    ]
+  },
+  "mcx-centml-apik": {
+    "source": "https://artifacts.apis.io/centml/openapi/centml-chat-completions-api-openapi.yml",
+    "base": "https://api.centml.com/openai/v1",
+    "auth": "Authorization:Bearer env:CENTML_API_KEY",
+    "description": "CentML hosted models",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Installed spec exposes only model generation."
+    },
+    "legacy": [
+      "mcx-centml-api"
+    ]
+  },
+  "mcx-ceramic-apik": {
+    "source": "https://docs.ceramic.ai/api-reference/openapi.json",
+    "base": "https://api.ceramic.ai",
+    "auth": "Authorization:Bearer env:CERAMIC_API_KEY",
+    "description": "Ceramic web search",
+    "probe": {
+      "method": "POST",
+      "route": "/search",
+      "arguments": [
+        "--query",
+        "OpenAPI Specification",
+        "--max-results",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-ceramic-api"
+    ]
+  },
+  "mcx-cerebras-apik": {
+    "source": "https://inference-docs.cerebras.ai/api-reference/openapi.yaml",
+    "base": "https://api.cerebras.ai",
+    "auth": "Authorization:Bearer env:CEREBRAS_API_KEY",
+    "description": "Cerebras inference",
+    "probe": {
+      "method": "GET",
+      "route": "/public/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-cerebras-api"
+    ]
+  },
+  "mcx-cheapestinference-apik": {
+    "source": "https://artifacts.apis.io/cheapestinference-com/openapi/_ae-authored/cheapestinference-com-api-openapi-generated.yml",
+    "base": "https://api.cheapestinference.com",
+    "auth": "Authorization:Bearer env:CHEAPESTINFERENCE_API_KEY",
+    "description": "CheapestInference language models",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-cheapestinference-api"
+    ]
+  },
+  "mcx-chutes-apik": {
+    "source": "https://api.chutes.ai/openapi.json",
+    "base": "https://api.chutes.ai",
+    "auth": "Authorization:Bearer env:CHUTES_API_KEY",
+    "description": "Chutes.ai — decentralized GPU inference",
+    "probe": {
+      "method": "GET",
+      "route": "/ping",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-chutes"
+    ]
+  },
+  "mcx-circleci-apik": {
+    "source": "https://circleci.com/api/v2/openapi.json",
+    "base": "https://circleci.com/api/v2",
+    "auth": "Circle-Token:env:CIRCLECI_TOKEN",
+    "description": "CircleCI — pipelines & projects",
+    "probe": {
+      "method": "GET",
+      "route": "/me",
+      "arguments": [],
+      "auth": "Circle-Token:env:CIRCLECI_TOKEN"
+    },
+    "legacy": [
+      "mcx-circleci"
+    ]
+  },
+  "mcx-cloudflare-rest-apik": {
+    "source": "https://raw.githubusercontent.com/cloudflare/api-schemas/main/openapi.json",
+    "base": "https://api.cloudflare.com/client/v4",
+    "auth": "Authorization:Bearer env:CLOUDFLARE_API_TOKEN",
+    "description": "Cloudflare account and zone APIs",
+    "probe": {
+      "method": "GET",
+      "route": "/user/tokens/verify",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-cloudflare-rest-api"
+    ]
+  },
+  "mcx-cloudinary-apik": {
+    "source": "https://raw.githubusercontent.com/cloudinary/api-schemas/main/api/schema.yml",
+    "base": "https://api.cloudinary.com",
+    "auth": "Authorization:Basic env:CLOUDINARY_API_KEY+env:CLOUDINARY_API_SECRET",
+    "description": "Cloudinary — media upload/transform/manage",
+    "probe": {
+      "method": "GET",
+      "route": "/v1_1/{cloud_name}/usage",
+      "arguments": [
+        "--cloud-name",
+        "@env:CLOUDINARY_API_CLOUD"
+      ],
+      "auth": "Authorization:Basic env:CLOUDINARY_API_KEY+env:CLOUDINARY_API_SECRET"
+    },
+    "legacy": [
+      "mcx-cloudinary"
+    ]
+  },
+  "mcx-cloudrift-apik": {
+    "source": "https://inference.cloudrift.ai/api-docs/openapi.json",
+    "base": "https://inference.cloudrift.ai",
+    "auth": "Authorization:Bearer env:CLOUDRIFT_API_KEY",
+    "description": "CloudRift model inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-cloudrift-api"
+    ]
+  },
+  "mcx-cohere-apik": {
+    "source": "https://raw.githubusercontent.com/cohere-ai/cohere-developer-experience/main/cohere-openapi.yaml",
+    "base": "https://api.cohere.com",
+    "auth": "Authorization:Bearer env:COHERE_API_KEY",
+    "description": "Cohere language and embedding models",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-cohere-api"
+    ]
+  },
+  "mcx-confluence-api": {
+    "source": "https://developer.atlassian.com/cloud/confluence/swagger.v3.json",
+    "base": "",
+    "auth": "",
+    "description": "Confluence Cloud — pages, spaces, content",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The API spec uses a tenant-specific Atlassian URL",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-confluence"
+    ]
+  },
+  "mcx-crates-io-apik": {
+    "source": "https://crates.io/api/openapi.json",
+    "base": "https://crates.io",
+    "auth": "authorization:env:CARGO_REGISTRY_TOKEN,User-Agent:mcxadmin-openapi/1.0",
+    "description": "Rust crate registry",
+    "probe": {
+      "method": "GET",
+      "route": "/api/v1/site_metadata",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-crates-io-api"
+    ]
+  },
+  "mcx-critique-labs-apik": {
+    "source": "https://api.critique-labs.ai/openapi.json",
+    "base": "https://api.critique-labs.ai",
+    "auth": "X-API-Key:env:CRITIQUE_LABS_API_KEY",
+    "description": "Critique Labs — grounded search / fact API",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/agent-integration",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-critique-labs"
+    ]
+  },
+  "mcx-dashscope-apik": {
+    "source": "https://raw.githubusercontent.com/tryAGI/DashScope/main/src/libs/DashScope/openapi.yaml",
+    "base": "https://dashscope-intl.aliyuncs.com/api/v1",
+    "auth": "Authorization:Bearer env:DASHSCOPE_API_KEY",
+    "description": "Alibaba Cloud Model Studio",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Read-only status lookup requires an existing task identifier; remaining operations submit inference jobs."
+    },
+    "legacy": [
+      "mcx-dashscope-api"
+    ]
+  },
+  "mcx-dataforseo-apik": {
+    "source": "https://raw.githubusercontent.com/dataforseo/open-ai-actions/master/dataforseo_researcher_toolkit.json",
+    "base": "https://api.dataforseo.com",
+    "auth": "Authorization:Basic env:DATAFORSEO_API_KEY",
+    "description": "DataForSEO — SERP, keywords, backlinks",
+    "probe": {
+      "method": "GET",
+      "route": "/v3/backlinks/available_filters.ai",
+      "arguments": [],
+      "auth": "Authorization:Basic env:DATAFORSEO_API_KEY"
+    },
+    "legacy": [
+      "mcx-dataforseo"
+    ]
+  },
+  "mcx-datalab-apik": {
+    "source": "https://api.datalab.to/openapi.json",
+    "base": "https://www.datalab.to",
+    "auth": "X-API-Key:env:DATALAB_API_KEY",
+    "description": "Datalab — Marker PDF to markdown, OCR, extract",
+    "probe": {
+      "method": "GET",
+      "route": "/api/v1/health",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-datalab"
+    ]
+  },
+  "mcx-deapi-apik": {
+    "source": "https://docs.deapi.ai/openapi.json",
+    "base": "https://api.deapi.ai",
+    "auth": "Authorization:Bearer env:DEAPI_API_KEY,Accept:application/json",
+    "description": "deAPI model inference",
+    "probe": {
+      "method": "GET",
+      "route": "/api/v2/models",
+      "arguments": [
+        "--per-page",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-deapi-api"
+    ]
+  },
+  "mcx-deep-image-apik": {
+    "source": "https://2652559519-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F3i5YcUkcXyIsWHIhRO2d%2Fuploads%2F9qIlTUgwt8yeGrDr3N5w%2Fswagger3.yml?alt=media",
+    "base": "https://deep-image.ai",
+    "auth": "X-API-KEY:env:DEEP_IMAGE_API_KEY",
+    "description": "Deep Image enhancement",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Result lookup requires an existing image job identifier; the other operation submits an image."
+    },
+    "legacy": [
+      "mcx-deep-image-api"
+    ]
+  },
+  "mcx-deepai-apik": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/deepai.org/main/1.0.0/openapi.json",
+    "base": "https://api.deepai.org/api",
+    "auth": "api-key:env:DEEPAI_API_KEY",
+    "description": "DeepAI hosted model APIs",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Installed spec exposes only image generation or editing."
+    },
+    "legacy": [
+      "mcx-deepai-api"
+    ]
+  },
+  "mcx-deepgram-apik": {
+    "source": "https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/openapi.yml",
+    "base": "https://api.deepgram.com",
+    "auth": "Authorization:Token env:DEEPGRAM_API_KEY",
+    "description": "Deepgram speech recognition",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-deepgram-api"
+    ]
+  },
+  "mcx-deepinfra-apik": {
+    "source": "https://api.deepinfra.com/openapi.json",
+    "base": "https://api.deepinfra.com",
+    "auth": "Authorization:Bearer env:DEEPINFRA_API_KEY",
+    "description": "DeepInfra — serverless LLM/model inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:DEEPINFRA_API_KEY"
+    },
+    "legacy": [
+      "mcx-deepinfra"
+    ]
+  },
+  "mcx-deepl-apik": {
+    "source": "https://raw.githubusercontent.com/DeepLcom/openapi/main/openapi.yaml",
+    "base": "https://api.deepl.com",
+    "auth": "Authorization:DeepL-Auth-Key env:DEEPL_PRO_API_KEY",
+    "description": "DeepL — translation, glossaries, rephrase",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/usage",
+      "arguments": [],
+      "auth": "Authorization:DeepL-Auth-Key env:DEEPL_PRO_API_KEY"
+    },
+    "legacy": [
+      "mcx-deepl"
+    ]
+  },
+  "mcx-deepseek-apik": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/deepseek.com/main/1.0.0/openapi.json",
+    "base": "https://api.deepseek.com",
+    "auth": "Authorization:Bearer env:DEEPSEEK_API_KEY",
+    "description": "DeepSeek chat models",
+    "probe": {
+      "method": "GET",
+      "route": "/user/balance",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-deepseek-api"
+    ]
+  },
+  "mcx-deepset-apik": {
+    "source": "https://docs.cloud.deepset.ai/openapi.yaml",
+    "base": "https://api.cloud.deepset.ai",
+    "auth": "Authorization:Bearer env:HAYSTACK_API_KEY",
+    "description": "deepset AI Platform",
+    "probe": {
+      "method": "GET",
+      "route": "/health",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-deepset-api"
+    ]
+  },
+  "mcx-digitalocean-apik": {
+    "source": "https://api-engineering.nyc3.digitaloceanspaces.com/spec-ci/DigitalOcean-public.v2.yaml",
+    "base": "https://api.digitalocean.com",
+    "auth": "Authorization:Bearer env:DIGITALOCEAN_TOKEN",
+    "description": "DigitalOcean — droplets, k8s, databases",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/account",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:DIGITALOCEAN_TOKEN"
+    },
+    "legacy": [
+      "mcx-digitalocean"
+    ]
+  },
+  "mcx-discord-apik": {
+    "source": "https://raw.githubusercontent.com/discord/discord-api-spec/main/specs/openapi.json",
+    "base": "https://discord.com/api/v10",
+    "auth": "Authorization:Bot env:DISCORD_BOT_TOKEN",
+    "description": "Discord — bot / app API",
+    "probe": {
+      "method": "GET",
+      "route": "/gateway",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-discord"
+    ]
+  },
+  "mcx-document360-apik": {
+    "source": "https://apihub.document360.io/swagger/v1/swagger.json",
+    "base": "https://apihub.document360.io",
+    "auth": "api_token:env:DOCUMENT360_API_TOKEN",
+    "description": "Document360 knowledge base",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/Project/workflow-statuses",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-document360-api"
+    ]
+  },
+  "mcx-docusign-api": {
+    "source": "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/esignature.rest.swagger-v2.1.json",
+    "base": "https://www.docusign.net/restapi",
+    "auth": "",
+    "description": "DocuSign eSignature",
+    "probe": {
+      "method": "GET",
+      "route": "/service_information",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-docusign"
+    ]
+  },
+  "mcx-doppio-apik": {
+    "source": "https://oapis.org/openapi/doppio/",
+    "base": "https://api.doppio.sh",
+    "auth": "Authorization:Bearer env:DOPPIO_API_KEY",
+    "description": "Doppio — HTML to PDF / screenshot rendering",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The specification contains PDF and screenshot rendering operations",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-doppio"
+    ]
+  },
+  "mcx-dropbox-apio": {
+    "source": "https://docs.dropboxapi.com/openapi/dropbox-api.json",
+    "base": "https://api.dropboxapi.com",
+    "auth": "Authorization:Bearer env:DROPBOX_ACCESS_TOKEN",
+    "description": "Dropbox API",
+    "probe": {
+      "method": "POST",
+      "route": "/2/check/user",
+      "arguments": [
+        "--query",
+        "mcx"
+      ]
+    },
+    "legacy": [
+      "mcx-dropbox-api"
+    ]
+  },
+  "mcx-ebay-account-apio": {
+    "source": "https://developer.ebay.com/api-docs/master/sell/account/openapi/3/sell_account_v1_oas3.json",
+    "base": "https://api.ebay.com/sell/account/v1",
+    "auth": "Authorization:Bearer env:EBAY_TOKEN",
+    "description": "eBay Sell Account — policies & settings",
+    "probe": {
+      "method": "GET",
+      "route": "/privilege",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:EBAY_TOKEN"
+    },
+    "legacy": [
+      "mcx-ebay-account"
+    ]
+  },
+  "mcx-edenai-apik": {
+    "source": "https://api.edenai.run/v3/docs/openapi.json",
+    "base": "https://api.edenai.run",
+    "auth": "Authorization:Bearer env:EDENAI_API_KEY",
+    "description": "Eden AI — multi-provider AI aggregator",
+    "probe": {
+      "method": "GET",
+      "route": "/v3/models",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:EDENAI_API_KEY"
+    },
+    "legacy": [
+      "mcx-edenai"
+    ]
+  },
+  "mcx-electronhub-apik": {
+    "source": "https://docs.electronhub.ai/api-reference/openapi.json",
+    "base": "https://api.electronhub.ai/v1",
+    "auth": "Authorization:Bearer env:ELECTRONHUB_API_KEY",
+    "description": "Electron Hub model gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-electronhub-api"
+    ]
+  },
+  "mcx-elevenlabs-apik": {
+    "source": "https://api.elevenlabs.io/openapi.json",
+    "base": "https://api.elevenlabs.io",
+    "auth": "xi-api-key:env:ELEVENLABS_API_KEY",
+    "description": "ElevenLabs — TTS, voices, dubbing",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": [],
+      "auth": "xi-api-key:env:ELEVENLABS_API_KEY"
+    },
+    "legacy": [
+      "mcx-elevenlabs"
+    ]
+  },
+  "mcx-emaillistverify-apik": {
+    "source": "https://api.emaillistverify.com/api-doc-json",
+    "base": "https://api.emaillistverify.com",
+    "auth": "x-api-key:env:EMAILLISTVERIFY_API_KEY",
+    "description": "EmailListVerify address verification",
+    "probe": {
+      "method": "GET",
+      "route": "/api/credits",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-emaillistverify-api"
+    ]
+  },
+  "mcx-evetech-api": {
+    "source": "https://esi.evetech.net/meta/openapi.json",
+    "base": "https://esi.evetech.net",
+    "auth": "",
+    "description": "EVE Online ESI — game data API",
+    "probe": {
+      "method": "GET",
+      "route": "/status",
+      "arguments": [
+        "--x-compatibility-date",
+        "2020-01-01"
+      ],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-evetech"
+    ]
+  },
+  "mcx-exa-apik": {
+    "source": "https://exa.ai/docs/exa-spec.json",
+    "base": "https://api.exa.ai",
+    "auth": "x-api-key:env:EXAAI_API_KEY",
+    "description": "Exa — neural search, contents, research",
+    "probe": {
+      "method": "GET",
+      "route": "/monitors",
+      "arguments": [
+        "--limit",
+        "1"
+      ],
+      "auth": "x-api-key:env:EXAAI_API_KEY"
+    },
+    "legacy": [
+      "mcx-exa"
+    ]
+  },
+  "mcx-exchangerate-api": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/exchangerate-api.com/main/4/openapi.json",
+    "base": "https://api.exchangerate-api.com/v4",
+    "auth": "",
+    "description": "ExchangeRate-API — currency rates",
+    "probe": {
+      "method": "GET",
+      "route": "/latest/{base_currency}",
+      "arguments": [
+        "--base-currency",
+        "USD"
+      ]
+    },
+    "legacy": [
+      "mcx-exchangerate-api"
+    ]
+  },
+  "mcx-experiential-apik": {
+    "source": "https://api.experientiallabs.ai/openapi.json",
+    "base": "https://api.experientiallabs.ai",
+    "auth": "Authorization:Bearer env:EXPERIENTIAL_API_KEY",
+    "description": "Experiential Labs inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-experiential-api"
+    ]
+  },
+  "mcx-fal-apik": {
+    "source": "https://api.fal.ai/v1/openapi.json",
+    "base": "https://api.fal.ai/v1",
+    "auth": "Authorization:Key env:FAL_KEY",
+    "description": "fal.ai — serverless image/video model inference",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": [
+        "--limit",
+        "1"
+      ],
+      "auth": "Authorization:Key env:FAL_KEY"
+    },
+    "legacy": [
+      "mcx-fal"
+    ]
+  },
+  "mcx-featherless-apik": {
+    "source": "https://artifacts.apis.io/featherless/openapi/featherless-chat-completions-api-openapi.yml",
+    "base": "https://api.featherless.ai/v1",
+    "auth": "Authorization:Bearer env:FEATHERLESS_API_KEY",
+    "description": "Featherless inference",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-featherless-api"
+    ]
+  },
+  "mcx-fireworks-apik": {
+    "source": "https://docs.fireworks.ai/merged.openapi.yaml",
+    "base": "https://api.fireworks.ai",
+    "auth": "Authorization:Bearer env:FIREWORKS_API_KEY",
+    "description": "Fireworks AI — OpenAI-compatible inference + tuning",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/accounts",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:FIREWORKS_API_KEY"
+    },
+    "legacy": [
+      "mcx-fireworks"
+    ]
+  },
+  "mcx-fish-apik": {
+    "source": "https://api.fish.audio/openapi.json",
+    "base": "https://api.fish.audio",
+    "auth": "Authorization:Bearer env:FISH_API_KEY",
+    "description": "Fish Audio — TTS / ASR",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/agent/llm-models",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:FISH_API_KEY"
+    },
+    "legacy": [
+      "mcx-fish"
+    ]
+  },
+  "mcx-fly-apik": {
+    "source": "https://docs.fly.io/api/machines/openapi.json",
+    "base": "https://api.machines.dev",
+    "auth": "Authorization:Bearer env:FLY_API_TOKEN",
+    "description": "Fly.io — Machines, apps, volumes",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/apps",
+      "arguments": [
+        "--org-slug",
+        "@env:FLY_ORG_SLUG",
+        "--limit",
+        "1"
+      ],
+      "source": "https://artifacts.apis.io/fly-io/openapi/fly-io-apps-api-openapi.yml",
+      "base": "https://api.machines.dev",
+      "auth": "Authorization:Bearer env:FLY_API_TOKEN"
+    },
+    "legacy": [
+      "mcx-fly"
+    ]
+  },
+  "mcx-friendli-apik": {
+    "source": "https://raw.githubusercontent.com/friendliai/friendli-openapi/main/openapi.yaml",
+    "base": "https://api.friendli.ai",
+    "auth": "Authorization:Bearer env:FRIENDLI_TOKEN",
+    "description": "Friendli inference",
+    "probe": {
+      "method": "GET",
+      "route": "/serverless/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-friendli-api"
+    ]
+  },
+  "mcx-g-adsense-apio": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/adsense/v2/openapi.json",
+    "base": "https://adsense.googleapis.com/",
+    "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN",
+    "description": "Google AdSense — accounts & reports",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/accounts",
+      "arguments": [
+        "--page-size",
+        "1"
+      ],
+      "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-g-adsense"
+    ]
+  },
+  "mcx-g-analyticsadmin-apio": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/analyticsadmin/v1beta/openapi.json",
+    "base": "https://analyticsadmin.googleapis.com/",
+    "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN",
+    "description": "GA4 Admin — properties & data streams",
+    "probe": {
+      "method": "GET",
+      "route": "/v1beta/accountSummaries",
+      "arguments": [
+        "--page-size",
+        "1"
+      ],
+      "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-g-analyticsadmin"
+    ]
+  },
+  "mcx-g-analyticsdata-apio": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/analyticsdata/v1beta/openapi.json",
+    "base": "https://analyticsdata.googleapis.com/",
+    "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN",
+    "description": "GA4 Data — run reports",
+    "probe": {
+      "method": "GET",
+      "route": "/v1beta/{name}",
+      "arguments": [
+        "--name",
+        "properties/0/metadata"
+      ],
+      "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-g-analyticsdata"
+    ]
+  },
+  "mcx-g-analyticshub-api": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/analyticshub/v1/openapi.json",
+    "base": "",
+    "auth": "",
+    "description": "Analytics Hub — data exchanges & listings",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Discovery lists require a specific Google Cloud organization or project and region",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-g-analyticshub"
+    ]
+  },
+  "mcx-g-books-apik": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/books/v1/openapi.json",
+    "base": "https://books.googleapis.com/",
+    "auth": "X-goog-api-key:env:GOOGLE_API_KEY",
+    "description": "Google Books — volumes & bookshelves",
+    "probe": {
+      "method": "GET",
+      "route": "/books/v1/volumes",
+      "arguments": [
+        "--q",
+        "font",
+        "--max-results",
+        "1"
+      ],
+      "auth": "X-goog-api-key:env:GOOGLE_API_KEY"
+    },
+    "legacy": [
+      "mcx-g-books"
+    ]
+  },
+  "mcx-g-cloudsearch-apio": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/cloudsearch/v1/openapi.json",
+    "base": "https://cloudsearch.googleapis.com/",
+    "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN",
+    "description": "Google Cloud Search — indexing & query",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/settings/customer",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-g-cloudsearch"
+    ]
+  },
+  "mcx-g-docs-apio": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/docs/v1/openapi.json",
+    "base": "https://docs.googleapis.com/",
+    "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN",
+    "description": "Google Docs — documents",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/documents/{documentId}",
+      "arguments": [
+        "--document-id",
+        "@env:GOOGLE_DOC_ID"
+      ],
+      "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-g-docs"
+    ]
+  },
+  "mcx-g-drive-apio": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/drive/v3/openapi.json",
+    "base": "https://www.googleapis.com/drive/v3",
+    "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN",
+    "description": "Google Drive — files, permissions",
+    "probe": {
+      "method": "GET",
+      "route": "/about",
+      "arguments": [
+        "--fields",
+        "storageQuota"
+      ],
+      "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-g-drive"
+    ]
+  },
+  "mcx-g-gmail-apio": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/gmail/v1/openapi.json",
+    "base": "https://gmail.googleapis.com/",
+    "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN",
+    "description": "Gmail — messages, drafts, labels",
+    "probe": {
+      "method": "GET",
+      "route": "/gmail/v1/users/{userId}/settings/language",
+      "arguments": [
+        "--user-id",
+        "me"
+      ],
+      "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-g-gmail"
+    ]
+  },
+  "mcx-g-pagespeedonline-apik": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/pagespeedonline/v5/openapi.json",
+    "base": "https://pagespeedonline.googleapis.com/",
+    "auth": "X-goog-api-key:env:GOOGLE_API_KEY",
+    "description": "PageSpeed Insights — page performance",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Running a PageSpeed audit starts a third-party page analysis",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-g-pagespeedonline"
+    ]
+  },
+  "mcx-g-searchconsole-apio": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/searchconsole/v1/openapi.json",
+    "base": "https://searchconsole.googleapis.com/",
+    "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN",
+    "description": "Search Console — sitemaps, analytics, inspect",
+    "probe": {
+      "method": "GET",
+      "route": "/webmasters/v3/sites",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-g-searchconsole"
+    ]
+  },
+  "mcx-g-tagmanager-apio": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/tagmanager/v2/openapi.json",
+    "base": "https://tagmanager.googleapis.com/",
+    "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN",
+    "description": "Google Tag Manager — containers, tags, triggers",
+    "probe": {
+      "method": "GET",
+      "route": "/tagmanager/v2/accounts",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-g-tagmanager"
+    ]
+  },
+  "mcx-g-vision-apik": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/vision/v1p1beta1/openapi.json",
+    "base": "https://vision.googleapis.com/",
+    "auth": "X-goog-api-key:env:GOOGLE_API_KEY",
+    "description": "Google Cloud Vision — image annotation",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The Vision routes submit files or images for analysis",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-g-vision"
+    ]
+  },
+  "mcx-g-webfonts-apik": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/webfonts/v1/openapi.json",
+    "base": "https://webfonts.googleapis.com/",
+    "auth": "X-goog-api-key:env:GOOGLE_API_KEY",
+    "description": "Google Fonts — webfont list",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/webfonts",
+      "arguments": [],
+      "auth": "X-goog-api-key:env:GOOGLE_API_KEY"
+    },
+    "legacy": [
+      "mcx-g-webfonts"
+    ]
+  },
+  "mcx-g-youtube-apik": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/youtube/v3/openapi.json",
+    "base": "https://youtube.googleapis.com/",
+    "auth": "X-goog-api-key:env:GOOGLE_API_KEY",
+    "description": "YouTube Data — videos, channels, playlists",
+    "probe": {
+      "method": "GET",
+      "route": "/youtube/v3/i18nLanguages",
+      "arguments": [
+        "--part",
+        "id"
+      ],
+      "auth": "X-goog-api-key:env:GOOGLE_API_KEY"
+    },
+    "legacy": [
+      "mcx-g-youtube"
+    ]
+  },
+  "mcx-g-youtubereporting-apio": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/youtubereporting/v1/openapi.json",
+    "base": "https://youtubereporting.googleapis.com/",
+    "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN",
+    "description": "YouTube Reporting — bulk report jobs",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/reportTypes",
+      "arguments": [
+        "--page-size",
+        "1"
+      ],
+      "auth": "Authorization:Bearer env:GOOGLE_OAUTH_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-g-youtubereporting"
+    ]
+  },
+  "mcx-gemini-apik": {
+    "source": "https://generativelanguage.googleapis.com/$discovery/OPENAPI3_0?version=v1beta",
+    "base": "https://generativelanguage.googleapis.com",
+    "auth": "x-goog-api-key:env:GEMINI_API_KEY",
+    "description": "Gemini Developer API",
+    "probe": {
+      "method": "GET",
+      "route": "/v1beta/models",
+      "arguments": [
+        "--page-size",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-gemini-api"
+    ]
+  },
+  "mcx-github-apik": {
+    "source": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json",
+    "base": "https://api.github.com",
+    "auth": "Authorization:Bearer env:GITHUB_API_TOKEN",
+    "description": "GitHub REST API",
+    "probe": {
+      "method": "GET",
+      "route": "/rate_limit",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-github-api"
+    ]
+  },
+  "mcx-glama-apik": {
+    "source": "https://glama.ai/api/mcp/openapi.json",
+    "base": "https://glama.ai/api/mcp",
+    "auth": "Authorization:Bearer env:GLAMA_API_KEY",
+    "description": "Glama MCP registry",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/attributes",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-glama-api"
+    ]
+  },
+  "mcx-godaddy-apik": {
+    "source": "https://developer.godaddy.com/openapi/domains-v1.json",
+    "base": "https://api.godaddy.com",
+    "auth": "Authorization:sso-key env:GODADDY_API_KEY+env:GODADDY_API_SECRET",
+    "description": "GoDaddy Domains API",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/domains/tlds",
+      "arguments": [],
+      "auth": "Authorization:sso-key env:GODADDY_API_KEY+env:GODADDY_API_SECRET"
+    },
+    "legacy": [
+      "mcx-godaddy"
+    ]
+  },
+  "mcx-google-custom-search-apik": {
+    "source": "https://api.apis.guru/v2/specs/googleapis.com/customsearch/v1/openapi.json",
+    "base": "https://customsearch.googleapis.com/",
+    "auth": "x-goog-api-key:env:GOOGLE_CSE_API_KEY",
+    "description": "Google Custom Search JSON API",
+    "probe": {
+      "method": "GET",
+      "route": "/customsearch/v1",
+      "arguments": [
+        "--cx",
+        "@env:GOOGLE_CSE_ID",
+        "--q",
+        "OpenAPI Specification",
+        "--num",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-google-custom-search-api"
+    ]
+  },
+  "mcx-gotoai-apik": {
+    "source": "https://api.gotoai.one/openapi.json",
+    "base": "https://api.gotoai.one",
+    "auth": "Authorization:Bearer env:GOTOAI_API_KEY",
+    "description": "GotoAI inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-gotoai-api"
+    ]
+  },
+  "mcx-groq-apik": {
+    "source": "https://oapis.org/openapi/groq/",
+    "base": "https://api.groq.com/openai/v1",
+    "auth": "Authorization:Bearer env:GROQ_API_KEY",
+    "description": "Groq — ultra-fast LLM chat + transcription",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-groq"
+    ]
+  },
+  "mcx-hackernews-api": {
+    "source": "https://oapis.org/openapi/hackernews/",
+    "base": "https://hacker-news.firebaseio.com/v0",
+    "auth": "",
+    "description": "Hacker News (Firebase) API",
+    "probe": {
+      "method": "GET",
+      "route": "/maxitem.json",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-hackernews"
+    ]
+  },
+  "mcx-haimaker-apik": {
+    "source": "https://api.haimaker.ai/openapi.json",
+    "base": "https://api.haimaker.ai",
+    "auth": "Authorization:Bearer env:HAIMAKER_API_KEY",
+    "description": "Haimaker inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-haimaker-api"
+    ]
+  },
+  "mcx-hasdata-apik": {
+    "source": "https://artifacts.apis.io/hasdata-com/openapi/_ae-authored/hasdata-com-core-openapi-generated.yml",
+    "base": "https://api.hasdata.com",
+    "auth": "x-api-key:env:HASDATA_API_KEY",
+    "description": "HasData scraping APIs",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Installed scraper operations omit the documented query arguments; running them cannot validate a useful request."
+    },
+    "legacy": [
+      "mcx-hasdata-api"
+    ]
+  },
+  "mcx-helicone-apik": {
+    "source": "https://cdn.jsdelivr.net/gh/Helicone/helicone@main/valhalla/jawn/src/tsoa-build/public/swagger.json",
+    "base": "https://api.helicone.ai/",
+    "auth": "Authorization:Bearer env:HELICONE_API_KEY",
+    "description": "Helicone — LLM observability, proxy, prompts",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/credits/balance",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:HELICONE_API_KEY"
+    },
+    "legacy": [
+      "mcx-helicone"
+    ]
+  },
+  "mcx-hf-hub-apik": {
+    "source": "https://huggingface.co/.well-known/openapi.json",
+    "base": "https://huggingface.co",
+    "auth": "Authorization:Bearer env:HF_TOKEN",
+    "description": "Hugging Face Hub",
+    "probe": {
+      "method": "GET",
+      "route": "/api/whoami-v2",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-hf-hub-api"
+    ]
+  },
+  "mcx-hibp-apik": {
+    "source": "https://oapis.org/openapi/haveibeenpwned.com/",
+    "base": "https://haveibeenpwned.com/api/v3",
+    "auth": "hibp-api-key:env:HIBP_API_KEY,user-agent:env:HIBP_USER_AGENT",
+    "description": "Have I Been Pwned — breach lookup",
+    "probe": {
+      "method": "GET",
+      "route": "/dataclasses",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-hibp"
+    ]
+  },
+  "mcx-hunter-apik": {
+    "source": "https://api.hunter.io/openapi.json",
+    "base": "https://api.hunter.io/v2",
+    "auth": "X-API-KEY:env:HUNTER_IO_API_KEY",
+    "description": "Hunter email search and verification",
+    "probe": {
+      "method": "GET",
+      "route": "/usage",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-hunter-api"
+    ]
+  },
+  "mcx-hyperbolic-apik": {
+    "source": "https://artifacts.apis.io/hyperbolic-ai/openapi/hyperbolic-ai-chat-completions-api-openapi.yml",
+    "base": "https://api.hyperbolic.xyz/v1",
+    "auth": "Authorization:Bearer env:HYPERBOLIC_API_KEY",
+    "description": "Hyperbolic inference",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Installed spec exposes only model generation."
+    },
+    "legacy": [
+      "mcx-hyperbolic-api"
+    ]
+  },
+  "mcx-imagepipeline-apik": {
+    "source": "https://api.imagepipeline.io/openapi.json",
+    "base": "https://api.imagepipeline.io",
+    "auth": "X-API-Key:env:IMAGEPIPELINE_API_KEY",
+    "description": "ImagePipeline — image gen/edit, faceswap",
+    "probe": {
+      "method": "GET",
+      "route": "/webhooks/event-schema",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-imagepipeline"
+    ]
+  },
+  "mcx-imgix-apik": {
+    "source": "https://artifacts.apis.io/imgix/openapi/imgix-sources-api-openapi.yml",
+    "base": "https://api.imgix.com",
+    "auth": "Authorization:Bearer env:IMGIX_API_KEY",
+    "description": "imgix source management",
+    "probe": {
+      "method": "GET",
+      "route": "/api/v1/sources",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-imgix-api"
+    ]
+  },
+  "mcx-interfaze-apik": {
+    "source": "https://interfaze.ai/openapi.json",
+    "base": "https://api.interfaze.ai/v1",
+    "auth": "Authorization:Bearer env:INTERFAZE_API_KEY",
+    "description": "Interfaze chat",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Installed spec exposes only model generation."
+    },
+    "legacy": [
+      "mcx-interfaze-api"
+    ]
+  },
+  "mcx-jina-apik": {
+    "source": "https://api.jina.ai/openapi.json",
+    "base": "https://api.jina.ai",
+    "auth": "Authorization:Bearer env:JINA_API_KEY",
+    "description": "Jina AI — embeddings, rerank, classify",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:JINA_API_KEY"
+    },
+    "legacy": [
+      "mcx-jina"
+    ]
+  },
+  "mcx-jina-reader-apik": {
+    "source": "https://r.jina.ai/openapi.json",
+    "base": "https://r.jina.ai/",
+    "auth": "Authorization:Bearer env:JINA_API_KEY",
+    "description": "Jina Reader — URL to clean markdown",
+    "probe": {
+      "method": "GET",
+      "route": "/.well-known/http-message-signatures-directory",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-jina-reader"
+    ]
+  },
+  "mcx-jira-api": {
+    "source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json",
+    "base": "",
+    "auth": "",
+    "description": "Jira Cloud — issues, projects, workflows",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The API spec uses a tenant-specific Atlassian URL",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-jira"
+    ]
+  },
+  "mcx-keenable-apik": {
+    "source": "https://skmtc.dev/keenable/apis/keenable-api/revisions/ff4efd8f76e2?raw",
+    "base": "https://api.keenable.ai",
+    "auth": "X-API-Key:env:KEENABLE_API_KEY",
+    "description": "Keenable web search and fetch",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/auth/user",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-keenable-api"
+    ]
+  },
+  "mcx-keiro-apik": {
+    "source": "https://artifacts.apis.io/keirolabs/openapi/_ae-authored/keirolabs-openapi-generated.yml",
+    "base": "https://api.keirolabs.cloud",
+    "auth": "Authorization:Bearer env:KEIRO_API_KEY",
+    "description": "Keiro model inference",
+    "probe": {
+      "method": "POST",
+      "route": "/api/v2/search/lite",
+      "arguments": [
+        "--query",
+        "OpenAPI Specification"
+      ]
+    },
+    "legacy": [
+      "mcx-keiro-api"
+    ]
+  },
+  "mcx-kickbox-apik": {
+    "source": "https://cdn.jsdelivr.net/gh/dev-magdy/OpenAPI-specs@master/kickbox-api.yaml",
+    "base": "https://open.kickbox.com/v1",
+    "auth": "Authorization:Bearer env:KICKBOX_API_KEY",
+    "description": "Kickbox — email verification & quality",
+    "probe": {
+      "method": "GET",
+      "route": "/disposable/{email_domain}",
+      "arguments": [
+        "--email-domain",
+        "example.com"
+      ],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-kickbox"
+    ]
+  },
+  "mcx-kimi-apik": {
+    "source": "https://platform.kimi.ai/docs/openapi.json",
+    "base": "https://api.moonshot.ai",
+    "auth": "Authorization:Bearer env:KIMI_API_KEY",
+    "description": "Moonshot Kimi (platform.kimi.ai) — chat",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/users/me/balance",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:KIMI_API_KEY"
+    },
+    "legacy": [
+      "mcx-kimi"
+    ]
+  },
+  "mcx-kits-apik": {
+    "source": "https://artifacts.apis.io/arpeggi-labs/openapi/arpeggi-labs-voice-conversion-api-openapi.yml",
+    "base": "https://arpeggi.io/api/kits/v1",
+    "auth": "Authorization:Bearer env:KITS_API_KEY",
+    "description": "Kits AI voice conversion",
+    "probe": {
+      "method": "GET",
+      "route": "/voice-conversions",
+      "arguments": [
+        "--per-page",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-kits-api"
+    ]
+  },
+  "mcx-klaviyo-apik": {
+    "source": "https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/stable.json",
+    "base": "https://a.klaviyo.com",
+    "auth": "Authorization:Klaviyo-API-Key env:KLAVIYO_API_KEY",
+    "description": "Klaviyo — email/SMS marketing automation",
+    "probe": {
+      "method": "GET",
+      "route": "/api/accounts",
+      "arguments": [
+        "--revision",
+        "2026-10-15"
+      ],
+      "auth": "Authorization:Klaviyo-API-Key env:KLAVIYO_API_KEY"
+    },
+    "legacy": [
+      "mcx-klaviyo"
+    ]
+  },
+  "mcx-krakenai-api": {
+    "source": "https://api.kraken.io/openapi.json",
+    "base": "",
+    "auth": "",
+    "description": "Kraken.io — image optimization",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Status requires a key-secret pair in the body and the configured key issuer is unconfirmed",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-krakenai"
+    ]
+  },
+  "mcx-lalal-apik": {
+    "source": "https://www.lalal.ai/api/v1/openapi.json",
+    "base": "https://www.lalal.ai",
+    "auth": "X-License-Key:env:LALAL_API_KEY",
+    "description": "LALAL.AI — stem separation / vocal removal",
+    "probe": {
+      "method": "POST",
+      "route": "/api/v1/limits/minutes_left/",
+      "arguments": [],
+      "auth": "X-License-Key:env:LALAL_API_KEY"
+    },
+    "legacy": [
+      "mcx-lalal"
+    ]
+  },
+  "mcx-lamini-apik": {
+    "source": "https://artifacts.apis.io/lamini/openapi/lamini-completions-api-openapi.yml",
+    "base": "https://api.lamini.ai",
+    "auth": "Authorization:Bearer env:LAMINI_API_KEY",
+    "description": "Lamini completions",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Result lookup requires an existing generation identifier; remaining operations submit inference jobs."
+    },
+    "legacy": [
+      "mcx-lamini-api"
+    ]
+  },
+  "mcx-langsearch-apik": {
+    "source": "https://docs.langsearch.com/api/openapi.json",
+    "base": "https://api.langsearch.com",
+    "auth": "Authorization:Bearer env:LANGSEARCH_API_KEY",
+    "description": "LangSearch web search",
+    "probe": {
+      "method": "POST",
+      "route": "/v1/web-search",
+      "arguments": [
+        "--query",
+        "OpenAPI Specification",
+        "--count",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-langsearch-api"
+    ]
+  },
+  "mcx-linkup-apik": {
+    "source": "https://api.linkup.so/v1/openapi.json",
+    "base": "https://api.linkup.so",
+    "auth": "Authorization:Bearer env:LINKUP_API_KEY",
+    "description": "Linkup — web search & research",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/credits/balance",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:LINKUP_API_KEY"
+    },
+    "legacy": [
+      "mcx-linkup"
+    ]
+  },
+  "mcx-listclean-apik": {
+    "source": "https://api.listclean.xyz/v1/spec.json",
+    "base": "https://api.listclean.xyz/v1/",
+    "auth": "X-Auth-Token:env:LISTCLEANXYZ_API_KEY",
+    "description": "ListClean — email verification",
+    "probe": {
+      "method": "GET",
+      "route": "/credits",
+      "arguments": [],
+      "auth": "X-Auth-Token:env:LISTCLEANXYZ_API_KEY"
+    },
+    "legacy": [
+      "mcx-listclean"
+    ]
+  },
+  "mcx-llm7-apik": {
+    "source": "https://api.llm7.io/openapi.json",
+    "base": "https://api.llm7.io",
+    "auth": "Authorization:Bearer env:LLM7_API_KEY",
+    "description": "LLM7 — free LLM gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/healthz",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-llm7"
+    ]
+  },
+  "mcx-logfare-apik": {
+    "source": "https://logfare.ai/openapi.json",
+    "base": "https://logfare.ai",
+    "auth": "Authorization:Bearer env:LOGFARE_API_KEY",
+    "description": "Logfare AI gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-logfare-api"
+    ]
+  },
+  "mcx-mailchimp-api": {
+    "source": "https://api.mailchimp.com/schema/3.0/Swagger.json?expand",
+    "base": "",
+    "auth": "",
+    "description": "Mailchimp Marketing API",
+    "probe": {
+      "method": "GET",
+      "route": "/ping",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:MAILCHIMP_API_KEY"
+    },
+    "legacy": [
+      "mcx-mailchimp",
+      "mcx-mailchimp-marketing",
+      "mcx-mailchimp-oas"
+    ]
+  },
+  "mcx-mailchimp-transactional-api": {
+    "source": "https://cdn.jsdelivr.net/gh/mailchimp/mailchimp-client-lib-codegen@main/spec/transactional.openapi.json",
+    "base": "",
+    "auth": "",
+    "description": "Mandrill — transactional email",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Mandrill requires a distinct transactional credential in the request body",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-mailchimp-transactional"
+    ]
+  },
+  "mcx-mailersend-apik": {
+    "source": "https://api.swaggerhub.com/apis/MailerSend/mailersend-api/1.0.0-oas3.1",
+    "base": "https://api.mailersend.com/v1",
+    "auth": "Authorization:Bearer env:MAILERSEND_API_KEY",
+    "description": "MailerSend email API",
+    "probe": {
+      "method": "GET",
+      "route": "/api-quota",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-mailersend-api"
+    ]
+  },
+  "mcx-mancer-apik": {
+    "source": "https://mancer.tech/resources/api-docs-webui.yml",
+    "base": "https://neuro.mancer.tech",
+    "auth": "Authorization:Bearer env:MANCER_API_KEY",
+    "description": "Mancer language models",
+    "probe": {
+      "method": "GET",
+      "route": "/oai/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-mancer-api"
+    ]
+  },
+  "mcx-mem0-apik": {
+    "source": "https://docs.mem0.ai/openapi.json",
+    "base": "https://api.mem0.ai/",
+    "auth": "Authorization:Token env:MEM0_API_KEY",
+    "description": "Mem0 — long-term memory for agents",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/ping/",
+      "arguments": [],
+      "auth": "Authorization:Token env:MEM0_API_KEY"
+    },
+    "legacy": [
+      "mcx-mem0"
+    ]
+  },
+  "mcx-messagebird-apik": {
+    "source": "https://oapis.org/openapi/messagebird.com/",
+    "base": "https://platform.bird.com",
+    "auth": "Authorization:AccessKey env:MESSAGEBIRD_TOKEN",
+    "description": "MessageBird / Bird — messaging channels",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/docs/pages",
+      "arguments": [
+        "--slug",
+        "index"
+      ],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-messagebird"
+    ]
+  },
+  "mcx-minimax-apik": {
+    "source": "https://platform.minimax.io/docs/api-reference/text/api/openapi-chat-openai.json",
+    "base": "https://api.minimax.io",
+    "auth": "Authorization:Bearer env:MINIMAX_API_KEY",
+    "description": "MiniMax — chat completions",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/files/list",
+      "arguments": [
+        "--purpose",
+        "t2a_async_input"
+      ],
+      "source": "https://platform.minimax.io/docs/api-reference/file/management/api/openapi.json",
+      "base": "https://api.minimax.io",
+      "auth": "Authorization:Bearer env:MINIMAX_API_KEY"
+    },
+    "legacy": [
+      "mcx-minimax"
+    ]
+  },
+  "mcx-mistral-apik": {
+    "source": "https://raw.githubusercontent.com/tryAGI/Mistral/main/src/libs/Mistral/openapi.yaml",
+    "base": "https://api.mistral.ai",
+    "auth": "Authorization:Bearer env:MISTRAL_API_KEY",
+    "description": "Mistral — chat, agents, OCR, embeddings",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:MISTRAL_API_KEY"
+    },
+    "legacy": [
+      "mcx-mistral"
+    ]
+  },
+  "mcx-mixedbread-apik": {
+    "source": "https://api.mixedbread.com/openapi.json",
+    "base": "https://api.mixedbread.com",
+    "auth": "Authorization:Bearer env:MIXEDBREAD_API_KEY",
+    "description": "Mixedbread — embeddings, rerank, vector stores",
+    "probe": {
+      "method": "GET",
+      "route": "/",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-mixedbread"
+    ]
+  },
+  "mcx-modelscope-apik": {
+    "source": "https://modelscope.cn/.well-known/openapi.json",
+    "base": "https://modelscope.cn/openapi/v1",
+    "auth": "Authorization:Bearer env:MODELSCOPECN_API_KEY",
+    "description": "ModelScope models and datasets",
+    "probe": {
+      "method": "GET",
+      "route": "/models/options",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-modelscope-api"
+    ]
+  },
+  "mcx-modelslab-apik": {
+    "source": "https://modelslab.com/openapi.json",
+    "base": "https://modelslab.com/api",
+    "auth": "Authorization:Bearer env:MODELSLAB_API_KEY",
+    "description": "ModelsLab generation and inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v7/llm/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-modelslab-api"
+    ]
+  },
+  "mcx-monday-apik": {
+    "source": "https://oapis.org/openapi/monday.com/",
+    "base": "https://api.monday.com",
+    "auth": "Authorization:env:MONDAY_API_TOKEN",
+    "description": "monday.com — boards & items",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/get_schema",
+      "arguments": [],
+      "auth": "Authorization:env:MONDAY_API_TOKEN"
+    },
+    "legacy": [
+      "mcx-monday"
+    ]
+  },
+  "mcx-monster-apik": {
+    "source": "https://raw.githubusercontent.com/microsoft/PowerPlatformConnectors/dev/independent-publisher-connectors/Monster%20API/apiDefinition.swagger.json",
+    "base": "https://api.monsterapi.ai/apis/",
+    "auth": "x-api-key:env:MONSTER_API_KEY",
+    "description": "Monster API model inference",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Only task creation and status operations requiring an existing task ID."
+    },
+    "legacy": [
+      "mcx-monster-api"
+    ]
+  },
+  "mcx-moonshot-apik": {
+    "source": "https://platform.kimi.com/docs/openapi.json",
+    "base": "https://api.moonshot.cn",
+    "auth": "Authorization:Bearer env:MOONSHOT_API_KEY",
+    "description": "Moonshot (api.moonshot.cn) — chat",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/users/me/balance",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:MOONSHOT_API_KEY"
+    },
+    "legacy": [
+      "mcx-moonshot"
+    ]
+  },
+  "mcx-morph-apik": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/morphllm.com/main/1.2.0/openapi.json",
+    "base": "https://api.morphllm.com",
+    "auth": "Authorization:Bearer env:MORPHLLM_API_KEY",
+    "description": "Morph code editing",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-morph-api"
+    ]
+  },
+  "mcx-msft-computervision-api": {
+    "source": "https://api.apis.guru/v2/specs/microsoft.com/cognitiveservices-ComputerVision/2.1/openapi.json",
+    "base": "",
+    "auth": "",
+    "description": "MS Cognitive Computer Vision — analyze/tag",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": [],
+      "source": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/cognitiveservices/data-plane/ComputerVision/stable/v3.2/ComputerVision.json",
+      "base": "https://westcentralus.api.cognitive.microsoft.com/vision/v3.2",
+      "auth": "Ocp-Apim-Subscription-Key:env:AZURE_COGNITIVE_API_KEY"
+    },
+    "legacy": [
+      "mcx-msft-computervision"
+    ]
+  },
+  "mcx-multion-api": {
+    "source": "https://oapis.org/openapi/multion/",
+    "base": "",
+    "auth": "",
+    "description": "MultiOn — agentic web automation",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The current service and authentication host for the archived MultiOn API are unconfirmed",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-multion"
+    ]
+  },
+  "mcx-mystic-apik": {
+    "source": "https://skmtc.dev/mystic/apis/mystic-api/revisions/60e569344994?raw",
+    "base": "https://www.mystic.ai",
+    "auth": "Authorization:Bearer env:MYSTIC_API_KEY",
+    "description": "Mystic pipeline inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v4/users/me",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-mystic-api"
+    ]
+  },
+  "mcx-nebius-apik": {
+    "source": "https://api.studio.nebius.ai/openapi.json",
+    "base": "https://api.tokenfactory.nebius.com",
+    "auth": "Authorization:Bearer env:NEBIUS_API_KEY",
+    "description": "Nebius AI Studio — chat, images, fine-tuning",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:NEBIUS_API_KEY"
+    },
+    "legacy": [
+      "mcx-nebius"
+    ]
+  },
+  "mcx-nlpcloud-apik": {
+    "source": "https://api.apis.guru/v2/specs/nlpcloud.io/1.0.0/openapi.json",
+    "base": "https://api.nlpcloud.io",
+    "auth": "Authorization:Token env:NLPCLOUD_API_KEY",
+    "description": "NLP Cloud — NLP models",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/en_core_web_sm/version",
+      "arguments": [],
+      "auth": "Authorization:Token env:NLPCLOUD_API_KEY"
+    },
+    "legacy": [
+      "mcx-nlpcloud"
+    ]
+  },
+  "mcx-nomic-apik": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/nomic.ai/main/1.0.0/openapi.json",
+    "base": "https://api-atlas.nomic.ai",
+    "auth": "Authorization:Bearer env:NOMIC_KEY",
+    "description": "Nomic embeddings",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/user/",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-nomic-api"
+    ]
+  },
+  "mcx-novita-apik": {
+    "source": "https://novita.ai/openapi.json",
+    "base": "https://api.novita.ai",
+    "auth": "Authorization:Bearer env:NOVITA_API_KEY",
+    "description": "Novita OpenAI-compatible inference",
+    "probe": {
+      "method": "GET",
+      "route": "/openai/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-novita-api"
+    ]
+  },
+  "mcx-npm-registry-apik": {
+    "source": "https://artifacts.apis.io/npm/openapi/npm-publish-api-openapi.yml",
+    "base": "https://registry.npmjs.org",
+    "auth": "Authorization:Bearer env:NPM_TOKEN",
+    "description": "npm package publishing",
+    "probe": {
+      "method": "GET",
+      "route": "/{package}/{version}",
+      "arguments": [
+        "--package",
+        "is-number",
+        "--version",
+        "7.0.0"
+      ]
+    },
+    "legacy": [
+      "mcx-npm-registry-api"
+    ]
+  },
+  "mcx-nvidia-nim-apik": {
+    "source": "https://artifacts.apis.io/nvidia-nim/openapi/nvidia-nim-chat-completions-api-openapi.yml",
+    "base": "https://integrate.api.nvidia.com",
+    "auth": "Authorization:Bearer env:NVIDIA_NIM_API_KEY",
+    "description": "NVIDIA NIM chat inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-nvidia-nim-api"
+    ]
+  },
+  "mcx-olostep-apik": {
+    "source": "https://docs.olostep.com/openapi/answers.json",
+    "base": "https://api.olostep.com",
+    "auth": "Authorization:Bearer env:OLOSTEP_API_KEY",
+    "description": "Olostep — web scraping / answers",
+    "probe": {
+      "method": "GET",
+      "route": "/user/credits/info",
+      "arguments": [],
+      "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/olostep.com/main/1.0.0/openapi.json",
+      "base": "https://api.olostep.com",
+      "auth": "Authorization:Bearer env:OLOSTEP_API_KEY"
+    },
+    "legacy": [
+      "mcx-olostep"
+    ]
+  },
+  "mcx-omdb-api": {
+    "source": "https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/omdbapi.com/1/swagger.yaml",
+    "base": "https://www.omdbapi.com/",
+    "auth": "",
+    "description": "Movies via OMDb",
+    "probe": {
+      "method": "GET",
+      "route": "/",
+      "arguments": [
+        "--r",
+        "json",
+        "--i",
+        "tt0111161"
+      ],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-omdb"
+    ]
+  },
+  "mcx-openai-apik": {
+    "source": "https://raw.githubusercontent.com/openai/openai-openapi/main/openapi.json",
+    "base": "https://api.openai.com/v1",
+    "auth": "Authorization:Bearer env:OPENAI_API_KEY",
+    "description": "OpenAI API",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-openai-api"
+    ]
+  },
+  "mcx-opencode-zen-apik": {
+    "source": "https://raw.githubusercontent.com/durableprogramming/durable-llm-registry/main/catalog/opencode-zen/openapi.yaml",
+    "base": "https://opencode.ai/zen/v1",
+    "auth": "Authorization:Bearer env:OPENCODE_API_KEY",
+    "description": "OpenCode Zen model gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-opencode-zen-api"
+    ]
+  },
+  "mcx-openrouter-apik": {
+    "source": "https://openrouter.ai/openapi.json",
+    "base": "https://openrouter.ai/api/v1",
+    "auth": "Authorization:Bearer env:OPENROUTER_API_KEY",
+    "description": "OpenRouter — multi-provider LLM router",
+    "probe": {
+      "method": "GET",
+      "route": "/key",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:OPENROUTER_API_KEY"
+    },
+    "legacy": [
+      "mcx-openrouter"
+    ]
+  },
+  "mcx-opper-apik": {
+    "source": "https://api.opper.ai/v3/openapi.yaml",
+    "base": "https://api.opper.ai",
+    "auth": "Authorization:Bearer env:OPPERAI_API_KEY",
+    "description": "Opper model tasks",
+    "probe": {
+      "method": "GET",
+      "route": "/v3/me",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-opper-api"
+    ]
+  },
+  "mcx-orcarouter-apik": {
+    "source": "https://docs.orcarouter.ai/openapi.yaml",
+    "base": "https://api.orcarouter.ai/v1",
+    "auth": "Authorization:Bearer env:ORCAROUTERAI_API_KEY",
+    "description": "OrcaRouter inference",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-orcarouter-api"
+    ]
+  },
+  "mcx-parallel-apik": {
+    "source": "https://docs.parallel.ai/public-openapi.json",
+    "base": "https://api.parallel.ai",
+    "auth": "x-api-key:env:PARALLEL_API_KEY",
+    "description": "Parallel web research",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/monitors/stats",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-parallel-api"
+    ]
+  },
+  "mcx-parasail-apik": {
+    "source": "https://artifacts.apis.io/parasail-ai/openapi/parasail-ai-chat-completions-api-openapi.yml",
+    "base": "https://api.parasail.io/v1",
+    "auth": "Authorization:Bearer env:PARASAIL_API_KEY",
+    "description": "Parasail inference",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Only chat completion inference is exposed."
+    },
+    "legacy": [
+      "mcx-parasail-api"
+    ]
+  },
+  "mcx-perplexity-apik": {
+    "source": "https://docs.perplexity.ai/openapi.json",
+    "base": "https://api.perplexity.ai",
+    "auth": "Authorization:Bearer env:PERPLEXITY_API_KEY",
+    "description": "Perplexity — chat + web search",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:PERPLEXITY_API_KEY"
+    },
+    "legacy": [
+      "mcx-perplexity"
+    ]
+  },
+  "mcx-pexels-apik": {
+    "source": "https://raw.githubusercontent.com/jentic/jentic-public-apis/main/apis/openapi/pexels.com/main/1.0.0/openapi.json",
+    "base": "https://api.pexels.com",
+    "auth": "Authorization:env:PEXELS_API_KEY",
+    "description": "Pexels photos and videos",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/curated",
+      "arguments": [
+        "--per-page",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-pexels-api"
+    ]
+  },
+  "mcx-pika-apik": {
+    "source": "https://dev.pika.art/openapi.json",
+    "base": "https://api.dev.pika.art",
+    "auth": "X-API-Key:env:PIKA_API_KEY",
+    "description": "Pika image and video generation",
+    "probe": {
+      "method": "GET",
+      "route": "/billing/balance",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-pika-api"
+    ]
+  },
+  "mcx-pinecone-control-apik": {
+    "source": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/refs/heads/main/2025-01/db_control_2025-01.oas.yaml",
+    "base": "https://api.pinecone.io",
+    "auth": "Api-Key:env:PINECONE_API_KEY",
+    "description": "Pinecone — index/collection control plane",
+    "probe": {
+      "method": "GET",
+      "route": "/indexes",
+      "arguments": [],
+      "auth": "Api-Key:env:PINECONE_API_KEY"
+    },
+    "legacy": [
+      "mcx-pinecone-control"
+    ]
+  },
+  "mcx-pipedream-apik": {
+    "source": "https://pipedream.com/docs/pipedream_openapi_swagger.json",
+    "base": "https://api.pipedream.com",
+    "auth": "Authorization:Bearer env:PIPEDREAM_API_KEY",
+    "description": "Pipedream REST API",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/apps",
+      "arguments": [
+        "--limit",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-pipedream-api"
+    ]
+  },
+  "mcx-pipeworx-apik": {
+    "source": "https://gateway.pipeworx.io/openapi.json",
+    "base": "https://gateway.pipeworx.io",
+    "auth": "Authorization:Bearer env:PIPEWORX_API_KEY",
+    "description": "Pipeworx tools gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/tools",
+      "arguments": [
+        "--q",
+        "github",
+        "--limit",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-pipeworx-api"
+    ]
+  },
+  "mcx-plaid-apik": {
+    "source": "https://raw.githubusercontent.com/plaid/plaid-openapi/master/2020-09-14.yml",
+    "base": "https://production.plaid.com",
+    "auth": "PLAID-CLIENT-ID:env:PLAID_CLIENT_ID,PLAID-SECRET:env:PLAID_SECRET",
+    "description": "Plaid — bank account data aggregation",
+    "probe": {
+      "method": "POST",
+      "route": "/institutions/get",
+      "arguments": [
+        "--count",
+        "1",
+        "--offset",
+        "0",
+        "--country-codes",
+        "[\"US\"]"
+      ],
+      "auth": "PLAID-CLIENT-ID:env:PLAID_CLIENT_ID,PLAID-SECRET:env:PLAID_SECRET"
+    },
+    "legacy": [
+      "mcx-plaid"
+    ]
+  },
+  "mcx-poe-apik": {
+    "source": "https://artifacts.apis.io/quora/openapi/quora-chat-completions-api-openapi.yml",
+    "base": "https://api.poe.com/v1",
+    "auth": "Authorization:Bearer env:POE_API_KEY",
+    "description": "Poe chat",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-poe-api"
+    ]
+  },
+  "mcx-pollinations-apik": {
+    "source": "https://gen.pollinations.ai/openapi.json",
+    "base": "https://gen.pollinations.ai",
+    "auth": "Authorization:Bearer env:POLLINATIONS_ENTER_API_KEY",
+    "description": "Pollinations generation API",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-pollinations-api"
+    ]
+  },
+  "mcx-pollo-apik": {
+    "source": "https://docs.pollo.ai/openapi.json",
+    "base": "https://pollo.ai/api/platform",
+    "auth": "x-api-key:env:POLLO_API_KEY",
+    "description": "Pollo image and video generation",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/credit/balance",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-pollo-api"
+    ]
+  },
+  "mcx-portkey-apik": {
+    "source": "https://raw.githubusercontent.com/Portkey-AI/openapi/refs/heads/master/openapi.yaml",
+    "base": "https://api.portkey.ai/v1",
+    "auth": "x-portkey-api-key:env:PORTKEY_API_KEY",
+    "description": "Portkey AI Gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-portkey-api"
+    ]
+  },
+  "mcx-publicwww-apik": {
+    "source": "https://api.publicwww.com/openapi.json",
+    "base": "https://api.publicwww.com",
+    "auth": "Authorization:Bearer env:PUBLICWWW_API_KEY",
+    "description": "PublicWWW source search",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/account",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-publicwww-api"
+    ]
+  },
+  "mcx-qdrant-api": {
+    "source": "https://raw.githubusercontent.com/qdrant/qdrant/master/docs/redoc/master/openapi.json",
+    "base": "",
+    "auth": "",
+    "description": "Qdrant — vector DB (collections, points, search)",
+    "probe": {
+      "method": "GET",
+      "route": "/healthz",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-qdrant"
+    ]
+  },
+  "mcx-quiver-apik": {
+    "source": "https://api.quiver.ai/v1/openapi.json",
+    "base": "https://api.quiver.ai",
+    "auth": "Authorization:Bearer env:QUIVERAI_API_KEY",
+    "description": "QuiverAI SVG generation",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-quiver-api"
+    ]
+  },
+  "mcx-qwen-apik": {
+    "source": "https://artifacts.apis.io/qwen/openapi/qwen-chat-completions-api-openapi.yml",
+    "base": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "auth": "Authorization:Bearer env:QWEN_API_KEY",
+    "description": "Qwen chat via Model Studio",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Only chat completion inference is exposed."
+    },
+    "legacy": [
+      "mcx-qwen-api"
+    ]
+  },
+  "mcx-ragie-apik": {
+    "source": "https://skmtc.dev/ragie/apis/ragie-api/revisions/ffdf960539ca?raw",
+    "base": "https://api.ragie.ai",
+    "auth": "Authorization:Bearer env:RAGIE_API_KEY",
+    "description": "Ragie — RAG document ingestion & retrieval",
+    "probe": {
+      "method": "GET",
+      "route": "/documents",
+      "arguments": [
+        "--page-size",
+        "1"
+      ],
+      "auth": "Authorization:Bearer env:RAGIE_API_KEY"
+    },
+    "legacy": [
+      "mcx-ragie"
+    ]
+  },
+  "mcx-redpill-apik": {
+    "source": "https://docs.redpill.ai/openapi.yaml",
+    "base": "https://api.redpill.ai/v1",
+    "auth": "Authorization:Bearer env:REDPILL_API_KEY",
+    "description": "RedPill — OpenAI-compatible proxy",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:REDPILL_API_KEY"
+    },
+    "legacy": [
+      "mcx-redpill"
+    ]
+  },
+  "mcx-reka-apik": {
+    "source": "https://api.reka.ai/openapi.json",
+    "base": "https://api.reka.ai",
+    "auth": "Authorization:Bearer env:REKA_API_KEY",
+    "description": "Reka inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-reka-api"
+    ]
+  },
+  "mcx-remove-bg-apik": {
+    "source": "https://api.apis.guru/v2/specs/remove.bg/1.0.0/openapi.json",
+    "base": "https://api.remove.bg/v1.0",
+    "auth": "X-Api-Key:env:REMOVE_BG_API_KEY",
+    "description": "remove.bg — background removal",
+    "probe": {
+      "method": "GET",
+      "route": "/account",
+      "arguments": [],
+      "auth": "X-Api-Key:env:REMOVE_BG_API_KEY"
+    },
+    "legacy": [
+      "mcx-remove-bg"
+    ]
+  },
+  "mcx-replicate-apik": {
+    "source": "https://oapis.org/openapi/replicate/",
+    "base": "https://api.replicate.com/v1",
+    "auth": "Authorization:Bearer env:REPLICATE_API_KEY",
+    "description": "Replicate — run & host ML models",
+    "probe": {
+      "method": "GET",
+      "route": "/account",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:REPLICATE_API_KEY"
+    },
+    "legacy": [
+      "mcx-replicate"
+    ]
+  },
+  "mcx-requesty-apik": {
+    "source": "https://docs.requesty.ai/api-reference/openapi.json",
+    "base": "https://router.requesty.ai",
+    "auth": "Authorization:Bearer env:REQUESTY_API_KEY",
+    "description": "Requesty — OpenAI-compatible router",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:REQUESTY_API_KEY"
+    },
+    "legacy": [
+      "mcx-requesty"
+    ]
+  },
+  "mcx-resend-apik": {
+    "source": "https://oapis.org/openapi/resend/",
+    "base": "https://api.resend.com",
+    "auth": "Authorization:Bearer env:RESEND_API_KEY",
+    "description": "Resend — transactional email",
+    "probe": {
+      "method": "GET",
+      "route": "/domains",
+      "arguments": [
+        "--limit",
+        "1"
+      ],
+      "auth": "Authorization:Bearer env:RESEND_API_KEY"
+    },
+    "legacy": [
+      "mcx-resend"
+    ]
+  },
+  "mcx-ringcentral-apio": {
+    "source": "https://netstorage.ringcentral.com/dpw/api-reference/specs/rc-platform.yml",
+    "base": "https://platform.ringcentral.com",
+    "auth": "Authorization:Bearer env:RINGCENTRAL_TOKEN",
+    "description": "RingCentral — calls, SMS, meetings",
+    "probe": {
+      "method": "GET",
+      "route": "/restapi",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-ringcentral"
+    ]
+  },
+  "mcx-robocorp-api": {
+    "source": "https://oapis.org/openapi/robocorp/",
+    "base": "",
+    "auth": "",
+    "description": "Robocorp / Sema4 — automation workers",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The Control Room spec requires a configured workspace identifier",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-robocorp"
+    ]
+  },
+  "mcx-routeway-apik": {
+    "source": "https://docs.routeway.ai/api-reference/openapi.json",
+    "base": "https://api.routeway.ai",
+    "auth": "Authorization:Bearer env:ROUTEWAY_API_KEY",
+    "description": "Routeway model gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/account/balance",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-routeway-api"
+    ]
+  },
+  "mcx-runcomfy-apik": {
+    "source": "https://api.runcomfy.net/prod/openapi.json",
+    "base": "https://api.runcomfy.net/prod",
+    "auth": "Authorization:Bearer env:RUNCOMFY_API_KEY",
+    "description": "RunComfy deployments and inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/balance",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-runcomfy-api"
+    ]
+  },
+  "mcx-runpod-apik": {
+    "source": "https://raw.githubusercontent.com/runpod/docs/main/api-reference-v2/openapi.json",
+    "base": "https://api.runpod.io",
+    "auth": "Authorization:Bearer env:RUNPOD_API_KEY",
+    "description": "RunPod — GPU cloud pods & endpoints",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/account/limits",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:RUNPOD_API_KEY"
+    },
+    "legacy": [
+      "mcx-runpod"
+    ]
+  },
+  "mcx-runwayml-apik": {
+    "source": "https://cdn.jsdelivr.net/gh/runwayml/openapi@main/openapi.json",
+    "base": "https://api.dev.runwayml.com",
+    "auth": "Authorization:Bearer env:RUNWAYML_API_KEY",
+    "description": "Runway — video/image/audio generation",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/organization",
+      "arguments": [
+        "--x-runway-version",
+        "2024-11-06"
+      ],
+      "auth": "Authorization:Bearer env:RUNWAYML_API_KEY"
+    },
+    "legacy": [
+      "mcx-runwayml"
+    ]
+  },
+  "mcx-sail-apik": {
+    "source": "https://docs.sailresearch.com/openapi.json",
+    "base": "https://api.sailresearch.com/v1",
+    "auth": "Authorization:Bearer env:SAILRESEARCH_API_KEY",
+    "description": "Sail Research model APIs",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-sail-api"
+    ]
+  },
+  "mcx-saltedge-apik": {
+    "source": "https://oapis.org/openapi/saltedge/",
+    "base": "https://www.saltedge.com/api/v5",
+    "auth": "App-id:env:SALTEDGE_APP_ID,Secret:env:SALTEDGE_SECRET",
+    "description": "Salt Edge — open banking aggregation",
+    "probe": {
+      "method": "GET",
+      "route": "/categories",
+      "arguments": [],
+      "auth": "App-id:env:SALTEDGE_APP_ID,Secret:env:SALTEDGE_SECRET"
+    },
+    "legacy": [
+      "mcx-saltedge"
+    ]
+  },
+  "mcx-sambanova-apik": {
+    "source": "https://raw.githubusercontent.com/sambanova/sambanova-inference-api-spec/refs/heads/main/openapi.documented.json",
+    "base": "https://api.sambanova.ai/v1",
+    "auth": "Authorization:Bearer env:SAMBANOVA_API_KEY",
+    "description": "SambaNova inference",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-sambanova-api"
+    ]
+  },
+  "mcx-scaledown-apik": {
+    "source": "https://docs.scaledown.ai/api-reference/openapi.json",
+    "base": "https://api.scaledown.xyz",
+    "auth": "x-api-key:env:SCALEDOWNAI_API_KEY",
+    "description": "ScaleDown compression",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "All operations process a prompt or classification request."
+    },
+    "legacy": [
+      "mcx-scaledown-api"
+    ]
+  },
+  "mcx-scrape-do-apik": {
+    "source": "https://q.scrape.do/docs/swagger.json",
+    "base": "https://q.scrape.do",
+    "auth": "X-Token:env:SCRAPEDO_API_KEY",
+    "description": "Scrape.do asynchronous jobs",
+    "probe": {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-scrape-do-api"
+    ]
+  },
+  "mcx-screenshotone-apik": {
+    "source": "https://api.screenshotone.com/openapi.json",
+    "base": "https://api.screenshotone.com/",
+    "auth": "X-Access-Key:env:SCREENSHOTONE_ACCESS_KEY",
+    "description": "ScreenshotOne capture",
+    "probe": {
+      "method": "GET",
+      "route": "/usage",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-screenshotone-api"
+    ]
+  },
+  "mcx-sea-lion-apik": {
+    "source": "https://skmtc.dev/sea-lion/apis/litellm-api/revisions/1ec8d7b46313?raw",
+    "base": "https://api.sea-lion.ai",
+    "auth": "Authorization:Bearer env:SEA_LION_API_KEY",
+    "description": "SEA-LION hosted model gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-sea-lion-api"
+    ]
+  },
+  "mcx-search1api-apik": {
+    "source": "https://api.search1api.com/openapi.json",
+    "base": "https://api.search1api.com",
+    "auth": "Authorization:Bearer env:SEARCH1API_KEY",
+    "description": "Search1API web search",
+    "probe": {
+      "method": "GET",
+      "route": "/health",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-search1api-api"
+    ]
+  },
+  "mcx-segmind-apik": {
+    "source": "https://artifacts.apis.io/segmind/openapi/segmind-inference-api-openapi.yml",
+    "base": "https://api.segmind.com",
+    "auth": "x-api-key:env:SEGMIND_API_KEY",
+    "description": "Segmind model inference",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Reading status or results requires an existing request ID."
+    },
+    "legacy": [
+      "mcx-segmind-api"
+    ]
+  },
+  "mcx-septorlabs-apik": {
+    "source": "https://septorlabs.com/api/openapi.json",
+    "base": "https://api.septorlabs.com",
+    "auth": "Authorization:Bearer env:SEPTORLABS_API_KEY",
+    "description": "Septor Labs inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-septorlabs-api"
+    ]
+  },
+  "mcx-serper-apik": {
+    "source": "https://oapis.org/openapi/serper/",
+    "base": "https://google.serper.dev",
+    "auth": "X-API-KEY:env:SERPER_API_KEY",
+    "description": "Serper — Google SERP (search/images/news)",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The published operations perform metered search queries",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-serper"
+    ]
+  },
+  "mcx-setapp-ai-apik": {
+    "source": "https://dash.readme.com/api/v1/api-registry/g8ha3pmqasa2lo",
+    "base": "https://api.macpaw.com",
+    "auth": "Authorization:Bearer env:SETAPPAI_API_KEY",
+    "description": "Setapp AI Gateway",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Only chat completion inference is exposed."
+    },
+    "legacy": [
+      "mcx-setapp-ai-api"
+    ]
+  },
+  "mcx-shipengine-apik": {
+    "source": "https://raw.githubusercontent.com/ShipEngine/shipengine-openapi/master/openapi.yaml",
+    "base": "https://api.shipengine.com",
+    "auth": "API-Key:env:SHIPENGINE_API_KEY",
+    "description": "ShipEngine — shipping labels & rates",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/tags",
+      "arguments": [],
+      "auth": "API-Key:env:SHIPENGINE_API_KEY"
+    },
+    "legacy": [
+      "mcx-shipengine"
+    ]
+  },
+  "mcx-shopify-api": {
+    "source": "https://oapis.org/openapi/shopify/",
+    "base": "",
+    "auth": "",
+    "description": "Shopify Admin — store management",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The REST API is specific to a user-owned Shopify store",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-shopify"
+    ]
+  },
+  "mcx-shotstack-apik": {
+    "source": "https://api.apis.guru/v2/specs/shotstack.io/v1/openapi.json",
+    "base": "https://api.shotstack.io/edit/v1",
+    "auth": "x-api-key:env:SHOTSTACK_API_KEY_PROD",
+    "description": "Shotstack — programmatic video editing/render",
+    "probe": {
+      "method": "GET",
+      "route": "/render/{id}",
+      "arguments": [
+        "--id",
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "auth": "x-api-key:env:SHOTSTACK_API_KEY_PROD"
+    },
+    "legacy": [
+      "mcx-shotstack"
+    ]
+  },
+  "mcx-siliconflow-apik": {
+    "source": "https://raw.githubusercontent.com/tryAGI/SiliconFlow/main/src/libs/SiliconFlow/openapi.yaml",
+    "base": "https://api.siliconflow.com/v1",
+    "auth": "Authorization:Bearer env:SILICONFLOW_API_KEY",
+    "description": "SiliconFlow inference",
+    "probe": {
+      "method": "GET",
+      "route": "/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-siliconflow-api"
+    ]
+  },
+  "mcx-slack-apio": {
+    "source": "https://cdn.jsdelivr.net/gh/slackapi/slack-api-specs@master/web-api/slack_web_openapi_v2_without_examples.json",
+    "base": "https://slack.com/api",
+    "auth": "Authorization:Bearer env:SLACK_BOT_TOKEN",
+    "description": "Slack Web API",
+    "probe": {
+      "method": "GET",
+      "route": "/api.test",
+      "arguments": [],
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-slack"
+    ]
+  },
+  "mcx-snyk-apik": {
+    "source": "https://api.snyk.io/rest/openapi/2024-10-15",
+    "base": "https://api.snyk.io/rest",
+    "auth": "Authorization:token env:SNYK_TOKEN",
+    "description": "Snyk — security scanning & orgs",
+    "probe": {
+      "method": "GET",
+      "route": "/self",
+      "arguments": [
+        "--version",
+        "2024-10-15"
+      ],
+      "auth": "Authorization:token env:SNYK_TOKEN"
+    },
+    "legacy": [
+      "mcx-snyk"
+    ]
+  },
+  "mcx-spoonacular-apik": {
+    "source": "https://api.apis.guru/v2/specs/spoonacular.com/1.1/openapi.json",
+    "base": "https://api.spoonacular.com",
+    "auth": "x-api-key:env:SPOONACULAR_API_KEY",
+    "description": "Spoonacular — recipes & nutrition data",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The selected food lookup routes can consume billable quota",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-spoonacular"
+    ]
+  },
+  "mcx-square-apik": {
+    "source": "https://api.apis.guru/v2/specs/squareup.com/2.0/openapi.json",
+    "base": "https://connect.squareup.com",
+    "auth": "Authorization:Bearer env:SQUARE_ACCESS_TOKEN",
+    "description": "Square — payments, catalog, customers",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/locations",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:SQUARE_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-square"
+    ]
+  },
+  "mcx-stability-apik": {
+    "source": "https://cdn.jsdelivr.net/gh/Stability-AI/rest-api-support@main/generated/spec/merged.json",
+    "base": "https://api.stability.ai",
+    "auth": "Authorization:Bearer env:STABILITY_API_KEY",
+    "description": "Stability AI — image generation (v1)",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/user/balance",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:STABILITY_API_KEY"
+    },
+    "legacy": [
+      "mcx-stability"
+    ]
+  },
+  "mcx-stakpak-apik": {
+    "source": "https://artifacts.apis.io/stakpak/openapi/stakpak-sessions-api-openapi.yml",
+    "base": "https://apiv2.stakpak.dev",
+    "auth": "Authorization:Bearer env:STAKPAK_API_KEY",
+    "description": "Stakpak sessions",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/sessions",
+      "arguments": [
+        "--limit",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-stakpak-api"
+    ]
+  },
+  "mcx-statusbrew-apik": {
+    "source": "https://oapis.org/openapi/statusbrew/",
+    "base": "https://api.statusbrew.com/v1",
+    "auth": "Authorization:Bearer env:STATUSBREW_TOKEN",
+    "description": "Statusbrew — social media management",
+    "probe": {
+      "method": "GET",
+      "route": "/me",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:STATUSBREW_TOKEN"
+    },
+    "legacy": [
+      "mcx-statusbrew"
+    ]
+  },
+  "mcx-steel-apik": {
+    "source": "https://raw.githubusercontent.com/steel-dev/sdk/main/openapi.json",
+    "base": "https://api.steel.dev",
+    "auth": "steel-api-key:env:STEEL_API_KEY",
+    "description": "Steel browser sessions",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/sessions/signals/catalog",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-steel-api"
+    ]
+  },
+  "mcx-supabase-apik": {
+    "source": "https://api.supabase.com/api/v1-json",
+    "base": "https://api.supabase.com",
+    "auth": "Authorization:Bearer env:SUPABASE_ACCESS_TOKEN",
+    "description": "Supabase — projects, branches, db admin",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/profile",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:SUPABASE_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-supabase"
+    ]
+  },
+  "mcx-sync-apik": {
+    "source": "https://sync.so/openapi.json",
+    "base": "https://api.sync.so",
+    "auth": "x-api-key:env:SYNCLABS_API_KEY",
+    "description": "Sync Labs lip sync",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-sync-api"
+    ]
+  },
+  "mcx-synthetic-apik": {
+    "source": "https://api.synthetic.new/openai/openapi.json",
+    "base": "https://api.synthetic.new",
+    "auth": "Authorization:Bearer env:SYNTHETIC_API_KEY",
+    "description": "Synthetic model catalog",
+    "probe": {
+      "method": "GET",
+      "route": "/openai/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-synthetic-api"
+    ]
+  },
+  "mcx-targon-apik": {
+    "source": "https://artifacts.apis.io/targon/openapi/targon-chat-completions-api-openapi.yml",
+    "base": "https://api.targon.com/v1",
+    "auth": "Authorization:Bearer env:TARGON_API_KEY",
+    "description": "Targon chat",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Only chat completion inference is exposed."
+    },
+    "legacy": [
+      "mcx-targon-api"
+    ]
+  },
+  "mcx-tavily-apik": {
+    "source": "https://docs.tavily.com/documentation/api-reference/openapi.json",
+    "base": "https://api.tavily.com/",
+    "auth": "Authorization:Bearer env:TAVILY_API_KEY",
+    "description": "Tavily — search, extract, crawl for agents",
+    "probe": {
+      "method": "GET",
+      "route": "/usage",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:TAVILY_API_KEY"
+    },
+    "legacy": [
+      "mcx-tavily"
+    ]
+  },
+  "mcx-telegram-bot-api": {
+    "source": "https://api.apis.guru/v2/specs/telegram.org/5.0.0/openapi.json",
+    "base": "",
+    "auth": "",
+    "description": "Telegram Bot API",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Telegram puts the secret in the base URL and the runner supports header authentication",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-telegram-bot"
+    ]
+  },
+  "mcx-tencent-tokenhub-apik": {
+    "source": "https://raw.githubusercontent.com/tryAGI/TencentTokenHub/main/src/libs/TencentTokenHub/openapi.yaml",
+    "base": "https://tokenhub-intl.tencentcloudmaas.com/v1",
+    "auth": "Authorization:Bearer env:TENCENTCLOUD_API_KEY",
+    "description": "Tencent Cloud TokenHub chat",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Only chat completion inference is exposed."
+    },
+    "legacy": [
+      "mcx-tencent-tokenhub-api"
+    ]
+  },
+  "mcx-tineye-apik": {
+    "source": "https://api.tineye.com/rest/docs/openapi.json",
+    "base": "https://api.tineye.com/rest",
+    "auth": "X-API-KEY:env:TINEYE_API_KEY",
+    "description": "TinEye image search",
+    "probe": {
+      "method": "GET",
+      "route": "/remaining_searches/",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-tineye-api"
+    ]
+  },
+  "mcx-tmdb-apik": {
+    "source": "https://developer.themoviedb.org/openapi/tmdb-api.json",
+    "base": "https://api.themoviedb.org",
+    "auth": "Authorization:Bearer env:TMDB_ACCESS_TOKEN",
+    "description": "Movies via TMDb",
+    "probe": {
+      "method": "GET",
+      "route": "/3/configuration/languages",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:TMDB_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-tmdb"
+    ]
+  },
+  "mcx-together-apik": {
+    "source": "https://docs.together.ai/openapi.yaml",
+    "base": "https://api.together.ai",
+    "auth": "Authorization:Bearer env:TOGETHERAI_API_KEY",
+    "description": "Together AI inference",
+    "probe": {
+      "method": "GET",
+      "route": "/v3/whoami",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-together-api"
+    ]
+  },
+  "mcx-twelvelabs-apik": {
+    "source": "https://docs.twelvelabs.io/openapi.json",
+    "base": "https://api.twelvelabs.io/v1.3",
+    "auth": "x-api-key:env:TL_API_KEY",
+    "description": "TwelveLabs video understanding",
+    "probe": {
+      "method": "GET",
+      "route": "/indexes",
+      "arguments": [
+        "--page-limit",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-twelvelabs-api"
+    ]
+  },
+  "mcx-twilio-apik": {
+    "source": "https://raw.githubusercontent.com/twilio/twilio-oai/main/spec/yaml/twilio_api_v2010.yaml",
+    "base": "https://api.twilio.com",
+    "auth": "Authorization:Basic env:TWILIO_BASIC_AUTH",
+    "description": "Twilio — voice, SMS, numbers (v2010)",
+    "probe": {
+      "method": "GET",
+      "route": "/2010-04-01/Accounts.json",
+      "arguments": [
+        "--page-size",
+        "1"
+      ],
+      "auth": "Authorization:Basic env:TWILIO_BASIC_AUTH"
+    },
+    "legacy": [
+      "mcx-twilio"
+    ]
+  },
+  "mcx-twilio-messaging-apik": {
+    "source": "https://oapis.org/openapi/twilio-messaging/",
+    "base": "https://messaging.twilio.com",
+    "auth": "Authorization:Basic env:TWILIO_BASIC",
+    "description": "Twilio Messaging — senders, campaigns",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/Services/Usecases",
+      "arguments": [],
+      "auth": "Authorization:Basic env:TWILIO_BASIC"
+    },
+    "legacy": [
+      "mcx-twilio-messaging"
+    ]
+  },
+  "mcx-ubicloud-apik": {
+    "source": "https://raw.githubusercontent.com/ubicloud/ubicloud/main/openapi/openapi.yml",
+    "base": "https://api.ubicloud.com",
+    "auth": "Authorization:Bearer env:UBICLOUD_API_KEY",
+    "description": "Ubicloud infrastructure",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "All reads require an existing project ID."
+    },
+    "legacy": [
+      "mcx-ubicloud-api"
+    ]
+  },
+  "mcx-unorouter-apik": {
+    "source": "https://api.unorouter.com/openapi.json",
+    "base": "https://api.unorouter.com",
+    "auth": "Authorization:Bearer env:UNOROUTER_API_KEY",
+    "description": "UnoRouter model gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-unorouter-api"
+    ]
+  },
+  "mcx-unsplash-apik": {
+    "source": "https://unsplash.com/spec/v1.json",
+    "base": "https://api.unsplash.com",
+    "auth": "Authorization:Client-ID env:UNSPLASH_API_KEY",
+    "description": "Unsplash public photos",
+    "probe": {
+      "method": "GET",
+      "route": "/photos",
+      "arguments": [
+        "--per-page",
+        "1"
+      ]
+    },
+    "legacy": [
+      "mcx-unsplash-api"
+    ]
+  },
+  "mcx-unstructured-apik": {
+    "source": "https://platform.unstructuredapp.io/openapi.json",
+    "base": "https://platform.unstructuredapp.io/",
+    "auth": "unstructured-api-key:env:UNSTRUCTURED_API_KEY",
+    "description": "Unstructured — document partitioning / ETL",
+    "probe": {
+      "method": "GET",
+      "route": "/api/v1/account",
+      "arguments": [],
+      "auth": "unstructured-api-key:env:UNSTRUCTURED_API_KEY"
+    },
+    "legacy": [
+      "mcx-unstructured"
+    ]
+  },
+  "mcx-upstage-apik": {
+    "source": "https://raw.githubusercontent.com/tryAGI/Upstage/main/src/libs/Upstage/openapi.yaml",
+    "base": "https://api.upstage.ai/v1",
+    "auth": "Authorization:Bearer env:UPSTAGE_API_KEY",
+    "description": "Upstage language and document APIs",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Only inference and document processing operations are exposed."
+    },
+    "legacy": [
+      "mcx-upstage-api"
+    ]
+  },
+  "mcx-upstash-qstash-apik": {
+    "source": "https://upstash.com/docs/qstash/openapi.yaml",
+    "base": "https://qstash.upstash.io",
+    "auth": "Authorization:Bearer env:UPSTASH_QSTASH_TOKEN",
+    "description": "Upstash QStash — message queue / scheduling",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/queues",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:UPSTASH_QSTASH_TOKEN"
+    },
+    "legacy": [
+      "mcx-upstash-qstash"
+    ]
+  },
+  "mcx-upstash-redis-api": {
+    "source": "https://oapis.org/openapi/upstash-redis/",
+    "base": "",
+    "auth": "",
+    "description": "Upstash Redis — serverless Redis REST",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Redis REST commands require the URL of the user's deployment",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-upstash-redis"
+    ]
+  },
+  "mcx-upstash-vector-api": {
+    "source": "https://oapis.org/openapi/upstash-vector/",
+    "base": "",
+    "auth": "",
+    "description": "Upstash Vector — serverless vector DB",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Vector index operations require an index-specific URL",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-upstash-vector"
+    ]
+  },
+  "mcx-urlbox-apik": {
+    "source": "https://urlbox.com/.well-known/open-api.yaml",
+    "base": "https://api.urlbox.com",
+    "auth": "Authorization:Bearer env:URLBOX_API_SECRET_KEY",
+    "description": "Urlbox screenshot rendering",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The installed spec only exposes synchronous rendering."
+    },
+    "legacy": [
+      "mcx-urlbox-api"
+    ]
+  },
+  "mcx-useapi-apik": {
+    "source": "https://useapi.net/docs/api-v2/openapi-v2.yaml",
+    "base": "https://api.useapi.net/v2",
+    "auth": "Authorization:Bearer env:USEAPI_API_KEY",
+    "description": "UseAPI Midjourney service",
+    "probe": {
+      "method": "GET",
+      "route": "/account",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-useapi-api"
+    ]
+  },
+  "mcx-val-town-apik": {
+    "source": "https://oapis.org/openapi/val-town/",
+    "base": "https://api.val.town",
+    "auth": "Authorization:Bearer env:VAL_TOWN_TOKEN",
+    "description": "Val Town — serverless vals, blobs, sqlite",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/me",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:VAL_TOWN_TOKEN"
+    },
+    "legacy": [
+      "mcx-val-town"
+    ]
+  },
+  "mcx-vectara-apik": {
+    "source": "https://api.apis.guru/v2/specs/vectara.io/1.0.0/openapi.json",
+    "base": "https://api.vectara.io",
+    "auth": "x-api-key:env:VECTARA_API_KEY",
+    "description": "Vectara — managed RAG / semantic search",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/llms",
+      "arguments": [],
+      "source": "https://docs.vectara.com/vectara-oas-v2.yaml",
+      "base": "https://api.vectara.io",
+      "auth": "x-api-key:env:VECTARA_API_KEY"
+    },
+    "legacy": [
+      "mcx-vectara"
+    ]
+  },
+  "mcx-vercel-apik": {
+    "source": "https://openapi.vercel.sh/",
+    "base": "https://api.vercel.com",
+    "auth": "Authorization:Bearer env:VERCEL_TOKEN",
+    "description": "Vercel — deployments, projects, domains",
+    "probe": {
+      "method": "GET",
+      "route": "/v2/user",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:VERCEL_TOKEN"
+    },
+    "legacy": [
+      "mcx-vercel"
+    ]
+  },
+  "mcx-voyage-apik": {
+    "source": "https://raw.githubusercontent.com/voyage-ai/openapi/main/voyage-openapi.yml",
+    "base": "https://api.voyageai.com/v1",
+    "auth": "Authorization:Bearer env:VOYAGE_API_KEY",
+    "description": "Voyage AI embeddings and reranking",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Only embedding and reranking inference is exposed."
+    },
+    "legacy": [
+      "mcx-voyage-api"
+    ]
+  },
+  "mcx-waterfall-apik": {
+    "source": "https://api.getwaterfall.org/openapi.json",
+    "base": "https://api.getwaterfall.org",
+    "auth": "Authorization:Bearer env:WATERFALL_API_KEY",
+    "description": "Waterfall model gateway",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-waterfall-api"
+    ]
+  },
+  "mcx-wavespeed-apik": {
+    "source": "https://raw.githubusercontent.com/tryagi/WaveSpeedAI/main/src/libs/WaveSpeedAI/openapi.yaml",
+    "base": "https://api.wavespeed.ai/api/v3",
+    "auth": "Authorization:Bearer env:WAVESPEED_API_KEY",
+    "description": "WaveSpeed AI model generation",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "Reading a prediction result requires an existing task ID."
+    },
+    "legacy": [
+      "mcx-wavespeed-api"
+    ]
+  },
+  "mcx-webflow-apik": {
+    "source": "https://raw.githubusercontent.com/webflow/openapi-spec/main/openapi/v2.yml",
+    "base": "https://api.webflow.com/v2",
+    "auth": "Authorization:Bearer env:WEBFLOW_API_TOKEN",
+    "description": "Webflow Data API",
+    "probe": {
+      "method": "GET",
+      "route": "/sites",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-webflow-api"
+    ]
+  },
+  "mcx-whatsapp-business-api": {
+    "source": "https://oapis.org/openapi/whatsapp-business/",
+    "base": "",
+    "auth": "",
+    "description": "WhatsApp Business — messages, groups, media",
+    "probe": {
+      "method": "-",
+      "route": "-",
+      "arguments": "The spec uses an installation-specific whatsapp.local server",
+      "auth": ""
+    },
+    "legacy": [
+      "mcx-whatsapp-business"
+    ]
+  },
+  "mcx-x-twitter-apik": {
+    "source": "https://api.twitter.com/2/openapi.json",
+    "base": "https://api.x.com",
+    "auth": "Authorization:Bearer env:X_BEARER",
+    "description": "X (Twitter) — posts, DMs, search, users",
+    "probe": {
+      "method": "GET",
+      "route": "/2/usage/tweets",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:X_BEARER"
+    },
+    "legacy": [
+      "mcx-x-twitter"
+    ]
+  },
+  "mcx-xai-apik": {
+    "source": "https://docs.x.ai/openapi.json",
+    "base": "https://api.x.ai",
+    "auth": "Authorization:Bearer env:X_AI_API_KEY",
+    "description": "xAI Grok — chat, images, video, models",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/models",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:X_AI_API_KEY"
+    },
+    "legacy": [
+      "mcx-xai"
+    ]
+  },
+  "mcx-ydc-apik": {
+    "source": "https://you.com/docs/openapi/web-search.json",
+    "base": "https://ydc-index.io",
+    "auth": "x-api-key:env:YDC_API_KEY",
+    "description": "You.com — search & research API",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/billing/account_balance",
+      "arguments": [],
+      "source": "https://you.com/docs/openapi/billing.json",
+      "base": "https://api.you.com",
+      "auth": "x-api-key:env:YDC_API_KEY"
+    },
+    "legacy": [
+      "mcx-ydc"
+    ]
+  },
+  "mcx-ynab-apik": {
+    "source": "https://api.ynab.com/papi/open_api_spec.yaml",
+    "base": "https://api.ynab.com/v1",
+    "auth": "Authorization:Bearer env:YNAB_TOKEN",
+    "description": "YNAB — budgets & transactions",
+    "probe": {
+      "method": "GET",
+      "route": "/user",
+      "arguments": [],
+      "auth": "Authorization:Bearer env:YNAB_TOKEN"
+    },
+    "legacy": [
+      "mcx-ynab"
+    ]
+  },
+  "mcx-zai-apik": {
+    "source": "https://docs.z.ai/openapi.json",
+    "base": "https://api.z.ai/api",
+    "auth": "Authorization:Bearer env:ZAI_API_KEY",
+    "description": "Z.ai / Zhipu GLM — chat, video, web search",
+    "probe": {
+      "method": "GET",
+      "route": "/paas/v4/async-result/{id}",
+      "arguments": [
+        "--id",
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "auth": "Authorization:Bearer env:ZAI_API_KEY"
+    },
+    "legacy": [
+      "mcx-zai"
+    ]
+  },
+  "mcx-zilliz-api": {
+    "source": "https://cdn.jsdelivr.net/gh/milvus-io/web-content@master/API_Reference/milvus-restful/v2.4.x/openapi.json",
+    "base": "",
+    "auth": "",
+    "description": "Zilliz / Milvus — vector DB REST",
+    "probe": {
+      "method": "GET",
+      "route": "/clusters",
+      "arguments": [
+        "--page-size",
+        "1",
+        "--current-page",
+        "1"
+      ],
+      "source": "https://artifacts.apis.io/zilliz/openapi/zilliz-clusters-api-openapi.yml",
+      "base": "https://api.cloud.zilliz.com/v2",
+      "auth": "Authorization:Bearer env:ZILLIZ_API_KEY"
+    },
+    "legacy": [
+      "mcx-zilliz"
+    ]
+  },
+  "mcx-zoom-apio": {
+    "source": "https://api.apis.guru/v2/specs/zoom.us/2.0.0/openapi.json",
+    "base": "https://api.zoom.us/v2",
+    "auth": "Authorization:Bearer env:ZOOM_ACCESS_TOKEN",
+    "description": "Zoom — meetings, webinars, phone, rooms",
+    "probe": {
+      "method": "GET",
+      "route": "/users/{userId}",
+      "arguments": [
+        "--user-id",
+        "me"
+      ],
+      "auth": "Authorization:Bearer env:ZOOM_ACCESS_TOKEN"
+    },
+    "legacy": [
+      "mcx-zoom"
+    ]
+  },
+  "mcx-zuplo-apik": {
+    "source": "https://zuplo.com/docs/api/1.0.0/schema.json",
+    "base": "https://dev.zuplo.com",
+    "auth": "Authorization:Bearer env:ZUPLO_API_KEY",
+    "description": "Zuplo developer platform",
+    "probe": {
+      "method": "GET",
+      "route": "/v1/who-am-i",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-zuplo-api"
+    ]
+  },
+  "mcx-zyphra-apik": {
+    "source": "https://api.zyphracloud.com/api/openapi.json",
+    "base": "https://api.zyphracloud.com",
+    "auth": "Authorization:Bearer env:ZYPHRA_API_KEY",
+    "description": "Zyphra model API",
+    "probe": {
+      "method": "GET",
+      "route": "/api/v1/audio/default-voices",
+      "arguments": []
+    },
+    "legacy": [
+      "mcx-zyphra-api"
+    ]
+  }
+}

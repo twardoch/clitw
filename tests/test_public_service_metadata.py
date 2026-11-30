@@ -12,8 +12,10 @@ from urllib.parse import urlsplit
 
 import yaml
 
+from clitwy.mcp.config import legacy_aliases as mcp_aliases
 from clitwy.mcp.config import presets
-from clitwy.openapi.catalogue import providers
+from clitwy.openapi._catalog import legacy_aliases as api_aliases
+from clitwy.openapi._catalog import providers
 
 
 def _public_rows() -> dict:
@@ -23,6 +25,10 @@ def _public_rows() -> dict:
     keys = [key.value for key, _ in object_node.value]
     assert len(keys) == len(set(keys))
     return yaml.safe_load(body)
+
+
+def test_public_catalogs_keep_legacy_aliases_distinct() -> None:
+    assert mcp_aliases().keys().isdisjoint(api_aliases())
 
 
 def test_public_metadata_covers_each_canonical_binding_and_uses_only_public_fields():
@@ -86,6 +92,7 @@ def test_research_tag_finds_bundled_services_in_a_clean_profile(tmp_path, monkey
         "mcx-perplexity-apik",
         "mcx-tavily-apik",
         "mcx-tavily-search-mcpk",
+        "mcx-useapi-gemini-notebook-mcpk",
         "mcx-ydc-apik",
         "mcx-youcom-search-mcpk",
     }

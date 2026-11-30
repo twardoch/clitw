@@ -679,6 +679,8 @@ mcx-mystic-apik:
   tags: [language-models, inference]
 mcx-nebius-apik:
   tags: [language-models, inference]
+mcx-neuralanalog-mcpo:
+  tags: [audio, editing]
 mcx-nlpcloud-apik:
   tags: [language-models, inference]
   pricing_url: https://nlpcloud.com/pricing.html
@@ -1109,3 +1111,303 @@ mcx-zuplo-apik:
   tags: [cloud, infrastructure]
 mcx-zyphra-apik:
   tags: [language-models, inference]
+mcx-api-ninjas-mcpk:
+  tags:
+  - data
+mcx-apify-tools-mcpk:
+  tags:
+  - automation
+mcx-assemblyai-tools-mcpk:
+  tags:
+  - audio
+mcx-bria-mcpk:
+  tags:
+  - images
+mcx-browser-use-mcpk:
+  tags:
+  - automation
+mcx-browserless-mcpk:
+  tags:
+  - automation
+mcx-capturekit-mcpk:
+  tags:
+  - automation
+mcx-deapi-mcpk:
+  tags:
+  - inference
+mcx-decodo-mcpk:
+  tags:
+  - data
+mcx-github-mcpk:
+  tags:
+  - development
+mcx-hasdata-mcpk:
+  tags:
+  - search
+mcx-hunter-mcpk:
+  tags:
+  - email
+mcx-jina-tools-mcpk:
+  tags:
+  - search
+mcx-keirolabs-mcpk:
+  tags:
+  - data
+mcx-linkup-tools-mcpk:
+  tags:
+  - search
+mcx-mistral-tools-mcpk:
+  tags:
+  - inference
+mcx-modelslab-mcpk:
+  tags:
+  - generation
+mcx-olostep-tools-mcpk:
+  tags:
+  - search
+mcx-pollinations-mcpk:
+  tags:
+  - generation
+mcx-publicwww-mcpk:
+  tags:
+  - search
+mcx-resend-tools-mcpk:
+  tags:
+  - email
+mcx-runpod-tools-mcpk:
+  tags:
+  - inference
+mcx-search1api-mcpk:
+  tags:
+  - search
+mcx-serpapi-mcpk:
+  tags:
+  - search
+mcx-shotstack-tools-mcpk:
+  tags:
+  - video
+mcx-steel-mcpk:
+  tags:
+  - automation
+mcx-wavespeed-mcpk:
+  tags:
+  - generation
+mcx-useapi-acemusic-mcpk:
+  tags:
+  - music
+mcx-useapi-dreamina-mcpk:
+  tags:
+  - generation
+mcx-useapi-flowmusic-mcpk:
+  tags:
+  - music
+mcx-useapi-gemini-notebook-mcpk:
+  tags:
+  - research
+mcx-useapi-google-flow-mcpk:
+  tags:
+  - generation
+mcx-useapi-google-vids-mcpk:
+  tags:
+  - video
+mcx-useapi-kling-mcpk:
+  tags:
+  - video
+mcx-useapi-minimax-mcpk:
+  tags:
+  - generation
+mcx-useapi-mureka-mcpk:
+  tags:
+  - music
+mcx-useapi-muse-mcpk:
+  tags:
+  - generation
+mcx-useapi-pixverse-mcpk:
+  tags:
+  - video
+mcx-useapi-runwayml-mcpk:
+  tags:
+  - video
+mcx-useapi-tempolor-mcpk:
+  tags:
+  - music
+mcx-atlas-cloud-mcpo:
+  tags:
+  - inference
+mcx-bfl-tools-mcpo:
+  tags:
+  - images
+mcx-cartesia-mcpo:
+  tags:
+  - audio
+mcx-cellcog-mcpo:
+  tags:
+  - agents
+mcx-ceramic-mcpo:
+  tags:
+  - data
+mcx-cheapestinference-mcp:
+  tags:
+  - inference
+mcx-cloudinary-analysis-mcpo:
+  tags:
+  - media
+mcx-cloudinary-video-mcpk:
+  tags:
+  - video
+mcx-deepl-tools-mcpo:
+  tags:
+  - translation
+mcx-fish-audio-mcpo:
+  tags:
+  - audio
+mcx-godaddy-tools-mcp:
+  tags:
+  - domains
+mcx-kilo-mcpo:
+  tags:
+  - agents
+mcx-myemailverifier-mcpo:
+  tags:
+  - email
+mcx-openrouter-tools-mcpo:
+  tags:
+  - inference
+mcx-opper-mcpo:
+  tags:
+  - inference
+mcx-partnerstack-mcpo:
+  tags:
+  - marketing
+mcx-pipedream-mcpo:
+  tags:
+  - automation
+mcx-pixelbin-mcpo:
+  tags:
+  - images
+mcx-qdrant-cloud-mcpo:
+  tags:
+  - data
+mcx-quiverai-mcpo:
+  tags:
+  - images
+mcx-replicate-tools-mcpo:
+  tags:
+  - inference
+mcx-screenshotone-mcpo:
+  tags:
+  - images
+mcx-segmind-mcpo:
+  tags:
+  - generation
+mcx-sync-labs-mcpo:
+  tags:
+  - video
+mcx-twelvelabs-jockey-mcpo:
+  tags:
+  - video
+mcx-unstructured-transform-mcpo:
+  tags:
+  - documents
+mcx-webshare-mcpo:
+  tags:
+  - networking
+mcx-zerobounce-mcpo:
+  tags:
+  - email
+mcx-artificial-analysis-mcpk:
+  tags:
+  - data
+mcx-autom-mcpk:
+  tags:
+  - search
+mcx-d-id-mcpk:
+  tags:
+  - video
+mcx-eden-ai-mcpk:
+  tags:
+  - inference
+mcx-fal-tools-mcpk:
+  tags:
+  - generation
+mcx-interfaze-mcpk:
+  tags:
+  - inference
+mcx-mem0-tools-mcpk:
+  tags:
+  - data
+mcx-modelslab-v8-mcpk:
+  tags:
+  - generation
+mcx-oxylabs-mcpk:
+  tags:
+  - search
+mcx-parallel-mcpk:
+  tags:
+  - search
+mcx-perplexity-tools-mcpk:
+  tags:
+  - search
+mcx-twelvelabs-single-video-mcpk:
+  tags:
+  - video
+mcx-zai-web-reader-mcpk:
+  tags:
+  - search
+mcx-zai-web-search-mcpk:
+  tags:
+  - search
+mcx-zai-zread-mcpk:
+  tags:
+  - development
+mcx-pollinations-ask-jev-mcpk:
+  tags:
+  - decision
+mcx-pollinations-calculators-mcpk:
+  tags:
+  - data
+mcx-pollinations-composio-mcpk:
+  tags:
+  - automation
+mcx-pollinations-computer-mcpk:
+  tags:
+  - automation
+mcx-pollinations-exa-mcpk:
+  tags:
+  - search
+mcx-pollinations-ffmpeg-mcpk:
+  tags:
+  - video
+mcx-pollinations-machines-mcpk:
+  tags:
+  - automation
+mcx-pollinations-network-mcpk:
+  tags:
+  - data
+mcx-pollinations-news-mcpk:
+  tags:
+  - search
+mcx-pollinations-packages-mcpk:
+  tags:
+  - development
+mcx-pollinations-research-mcpk:
+  tags:
+  - search
+mcx-reka-research-mcpk:
+  tags:
+  - search
+mcx-emaillistverify-mcpk:
+  tags:
+  - email
+mcx-runcomfy-mcpo:
+  tags:
+  - generation
+mcx-runcomfy-read-mcpo:
+  tags:
+  - generation
+mcx-treg-mcpk:
+  tags:
+  - automation
+mcx-unorouter-mcpk:
+  tags:
+  - language-models

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 from clitwy.credentials import available_keys, reviewed_openapi
-from clitwy.paths import home
+from clitwy.paths import home, uninstalled_names
 
 from .state import HEADER, NO_BASE, header_args, registry, scoped_environment, valid_url
 
@@ -27,6 +27,8 @@ def blocked(arg: str) -> bool:
 
 def execute(name: str, argv: list[str]) -> int:
     try:
+        if name in uninstalled_names():
+            raise ValueError("provider was uninstalled")
         entry = registry()[name]
         from .upgrade import RETIRED, former_default, intact
 
@@ -48,7 +50,7 @@ def execute(name: str, argv: list[str]) -> int:
         if any(blocked(arg) for arg in globals_) or (operation and operation[0].startswith("@")):
             raise ValueError("a named wrapper only accepts its configured API source and destination")
         if not base and not ({"-h", "--help", "--list", "--version"} & set(argv)):
-            raise ValueError("configure this wrapper's API origin with tw openapi install NAME --base-url URL")
+            raise ValueError("configure this wrapper's API origin with clitwy openapi install NAME --base-url URL")
         env = scoped_environment()
         auth = entry.get("auth", "")
         if not os.getenv("CLITW_OPENAPI_ANONYMOUS"):

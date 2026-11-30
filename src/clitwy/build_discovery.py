@@ -19,7 +19,7 @@ from .paths import home
 def check(source: str, conf: dict, name: str, row: dict, timeout: float) -> str:
     """Validate tools/list using the pinned runtime; no installed provider is required."""
     try:
-        pin = connection_pin(*endpoint(row, conf))
+        pin = connection_pin(*endpoint(row, conf, source=source))
     except (ValueError, TypeError, KeyError):
         return "invalid connection configuration"
     with tempfile.TemporaryDirectory(prefix="mcx-schema-") as tmp:

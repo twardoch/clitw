@@ -41,24 +41,21 @@ def test_release_archives_ship_public_entry_points_and_license(tmp_path: Path) -
         assert any(dep.lower().startswith("mcp2cli") for dep in metadata.get_all("Requires-Dist", []))
         entries = configparser.ConfigParser(interpolation=None)
         entries.read_string(archive.read(str(record.with_name("entry_points.txt"))).decode())
-        assert {"tw", "tw-doctor", "tw-groups"} <= entries["console_scripts"].keys()
+        assert entries["console_scripts"]["clitwy"] == "clitwy.cli:main"
+        assert "tw" not in entries["console_scripts"]
         assert entries["console_scripts"]["mcxadmin-build-mcp"] == "clitwy.builders:mcp_main"
         assert entries["console_scripts"]["mcxadmin-build-openapi"] == "clitwy.builders:openapi_main"
         assert entries["console_scripts"]["mcxadmin-auth"] == "clitwy.cli:auth"
         assert entries["console_scripts"]["mcxadmin-oauth"] == "clitwy.mcp.login:main"
         providers = set(json.loads(archive.read("clitwy/mcp/catalog.json")))
-        rows = archive.read("clitwy/openapi/catalogue.tsv").decode().splitlines()
-        manual = set()
-        for row in rows:
-            if row.startswith("mcx-"):
-                name, _, base, *_ = row.split("\t")
-                if base:
-                    providers.add(name)
-                else:
-                    manual.add(name)
+        openapi = json.loads(archive.read("clitwy/openapi/catalog.json"))
+        providers.update(name for name, preset in openapi.items() if preset["base"])
+        manual = openapi.keys() - providers
         assert any(item.startswith("mcx-agno-api") for item in manual)
         assert manual.isdisjoint(entries["console_scripts"])
         assert "mcx-imdb-apidev-api" not in entries["console_scripts"]
+        assert {"mcx-mailersend-mcpo", "mcx-elevenlabs-tools-mcpo"}.isdisjoint(providers)
+        assert "mcx-elevenlabs-apik" in providers
         assert providers == {name for name in entries["console_scripts"] if name.startswith("mcx-")}
         assert {"tw-doctor", "tw-groups"} == {name for name in entries["console_scripts"] if name.startswith("tw-")}
         assert any(path.name == "LICENSE" and path.is_relative_to(record.parent) for path in wheel_paths)

@@ -10,16 +10,11 @@ from hatchling.metadata.plugin.interface import MetadataHookInterface
 class ProviderScripts(MetadataHookInterface):
     def update(self, metadata: dict) -> None:
         package = Path(self.root) / "src/clitwy"
-        rows = (package / "openapi/catalogue.tsv").read_text(encoding="utf-8").splitlines()
-        names = []
-        for row in rows:
-            if row.startswith("mcx-"):
-                name, _, base, *_ = row.split("\t")
-                if base:
-                    names.append(name)
+        openapi = json.loads((package / "openapi/catalog.json").read_text(encoding="utf-8"))
+        names = [name for name, preset in openapi.items() if preset["base"]]
         names.extend(json.loads((package / "mcp/catalog.json").read_text()))
         scripts = {
-            "tw": "clitwy.cli:main",
+            "clitwy": "clitwy.cli:main",
             "mcxadmin-build-mcp": "clitwy.builders:mcp_main",
             "mcxadmin-build-openapi": "clitwy.builders:openapi_main",
             "mcxadmin-auth": "clitwy.cli:auth",

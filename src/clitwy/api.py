@@ -10,7 +10,7 @@ from contextlib import redirect_stdout
 from types import ModuleType
 
 from .names import UnknownProvider, resolve_provider
-from .paths import bin_dir, provider_argv, provider_path
+from .paths import bin_dir, provider_argv, provider_path, uninstalled_names
 
 KINDS = ("openapi", "mcp")
 
@@ -26,7 +26,7 @@ def catalog(kind: str | None = None) -> dict[str, str]:
     entries = {}
     for group in (kind,) if kind else KINDS:
         entries.update(integration(group).catalog())
-    return dict(sorted(entries.items()))
+    return {name: entries[name] for name in sorted(entries.keys() - uninstalled_names())}
 
 
 def run(name: str, args: Sequence[str] = ()) -> int:
@@ -36,11 +36,13 @@ def run(name: str, args: Sequence[str] = ()) -> int:
         print("Invalid provider name.", file=sys.stderr)
         return 2
     from .mcp.config import legacy_aliases as mcp_aliases
-    from .openapi.catalogue import legacy_aliases as api_aliases
+    from .openapi._catalog import legacy_aliases as api_aliases
 
     installed = {p.stem for p in bin_dir().glob("mcx-*") if p.is_file()}
     try:
-        canonical = resolve_provider(short, catalog().keys() | installed, {**api_aliases(), **mcp_aliases()})
+        canonical = resolve_provider(
+            short, catalog().keys() | (installed - uninstalled_names()), {**api_aliases(), **mcp_aliases()}
+        )
     except (UnknownProvider, ValueError) as exc:
         print(exc, file=sys.stderr)
         return 127 if isinstance(exc, UnknownProvider) else 2

@@ -62,7 +62,7 @@ def _invoke(prefix: list[str], args: list[str], deadline: float, capture: bool =
 
 
 def cli(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(prog="tw doctor", description=__doc__)
+    parser = argparse.ArgumentParser(prog="clitwy doctor", description=__doc__)
     parser.add_argument("--kind", choices=["all", "mcp", "openapi", "spec"], default="all")
     parser.add_argument("--only", help="Comma-separated name substrings")
     parser.add_argument("--limit", type=int)

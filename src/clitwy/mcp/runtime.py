@@ -7,16 +7,20 @@ import contextlib
 import logging
 import os
 import re
+import shlex
 import sys
 import warnings
+from base64 import b64encode
 from urllib.parse import parse_qs, unquote, urlencode
 
 from clitwy.credentials import available_keys, custom_mcp_value, oauth_client_variables
-from clitwy.paths import home, registry_dir
+from clitwy.paths import home, registry_dir, uninstalled_names
 
 from .config import (
+    HEADER_NAME,
     PUBLIC_OAUTH_URLS,
     SAFE_PATH,
+    auth_variables,
     connection_pin,
     endpoint,
     held,
@@ -110,6 +114,8 @@ class Redact:
 def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, challenge=None) -> None:
     # mcp2cli binds its cache/config paths at import time; each installed wrapper is a separate process.
     os.environ["CLITW_HOME"] = state
+    if name in uninstalled_names():
+        raise ValueError("server was uninstalled")
     cache_dir = home() / "cache" / "mcp2cli"
     (cache_dir / "oauth").mkdir(mode=0o700, parents=True, exist_ok=True)
     os.environ["MCP2CLI_CACHE_DIR"] = str(cache_dir)
@@ -120,12 +126,10 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
     row = rows.get(name)
     if row is None or held(row):
         raise ValueError("server is removed, disabled or quarantined")
-    mode, raw, transport = endpoint(row, conf)
+    mode, raw, transport = endpoint(row, conf, source=source)
     auth_mode = row["auth_mode"]
     if connection_pin(mode, raw, transport) != pin:
-        raise ValueError("server endpoint changed; rerun tw mcp install")
-    url = expand(raw, conf)
-    u = parts(url)
+        raise ValueError("server endpoint changed; rerun clitwy mcp install")
     # Subcommand arguments with these names still belong to the upstream tool.
     globals_, _ = mcp2cli._split_at_subcommand(args, mcp2cli._build_main_parser())
     flags = {arg.split("=", 1)[0] for arg in globals_}
@@ -143,8 +147,15 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
     oauth = any(flag.startswith("--oauth") for flag in flags)
     if oauth and auth_mode != "oauth":
         raise ValueError("this MCP binding is not configured for OAuth")
+    if mode == "stdio":
+        command = f'"{raw}"' if os.name == "nt" else shlex.quote(raw)
+        mcp2cli._main_impl(["--mcp-stdio", command, *args], bake_config=mcp2cli.BakeConfig(prog=name))
+        return
+    url = expand(raw, conf)
+    u = parts(url)
     if oauth and (os.getenv("CLITW_MCP_NONINTERACTIVE") == "1" or mode == "proxy"):
         raise ValueError("interactive OAuth is disabled for this invocation")
+    key_redactions = []
     if mode == "proxy":
         key = conf.get("api_key")
         headers = {"X-API-Key": expand(key, conf)} if key else {}
@@ -154,31 +165,53 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
             if token := cached_bearer(url, cache_dir):
                 headers["Authorization"] = "Bearer " + token
         elif auth_mode == "key" and not headers:
-            catalogue = presets()
-            preset = next((p for p in catalogue.values() if p["url"] == raw and p.get("auth_env")), {})
-            binding = row if row.get("auth_env") else preset
-            variable = binding.get("auth_env")
-            key = None
-            if variable:
-                if not isinstance(variable, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", variable):
-                    raise ValueError("invalid auth_env variable name")
-                if source == "catalog" and catalogue.get(name) == preset and variable == preset.get("auth_env"):
-                    key = available_keys().get(variable)
-                else:
-                    value = custom_mcp_value(variable, conf)
-                    key = expand(value, conf) if value else None
-            if key:
-                if any(ord(c) < 32 or ord(c) == 127 for c in key):
+            catalog = presets()
+            reviewed = catalog.get(name, {}) if source == "catalog" else {}
+            if reviewed.get("url") != raw:
+                reviewed = {}
+            binding = (
+                row
+                if auth_variables(row)
+                else reviewed or next((p for p in catalog.values() if p["url"] == raw and auth_variables(p)), {})
+            )
+            variables = auth_variables(binding)
+            values = (
+                available_keys()
+                if variables and reviewed and variables == auth_variables(reviewed)
+                else {
+                    variable: expand(value, conf)
+                    for variable in variables
+                    if (value := custom_mcp_value(variable, conf))
+                }
+            )
+            for variable in variables:
+                if (value := values.get(variable)) and any(ord(c) < 32 or ord(c) == 127 for c in value):
                     raise ValueError("credential contains a control character")
+            if header_vars := binding.get("auth_headers"):
+                for header, variable in header_vars.items():
+                    if not values.get(variable):
+                        raise ValueError(
+                            f"missing configured environment variable {variable}; run clitwy auth keys {name}"
+                        )
+                    headers[header] = values[variable]
+            variable = binding.get("auth_env")
+            if variable and (key := values.get(variable)):
                 style = binding.get("auth_style", "bearer")
                 if style.startswith("query:"):
                     url += ("&" if "?" in url else "?") + urlencode({style.removeprefix("query:"): key})
                     u = parts(url)
                 elif style == "bearer":
                     headers["Authorization"] = "Bearer " + key
+                elif style in ("authorization:Key", "authorization:token"):
+                    headers["Authorization"] = style.removeprefix("authorization:") + " " + key
+                    key_redactions.append(key)
+                elif style in ("basic", "basic-token"):
+                    token = b64encode(key.encode()).decode("ascii") if style == "basic" else key
+                    headers["Authorization"] = "Basic " + token
+                    key_redactions.append(key)
                 else:
                     headers[style] = key
-    if any(not re.fullmatch(r"[!#$%&'*+.^_`|~A-Za-z0-9-]+", key) for key in headers):
+    if any(not HEADER_NAME.fullmatch(key) for key in headers):
         raise ValueError("invalid configured header name")
     public_urls = {p["url"] for p in presets().values()}
     private_url = raw not in PUBLIC_OAUTH_URLS and bool(
@@ -209,7 +242,9 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
                     variable = app_keys[key]
                     resolved = available_keys().get(variable)
                     if not resolved:
-                        raise ValueError(f"missing configured environment variable {variable}; run tw auth keys {name}")
+                        raise ValueError(
+                            f"missing configured environment variable {variable}; run clitwy auth keys {name}"
+                        )
                 else:
                     resolved = " ".join(v) if isinstance(v, list) else expand(v, conf)
                 argv.extend([flag, resolved])
@@ -219,7 +254,7 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
         variable = f"_CLITW_MCP_HEADER_{idx}"
         os.environ[variable] = val
         argv.extend(["--auth-header", f"{key}:env:{variable}"])
-    redactions = [*headers.values(), *oauth_secrets]
+    redactions = [*headers.values(), *key_redactions, *oauth_secrets]
     redactions += [v.split(" ", 1)[1] for v in headers.values() if " " in v]
     if private_url:
         redactions.extend([url, *[v for values in parse_qs(u.query).values() for v in values]])
@@ -242,7 +277,7 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
                 if status in (401, 403):
                     hint = " Check configured server credentials."
                     if auth_mode == "oauth" and not u.query and mode == "direct":
-                        hint = f" To authorize, run tw auth oauth {name}."
+                        hint = f" To authorize, run clitwy auth oauth {name}."
                 else:
                     hint = ""
                 print(f"MCP endpoint returned HTTP {status}.{hint}", file=sys.stderr)
@@ -255,7 +290,7 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
                 if code is not None:
                     hint = " Check configured server credentials." if code in (401, 403) else ""
                     if code in (401, 403) and auth_mode == "oauth":
-                        hint = f" To authorize, run tw auth oauth {name}."
+                        hint = f" To authorize, run clitwy auth oauth {name}."
                     raise ValueError(f"MCP request returned HTTP {code}.{hint}") from None
             reason = ", ".join(dict.fromkeys(type(leaf).__name__ for leaf in leaves))
             raise ValueError(f"MCP request failed ({reason}); check endpoint availability and credentials") from None
@@ -263,10 +298,10 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
 
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--private"]:
-        print(f"Run the installed {argv[1]} executable to use its private MCP endpoint.", file=sys.stderr)
+        print(f"Run the installed {argv[1]} executable to use its private MCP binding.", file=sys.stderr)
         return 1
     if len(argv) < 4:
-        print("Use tw mcp install to create an MCP wrapper.", file=sys.stderr)
+        print("Use clitwy mcp install to create an MCP wrapper.", file=sys.stderr)
         return 2
     try:
         with warnings.catch_warnings():

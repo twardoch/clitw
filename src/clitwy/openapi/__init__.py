@@ -1,7 +1,7 @@
 # this_file: src/clitwy/openapi/__init__.py
 """Install OpenAPI command wrappers and run read-only integration checks."""
 
-from .catalogue import catalog
+from ._catalog import catalog
 
 __all__ = ["catalog", "cli_install", "cli_try"]
 

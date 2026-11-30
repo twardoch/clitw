@@ -1,6 +1,7 @@
 # this_file: src/clitwy/paths.py
 """Resolve the private clitwy installation independently from the user's mcp2cli registry."""
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -42,6 +43,16 @@ def provider_argv(name: str) -> list[str]:
 
 def registry_dir() -> Path:
     return home() / "registry"
+
+
+def uninstalled_names() -> set[str]:
+    try:
+        names = json.loads((registry_dir() / "uninstalled.json").read_bytes())
+    except FileNotFoundError:
+        return set()
+    if not isinstance(names, list) or any(not isinstance(name, str) for name in names):
+        raise ValueError("invalid uninstall registry")
+    return set(names)
 
 
 def install_lock() -> FileLock:

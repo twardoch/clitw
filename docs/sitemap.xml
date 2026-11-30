@@ -2,22 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://twardoch.github.io/clitw/</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <changefreq>daily</changefreq>
     </url>
     <url>
         <loc>https://twardoch.github.io/clitw/automation/</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <changefreq>daily</changefreq>
     </url>
     <url>
         <loc>https://twardoch.github.io/clitw/integrations/</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <changefreq>daily</changefreq>
     </url>
     <url>
         <loc>https://twardoch.github.io/clitw/operations/</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <changefreq>daily</changefreq>
     </url>
 </urlset>

@@ -4,6 +4,7 @@
 import argparse
 import json
 import os
+import sys
 import tempfile
 from pathlib import Path
 
@@ -11,7 +12,48 @@ import httpx
 import yaml
 from filelock import FileLock
 
-from clitwy import paths
+from clitwy import markdown, paths
+
+DEFAULT_BRIDGE = Path("~/.mcpproxy")
+
+
+def _remembered() -> Path:
+    return paths.home() / "groups.json"
+
+
+def _usable(bridge: Path) -> bool:
+    return (bridge / "mcp_config.json").is_file()
+
+
+def _stored() -> Path | None:
+    try:
+        return Path(json.loads(_remembered().read_text())["bridge_dir"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _recall() -> Path | None:
+    """Return the remembered directory, or None if it is unset, unreadable or no longer usable."""
+    bridge = _stored()
+    if bridge is None:
+        return None
+    if _usable(bridge):
+        return bridge
+    print(f"Ignoring remembered MCPProxy directory {bridge}: mcp_config.json is missing", file=sys.stderr)
+    return None
+
+
+def _remember(bridge: Path) -> None:
+    """Store a --bridge-dir that holds a configuration, unless it is already stored."""
+    if _usable(bridge) and _stored() != bridge:
+        paths.home().mkdir(mode=0o700, parents=True, exist_ok=True)
+        _write(_remembered(), json.dumps({"bridge_dir": str(bridge)}) + "\n")
+
+
+def _discover() -> Path | None:
+    """Without flags or environment: the remembered directory, then ~/.mcpproxy if it has a configuration."""
+    default = DEFAULT_BRIDGE.expanduser()
+    return _recall() or (default if _usable(default) else None)
 
 
 def _write(path: Path, text: str) -> None:
@@ -72,24 +114,40 @@ def _toggle(action: str, targets: str | None, servers: list[dict], tags_by_name:
 
 
 def cli(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(prog="tw groups", description=__doc__)
+    parser = argparse.ArgumentParser(prog="clitwy groups", description=__doc__)
     parser.add_argument("--bridge-dir", type=Path, help="MCPProxy directory (or CLITW_MCPROXY_DIR)")
     parser.add_argument("--config", type=Path, help="Path to mcp_config.json")
     parser.add_argument("--tags", type=Path, help="Path to server/tag YAML")
     parser.add_argument("--socket", type=Path, help="Path to MCPProxy's Unix domain socket")
-    subs = parser.add_subparsers(dest="action", required=True)
+    markdown_help = "write a Markdown section for each server or tag"
+    parser.add_argument("--md", action="store_true", help=markdown_help)
+    subs = parser.add_subparsers(dest="action")
     for action in ("list", "all", "tag", "on", "off", "scan"):
         sub = subs.add_parser(action)
+        if action in ("list", "tag"):
+            # SUPPRESS keeps a --md given before the subcommand from being reset.
+            sub.add_argument("--md", action="store_true", default=argparse.SUPPRESS, help=markdown_help)
         if action in ("tag", "off", "scan"):
             sub.add_argument("targets", nargs="?", default=None)
         elif action == "on":
             sub.add_argument("targets")
     parser.set_defaults(targets=None)
     opt = parser.parse_args(argv)
-    bridge = opt.bridge_dir or os.environ.get("CLITW_MCPROXY_DIR")
+    opt.action = opt.action or "list"
+    if opt.md and (opt.action not in ("list", "tag") or (opt.action == "tag" and opt.targets is not None)):
+        parser.error("--md applies only to server and tag listings")
+    explicit = opt.bridge_dir or os.environ.get("CLITW_MCPROXY_DIR")
+    bridge = Path(explicit).expanduser().resolve() if explicit else None
+    if opt.bridge_dir and bridge:
+        _remember(bridge)
+    elif not bridge and not (opt.config or opt.tags):
+        bridge = _discover()
     if not bridge and not opt.config and not opt.tags:
-        parser.error("supply --bridge-dir, CLITW_MCPROXY_DIR, or explicit file paths")
-    base = Path(bridge).expanduser() if bridge else (opt.config or opt.tags).expanduser().parent
+        parser.error(
+            f"no MCPProxy directory: none remembered and {DEFAULT_BRIDGE}/mcp_config.json is missing; "
+            "supply --bridge-dir once (it is remembered), CLITW_MCPROXY_DIR, or explicit file paths"
+        )
+    base = bridge if bridge else (opt.config or opt.tags).expanduser().parent
     config_path = (opt.config or base / "mcp_config.json").expanduser()
     tags_path = (opt.tags or base / "mcpp.yaml").expanduser()
     socket_path = (opt.socket or base / "mcpproxy.sock").expanduser()
@@ -105,8 +163,18 @@ def _execute(config_path: Path, tags_path: Path, socket_path: Path, opt: argpars
     tags_by_name = {n.lower(): {tag.lower() for tag in tags} for n, tags in sets.items()}
     defined = set().union(*tags_by_name.values()) - {"*"}
     if opt.action == "tag" and opt.targets is None:
-        for tag in sorted(defined):
-            print(f"{tag}: " + ", ".join(sorted(n for n in sets if {tag, "*"} & tags_by_name[n.lower()])))
+        members = {tag: sorted(n for n in sets if {tag, "*"} & tags_by_name[n.lower()]) for tag in sorted(defined)}
+        if opt.md:
+            markdown.listing(
+                (
+                    markdown.section(tag, "\n".join(f"- {markdown.text(name)}" for name in names))
+                    for tag, names in members.items()
+                ),
+                "No tags defined.",
+            )
+        else:
+            for tag, names in members.items():
+                print(f"{tag}: {', '.join(names)}")
         return 0
 
     config = json.loads(config_path.read_text())
@@ -134,9 +202,18 @@ def _execute(config_path: Path, tags_path: Path, socket_path: Path, opt: argpars
         ):
             raise ValueError("Expected a list of named servers in mcpServers")
         if opt.action == "list":
-            for server in servers:
-                state = "quarantined" if server.get("quarantined") else "on" if server.get("enabled", False) else "off"
-                print(f"{server['name']}\t{state}")
+            states = [
+                (s["name"], "quarantined" if s.get("quarantined") else "on" if s.get("enabled", False) else "off")
+                for s in servers
+            ]
+            if opt.md:
+                markdown.listing(
+                    (markdown.section(name, f"- **State:** {state}") for name, state in states),
+                    "No servers configured.",
+                )
+            else:
+                for name, state in states:
+                    print(f"{name}\t{state}")
             return 0
         if opt.action == "scan":
             labels = [t.strip() for t in (opt.targets or "new").split(",") if t.strip()] or ["new"]

@@ -17,14 +17,14 @@ print(services["mcx-archive-wayback-api"])
 
 ## Read metadata in automation
 
-`tw search --json` and `tw info --json` both return an object keyed by canonical launcher name, including when a lookup has a single result. For example, use the following code after saving the sample personal overlay. [Personal notes, tags and costs](integrations.md#personal-notes-tags-and-costs)
+`clitwy search --json` and `clitwy info --json` both return an object keyed by canonical launcher name, including when a lookup has a single result. For example, use the following code after saving the sample personal overlay. [Personal notes, tags and costs](integrations.md#personal-notes-tags-and-costs)
 
 ```python
 import json
 import subprocess
 
 result = subprocess.run(
-    ["tw", "search", "--tag", "monthly-review", "--file", "./envinfo.yaml", "--json"],
+    ["clitwy", "search", "--tag", "monthly-review", "--file", "./envinfo.yaml", "--json"],
     check=True,
     capture_output=True,
     text=True,
@@ -49,7 +49,7 @@ print(rate["price"], rate["currency"], rate["price_unit"], rate["price_as_of"], 
 
 ## Run an installed command
 
-After `tw openapi install mcx-archive-wayback-api`, call `run(name, args)` with a list of strings. Set `CLITW_HOME` in the Python process if the provider was installed in a custom state directory.
+After `clitwy openapi install mcx-archive-wayback-api`, call `run(name, args)` with a list of strings. Set `CLITW_HOME` in the Python process if the provider was installed in a custom state directory.
 
 ```python
 from clitwy import run
@@ -66,7 +66,7 @@ import json
 import subprocess
 
 result = subprocess.run(
-    ["tw", "run", "archive-wayback-api", "--list", "--json"],
+    ["clitwy", "run", "archive-wayback-api", "--list", "--json"],
     text=True,
     capture_output=True,
     check=True,

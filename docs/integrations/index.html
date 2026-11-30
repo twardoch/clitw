@@ -390,6 +390,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#uninstall-a-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Uninstall a provider
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#discover-an-openapi-operation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -583,6 +594,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#uninstall-a-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Uninstall a provider
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#discover-an-openapi-operation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -656,37 +678,37 @@
 <tbody>
 <tr>
 <td>Find catalog names</td>
-<td><code>tw catalog openapi --json</code></td>
-<td><code>tw catalog mcp --json</code></td>
+<td><code>clitwy catalog openapi --json</code></td>
+<td><code>clitwy catalog mcp --json</code></td>
 </tr>
 <tr>
 <td>See installation options</td>
-<td><code>tw openapi install --help</code></td>
-<td><code>tw mcp install --help</code></td>
+<td><code>clitwy openapi install --help</code></td>
+<td><code>clitwy mcp install --help</code></td>
 </tr>
 <tr>
 <td>See probe options</td>
-<td><code>tw openapi try --help</code></td>
-<td><code>tw mcp try --help</code></td>
+<td><code>clitwy openapi try --help</code></td>
+<td><code>clitwy mcp try --help</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="service-metadata">Service metadata</h2>
-<p>Start with a word, then inspect a matching launcher. <code>tw info</code> without a name lists brief summaries. With names it gives detailed records, including documentation, tags and available prices.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>search<span class="w"> </span>archive
-tw<span class="w"> </span>info<span class="w"> </span>mcx-archive-wayback-api<span class="w"> </span>mcx-openai-apik
-tw<span class="w"> </span>info<span class="w"> </span>mcx-openai-apik<span class="w"> </span>--json
+<p>Start with a word, then inspect a matching launcher. <code>clitwy info</code> without a name lists brief summaries. With names it gives detailed records, including documentation, tags and available prices.</p>
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>search<span class="w"> </span>archive
+clitwy<span class="w"> </span>info<span class="w"> </span>mcx-archive-wayback-api<span class="w"> </span>mcx-openai-apik
+clitwy<span class="w"> </span>info<span class="w"> </span>mcx-openai-apik<span class="w"> </span>--json
 </code></pre></div>
 <p>Search words are case-insensitive substrings. More than one word narrows the results to records matching every word. Use <code>--tag</code> for an exact tag or <code>--substring</code> for a phrase. Both can be combined with a sort.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>search<span class="w"> </span>--substring<span class="w"> </span>wayback<span class="w"> </span>--sort<span class="w"> </span>key
-tw<span class="w"> </span>search<span class="w"> </span>--tag<span class="w"> </span>research<span class="w"> </span>--sort<span class="w"> </span>price<span class="w"> </span>--json
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>search<span class="w"> </span>--substring<span class="w"> </span>wayback<span class="w"> </span>--sort<span class="w"> </span>key
+clitwy<span class="w"> </span>search<span class="w"> </span>--tag<span class="w"> </span>research<span class="w"> </span>--sort<span class="w"> </span>price<span class="w"> </span>--json
 </code></pre></div>
 <p><code>--sort price</code> orders raw numbers from lowest to highest and places unknown amounts last. It does no currency or unit conversion. Compare prices for the same workload and billing unit. In JSON, <code>sources.price</code> identifies the source of the amount. A service can have a pricing link even when its numeric rate is unknown.</p>
-<p>For example, run <code>tw info mcx-tavily-apik</code>. The public rate checked on 2026-11-24 was <strong>USD 0.008 per API credit</strong> on Tavily’s pay-as-you-go plan. A basic search uses one credit and an advanced search uses two. <a href="https://docs.tavily.com/documentation/api-credits">Tavily credits and pricing</a></p>
+<p>For example, run <code>clitwy info mcx-tavily-apik</code>. The public rate checked on 2026-11-24 was <strong>USD 0.008 per API credit</strong> on Tavily’s pay-as-you-go plan. A basic search uses one credit and an advanced search uses two. <a href="https://docs.tavily.com/documentation/api-credits">Tavily credits and pricing</a></p>
 <h3 id="personal-notes-tags-and-costs">Personal notes, tags and costs</h3>
 <p>Print the path clitwy will read on this machine. You can also point either command at another YAML file with <code>--file</code>.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>info<span class="w"> </span>--data-path
-tw<span class="w"> </span>info<span class="w"> </span>mcx-openai-apik<span class="w"> </span>--file<span class="w"> </span>./envinfo.yaml
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>info<span class="w"> </span>--data-path
+clitwy<span class="w"> </span>info<span class="w"> </span>mcx-openai-apik<span class="w"> </span>--file<span class="w"> </span>./envinfo.yaml
 </code></pre></div>
 <p>The default file lives in the platform's user data directory. Create its parent directories if needed. The table shows typical locations.</p>
 <table>
@@ -719,8 +741,8 @@ tw<span class="w"> </span>info<span class="w"> </span>mcx-openai-apik<span class
 <span class="w">  </span><span class="nt">currency</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">USD</span>
 <span class="w">  </span><span class="nt">price_unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">month</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>search<span class="w"> </span>--file<span class="w"> </span>./envinfo.yaml<span class="w"> </span>--tag<span class="w"> </span>monthly-review<span class="w"> </span>--sort<span class="w"> </span>price
-tw<span class="w"> </span>info<span class="w"> </span>mcx-openai-apik<span class="w"> </span>--file<span class="w"> </span>./envinfo.yaml<span class="w"> </span>--json
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>search<span class="w"> </span>--file<span class="w"> </span>./envinfo.yaml<span class="w"> </span>--tag<span class="w"> </span>monthly-review<span class="w"> </span>--sort<span class="w"> </span>price
+clitwy<span class="w"> </span>info<span class="w"> </span>mcx-openai-apik<span class="w"> </span>--file<span class="w"> </span>./envinfo.yaml<span class="w"> </span>--json
 </code></pre></div>
 <p>A supplied tag list replaces that record's tags. Setting any of <code>price</code>, <code>currency</code>, <code>price_unit</code> or <code>price_model</code> starts a new price record and clears the inherited pricing details. Supply the amount, currency and unit together when you know them. Zero is a valid amount. To retain the public price, add just a note or tags.</p>
 <h3 id="reuse-an-older-envinfo-inventory">Reuse an older envinfo inventory</h3>
@@ -729,7 +751,7 @@ tw<span class="w"> </span>info<span class="w"> </span>mcx-openai-apik<span class
 <span class="w">  </span><span class="nt">cli</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mcx-openai-apik</span>
 <span class="w">  </span><span class="nt">note</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this integration for the text research project.</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>info<span class="w"> </span>mcx-openai-apik<span class="w"> </span>--file<span class="w"> </span>./envinfo.yaml<span class="w"> </span>--json
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>info<span class="w"> </span>mcx-openai-apik<span class="w"> </span>--file<span class="w"> </span>./envinfo.yaml<span class="w"> </span>--json
 </code></pre></div>
 <p>Keep API keys in your credential store. The metadata reader ignores the legacy <code>key</code> field. If one variable is shared by several services, key your note or cost by the exact launcher name to select the intended integration.</p>
 <h2 id="build-a-standalone-command">Build a standalone command</h2>
@@ -738,31 +760,38 @@ mcx-deepwiki-github-search-mcp<span class="w"> </span>--list<span class="w"> </s
 mcxadmin-build-openapi<span class="w"> </span>mcx-archive-wayback-api
 mcx-archive-wayback-api<span class="w"> </span>--list<span class="w"> </span>--json
 </code></pre></div>
-<p>Provider names end in <code>-api</code> or <code>-mcp</code>. The final <code>k</code> selects key authentication and <code>o</code> selects OAuth. A bare suffix identifies a binding without service credentials. Pass <code>--bin-dir DIR</code> to place the executables in a directory of your choice. Keep it on your shell's PATH. When a different installation already owns a command of the same name, the builder preserves it. Use a separate directory to run both versions explicitly. Installing with <code>tw mcp install</code> or <code>tw openapi install</code> keeps the executables under <code>CLITW_HOME/bin</code>.</p>
+<p>Provider names end in <code>-api</code> or <code>-mcp</code>. The final <code>k</code> selects key authentication and <code>o</code> selects OAuth. A bare suffix identifies a binding without service credentials. Pass <code>--bin-dir DIR</code> to place exported commands in a directory on your shell's PATH. Existing commands from other installations are preserved. Both installers store their managed wrappers under <code>CLITW_HOME/bin</code>. The MCP installer also exports a command by default, while the OpenAPI builder exports standalone OpenAPI commands.</p>
 <h2 id="authorize-installed-providers">Authorize installed providers</h2>
-<p>Run <code>tw auth --list</code> for a status check. Run <code>mcxadmin-auth</code> or <code>tw auth</code> in a terminal to sign in one provider at a time and configure API keys. Each browser login requires your confirmation. A successful tool listing can still leave account operations protected. Pika's authorization check also reads its app list.</p>
-<div class="highlight"><pre><span></span><code>mcxadmin-oauth<span class="w"> </span>--list
+<p>Run <code>clitwy auth --list</code> for a status check. Run <code>mcxadmin-auth</code> or <code>clitwy auth</code> in a terminal to sign in one provider at a time and configure API keys. Each browser login requires your confirmation. A successful tool listing can still leave account operations protected. Pika's authorization check also reads its app list.</p>
+<p>Pass a provider name to authorize just that provider. To resume a bulk run, pass <code>all --skip-through NAME</code>. This skips every attempt through that provider, including the named provider. Bulk auth checks MCP bindings in launcher-name order first, then offers API keys in credential-variable order. For a key-only provider, resume starts after its last credential variable. An uninstalled OAuth provider can still serve as a resume marker.</p>
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>auth<span class="w"> </span>mcx-pika-mcpo
+clitwy<span class="w"> </span>auth<span class="w"> </span>all<span class="w"> </span>--skip-through<span class="w"> </span>mcx-pika-mcpo
+mcxadmin-oauth<span class="w"> </span>--list
 mcxadmin-oauth<span class="w"> </span>mcx-pika-mcpo<span class="w"> </span>mcx-runway-mcpo
-tw<span class="w"> </span>auth<span class="w"> </span>keys<span class="w"> </span>--list
-tw<span class="w"> </span>auth<span class="w"> </span>keys<span class="w"> </span>mcx-openai-apik
-tw<span class="w"> </span>mcp<span class="w"> </span>try<span class="w"> </span>mcx-pika-mcpo<span class="w"> </span>mcx-runway-mcpo
+clitwy<span class="w"> </span>auth<span class="w"> </span>keys<span class="w"> </span>--list
+clitwy<span class="w"> </span>auth<span class="w"> </span>keys<span class="w"> </span>mcx-openai-apik
+clitwy<span class="w"> </span>mcp<span class="w"> </span>try<span class="w"> </span>mcx-pika-mcpo<span class="w"> </span>mcx-runway-mcpo
 </code></pre></div>
-<p><code>mcxadmin-oauth</code>, <code>tw auth oauth</code> and <code>tw mcp login</code> select the same guided OAuth flow. Use the same <code>CLITW_HOME</code> when building, authorizing and running a tool. A provider reporting HTTP 429 needs a later retry. A provider requiring an API key or an administrator's approval may need an action in that provider's account.</p>
-<p>Set <code>CLITW_DOTENV</code> to the path of an existing dotenv file to reuse matching credentials. Exported environment variables take precedence. Keys entered through the wizard are stored in <code>CLITW_HOME/credentials.json</code>, with mode 0600 on POSIX. A configured key still needs verification against its provider. An OpenAPI launcher ending in <code>-apio</code> takes an OAuth token obtained from that provider. Use <code>tw auth keys NAME</code> to see the expected variable.</p>
-<p>Gmail and Google Drive need a registered Google OAuth desktop app. Run <code>tw auth keys gmail google-drive</code> to enter the client ID and secret, then <code>mcxadmin-oauth gmail google-drive</code> to grant access. Each provider asks for consent separately.</p>
+<p><code>mcxadmin-oauth</code>, <code>clitwy auth oauth</code> and <code>clitwy mcp login</code> select the same guided OAuth flow. Use the same <code>CLITW_HOME</code> when building, authorizing and running a tool. A provider reporting HTTP 429 needs a later retry. A provider requiring an API key or an administrator's approval may need an action in that provider's account.</p>
+<p>Set <code>CLITW_DOTENV</code> to the path of an existing dotenv file to reuse matching credentials. Exported environment variables take precedence. Keys entered through the wizard are stored in <code>CLITW_HOME/credentials.json</code>, with mode 0600 on POSIX. A configured key still needs verification against its provider. An OpenAPI launcher ending in <code>-apio</code> takes an OAuth token obtained from that provider. Use <code>clitwy auth keys NAME</code> to see the expected variable.</p>
+<p>Gmail and Google Drive need a registered Google OAuth desktop app. Run <code>clitwy auth keys gmail google-drive</code> to enter the client ID and secret, then <code>mcxadmin-oauth gmail google-drive</code> to grant access. Each provider asks for consent separately.</p>
 <p>To rename commands from an older installation using its existing schemas, run both offline migrations.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>openapi<span class="w"> </span>install<span class="w"> </span>--migrate-names
-tw<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>--migrate-names
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>openapi<span class="w"> </span>install<span class="w"> </span>--migrate-names
+clitwy<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>--migrate-names
 </code></pre></div>
+<h2 id="uninstall-a-provider">Uninstall a provider</h2>
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>uninstall<span class="w"> </span>mcx-deepwiki-github-search-mcp
+</code></pre></div>
+<p>Uninstall removes the local registration, generated launcher and recorded PATH exports. It records the provider name under <code>CLITW_HOME</code> so later bulk setup, custom configuration imports and authorization skip it. Source configurations and stored credentials stay in their original locations.</p>
 <h2 id="discover-an-openapi-operation">Discover an OpenAPI operation</h2>
 <p>Install once, then inspect the operation list and its parameters. The Wayback schema ships with clitwy. Other entries can fetch a public schema during installation.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>openapi<span class="w"> </span>install<span class="w"> </span>mcx-archive-wayback-api
-tw<span class="w"> </span>run<span class="w"> </span>archive-wayback-api<span class="w"> </span>--list<span class="w"> </span>--json
-tw<span class="w"> </span>run<span class="w"> </span>archive-wayback-api<span class="w"> </span>get-wayback-v1-available<span class="w"> </span>--help
-tw<span class="w"> </span>openapi<span class="w"> </span>try<span class="w"> </span>mcx-archive-wayback-api
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>openapi<span class="w"> </span>install<span class="w"> </span>mcx-archive-wayback-api
+clitwy<span class="w"> </span>run<span class="w"> </span>archive-wayback-api<span class="w"> </span>--list<span class="w"> </span>--json
+clitwy<span class="w"> </span>run<span class="w"> </span>archive-wayback-api<span class="w"> </span>get-wayback-v1-available<span class="w"> </span>--help
+clitwy<span class="w"> </span>openapi<span class="w"> </span>try<span class="w"> </span>mcx-archive-wayback-api
 </code></pre></div>
-<p>A bulk <code>tw openapi install</code> reports a skip if a bundled schema cannot be downloaded or exposes no usable operations. It also skips services that need your own API base. For those, use <code>tw openapi install NAME --base-url URL</code> with your deployment URL and invoke the result with <code>tw run NAME</code>. A failed refresh keeps any previously working binding.</p>
-<p>The last command in the example runs the catalog's reviewed check. Read the individual result to tell whether the check exercised the live API, inspected a local schema, or needed credentials. The provider's actual response to your own operation is available through <code>tw run</code>.</p>
+<p>A bulk <code>clitwy openapi install</code> reports a skip if a bundled schema cannot be downloaded or exposes no usable operations. It also skips services that need your own API base. For those, use <code>clitwy openapi install NAME --base-url URL</code> with your deployment URL and invoke the result with <code>clitwy run NAME</code>. A failed refresh keeps any previously working binding.</p>
+<p>The last command in the example runs the catalog's reviewed check. Read the individual result to tell whether the check exercised the live API, inspected a local schema, or needed credentials. The provider's actual response to your own operation is available through <code>clitwy run</code>.</p>
 <h2 id="install-your-own-openapi-description">Install your own OpenAPI description</h2>
 <p>Suppose you maintain a service with a status route. Save the following document as <code>status.json</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -779,23 +808,29 @@ tw<span class="w"> </span>openapi<span class="w"> </span>try<span class="w"> </s
 <span class="p">}</span>
 </code></pre></div>
 <p>Install the local description and inspect it. These commands only need the file. To call <code>status</code> itself, you must also have the corresponding server running at the specified base URL.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>openapi<span class="w"> </span>install<span class="w"> </span>--name<span class="w"> </span>local-status<span class="w"> </span>--spec<span class="w"> </span>./status.json<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:8042
-tw<span class="w"> </span>run<span class="w"> </span>local-status<span class="w"> </span>--list<span class="w"> </span>--json
-tw<span class="w"> </span>run<span class="w"> </span>local-status<span class="w"> </span>status<span class="w"> </span>--help
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>openapi<span class="w"> </span>install<span class="w"> </span>--name<span class="w"> </span>local-status<span class="w"> </span>--spec<span class="w"> </span>./status.json<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:8042
+clitwy<span class="w"> </span>run<span class="w"> </span>local-status<span class="w"> </span>--list<span class="w"> </span>--json
+clitwy<span class="w"> </span>run<span class="w"> </span>local-status<span class="w"> </span>status<span class="w"> </span>--help
 </code></pre></div>
-<p>For a protected service, supply an environment reference at installation, for example <code>--auth-header 'Authorization:Bearer env:STATUS_API_TOKEN'</code>. Use <code>tw run</code> for a custom integration. The <code>mcx-*</code> package entry points cover providers with a configured default endpoint.</p>
+<p>For a protected service, supply an environment reference at installation, for example <code>--auth-header 'Authorization:Bearer env:STATUS_API_TOKEN'</code>. Use <code>clitwy run</code> for a custom integration. The <code>mcx-*</code> package entry points cover providers with a configured default endpoint.</p>
 <h2 id="discover-a-remote-mcp-tool">Discover a remote MCP tool</h2>
 <p>DeepWiki is a remote server that answers questions about public GitHub repositories. Discovery contacts the server, so network availability can affect even a tool listing.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>mcx-deepwiki-github-search-mcp
-tw<span class="w"> </span>run<span class="w"> </span>deepwiki-github-search-mcp<span class="w"> </span>--list<span class="w"> </span>--json
-tw<span class="w"> </span>run<span class="w"> </span>deepwiki-github-search-mcp<span class="w"> </span>read-wiki-structure<span class="w"> </span>--help
-tw<span class="w"> </span>mcp<span class="w"> </span>try<span class="w"> </span>mcx-deepwiki-github-search-mcp<span class="w"> </span>--timeout<span class="w"> </span><span class="m">30</span><span class="w"> </span>--jobs<span class="w"> </span><span class="m">1</span>
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>mcx-deepwiki-github-search-mcp
+clitwy<span class="w"> </span>run<span class="w"> </span>deepwiki-github-search-mcp<span class="w"> </span>--list<span class="w"> </span>--json
+clitwy<span class="w"> </span>run<span class="w"> </span>deepwiki-github-search-mcp<span class="w"> </span>read-wiki-structure<span class="w"> </span>--help
+clitwy<span class="w"> </span>mcp<span class="w"> </span>try<span class="w"> </span>mcx-deepwiki-github-search-mcp<span class="w"> </span>--timeout<span class="w"> </span><span class="m">30</span><span class="w"> </span>--jobs<span class="w"> </span><span class="m">1</span>
 </code></pre></div>
 <h2 id="use-your-own-mcp-configuration">Use your own MCP configuration</h2>
 <p>Supply an HTTPS endpoint and choose a local name, or import your own configuration file. Replace the example URL before installing it.</p>
-<div class="highlight"><pre><span></span><code>tw<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>--endpoint<span class="w"> </span>example<span class="w"> </span>https://example.org/mcp
-tw<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>--config<span class="w"> </span>./mcp.json
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>--endpoint<span class="w"> </span>example<span class="w"> </span>https://example.org/mcp
+clitwy<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>--config<span class="w"> </span>./mcp.json
 </code></pre></div>
+<p>Use <code>--stdio</code> to install a local executable that communicates over standard input and output. The wrapper records its absolute path and starts it when you run a command.</p>
+<div class="highlight"><pre><span></span><code>clitwy<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </span>--stdio<span class="w"> </span>local-server<span class="w"> </span><span class="s2">"/path/to/MCP Server"</span>
+clitwy<span class="w"> </span>run<span class="w"> </span>local-server<span class="w"> </span>--list<span class="w"> </span>--compact
+clitwy<span class="w"> </span>mcp<span class="w"> </span>try<span class="w"> </span>local-server
+</code></pre></div>
+<p><code>clitwy mcp install</code> exports the <code>mcx-*</code> command to <code>$XDG_BIN_HOME</code> or <code>~/.local/bin</code> on macOS and Linux, and to the Python user scripts directory on Windows. Set <code>--bin-dir DIR</code> to export into a different directory.</p>
 <p>A minimal <code>mcp.json</code> uses an <code>mcpServers</code> object whose keys name the services.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -804,7 +839,7 @@ tw<span class="w"> </span>mcp<span class="w"> </span>install<span class="w"> </s
 <span class="p">}</span>
 </code></pre></div>
 <p>Export credentials in the process that invokes the provider. For an MCP setup that reads a dotenv file, opt in explicitly with <code>CLITW_DOTENV</code>. Keep that file outside source control. For an OAuth-enabled MCP integration, run <code>mcxadmin-oauth NAME</code> to start the provider’s sign-in and verify access. Keep the same <code>CLITW_HOME</code> for subsequent commands so they can find the saved state.</p>
-<p>Use <code>tw catalog</code> when you need the package's bundled inventory. Use <code>tw run NAME --list --json</code> when you need the commands available on a particular installed integration.</p>
+<p>Use <code>clitwy catalog</code> when you need the package's bundled inventory. Use <code>clitwy run NAME --list --json</code> when you need the commands available on a particular installed integration.</p>
 
 
 

@@ -1,5 +1,5 @@
 # this_file: src/clitwy/mcp/install.py
-"""Install endpoint-pinned wrappers in clitwy's private registry and executable directory."""
+"""Install wrappers for MCP endpoints and local executables in clitwy's private registry."""
 
 from __future__ import annotations
 
@@ -14,12 +14,14 @@ import tempfile
 from pathlib import Path
 
 from clitwy.names import UnknownProvider, provider_name
-from clitwy.paths import bin_dir, home, install_lock, provider_path, registry_dir
+from clitwy.paths import bin_dir, home, install_lock, provider_path, registry_dir, uninstalled_names
 
 from .config import (
     AUTH_CODES,
+    DIRECT_SOURCES,
     PUBLIC_OAUTH_URLS,
     SAFE_PATH,
+    STDIO_SOURCE,
     binding_auth,
     connection_pin,
     endpoint,
@@ -91,15 +93,14 @@ def owned(name: str, row: dict, path: Path) -> bool:
 
 
 def registration(name: str, row: dict, conf: dict, source: str) -> tuple[dict, bytes]:
-    mode, url, transport = endpoint(row, conf)
+    mode, url, transport = endpoint(row, conf, source=source)
     pin = connection_pin(mode, url, transport)
     script = wrapper(name, source, pin)
-    u = parts(url)
-    private = (
+    private = mode == "stdio" or (
         source != "catalog"
         and url not in PUBLIC_OAUTH_URLS
         and mode != "proxy"
-        and (u.query or not SAFE_PATH.fullmatch(u.path))
+        and ((u := parts(url)).query or not SAFE_PATH.fullmatch(u.path))
     )
     if private:
         kind, public = "mcp_stdio", shlex.join([sys.executable, "-m", "clitwy.mcp.runtime", "--private", name])
@@ -192,7 +193,8 @@ def migrate_names(names: list[str] | None = None, *, source: str | None = None, 
             selected = set(entries)
         updated, scripts = dict(original), {}
         ready = set()
-        for old in sorted(selected):
+        excluded = uninstalled_names()
+        for old in sorted(selected - excluded):
             entry = entries[old]
             meta = entry["clitw_mcp"]
             if meta.get("auth_mode"):
@@ -218,7 +220,7 @@ def migrate_names(names: list[str] | None = None, *, source: str | None = None, 
                     ready.add(old)
                     continue
             cfg = meta["config"]
-            if cfg.startswith(("http://", "https://")):
+            if cfg.startswith(DIRECT_SOURCES):
                 # Untyped registries may have used a service name ending in literal '-mcp'.
                 auth = meta.get("auth_mode") or binding_auth({}, cfg)
                 direct = provider_name(meta["server"], "mcp", AUTH_CODES[auth])
@@ -232,6 +234,8 @@ def migrate_names(names: list[str] | None = None, *, source: str | None = None, 
                     continue
                 raise ValueError(f"{old}: original MCP server is missing or ambiguous")
             new = matches[0]
+            if new in excluded:
+                continue
             row = rows[new]
             acceptable = {new, old, meta.get("previous_name"), meta.get("legacy")}
             if requested and not any(
@@ -298,11 +302,16 @@ def install(
 ) -> int:
     conf, rows = read_config(source, direct_name, auth_mode=auth_mode)
     chosen = {resolve_name(n, rows) for n in names}
+    excluded = uninstalled_names()
+    if blocked := (chosen or (rows.keys() if direct_name else set())) & excluded:
+        raise ValueError(f"{', '.join(sorted(blocked))}: previously uninstalled")
+    candidates = {n: rows[n] for n in (chosen or rows) if n not in excluded and not held(rows[n])}
     if rows:
-        migrate_names(list(chosen or rows), source=source)
+        active = (chosen or rows.keys()) - excluded
+        if active:
+            migrate_names(list(active), source=source)
     if not rows and source == "catalog":
-        raise ValueError("empty packaged catalogue")
-    candidates = {n: rows[n] for n in (chosen or rows) if not held(rows[n])}
+        raise ValueError("empty packaged catalog")
     accepted = discover(source, conf, candidates) if discover is not None else candidates
     home().mkdir(mode=0o700, parents=True, exist_ok=True)
     for path in (bin_dir(), registry_dir()):
@@ -316,7 +325,7 @@ def install(
         registry = dict(old)
         scripts = {}
         messages = []
-        for name in sorted(chosen or rows):
+        for name in sorted((chosen or rows.keys()) - uninstalled_names()):
             row = rows[name]
             if not held(row) and name not in accepted:
                 continue
@@ -358,8 +367,8 @@ def install(
             except ValueError as exc:
                 print(f"{name}: {exc}", file=sys.stderr)
                 errors += 1
-        # A direct endpoint invocation adds one binding. It has no list of removed servers.
-        for name, reg in ({} if source.startswith(("http://", "https://")) else old).items():
+        # A direct invocation adds one binding. It has no list of removed servers.
+        for name, reg in ({} if source.startswith(DIRECT_SOURCES) else old).items():
             if (
                 not isinstance(reg, dict)
                 or (reg.get("clitw_mcp") or {}).get("config") != source
@@ -383,16 +392,22 @@ def install(
 
 
 def cli_install(
-    argv: list[str], *, installed: set[str] | None = None, discover=None, parser: argparse.ArgumentParser | None = None
+    argv: list[str],
+    *,
+    installed: set[str] | None = None,
+    discover=None,
+    parser: argparse.ArgumentParser | None = None,
+    export_migrated: bool = True,
 ) -> int:
-    """Install named presets, an explicitly supplied configuration, or a new HTTP endpoint."""
-    parser = parser or argparse.ArgumentParser(prog="tw mcp install", description=__doc__)
+    """Install presets, configured servers, HTTP endpoints, or local stdio executables."""
+    parser = parser or argparse.ArgumentParser(prog="clitwy mcp install", description=__doc__)
     parser.add_argument(
         "names", nargs="*", metavar="NAME", help="Install selected servers; default: all from selected source"
     )
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--config", type=Path, help="Read a private MCPProxy or MCP client JSON configuration")
     choice.add_argument("--endpoint", nargs=2, metavar=("NAME", "URL"), help="Install a public HTTP/SSE endpoint")
+    choice.add_argument("--stdio", nargs=2, metavar=("NAME", "EXECUTABLE"), help="Install a local MCP executable")
     choice.add_argument("--migrate-names", action="store_true", help="Rename installed MCP commands offline")
     parser.add_argument("--auth", choices=AUTH_CODES, help="Credential method for a direct --endpoint")
     opts = parser.parse_args(argv)
@@ -400,7 +415,7 @@ def cli_install(
         parser.error("--auth requires --endpoint")
     try:
         if opts.migrate_names:
-            for old, new in migrate_names(opts.names, installed=installed).items():
+            for old, new in migrate_names(opts.names, installed=installed if export_migrated else None).items():
                 print(f"{old} -> {new}")
             return 0
         if opts.endpoint:
@@ -410,6 +425,16 @@ def cli_install(
             if not url.startswith(("https://", "http://")):
                 raise ValueError("expected a public HTTP(S) URL")
             return install(url, [], name, auth_mode=opts.auth, installed=installed, discover=discover)
+        if opts.stdio:
+            if opts.names:
+                parser.error("--stdio takes its own name")
+            name, path = opts.stdio
+            try:
+                executable = Path(path).expanduser().resolve()
+            except RuntimeError as exc:
+                raise ValueError("--stdio requires an executable file") from exc
+            source = STDIO_SOURCE + str(executable)
+            return install(source, [], name, installed=installed, discover=discover)
         return install(
             str(opts.config.expanduser().resolve()) if opts.config else "catalog",
             opts.names,
