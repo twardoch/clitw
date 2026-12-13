@@ -7,7 +7,7 @@ from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, ValidationError
 
 from clitwy.core.errors import Unconfigured
 from clitwy.core.fsutil import atomic
@@ -34,8 +34,20 @@ class _State(Record):
         return profile
 
 
+def _validated(data: object) -> _State:
+    try:
+        state = _State.model_validate(data)
+    except ValidationError:
+        raise ValueError("Invalid clitwy profile data") from None
+    scopes: list[Mapping[str, str | SecretRef]] = [state.env]
+    scopes.extend(p.env for entries in state.profiles.values() for p in entries.values())
+    if any(isinstance(v, str) and "\0" in v for env in scopes for v in env.values()):
+        raise ValueError("Environment values cannot contain NUL")
+    return state
+
+
 def _read() -> _State:
-    return _State.model_validate(private_json(home() / "profiles.json"))
+    return _validated(private_json(home() / "profiles.json"))
 
 
 @contextmanager
@@ -43,7 +55,7 @@ def _edit() -> Iterator[_State]:
     with install_lock():
         state = _read()
         yield state
-        checked = _State.model_validate(state.model_dump())
+        checked = _validated(state.model_dump(warnings=False))
         atomic(home() / "profiles.json", checked.model_dump_json())
 
 

@@ -155,3 +155,38 @@ def test_keyring_failure_does_not_downgrade_to_file(monkeypatch, tmp_path):
     with pytest.raises(PermissionError):
         api.secret_set(REF, "private")
     assert not (tmp_path / "secrets.json").exists()
+
+
+@pytest.mark.parametrize("line", ["BAD='FAKE_PRIVATE", "INVALID-KEY=FAKE_PRIVATE", "BAD=FAKE_PRIVATE\0"])
+def test_bad_import_does_not_save_valid_prefix_or_expose_values(tmp_path, line):
+    source = tmp_path / "source.env"
+    source.write_text(f"FIRST=x\n{line}\n")
+    with pytest.raises(ValueError) as error:
+        api.env_import(source)
+    assert "FAKE_PRIVATE" not in str(error.value)
+    assert api.env_show().env == {}
+
+
+def test_export_import_preserves_quoted_crlf(tmp_path):
+    path = tmp_path / "export.env"
+    api.env_set("LINES", "one\r\ntwo")
+    api.env_export(path)
+    api.env_import(path, ID)
+    assert profiles.get_env(ID)["LINES"] == "one\r\ntwo"
+
+
+@pytest.mark.parametrize("provider", [None, ID])
+def test_nul_values_are_rejected_before_save(tmp_path, provider):
+    with pytest.raises(ValueError) as error:
+        api.env_set("TOKEN", "FAKE_PRIVATE\0", provider)
+    assert "FAKE_PRIVATE" not in str(error.value)
+    assert not (tmp_path / "profiles.json").exists()
+
+
+def test_invalid_profile_file_does_not_expose_values(tmp_path):
+    path = tmp_path / "profiles.json"
+    path.write_text('{"env":{"TOKEN":["FAKE_PRIVATE"]}}')
+    path.chmod(0o600)
+    with pytest.raises(ValueError) as error:
+        api.env_show()
+    assert "FAKE_PRIVATE" not in str(error.value)

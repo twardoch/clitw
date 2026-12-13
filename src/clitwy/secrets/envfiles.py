@@ -3,8 +3,8 @@
 
 from pathlib import Path
 
-from dotenv import dotenv_values
-from pydantic import TypeAdapter
+from dotenv.parser import parse_stream
+from pydantic import TypeAdapter, ValidationError
 
 from clitwy.core.fsutil import atomic
 from clitwy.core.models import EnvName
@@ -12,17 +12,33 @@ from clitwy.core.models import EnvName
 ENV = TypeAdapter(dict[EnvName, str])
 
 
+def _validated(values: dict[str, str]) -> dict[str, str]:
+    try:
+        checked = ENV.validate_python(values)
+    except ValidationError:
+        raise ValueError("Invalid environment entry") from None
+    if any("\0" in value for value in checked.values()):
+        raise ValueError("Environment values cannot contain NUL")
+    return checked
+
+
 def read_env(path: Path) -> dict[str, str]:
-    with path.open(encoding="utf-8") as stream:
-        values = dotenv_values(stream=stream, interpolate=False)
-    return ENV.validate_python({k: v for k, v in values.items() if v is not None})
+    # dotenv_values logs malformed bindings and returns a partial result.
+    values = {}
+    with path.open(encoding="utf-8", newline="") as stream:
+        for binding in parse_stream(stream):
+            if binding.error or "\0" in binding.original.string:
+                raise ValueError(f"Invalid dotenv entry at line {binding.original.line}")
+            if binding.key is not None and binding.value is not None:
+                values[binding.key] = binding.value
+    return _validated(values)
 
 
 def export_env(path: Path, values: dict[str, str]) -> None:
     if path.is_symlink():
         raise ValueError("Refusing to export to a symlink")
     lines = []
-    for key, value in ENV.validate_python(values).items():
+    for key, value in _validated(values).items():
         escaped = value.replace("\\", "\\\\").replace("'", "\\'")
         lines.append(f"{key}='{escaped}'\n" if value else f"{key}=\n")
     atomic(path, "".join(lines))
