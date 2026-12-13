@@ -142,3 +142,15 @@ The isolated 09c8389 worktree passed 393 tests with one deselected on Python 3.1
 The Python 3.12 suite passed all 423 tests including the network and slow checks. The final targeted integration rerun passed 28 tests. Ruff, formatting on 110 files, strict documentation and distribution builds passed. Independent review signed off L15-02 after 1b370a9 restored local and stdio status agreement. Only the adapter accesses mcp2cli internals, only the registry names baked.json and the shared filesystem module owns atomic writes. Tenant URLs survive OpenAPI upgrades. Mismatched MCP and OpenAPI bindings survive uninstall attempts. No remote delivery was performed.
 
 L1-07 real catalog timing remains open until the three additional vendor imports land. Next are W2 vendor backends, agents, skills and CLI integration.
+
+## Issue 102 vendor and client integration
+
+The merged wheel returned all 717 providers in 49.65 ms on Python 3.12. All 214 vendor launcher names resolved in independent review. An isolated OpenCLI installation fetched Hacker News, blocked an unapproved write, and loaded Flow and GSC from local sources. The plugins needed esbuild to expose their TypeScript commands. Chrome for Testing 159 with the unpacked extension 1.0.28 connected to OpenCLI 2.1.0 and passed the marked Chrome test. No signed-in browser or account was required.
+
+The 19 marked network, Node, slow and agent tests passed with Homebrew first on PATH. The default npx in this environment points to pnpx. Seven real connector installations included the four unpublished TypeScript builds, Wise, WhatsApp and Instagram. The WhatsApp download returned 404, so the pinned Go build supplied its binary and reported dev. Instagram used the pinned Git source through uv. GIMP installed, upgraded, ran and uninstalled. Other application managers used fixtures. See issues/clianything-drift.md for missing harnesses and skill differences.
+
+Independent W2 review approved agent ownership, profile selection, multi-target preflight, typed exit handling and first-use capture. The synthetic credential was absent from three MCP entries, four skill exposures, their backups and 24 job files. The compatibility pass caught and fixed stale and redirected launcher handling. A real uv tool upgrade from an unpinned installation of the wheel built from the 2.0.1 tag restored seven commands. The crates.io command listed 53 operations. The exact-version install required lifting its pin before upgrade. These were local wheels, without a release or publication.
+
+Windows behaviour remains fixture-tested. The GUI command in the meta-skill still needs verification when the web interface lands.
+
+At 5161f35 the combined default suite passed 539 tests, with 19 optional tests deselected. Ruff, formatting on 154 files, strict docs and the distribution build passed.

@@ -10,13 +10,13 @@ Read README.md, WORK.md and CHANGELOG.md for usage, verification and release his
 The architecture decisions under `src_docs/md/adr/` describe the 3.x target.
 Preserve existing commands and Python imports while migrating each feature.
 
-- `src/clitwy/cli.py` dispatches the CLI. `api.py` supplies the Python API.
+- `src/clitwy/cli/` dispatches the CLI. `api.py` supplies the Python API.
   Keep wrappers thin and exercise both entry points when shared behaviour changes.
 - `mcp/` and `openapi/` inside the package contain integrations and their
   `catalog.json` files. Check `services.yaml` for service metadata and
   `catalog/health.json` and `health/` for provider checks.
-- `hatch_build.py` generates console scripts. `builders.py` handles launcher
-  exports. Test both paths when changing names. Hatch VCS generates
+- The wheel exposes `clitwy` and `mcx`. Test `shims.py`, `builders.py` and
+  `services/migrate_service.py` together when changing launchers. Hatch VCS generates
   `src/clitwy/__version__.py` from Git history.
 - Edit the packaged skills in `skills/`, the ProperDocs pages in `src_docs/md/`
   and MaterialX navigation in `src_docs/mkdocs.yaml`. The built site lives in `docs/`.

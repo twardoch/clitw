@@ -6,6 +6,11 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Added 171 OpenCLI sites with 1,226 commands, 39 thenavidm connectors and 108 CLI-Anything records. The installed wheel searched 717 providers in 50 ms and kept all 398 2.x entries in the Python catalog. Of the 108 CLI-Anything records, 84 have automated installers, 19 require manual setup and five are bundles (L1-07, L4–L6).
+- Added eight client configuration adapters, ownership checks, backup and restore, MCP transport bridging, and skill publication and sync (L8, L9-01 through L9-05, L9-07 and L9-08). Independent review checked all seven backends for secret exposure in an isolated home (L15-03).
+- Added Typer commands, Python services and shell completions. Wheels expose only `clitwy` and `mcx`. An isolated upgrade restored seven commands and the next migration made no changes (L10, L13-01, L13-02).
+- Selected Starlette for the optional web interface after measuring three stacks (L11-01).
+
 - Verified tenant-specific OpenAPI installs and upgrades, matching receipts before launch or removal, and local and stdio catalog status. All 423 tests passed in the W1 integration run (L2-05, L15-02).
 
 - Added local, MCP and GraphQL backends and upgrade checks (L2-04, L2-06, L2-08, L2-09). The isolated wheel discovered two Cloudflare Docs tools and six Countries GraphQL commands.

@@ -8,4 +8,6 @@ this_file: DEPENDENCIES.md
 
 Keyring stores profile secrets in the operating system credential store. If no backend is available, clitwy warns and uses a private file. Pydantic 2 validates provider catalogs, profiles, install specifications and job records shared by the CLI and web interface.
 
+Typer and Rich render the command tree, completions and progress. tomlkit preserves comments when editing TOML agent configurations. jsonc-document edits JSONC without removing unrelated comments.
+
 OpenAPI 3 inputs can be used directly. Swagger 2 inputs need the `swagger2openapi` converter or npm to fetch version 7.0.8. The development and documentation dependency groups in `pyproject.toml` provide pytest, Ruff, ProperDocs and MaterialX. Hatchling and hatch-vcs build the package, and the local tag helper calls gitnextver through uv.
