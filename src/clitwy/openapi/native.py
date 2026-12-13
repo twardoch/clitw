@@ -9,6 +9,7 @@ import os
 import sys
 from pathlib import Path
 
+from clitwy.backends import mcp2cli_adapter as adapter
 from clitwy.credentials import available_keys, reviewed_openapi
 from clitwy.paths import home, uninstalled_names
 
@@ -44,9 +45,7 @@ def execute(name: str, argv: list[str]) -> int:
         base = entry["base_url"]
         if base and not valid_url(base, base=True):
             raise ValueError("invalid configured API base")
-        from mcp2cli import _build_main_parser, _split_at_subcommand
-
-        globals_, operation = _split_at_subcommand(argv, _build_main_parser())
+        globals_, operation = adapter.split_args(argv)
         if any(blocked(arg) for arg in globals_) or (operation and operation[0].startswith("@")):
             raise ValueError("a named wrapper only accepts its configured API source and destination")
         if not base and not ({"-h", "--help", "--list", "--version"} & set(argv)):
@@ -87,11 +86,5 @@ if __name__ == "__main__":
         from .trace import observe
 
         observe(json.loads(os.environ["CLITW_OPENAPI_TRACE"]))
-    import mcp2cli
-
-    if sys.argv[1:2] == ["--spec"] and Path(sys.argv[2]).parent.name in {"mcx-docusign", "mcx-docusign-api"}:
-        from .references import resolve_shared
-
-        mcp2cli.resolve_refs = resolve_shared
-
-    raise SystemExit(mcp2cli.main())
+    provider = Path(sys.argv[2]).parent.name if len(sys.argv) > 2 and sys.argv[1] == "--spec" else ""
+    raise SystemExit(adapter.native_main(provider))

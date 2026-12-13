@@ -13,6 +13,7 @@ import warnings
 from base64 import b64encode
 from urllib.parse import parse_qs, unquote, urlencode
 
+from clitwy.backends import mcp2cli_adapter as adapter
 from clitwy.credentials import available_keys, custom_mcp_value, oauth_client_variables
 from clitwy.paths import home, registry_dir, uninstalled_names
 
@@ -30,7 +31,6 @@ from .config import (
     server_slug,
 )
 from .oauth import cached_bearer, preserve_requested_scope
-from .sse import higgsfield_schema_stream
 
 
 def expand(value: str, conf: dict, seen: tuple = ()) -> str:
@@ -113,14 +113,14 @@ class Redact:
 
 def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, challenge=None) -> None:
     # mcp2cli binds its cache/config paths at import time; each installed wrapper is a separate process.
+    if "CLITWY_HOME" in os.environ:
+        os.environ["CLITWY_HOME"] = state
     os.environ["CLITW_HOME"] = state
     if name in uninstalled_names():
         raise ValueError("server was uninstalled")
     cache_dir = home() / "cache" / "mcp2cli"
     (cache_dir / "oauth").mkdir(mode=0o700, parents=True, exist_ok=True)
-    os.environ["MCP2CLI_CACHE_DIR"] = str(cache_dir)
-    os.environ["MCP2CLI_CONFIG_DIR"] = str(registry_dir())
-    import mcp2cli
+    adapter.configure(cache_dir, registry_dir())
 
     conf, rows = read_config(source, name)
     row = rows.get(name)
@@ -131,7 +131,7 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
     if connection_pin(mode, raw, transport) != pin:
         raise ValueError("server endpoint changed; rerun clitwy mcp install")
     # Subcommand arguments with these names still belong to the upstream tool.
-    globals_, _ = mcp2cli._split_at_subcommand(args, mcp2cli._build_main_parser())
+    globals_, _ = adapter.split_args(args)
     flags = {arg.split("=", 1)[0] for arg in globals_}
     if flags & {
         "--mcp",
@@ -149,7 +149,7 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
         raise ValueError("this MCP binding is not configured for OAuth")
     if mode == "stdio":
         command = f'"{raw}"' if os.name == "nt" else shlex.quote(raw)
-        mcp2cli._main_impl(["--mcp-stdio", command, *args], bake_config=mcp2cli.BakeConfig(prog=name))
+        adapter.invoke(["--mcp-stdio", command, *args], name)
         return
     url = expand(raw, conf)
     u = parts(url)
@@ -266,18 +266,18 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
     if private_url:
         redactions.extend([url, *[v for values in parse_qs(u.query).values() for v in values]])
         redactions.extend(unquote(part) for part in u.path.split("/") if len(part) > 12)
-    profile = mcp2cli.BakeConfig(prog=name, include=[server_slug(row) + "--*"] if mode == "proxy" else [])
+    include = [server_slug(row) + "--*"] if mode == "proxy" else []
     with (
         contextlib.redirect_stderr(Redact(sys.stderr, redactions)),
         contextlib.redirect_stdout(Redact(sys.stdout, redactions)),
         preserve_requested_scope(url) if oauth else contextlib.nullcontext(),
-        higgsfield_schema_stream(url),
+        adapter.schema_stream(name, url),
     ):
         # Prevent an SDK logger retaining the original stderr from emitting an unredacted URL.
         if redactions:
             logging.disable(logging.CRITICAL)
         try:
-            mcp2cli._main_impl(argv + args, bake_config=profile)
+            adapter.invoke(argv + args, name, include)
         except SystemExit as exc:
             if exc.code and failures:
                 status = failures[-1]
@@ -291,7 +291,7 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
             raise
         except Exception as exc:  # noqa: BLE001 -- upstream MCP servers can raise arbitrary SDK errors.
             # Uncaught SDK groups can contain private URLs. Extract the HTTP status without displaying the URL.
-            leaves = mcp2cli._exc_leaves(exc)
+            leaves = adapter.exc_leaves(exc)
             for leaf in leaves:
                 code = getattr(getattr(leaf, "response", None), "status_code", None)
                 if code is not None:

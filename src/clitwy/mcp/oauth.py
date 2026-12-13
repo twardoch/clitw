@@ -2,7 +2,6 @@
 """Refresh a previously authorized native mcp2cli login without interactive OAuth or registration."""
 
 import asyncio
-import contextlib
 import sys
 import time
 from pathlib import Path
@@ -10,51 +9,11 @@ from urllib.parse import urlsplit
 
 from filelock import FileLock
 
+from clitwy.backends.mcp2cli_adapter import preserve_requested_scope, token_storage, use_single_token_auth
+
 from .config import digest, load
 
-
-def use_single_token_auth(provider) -> None:
-    """Let the SDK select client auth, removing form credentials when it emits HTTP Basic."""
-    context = provider.context
-    native = context.prepare_token_auth
-
-    def prepare(data, headers=None):
-        form, outgoing = native(data, headers)
-        if outgoing.get("Authorization", "").lower().startswith("basic "):
-            form = {key: value for key, value in form.items() if key not in ("client_id", "client_secret")}
-        return form, outgoing
-
-    context.prepare_token_auth = prepare
-
-
-@contextlib.contextmanager
-def preserve_requested_scope(url: str):
-    """Keep the selected permission scope when the SDK processes a broad provider challenge."""
-    import mcp2cli
-
-    original = mcp2cli.build_oauth_provider
-
-    def build(server_url: str, **opts):
-        auth = original(server_url, **opts)
-        if server_url == url:
-            use_single_token_auth(auth)
-        scope = opts.get("scope")
-        if server_url == url and scope and hasattr(auth, "_perform_authorization"):
-            authorize = auth._perform_authorization
-
-            async def scoped_authorize():
-                # SDK 2.3 can replace the caller's scope with every scope the resource advertises.
-                auth.context.client_metadata.scope = scope
-                return await authorize()
-
-            auth._perform_authorization = scoped_authorize
-        return auth
-
-    mcp2cli.build_oauth_provider = build
-    try:
-        yield
-    finally:
-        mcp2cli.build_oauth_provider = original
+__all__ = ["cached_bearer", "preserve_requested_scope", "refresh", "use_single_token_auth"]
 
 
 async def refresh(url: str) -> int | None:
@@ -62,9 +21,8 @@ async def refresh(url: str) -> int | None:
     from mcp.client.auth import utils
     from mcp.client.auth.oauth2 import OAuthClientProvider
     from mcp.types import LATEST_PROTOCOL_VERSION
-    from mcp2cli import FileTokenStorage
 
-    storage = FileTokenStorage(url)
+    storage = token_storage(url)
     client = await storage.get_client_info()
     if not client or not getattr(client, "issuer", None):
         return None
