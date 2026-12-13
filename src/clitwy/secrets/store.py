@@ -1,0 +1,13 @@
+# this_file: src/clitwy/secrets/store.py
+"""Secret storage boundary shared by keyring and file implementations."""
+
+from typing import Protocol
+
+from clitwy.core.models import SecretRef
+
+
+class SecretStore(Protocol):
+    def get(self, ref: SecretRef) -> str | None: ...
+    def set(self, ref: SecretRef, value: str) -> None: ...
+    def delete(self, ref: SecretRef) -> None: ...
+    def list(self, prefix: str) -> list[SecretRef]: ...
