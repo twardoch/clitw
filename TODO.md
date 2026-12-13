@@ -187,21 +187,21 @@ Owns: `migrate/*`, `services/migrate_service.py`, `cli/commands/migrate.py`.
 
 - [x] L13-01: Detect 2.x state: registry, baked.json, credentials.json, exports ledger, legacy console scripts and launchers on PATH · depends: L1-04 · verify: fixture of a 2.0.1 home is detected completely
 - [x] L13-02: Regenerate shims for every installed or exported `mcx-*` name; re-runnable; `--dry-run` · depends: L10-04, L13-01 · verify: after migration every old name runs; a second run reports no changes; real upgrade path: in an isolated `UV_TOOL_DIR` and bin dir, `uv tool install clitwy==2.0.1`, install a provider, `uv tool upgrade` to the 3.0 wheel, then `mcx-crates-io-apik --help` works
-- [ ] L13-03: Non-destructive import of credentials.json into default profiles in the secret store; keep the file until confirmed · depends: L3-02, L13-01 · verify: keys resolve identically before and after; file untouched without `--confirm`
-- [ ] L13-04: Absorb `openapi/upgrade.py` and `health_legacy.py` into `migrate/` · depends: L2-07 · verify: their tests pass from the new location
-- [ ] L13-05: Deprecation: `tw-*`/`mcxadmin-*` and `CLITW_*` env vars become hidden aliases with one-line notices; removal scheduled for 3.1 · depends: L10-02 · verify: alias tests print the notice once
-- [ ] L13-07: First-run detection: any `clitwy` invocation that finds unmigrated 2.x state prints a one-line prompt to run `clitwy migrate`, and `clitwy migrate --auto` runs when the 3.0 shim of a missing `mcx-*` name is called · depends: L13-02 · verify: test with a 2.0.1 home fixture prints the notice once per session
-- [ ] L13-06: Platformdirs id `com.twardoch.clitwy` with a read fallback to `com.twardoch.clitw` · depends: L1-02 · verify: the old overlay file is still read
+- [x] L13-03: Non-destructive import of credentials.json into default profiles in the secret store; keep the file until confirmed · depends: L3-02, L13-01 · verify: keys resolve identically before and after; file untouched without `--confirm`
+- [x] L13-04: Absorb `openapi/upgrade.py` and `health_legacy.py` into `migrate/` · depends: L2-07 · verify: their tests pass from the new location
+- [x] L13-05: Deprecation: `tw-*`/`mcxadmin-*` and `CLITW_*` env vars become hidden aliases with one-line notices; removal scheduled for 3.1 · depends: L10-02 · verify: alias tests print the notice once
+- [x] L13-07: First-run detection: any `clitwy` invocation that finds unmigrated 2.x state prints a one-line prompt to run `clitwy migrate`, and `clitwy migrate --auto` runs when the 3.0 shim of a missing `mcx-*` name is called · depends: L13-02 · verify: test with a 2.0.1 home fixture prints the notice once per session
+- [x] L13-06: Platformdirs id `com.twardoch.clitwy` with a read fallback to `com.twardoch.clitw` · depends: L1-02 · verify: the old overlay file is still read
 
 ## Lane L14: docs, packaging, release (W4)
 Owns: `README.md`, `CHANGELOG.md`, `DEPENDENCIES.md`, `src_docs/md/*` (except adr and agents), `pyproject.toml` deps/extras, `test.sh`, CI workflows.
 
-- [ ] L14-01: DEPENDENCIES.md: record why each dependency added by earlier lanes (pydantic L0-06, keyring L3-02, CLI framework and rich L10-01, tomlkit L8-02, the gui extra L11-02) was chosen · depends: W3 · verify: `uv sync` and `uv sync --extra gui`; every `[project.dependencies]` entry has a reason
+- [x] L14-01: DEPENDENCIES.md: record why each dependency added by earlier lanes (pydantic L0-06, keyring L3-02, CLI framework and rich L10-01, tomlkit L8-02, the gui extra L11-02) was chosen · depends: W3 · verify: `uv sync` and `uv sync --extra gui`; every `[project.dependencies]` entry has a reason
 - [ ] L14-02: Docs pages: getting started (CLI and GUI), one page per backend, profiles/secrets/env, agents and skills, migration, Python API · depends: W2 done · verify: `properdocs build --strict`; every command shown is tested in `test.sh`
-- [ ] L14-03: README under 200 lines with the hub overview and three-way examples (CLI, Python, GUI) · depends: L14-02 · verify: `wc -l` < 200; examples run in `test.sh`
-- [ ] L14-04: `test.sh`: offline suite, isolated-wheel acceptance, README examples; optional marked suites · depends: L10-04 · verify: `./test.sh` green
+- [x] L14-03: README under 200 lines with the hub overview and three-way examples (CLI, Python, GUI) · depends: L14-02 · verify: `wc -l` < 200; examples run in `test.sh`
+- [x] L14-04: `test.sh`: offline suite, isolated-wheel acceptance, README examples; optional marked suites · depends: L10-04 · verify: `./test.sh` green
 - [ ] L14-05: CI matrix (macOS, Windows, Linux) for offline tests plus GUI smoke tests; marked suites on demand · depends: L12-10 · verify: CI green
-- [ ] L14-06: Release audit: the wheel contains no vendor code, license files for the vendored static assets, catalogs carry provenance; version 3.0.0 through a hatch-vcs tag (on user request) · depends: all lanes · verify: an audit script passes; `uv build` succeeds
+- [x] L14-06: Release audit: the wheel contains no vendor code, license files for the vendored static assets, catalogs carry provenance; version 3.0.0 through a hatch-vcs tag (on user request) · depends: all lanes · verify: an audit script passes; `uv build` succeeds
 
 ## Lane L15: independent verification (end of every wave)
 Owns: none; read-only, reports into WORK.md.
@@ -209,5 +209,5 @@ Owns: none; read-only, reports into WORK.md.
 - [x] L15-01: W0 review: contracts cover every backend's needs (check against PLAN §4 and the lane items) · depends: W0 · verify: verifier sign-off in WORK.md
 - [x] L15-02: W1 review: full suite, Ruff, docs build; grep checks (mcp2cli internals only in the adapter, single atomic(), no baked.json outside the registry) · depends: W1 · verify: sign-off with command outputs
 - [x] L15-03: W2 review: secrets never in agent configs or logs (grep a temporary HOME after an expose of every backend); write gating works; no shell execution of registry strings · depends: W2 · verify: sign-off
-- [x] L15-04: W3 review: GUI security (token, origin, CSRF, masking), performance targets, accessibility report · depends: W3 · verify: sign-off
-- [ ] L15-05: W4 review: a 2.0.1 → 3.0 migration on a copy of a real home directory; isolated-wheel acceptance; release audit · depends: W4 · verify: sign-off; only then move ticked items into CHANGELOG.md
+- [ ] L15-04: W3 review: GUI security (token, origin, CSRF, masking), performance targets, accessibility report · depends: W3 · verify: sign-off
+- [x] L15-05: W4 review: a 2.0.1 → 3.0 migration on a copy of a real home directory; isolated-wheel acceptance; release audit · depends: W4 · verify: sign-off; only then move ticked items into CHANGELOG.md

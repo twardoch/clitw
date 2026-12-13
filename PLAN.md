@@ -8,13 +8,23 @@ this_file: PLAN.md
 
 clitwy 3 installs, authenticates, configures and exposes command-line tools and MCP servers from five technology families (mcp2cli MCP and OpenAPI, opencli, the thenavidm connectors and CLI-Anything) to the user's shell, to Python and to coding agents, and it is administered from the CLI or from a local web GUI.
 
-Out of scope, unless the user asks: telemetry or analytics in clitwy itself, a hosted or multi-user server, a desktop wrapper (Electron or Tauri), rewriting or forking mcp2cli, opencli, Slipway or CLI-Anything, and redistributing any third-party code inside the wheel.
+Out of scope, unless the user asks: telemetry or analytics in clitwy itself, a hosted or multi-user server, a desktop wrapper (Electron or Tauri), rewriting or forking mcp2cli, opencli, Slipway or CLI-Anything, and redistributing upstream provider implementations. The wheel includes the two licensed browser libraries in ADR-8.
 
 ---
 
+## Qualification and remaining work
+
+The implementation lives on `issue-102`. Treat the phase descriptions below as the design record. See [TODO.md](TODO.md) for individual acceptance checks and [WORK.md](WORK.md) for runs and limitations.
+
+- L11-10 still needs a CLI equivalent for cancelling an in-memory GUI job. Confirm cancellation in the issuing server session, reject unknown jobs and preserve loopback authentication before offering a copyable command.
+- L12-10 and L14-05 require green hosted runs on macOS, Linux and Windows. The Windows job currently runs portable contracts, installed examples and the browser suite. Port the remaining POSIX fixtures before claiming equivalent full-suite coverage.
+- L14-02 needs automated coverage of the inline plugin instructions as well as the fenced examples. The pinned Flow and GSC installs and commands have separate local verification.
+- L15-04 remains open for consistent first paint under 300 ms. The security, interaction and accessibility reviews passed. Repeat the browser timing check without concurrent builds.
+- Release remains a separate decision. Recheck the version from the requested Git tag and rerun the wheel audit before publishing.
+
 ## 1. Where we start
 
-### 1.1 clitwy 2.0.1 today
+### 1.1 clitwy 2.0.1 baseline
 
 Facts from the survey of `src/clitwy` (about 6,200 lines, 19 test files, about 185 tests):
 
@@ -81,7 +91,7 @@ Nothing imports opencli, Slipway or CLI-Anything code. Python-side coupling exis
   - `health.json`: from `health_catalog.json`
 - A Pydantic model validates the catalog at build time (a test) and at load time (fail loud).
 - A user overlay in the platformdirs data dir adds notes, tags, prices and custom providers. It generalises today's `envinfo.yaml`.
-- `scripts/refresh_catalogs.py` regenerates the third-party sections from a pinned upstream commit or package version recorded in `src/clitwy/catalog/pins.toml`. It always writes provenance (`source_commit`, `license`, `generated_at`).
+- The importers under `scripts/importers/` read Git objects pinned by `src/clitwy/catalog/pins.toml`. Merge the provider records with `uv run python scripts/convert_catalog.py`. The wheel audit checks the source, revision or version and generation date of every entry.
 
 **ADR-3. Secrets, profiles and env vars live in clitwy.**
 - A **secret** is a value held in the OS keyring (`keyring`). The fallback is today's 0600 JSON file, keeping its ownership and symlink checks.
@@ -125,7 +135,7 @@ Nothing imports opencli, Slipway or CLI-Anything code. Python-side coupling exis
 
 **ADR-8. A local web GUI in the same Python package.**
 - `clitwy gui` (extra `clitwy[gui]`) starts a localhost server and opens the browser.
-- **Recommended stack:** Starlette or FastAPI with uvicorn, server-rendered Jinja templates, **htmx** for interaction and Alpine.js for small client state. Static assets are vendored into the wheel with **no Node build step**. This works on macOS, Windows and Linux with nothing beyond Python and a browser, starts in under a second and keeps the GUI in the same codebase as the service layer. Alternatives to evaluate in L11-01: NiceGUI, and a Preact or Vite SPA built at release time.
+- ADR-012 selects Starlette, Uvicorn and server-rendered Jinja templates. The wheel includes htmx and Alpine CSP with their licenses. No Node build is needed for the GUI. Local macOS startup and browser timings are in WORK.md. Windows and Linux remain CI targets.
 - **Security:**
   - The server binds to 127.0.0.1 only and uses a random per-launch token passed in the opened URL and stored in a cookie.
   - It checks the Origin and Host headers and requires CSRF tokens on POST.
@@ -204,7 +214,8 @@ src/clitwy/
   api.py           # public Python API, re-exporting services with stable names
   catalog/         # data: providers.json, sources/*.json, pricing.yaml, health.json, pins.toml
 scripts/
-  refresh_catalogs.py   # + importers/{opencli,navidm,clianything,mcp,openapi}.py
+  convert_catalog.py    # curated MCP and OpenAPI records and merged catalog
+  importers/            # opencli.py, navidm.py, clianything.py
 ```
 
 Each module stays under about 200 lines. When a backend grows past that, it becomes a subpackage (`backends/opencli/{catalog,install,auth,run}.py`).
@@ -239,7 +250,7 @@ pricing, health               # joined from pricing.yaml/health.json
 ```text
 id: str
 available() -> RuntimeReport                       # prerequisites present? (node, chrome, uv, app)
-catalog_import(pin) -> list[Provider]              # used by scripts/refresh_catalogs.py only
+catalog_import(pin) -> list[Provider]              # read bundled backend records
 status(provider, profile) -> InstallState          # installed?, version, auth state, health hints
 install(provider, opts) -> Job
 upgrade(provider, opts) -> Job
@@ -313,7 +324,7 @@ Exit criterion: the existing behaviour suite passes unchanged, apart from intend
   - The extension is a guided step: clitwy opens the Chrome Web Store page (id `ildkmabpimmkaediidaifkhjpohdnifk`) and polls `doctor` until the extension is connected.
   - `CDP_ENDPOINT` is offered for headless use.
 - **Catalog:** a build-time import from `cli-manifest.json` at the pin produces one provider per **site**. Commands stay as sub-entries with `access`, `strategy`, `args` and `columns`, which keeps the catalog small. Try `opencli list --catalog -f json` for builds supporting it. On a reported unknown option, page through `opencli list --limit 100 --offset N -f json` using `data.nextOffset`. Treat runtime-only commands as untrusted until their access level is known.
-- **Plugins:** `clitwy opencli plugin {install,ls,rm,update}` maps to upstream `install`, `list`, `uninstall` and `update`, and `plugins.lock.json` is read for status.
+- **Plugins:** `clitwy opencli plugin {install,ls,rm,update}` maps to upstream `install`, `list`, `uninstall` and `update`, and `plugins.lock.json` is read for status. Use `clitwy opencli run SITE COMMAND` for installed plugin commands, including Flow and GSC. Check the runtime listing against live help and require explicit permission for writes.
 - **Auth:** `auth_status` runs `opencli auth status -f json`. `auth_login` runs the site's `login` command in a visible browser, with `--profile` mapped from the clitwy profile. Exit code 77 maps to `AuthRequired`, and 69 maps to `BridgeUnavailable`, which leads to a `doctor` hint.
 - **Run:** `clitwy run opencli:<site> <cmd> …` executes `opencli <site> <cmd> -f json`. clitwy parses the envelope and refuses `access: write` commands unless they are allowed.
 - **Exposure:** opencli has no MCP server, so exposure is `skill` only. Its upstream skills come from `opencli skills read -f json`. A per-site generated skill lists the commands.
@@ -440,7 +451,7 @@ Exit criterion: the existing behaviour suite passes unchanged, apart from intend
 - **Contract:**
   - mcp2cli adapter signatures and behaviour at 3.9.0.
   - Recorded JSON fixtures for `opencli list --catalog`, `opencli doctor`, `opencli auth status`, the thenavidm `tools`, `schema` and `doctor` output, and the CLI-Anything registries at the pin.
-  - Fixtures are refreshed by `scripts/refresh_catalogs.py --fixtures`.
+  - Refresh the connector captures with `uv run python scripts/importers/navidm.py vendor/thenavidm "$(mktemp -d)" --capture --output /tmp/navidm.json`. Compare the result with `src/clitwy/catalog/sources/navidm.json`. This builds pinned sources with Node and npm in temporary directories. Review changed settings before merging. Keep live account data out of fixtures.
 - **Integration (markers):**
   - `node`: install an opencli public adapter and run it, e.g. `opencli hackernews top -f json`. Run one thenavidm connector with a no-auth `tools` call.
   - `chrome`: opencli with the extension.

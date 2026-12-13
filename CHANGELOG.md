@@ -6,7 +6,11 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
-- Added optional loopback administration with catalog filters, provider installs, profile and environment editing, agent previews, skills and live job logs. Chrome discovered six operations after installing Countries and wrote a Codex skill in a temporary home. The wheel includes pinned assets and both licenses (L9-06, L11-02 through L11-09, L12-01 through L12-09, L15-04).
+- Added runtime execution for Flow and GSC. Checked the access level and live help for all 22 commands. Regenerated the 39 thenavidm records from pinned sources and corrected the Flodesk authentication setting.
+- Preserved 2.x launcher and metadata compatibility, added one-time migration guidance and made credential import opt-in. The upgrade rehearsal verified all 382 public launcher hashes and zero changes on rerun (L13-03 through L13-07).
+- Documented dependencies and the hub workflows. The offline suite, isolated wheel, GUI startup, 69 documentation examples, 717 catalog records and two asset licenses passed local checks (L14-01, L14-03, L14-04, L14-06 and L15-05). No release tag was created.
+
+- Added optional loopback administration with catalog filters, provider installs, profile and environment editing, agent previews, skills and live job logs. Chrome discovered six operations after installing Countries and wrote a Codex skill in a temporary home. The wheel includes pinned assets and both licenses (L9-06, L11-02 through L11-09, L12-01 through L12-09).
 - Fixed browser form submission with strict origin checks, stopped nested processes on cancellation, isolated unreadable agent configurations and made copied environment commands prompt for values.
 
 - Added 171 OpenCLI sites with 1,226 commands, 39 thenavidm connectors and 108 CLI-Anything records. The installed wheel searched 717 providers in 50 ms and kept all 398 2.x entries in the Python catalog. Of the 108 CLI-Anything records, 84 have automated installers, 19 require manual setup and five are bundles (L1-07, L4–L6).
