@@ -12,7 +12,7 @@ The group commands operate on a local MCPProxy bridge configuration. Pass `--bri
 clitwy groups --help
 ```
 
-Use `scan` to add newly discovered servers to the local tag file. To enable a named group, pass its tag to `on`, for example `clitwy groups --bridge-dir ./bridge on @research` for a group named `research`.
+Use `scan` to add newly discovered servers to the local tag file. To enable a named group, pass its tag to `on`. Prefix the group name with `@`, as in `@research`.
 
 ## Diagnose one installed provider
 

@@ -59,4 +59,4 @@ Browse the [getting started guide](src_docs/md/index.md), [profiles and credenti
 
 ## Development
 
-The [dependency notes](DEPENDENCIES.md) explain the runtime and optional extras. Edit documentation in `src_docs/md/` and agent instructions in `skills/`. The test runner exercises the examples in a temporary home. Builds derive versions from Git tags using hatch-vcs.
+The [dependency notes](DEPENDENCIES.md) explain the runtime and optional extras. Edit documentation in `src_docs/md/` and agent instructions in `skills/`. Run `./test.sh` for offline tests, the wheel audit and these examples in temporary homes. Pass a quoted pytest marker expression as the sole argument to select an optional suite, for example `gui and not slow`. Network tests can contact real services. Builds derive versions from Git tags using hatch-vcs.
