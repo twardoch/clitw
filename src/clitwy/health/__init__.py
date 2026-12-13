@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 from collections import Counter
+from collections.abc import Iterator
 from importlib.resources import files
 from pathlib import Path
 
@@ -258,12 +259,14 @@ def _current_launcher(name: str, path: Path, api_entry: dict | None, mcp_entry: 
         return False
     if path.resolve() == provider_path(name).resolve():
         return True
-    if os.name == "nt":
-        from ..builders import _identity, _packaged
+    from ..builders import _identity, _packaged
 
-        kind = "openapi" if api_entry is not None else "mcp"
-        recorded = records(export_path(kind)).get(str(path.parent.resolve()), {}).get(name)
-        return _packaged(name, path) or bool(recorded and recorded == _identity(path, provider_path(name)))
+    kind = "openapi" if api_entry is not None else "mcp"
+    recorded = records(export_path(kind)).get(str(path.parent.resolve()), {}).get(name)
+    if recorded and recorded == _identity(path, provider_path(name)):
+        return True
+    if os.name == "nt":
+        return _packaged(name, path)
     # Managed bin exports are receipt-verified copies of the wrapper, or package console scripts.
     if path.stat().st_size > 16384:
         return False
@@ -274,17 +277,22 @@ def _current_launcher(name: str, path: Path, api_entry: dict | None, mcp_entry: 
     )
 
 
-def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(prog="clitwy check", description=__doc__)
-    parser.add_argument("names", metavar="NAME", nargs="*", help="installed names or aliases (default: all)")
-    parser.add_argument("--json", action="store_true", help="emit a JSON array")
-    parser.add_argument("--env-file", type=Path, help="dotenv credentials (exported values take precedence)")
-    parser.add_argument("--timeout", type=float, default=25, help="seconds per provider")
-    parser.add_argument("--jobs", type=int, default=8, help="concurrent providers (1–16)")
-    parser.add_argument("--allow-paid", action="store_true", help="allow catalogued billable balance checks")
-    opts = parser.parse_args(argv)
-    if not math.isfinite(opts.timeout) or opts.timeout <= 0 or not 1 <= opts.jobs <= 16:
-        parser.error("use a positive finite timeout and 1–16 jobs")
+def probe_reports(
+    selectors: list[str],
+    *,
+    profile: str | None = None,
+    env_file: Path | None = None,
+    timeout: float = 25,
+    jobs: int = 8,
+    allow_paid: bool = False,
+) -> Iterator[dict]:
+    from clitwy.backends import get_backend, resolve
+    from clitwy.core.catalog import load_catalog
+    from clitwy.secrets.profiles import get_env, get_profile, resolve_env
+    from clitwy.services import health_service
+
+    if not math.isfinite(timeout) or timeout <= 0 or not 1 <= jobs <= 16:
+        raise ValueError("use a positive finite timeout and 1–16 jobs")
     try:
         installed_api = registry()
         installed_mcp = {n: r for n, r in records(binding_path("mcp")).items() if "clitw_mcp" in r}
@@ -292,47 +300,85 @@ def main(argv: list[str]) -> int:
         legacy_profiles = health_legacy.baked()
         removed = uninstalled_names()
         plans = catalog()
-        keys = {key: value for key, value in available_keys(opts.env_file).items() if value}
+        keys = {key: value for key, value in available_keys(env_file).items() if value}
     except (OSError, ValueError, TypeError):
-        parser.error("could not load installed providers, probe catalog or credentials")
+        raise ValueError("could not load installed providers, probe catalog or credentials") from None
     candidates = {
         name for name in installed_api.keys() | installed_mcp.keys() | paths.keys() if NAME.fullmatch(name)
     } - removed
     aliases = {**api.legacy_aliases(), **mcp.legacy_aliases()}
-    try:
-        names = {resolve_provider(name, candidates, aliases) for name in opts.names} or candidates
-    except ValueError as exc:
-        parser.error(str(exc))
-    if not names:
-        parser.error("no installed mcx- providers found")
-    if opts.allow_paid and not opts.names:
-        parser.error("--allow-paid requires explicit provider names")
+    extra = {}
+    names = set()
+    for name in selectors:
+        try:
+            names.add(resolve_provider(name, candidates, aliases))
+        except ValueError:
+            provider = resolve(name)
+            if provider.name in candidates:
+                names.add(provider.name)
+            else:
+                extra[provider.id] = provider
+    if not selectors:
+        names = candidates
+        extra = {p.id: p for p in health_service.installed() if p.name not in names}
+    if not names and not extra:
+        raise ValueError("no installed mcx- providers found")
+    if allow_paid and not selectors:
+        raise ValueError("--allow-paid requires explicit provider names")
     env = dict(os.environ, CI="1", CLITW_MCP_NONINTERACTIVE="1", MCX_MCP_NONINTERACTIVE="1")
     env.pop("CLITW_MCP_ANONYMOUS_CHECK", None)
-    if opts.env_file:
-        env["CLITW_DOTENV"] = str(opts.env_file.resolve())
-    reports = []
+    if env_file:
+        env["CLITW_DOTENV"] = str(env_file.resolve())
+    global_env = get_env()
+
+    providers = {p.name: p for p in load_catalog().values() if p.backend in ("mcp", "openapi")}
+
+    def probe(name: str, tmp: Path) -> dict:
+        entries = installed_api.get(name), installed_mcp.get(name), paths.get(name)
+        provider = providers.get(name)
+        local_keys, local_env = keys, env
+        if provider and (not entries[2] or _current_launcher(name, entries[2], *entries[:2])):
+            selected = get_profile(provider.id, profile)
+            if profile or selected.name != "default" or selected.env or global_env:
+                if not get_backend(provider.backend).status(provider, selected).installed:
+                    raise ValueError(f"No matching installed receipt for {name}")
+                values, _ = resolve_env(provider, selected, env_file)
+                local_keys = {**keys, **values}
+                local_env = {**values, **env, "CLITWY_PROVIDER_ID": provider.id, "CLITWY_PROFILE": selected.name}
+        elif profile:
+            raise ValueError(f"No managed profile for {name}")
+        return check(name, entries, plans, legacy_profiles, local_keys, local_env, timeout, tmp, allow_paid)
+
     with (
         tempfile.TemporaryDirectory(prefix="clitwy-health-") as directory,
-        concurrent.futures.ThreadPoolExecutor(opts.jobs) as pool,
+        concurrent.futures.ThreadPoolExecutor(jobs) as pool,
     ):
-        futures = [
-            pool.submit(
-                check,
-                name,
-                (installed_api.get(name), installed_mcp.get(name), paths.get(name)),
-                plans,
-                legacy_profiles,
-                keys,
-                env,
-                opts.timeout,
-                Path(directory),
-                opts.allow_paid,
-            )
-            for name in sorted(names)
-        ]
+        futures = [pool.submit(probe, name, Path(directory)) for name in sorted(names)]
+        futures.extend(pool.submit(health_service.check, p, profile) for p in extra.values())
         for done in concurrent.futures.as_completed(futures):
-            row = done.result()
+            yield done.result()
+
+
+def main(argv: list[str], *, profile: str | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="clitwy check", description=__doc__)
+    parser.add_argument("names", metavar="NAME", nargs="*", help="installed names or aliases (default: all)")
+    parser.add_argument("--json", action="store_true", help="emit a JSON array")
+    parser.add_argument("--env-file", type=Path, help="dotenv credentials (exported values take precedence)")
+    parser.add_argument("--timeout", type=float, default=25, help="seconds per provider")
+    parser.add_argument("--jobs", type=int, default=8, help="concurrent providers (1–16)")
+    parser.add_argument("--allow-paid", action="store_true", help="allow catalogued billable balance checks")
+    parser.add_argument("--profile", default=profile, help=argparse.SUPPRESS)
+    opts = parser.parse_args(argv)
+    reports = []
+    try:
+        for row in probe_reports(
+            opts.names,
+            profile=opts.profile,
+            env_file=opts.env_file,
+            timeout=opts.timeout,
+            jobs=opts.jobs,
+            allow_paid=opts.allow_paid,
+        ):
             reports.append(row)
             if not opts.json:
                 amount = f" ({row['amount']} {row['unit']})" if "amount" in row else ""
@@ -341,6 +387,8 @@ def main(argv: list[str]) -> int:
                     f"balance={row['balance']}{amount}  {row['reason']}",
                     flush=True,
                 )
+    except ValueError as exc:
+        parser.error(str(exc))
     if opts.json:
         print(json.dumps(sorted(reports, key=lambda report: report["name"]), indent=2))
     counts = Counter(map(outcome, reports))

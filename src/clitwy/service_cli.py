@@ -27,8 +27,10 @@ LABELS = {
     "pricing_url": "Pricing URL",
     "origin": "Record source",
 }
-PUBLIC_FIELDS = {*LABELS, "name", "price", "currency", "price_unit", "price_model", "sources"}
+PUBLIC_FIELDS = {*LABELS, "id", "backend", "name", "price", "currency", "price_unit", "price_model", "sources"}
 SEARCH_TEXT = (
+    "id",
+    "backend",
     "name",
     "info",
     "url",
@@ -162,7 +164,16 @@ def info(argv: list[str]) -> int:
         return 0
     if args.names:
         try:
-            selected = [resolve_service(name, catalogue) for name in args.names]
+            from clitwy.backends import resolve
+            from clitwy.services.catalog_service import CatalogService
+
+            selected = []
+            for name in args.names:
+                try:
+                    row = resolve_service(name, catalogue)
+                except ValueError:
+                    row = CatalogService().info(resolve(name).id)
+                selected.append(row)
         except ValueError as exc:
             parser.error(str(exc))
         rows = list({row["name"]: row for row in selected}.values())
@@ -211,6 +222,11 @@ def search(argv: list[str]) -> int:
     if catalogue is None:
         return 0
     terms = args.words + ([args.substring] if args.substring else [])
+    if terms or args.tag:
+        from clitwy.services.catalog_service import CatalogService
+
+        extra = CatalogService().search()
+        catalogue = {**{r["name"]: r for r in extra if r.get("backend")}, **catalogue}
     rows = [r for r in catalogue.values() if matches(r, args.tag, terms)]
     render(sorted(rows, key=lambda r: sort_value(r, args.sort)), as_json=args.json, as_md=args.md, sort_field=args.sort)
     return 0
