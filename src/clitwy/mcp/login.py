@@ -154,7 +154,7 @@ def _env(interactive: bool, binding: Binding) -> dict[str, str]:
     env.pop("MCP2CLI_DEBUG", None)
     if profile:
         env.update(CLITWY_PROFILE=profile.name, CLITWY_PROVIDER_ID=profile.provider_id)
-    for name in ("CLITW_MCP_NONINTERACTIVE", "MCX_MCP_NONINTERACTIVE"):
+    for name in ("CLITWY_MCP_NONINTERACTIVE", "CLITW_MCP_NONINTERACTIVE", "MCX_MCP_NONINTERACTIVE"):
         if interactive:
             env.pop(name, None)
         else:
@@ -416,7 +416,10 @@ def workflow(
         not opts.list
         and sys.stdin.isatty()
         and sys.stderr.isatty()
-        and not any(os.getenv(k) == "1" for k in ("CLITW_MCP_NONINTERACTIVE", "MCX_MCP_NONINTERACTIVE"))
+        and not any(
+            os.getenv(k) == "1"
+            for k in ("CLITWY_MCP_NONINTERACTIVE", "CLITW_MCP_NONINTERACTIVE", "MCX_MCP_NONINTERACTIVE")
+        )
     )
     if not interactive:
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
@@ -567,4 +570,7 @@ def cli_login(argv: list[str], *, quit_code: int = 0) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from clitwy.notices import aliases
+
+    aliases()
     return cli_login(sys.argv[1:] if argv is None else argv)

@@ -328,7 +328,7 @@ def probe_reports(
     env = dict(os.environ, CI="1", CLITW_MCP_NONINTERACTIVE="1", MCX_MCP_NONINTERACTIVE="1")
     env.pop("CLITW_MCP_ANONYMOUS_CHECK", None)
     if env_file:
-        env["CLITW_DOTENV"] = str(env_file.resolve())
+        env["CLITWY_DOTENV"] = env["CLITW_DOTENV"] = str(env_file.resolve())
     global_env = get_env()
 
     providers = {p.name: p for p in load_catalog().values() if p.backend in ("mcp", "openapi")}

@@ -12,8 +12,13 @@ from .paths import home, registry_dir
 
 
 def install_lock() -> FileLock:
-    home().mkdir(mode=0o700, parents=True, exist_ok=True)
-    return FileLock(home() / "install.lock", timeout=180, is_singleton=True)
+    state = home()
+    state.mkdir(mode=0o700, parents=True, exist_ok=True)
+    # New installs share 2.x registry filenames. Mark them before the first write.
+    marker = state / ".created-3"
+    if not marker.exists() and not (state / "registry").exists() and not (state / "credentials.json").exists():
+        atomic(marker, "3\n")
+    return FileLock(state / "install.lock", timeout=180, is_singleton=True)
 
 
 def binding_path(kind: str) -> Path:

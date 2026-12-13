@@ -234,6 +234,9 @@ def _run(kind: str, argv: list[str] | None, *, probe: bool = True) -> int:
 
 def mcp_main(argv: list[str] | None = None) -> int:
     """Console entry point for mcxadmin-build-mcp."""
+    from clitwy.notices import aliases
+
+    aliases()
     return _run("mcp", argv)
 
 
@@ -244,6 +247,9 @@ def mcp_install_main(argv: list[str]) -> int:
 
 def openapi_main(argv: list[str] | None = None) -> int:
     """Console entry point for mcxadmin-build-openapi."""
+    from clitwy.notices import aliases
+
+    aliases()
     return _run("openapi", argv)
 
 

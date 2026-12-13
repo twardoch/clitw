@@ -131,7 +131,7 @@ def cli(argv: list[str]) -> int:
     opt.action = opt.action or "list"
     if opt.md and (opt.action not in ("list", "tag") or (opt.action == "tag" and opt.targets is not None)):
         parser.error("--md applies only to server and tag listings")
-    explicit = opt.bridge_dir or os.environ.get("CLITW_MCPROXY_DIR")
+    explicit = opt.bridge_dir or os.getenv("CLITWY_MCPROXY_DIR") or os.environ.get("CLITW_MCPROXY_DIR")
     bridge = Path(explicit).expanduser().resolve() if explicit else None
     if opt.bridge_dir and bridge:
         _remember(bridge)

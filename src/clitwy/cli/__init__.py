@@ -11,6 +11,7 @@ import typer
 from pydantic import ValidationError
 from typer.core import TyperGroup
 
+from clitwy import notices
 from clitwy.__version__ import __version__
 from clitwy.api import catalog, run
 from clitwy.core.errors import ClitwyError
@@ -24,6 +25,11 @@ from .output import emit
 
 
 class Root(TyperGroup):
+    def get_help(self, ctx: typer.Context) -> str:
+        notices.aliases()
+        notices.prompt()
+        return super().get_help(ctx)
+
     def invoke(self, ctx: typer.Context):
         try:
             return super().invoke(ctx)
@@ -47,12 +53,7 @@ def root(
     version: bool = typer.Option(False, "--version"),
 ) -> None:
     """Discover, install and run command-line providers."""
-    if version:
-        typer.echo(__version__)
-        raise typer.Exit()
-    if not ctx.invoked_subcommand:
-        typer.echo(ctx.get_help())
-        return
+    notices.aliases()
     if json and md:
         raise typer.BadParameter("Choose --json or --md")
     ctx.obj = {"json": json, "md": md, "profile": profile, "verbose": verbose, "home": home}
@@ -62,6 +63,14 @@ def root(
         ctx.call_on_close(
             lambda: os.environ.pop("CLITWY_HOME", None) if old is None else os.environ.update(CLITWY_HOME=old)
         )
+    if ctx.invoked_subcommand != "migrate" and not os.getenv("_CLITWY_SHIM"):
+        notices.prompt()
+    if version:
+        typer.echo(__version__)
+        raise typer.Exit()
+    if not ctx.invoked_subcommand:
+        typer.echo(ctx.get_help())
+        return
     if verbose:
         typer.echo(f"clitwy {__version__} {ctx.invoked_subcommand}", err=True)
 
@@ -112,6 +121,10 @@ def invoke(
     allow_write: bool = typer.Option(False, "--allow-write"),
 ) -> None:
     """Pass all arguments after NAME directly to the provider."""
+    if name.startswith("tw-"):
+        notices.deprecated("tw-*", "mcx-*")
+    if os.environ.pop("_CLITWY_SHIM", None) == name and name.startswith("mcx-"):
+        notices.auto_migrate(name)
     raise typer.Exit(run(name, args or [], profile=profile or ctx.obj["profile"], allow_write=allow_write))
 
 
@@ -172,7 +185,10 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def provider_main() -> int:
+    notices.aliases()
     name = Path(sys.argv[0]).stem.removeprefix("tw-")
+    if name.startswith("mcx-"):
+        notices.auto_migrate(name)
     if name in ("groups", "doctor"):
         from clitwy.utilities import cli
 

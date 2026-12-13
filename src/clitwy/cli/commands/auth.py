@@ -12,7 +12,9 @@ def auth(args: list[str] | None = None) -> int:
     """Guide OAuth and API key setup for the current installation."""
     from clitwy.credentials import cli_keys
     from clitwy.mcp.login import cli_login
+    from clitwy.notices import aliases
 
+    aliases()
     args = sys.argv[1:] if args is None else args
     if args[:1] == ["keys"]:
         return cli_keys(args[1:])

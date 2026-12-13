@@ -30,7 +30,7 @@ def saved_values() -> dict[str, str]:
 
 def available_keys(file: Path | None = None) -> dict[str, str]:
     """Exported values override the selected dotenv, which overrides locally saved keys."""
-    if file is None and (selected := os.getenv("CLITW_DOTENV")):
+    if file is None and (selected := os.getenv("CLITWY_DOTENV") or os.getenv("CLITW_DOTENV")):
         file = Path(selected).expanduser()
     if file and not file.is_file():
         raise ValueError("The selected dotenv file does not exist.")
@@ -115,7 +115,7 @@ def bundled_variables() -> set[str]:
 def custom_mcp_value(name: str, conf: dict) -> str | None:
     """A user-pinned custom service may only implicitly load its own distinct dotenv variables."""
     value = os.getenv(name) or (conf.get("environment", {}).get("custom_vars") or {}).get(name)
-    file = os.getenv("CLITW_DOTENV")
+    file = os.getenv("CLITWY_DOTENV") or os.getenv("CLITW_DOTENV")
     if not value and file and name not in bundled_variables():
         return dotenv_values(Path(file).expanduser(), interpolate=False).get(name)
     return value

@@ -1,0 +1,87 @@
+# this_file: tests/test_notices.py
+"""Exercise the 2.x migration boundary through the public entry points."""
+
+import json
+import subprocess
+import sys
+
+import pytest
+
+from clitwy.shims import ALIASES, create, outfile, render
+
+
+@pytest.fixture(autouse=True)
+def isolated(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("CLITWY_HOME", str(tmp_path))
+    monkeypatch.setenv("PYTHON_KEYRING_BACKEND", "keyring.backends.null.Keyring")
+    monkeypatch.delenv("CLITW_HOME", raising=False)
+
+
+def invoke(*args):
+    return subprocess.run(
+        [sys.executable, "-m", "clitwy", *args], capture_output=True, text=True, check=True, timeout=20
+    )
+
+
+def test_prompt_once_per_shell_until_migration(tmp_path):
+    assert "migrate" not in invoke("--version").stderr
+    (tmp_path / "registry").mkdir()
+    (tmp_path / "registry/baked.json").write_text("{}")
+    assert invoke("--help").stderr.count("clitwy migrate") == 1
+    assert not invoke("--version").stderr
+    assert not invoke("migrate", "--auto").stderr
+    assert (tmp_path / ".migrated-3").exists()
+
+
+@pytest.mark.parametrize("name", ALIASES)
+def test_retired_shims_warn_once(tmp_path, name):
+    dest = outfile(tmp_path, name)
+    create(dest, render(name))
+    result = subprocess.run([dest, "--help"], check=True, capture_output=True, text=True, timeout=20)
+    assert result.stderr.count("3.1") == 1 and name in result.stderr
+    assert "deprecated" not in result.stdout
+
+
+def test_old_environment_notice_never_prints_values(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLITW_DOTENV", "never-print-me")
+    current = tmp_path / "new"
+    current.write_text("MY_FIXTURE=value")
+    monkeypatch.setenv("CLITWY_DOTENV", str(current))
+    from clitwy.credentials import available_keys
+
+    assert available_keys()["MY_FIXTURE"] == "value"
+    result = invoke("--json", "migrate", "--dry-run")
+    assert "CLITW_DOTENV" in json.loads(result.stdout)["state"]["legacy_env"]
+    assert result.stderr.count("3.1") == 1
+    assert "never-print-me" not in result.stdout + result.stderr
+
+
+def test_missing_shim_target_repairs_other_commands_without_importing_keys(tmp_path):
+    public = tmp_path / "test-bin"
+    missing = "mcx-archive-wayback-api"
+    command = outfile(public, missing)
+    create(command, render(missing))
+    keys = tmp_path / "credentials.json"
+    content = '{"MY_FIXTURE":"private-test-value"}'
+    keys.write_text(content)
+    keys.chmod(0o600)
+    foreign = outfile(public, "tw-groups")
+    foreign.write_bytes(b"foreign")
+    result = subprocess.run([command, "--list", "--json"], capture_output=True, text=True, check=True, timeout=20)
+    assert json.loads(result.stdout)[0]["path"] == "/wayback/available"
+    assert outfile(public, "tw-doctor").is_file(), result.stderr
+    assert foreign.read_bytes() == b"foreign" and keys.read_text() == content
+    assert "private-test-value" not in result.stdout + result.stderr
+
+
+def test_new_install_needs_no_migration(tmp_path):
+    invoke("openapi", "install", "mcx-archive-wayback-api")
+    assert (tmp_path / "registry/openapi.json").exists()
+    assert "clitwy migrate" not in invoke("--version").stderr
+
+
+def test_tw_run_alias_warns_once():
+    result = invoke("run", "tw-archive-wayback-api", "--list", "--json")
+    assert result.stderr.count("3.1") == 1
+    assert json.loads(result.stdout)[0]["path"] == "/wayback/available"

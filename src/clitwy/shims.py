@@ -37,14 +37,18 @@ def identity(path: Path, source: Path | None = None) -> str | None:
 
 def render(name: str, action: str = "run") -> bytes:
     state = str(home())
+    shim = name.startswith("mcx-") and action == "run"
     if name in ALIASES:
         module, func = ALIASES[name].split(":")
         code = f"import os,sys\nos.environ['CLITWY_HOME']={state!r}\nsys.argv[0]={name!r}\nfrom {module} import {func}\nsys.exit({func}())"
     elif os.name != "nt":
         command = shlex.join([sys.executable, "-m", "clitwy", action, name])
-        return f'#!/bin/sh\nexport CLITWY_HOME={shlex.quote(state)}\nexec {command} "$@"\n'.encode()
+        flag = f"export _CLITWY_SHIM={shlex.quote(name)}\n" if shim else ""
+        return f'#!/bin/sh\nexport CLITWY_HOME={shlex.quote(state)}\n{flag}exec {command} "$@"\n'.encode()
     else:
         code = f"import os,sys\nos.environ['CLITWY_HOME']={state!r}\nfrom clitwy.cli import main\nsys.exit(main([{action!r},{name!r},*sys.argv[1:]]))"
+    if shim:
+        code = f"import os\nos.environ['_CLITWY_SHIM']={name!r}\n" + code
     if os.name != "nt":
         return ("#!/bin/sh\nexec " + shlex.join([sys.executable, "-c", code]) + ' "$@"\n').encode()
     from distlib.scripts import ScriptMaker
