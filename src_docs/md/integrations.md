@@ -187,6 +187,16 @@ clitwy run deepwiki-github-search-mcp read-wiki-structure --help
 clitwy mcp try mcx-deepwiki-github-search-mcp --timeout 30 --jobs 1
 ```
 
+Octen's hosted server uses `OCTEN_API_KEY`. Supply the key through your environment or select its dotenv file using `CLITW_DOTENV`.
+
+```sh
+clitwy mcp install octen
+mcx-octen-mcpk --list --compact
+clitwy mcp try octen
+```
+
+The Octen probe reads up to one monitor to verify that the server accepts your key. Search access and remaining credits depend on your Octen plan. [Octen MCP documentation](https://docs.octen.ai/integrations/octen-mcp-server)
+
 ## Use your own MCP configuration
 
 Supply an HTTPS endpoint and choose a local name, or import your own configuration file. Replace the example URL before installing it.

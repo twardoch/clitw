@@ -699,6 +699,9 @@ mcx-npm-registry-apik:
   url: https://www.npmjs.com/
 mcx-nvidia-nim-apik:
   tags: [language-models, inference]
+mcx-octen-mcpk:
+  tags: [search, web, research]
+  pricing_url: https://octen.ai/pricing
 mcx-olostep-apik:
   tags: [web, scraping]
   pricing_url: https://www.olostep.com/pricing

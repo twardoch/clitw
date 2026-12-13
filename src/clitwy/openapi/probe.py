@@ -18,7 +18,7 @@ from collections import Counter
 from contextlib import nullcontext
 from pathlib import Path
 
-from clitwy.credentials import available_keys, reviewed_openapi
+from clitwy.credentials import available_keys, binding_variables, reviewed_openapi
 from clitwy.paths import provider_path
 
 from ._catalog import Probe, Tool, providers
@@ -58,7 +58,17 @@ def arguments(recipe: Probe, op: dict, values: dict[str, str]) -> list[str]:
     return out
 
 
-def check(name: str, entry: dict, secrets: dict, explicit: str | None, timeout: float, work: Path) -> dict:
+def check(
+    name: str,
+    entry: dict,
+    secrets: dict,
+    explicit: str | None,
+    timeout: float,
+    work: Path,
+    *,
+    verify_auth: bool = False,
+    legacy: bool = False,
+) -> dict:
     row = {
         "name": name,
         "status": "failed",
@@ -75,7 +85,18 @@ def check(name: str, entry: dict, secrets: dict, explicit: str | None, timeout: 
     base, auth = entry["base_url"], entry["auth"]
     env["CLITW_OPENAPI_ANONYMOUS"] = "1"
     env["CLITW_OPENAPI_TRACE"] = json.dumps({"method": "DISCOVERY", "target": NO_BASE, "receipt": str(receipt)})
-    command = launcher(name)
+    if legacy:
+        command = [
+            sys.executable,
+            "-m",
+            "clitwy.openapi.native",
+            "--spec",
+            entry["source"],
+            "--base-url",
+            base or NO_BASE,
+        ]
+    else:
+        command = launcher(name)
 
     def call(args, capture=False, environment=None):
         return subprocess.run(
@@ -96,7 +117,9 @@ def check(name: str, entry: dict, secrets: dict, explicit: str | None, timeout: 
 
     try:
         exe = provider_path(name)
-        if exe.is_symlink() or hashlib.sha256(exe.read_bytes()).hexdigest() != entry.get("wrapper_sha256"):
+        if not legacy and (
+            exe.is_symlink() or hashlib.sha256(exe.read_bytes()).hexdigest() != entry.get("wrapper_sha256")
+        ):
             raise ValueError("installed wrapper is missing or modified")
         row["cli_invoked"] = True
         ops = listing(command)
@@ -114,6 +137,8 @@ def check(name: str, entry: dict, secrets: dict, explicit: str | None, timeout: 
             return {**row, "status": "skipped", "reason": "configure an API base URL to try this read"}
         if recipe.method not in {"GET", "POST"}:
             raise ValueError("unsupported probe method")
+        if legacy and not binding_variables(recipe.auth) <= binding_variables(auth):
+            return {**row, "status": "skipped", "reason": "legacy wrapper uses another credential binding"}
         row.update(method=recipe.method, route=recipe.route)
         predicate = lambda op: op.get("method", "").upper() == recipe.method and op.get("path") == recipe.route
         matches = [op for op in ops if predicate(op)]
@@ -137,21 +162,21 @@ def check(name: str, entry: dict, secrets: dict, explicit: str | None, timeout: 
         args = arguments(recipe, op, secrets)
         # Public probes can omit a credential even if other operations on this CLI require it.
         auth = auth if recipe.auth == "=" else recipe.auth
-        keys = scoped_keys(auth, secrets if reviewed_openapi(name, entry) else os.environ)
+        keys = scoped_keys(auth, secrets if legacy or reviewed_openapi(name, entry) else os.environ)
         live = dict(env, **keys)
         if keys:
             live.pop("CLITW_OPENAPI_ANONYMOUS", None)
         live["CLITW_OPENAPI_TRACE"] = json.dumps(
             {"method": recipe.method, "target": base.rstrip("/") + recipe.route, "receipt": str(receipt)}
         )
-        if alt:
-            command += header_args(auth, live)
+        live_command = command + header_args(auth, live) if alt or legacy else command
         row.update(phase="live", status="failed", credential_supplied=bool(keys))
-        proc = call([*command, op["name"], *args], environment=live)
+        proc = call([*live_command, op["name"], *args], environment=live)
         data = json.loads(receipt.read_bytes()) if receipt.exists() else {}
         # Both providers document a public model list. Record credential failure before the public attempt.
         if (
-            name in {"mcx-opencode-zen-apik", "mcx-orcarouter-apik"}
+            not verify_auth
+            and name in {"mcx-opencode-zen-apik", "mcx-orcarouter-apik"}
             and recipe.route == "/models"
             and not alt
             and keys
@@ -160,7 +185,7 @@ def check(name: str, entry: dict, secrets: dict, explicit: str | None, timeout: 
             row.update(credential_http_status=data["http_status"], credential_supplied=False, public_fallback=True)
             live["CLITW_OPENAPI_ANONYMOUS"] = "1"
             receipt.unlink()
-            proc = call([*command, op["name"], *args], environment=live)
+            proc = call([*live_command, op["name"], *args], environment=live)
             data = json.loads(receipt.read_bytes()) if receipt.exists() else {}
         code, media = data.get("http_status"), data.get("kind")
         row["http_status"] = code
@@ -172,6 +197,15 @@ def check(name: str, entry: dict, secrets: dict, explicit: str | None, timeout: 
             }
         if proc.returncode or not 200 <= code < 300 or media != "api":
             return {**row, "reason": f"provider returned HTTP {code} ({media})"}
+        if verify_auth and keys:
+            anonymous = dict(env, CLITW_OPENAPI_TRACE=live["CLITW_OPENAPI_TRACE"])
+            receipt.unlink()
+            try:
+                call([*command, op["name"], *args], environment=anonymous)
+                if receipt.exists():
+                    row["auth_verified"] = json.loads(receipt.read_bytes()).get("http_status") in (401, 403)
+            except subprocess.TimeoutExpired:
+                pass  # The authenticated read succeeded and the control remained inconclusive.
         return {**row, "status": "passed", "reason": f"provider returned HTTP {code}"}
     except subprocess.TimeoutExpired:
         return {**row, "reason": "probe deadline expired"}

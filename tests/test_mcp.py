@@ -90,6 +90,18 @@ def test_public_catalog_and_selected_install(isolated):
     assert mcp.cli_install(["pika"]) == 0
 
 
+def test_octen_alias_installs_key_authenticated_monitor_probe(isolated):
+    from clitwy.mcp.config import read_config
+
+    assert mcp.cli_install(["octen"]) == 0
+    name = "mcx-octen-mcpk"
+    reg = json.loads((registry_dir() / "baked.json").read_text())
+    assert reg[name]["source"] == "https://mcp.octen.ai/mcp"
+    row = read_config("catalog")[1][name]
+    assert (row["auth_mode"], row["auth_style"], row["auth_env"]) == ("key", "x-api-key", "OCTEN_API_KEY")
+    assert row["read"] == ["monitor-list", "--limit", "1"]
+
+
 def test_private_and_proxy_wrappers_use_scoped_auth_and_real_tools(isolated, upstream, monkeypatch):
     base, calls = upstream
     cfg = isolated / "mcp.json"

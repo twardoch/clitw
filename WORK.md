@@ -4,6 +4,14 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-12-03 — Octen MCP and installed provider checks
+
+Added and installed `mcx-octen-mcpk`. The hosted MCP server returned 21 tools. Its monitor-list read accepted the configured key and returned HTTP 401 for a deliberately invalid key. The same read passed from an isolated wheel installation. The public Octen API has no balance endpoint. The optional billable Pulse Search probe was tested with a fixture and left unrun against the live account.
+
+Added `clitwy check` with 135 bundled recipes, including 99 balance or quota reads. It covers registry bindings and the active `mcx-*` launchers on PATH, including legacy wrappers. It reports authentication and balance as unknown when available evidence is insufficient. All 185 tests, targeted Ruff checks, the source and wheel build, and the strict documentation build passed.
+
+The final live run covered all 432 installed names in the registry and on PATH. It reported 119 verified, 98 failed and 215 inconclusive, with 388 reachable upstreams and 67 positive balances or quotas. The independent re-review passed.
+
 ## 2026-11-30 — Magnific OpenAPI CLI
 
 Installed `mcx-magnific-apik` on PATH. The launcher lists all 534 operations in the published spec. The authenticated resource search returned HTTP 200, and a loopback test verified the form encoding used by background removal. All 171 tests passed, and the source distribution and wheel built successfully.
@@ -82,3 +90,11 @@ Implemented `tw`, its Python API, custom MCP and OpenAPI installations, provider
 | Versioning | hatch-vcs produced a development version from Git. `scripts/auto-gittag-semver` previewed `v0.1.0` using gitnextver. |
 
 Installation and discovery counts describe generated commands. The live checks exercised selected read-only operations. Provider writes and media generation were outside these checks. The install and live results above came from macOS. Windows launchers were not exercised on a Windows host.
+
+## 2026-12-13 — clitwy 3 hub plan
+
+Wrote `PLAN.md` (architecture decisions ADR-1…10, target layout, core contracts, phases 0–8, tests, risks, coverage matrix) and `TODO.md` (133+ items in 16 subagent lanes across waves W0–W4, each with owned files, dependencies and a verify check). Inputs: read-only surveys of vendor/opencli (jackwener/opencli 2.1.0), vendor/thenavidm (40 connector repos, 19 AGPL), vendor/CLI-Anything (34f5195), vendor/mcp2cli (3.9.0) and the current clitwy tree. A script confirmed that every TODO id cited in PLAN.md exists, no dependency points to a later wave, and file ownership overlaps are only the documented ones. No code changed and nothing was committed.
+
+## Issue 102 baseline
+
+The isolated successor at bfc2707 with the in-flight provider checks passed all 185 tests in 53.13 seconds on Python 3.14.10. Independent review accepted the snapshot and identified two regression cases for follow-up.

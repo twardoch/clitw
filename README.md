@@ -37,6 +37,19 @@ Set `CLITW_HOME` to select a separate installation directory. The default is `$X
 
 The auxiliary commands `clitwy groups` and `clitwy doctor` have their own help. Try commands use reviewed reads or discovery.
 
+## Check installed providers
+
+```bash
+clitwy check
+clitwy check octen deepseek --env-file ~/.env --json
+```
+
+`clitwy check` reports connectivity, authentication and remaining balance for the installed registry and `mcx-*` commands on PATH. It uses fresh MCP discovery and [bundled account probes](src/clitwy/health_catalog.json) where available. A public response may establish connectivity while leaving authentication unverified. Missing account endpoints and unsupported external launchers report an unknown status. Checks run without prompts.
+
+The exit code is 0 when every selected provider is verified, 1 when a check finds a failed connection, rejected or missing credentials, an empty balance, or a payment requirement, and 2 when results are inconclusive. Use `--json` for machine-readable results.
+
+Octen uses `OCTEN_API_KEY` with `clitwy mcp install octen`. Its monitor-list tool verifies the key. Its public API provides no balance lookup. To verify that the account can fund a Pulse Search call, run `clitwy check octen --allow-paid`. This makes one billable request and reports whether it succeeded.
+
 ## Upgrade from the earlier clitw tool
 
 If you already installed the `clitwy` package, run `uv tool upgrade clitwy` and replace `tw` with `clitwy` in your shell scripts.

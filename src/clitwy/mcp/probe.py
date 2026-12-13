@@ -58,7 +58,7 @@ def failure(stderr: str) -> str:
     return "wrapper_error"
 
 
-def invoke(command: list[str], args: list[str], env: dict, deadline: float) -> tuple:
+def invoke(command: list[str], args: list[str], env: dict, deadline: float, *, tool_status: bool = False) -> tuple:
     """Return parsed JSON and a bounded reason. Keep raw output out of the report."""
     remaining = deadline - time.monotonic()
     if remaining <= 0:
@@ -96,6 +96,13 @@ def invoke(command: list[str], args: list[str], env: dict, deadline: float) -> t
         except (ValueError, UnicodeError):
             payload = None
         if isinstance(payload, dict) and payload.get("isError"):
+            if tool_status:
+                # Only request this for a catalog entry with a documented application error format.
+                for block in payload.get("content") or []:
+                    message = block.get("text") if isinstance(block, dict) else None
+                    if isinstance(message, str) and (match := re.search(r"\bcode=(401|403)\b", message)):
+                        status = int(match[1])
+                        return None, failure(f"HTTP {status}"), status
             return None, "tool_error", None
         if proc.returncode:
             diagnostic = err.read().decode(errors="replace")

@@ -48,6 +48,9 @@ def test_release_archives_ship_public_entry_points_and_license(tmp_path: Path) -
         assert entries["console_scripts"]["mcxadmin-auth"] == "clitwy.cli:auth"
         assert entries["console_scripts"]["mcxadmin-oauth"] == "clitwy.mcp.login:main"
         providers = set(json.loads(archive.read("clitwy/mcp/catalog.json")))
+        health_checks = json.loads(archive.read("clitwy/health_catalog.json"))
+        assert health_checks["mcx-octen-mcpk"]["tool"] == "monitor-list"
+        assert "mcx-octen-mcpk" in entries["console_scripts"]
         openapi = json.loads(archive.read("clitwy/openapi/catalog.json"))
         providers.update(name for name, preset in openapi.items() if preset["base"])
         manual = openapi.keys() - providers

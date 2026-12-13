@@ -6,6 +6,8 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Added Octen's hosted search MCP as `mcx-octen-mcpk`.
+- Added `clitwy check` to report live connectivity, authentication and remaining balance across installed provider commands using bundled probes.
 - Added the Magnific OpenAPI preset as `mcx-magnific-apik`, including support for the URL-encoded background removal request.
 
 ## 2.0.0

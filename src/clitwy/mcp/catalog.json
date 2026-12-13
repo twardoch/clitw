@@ -777,6 +777,20 @@
     "docs": "https://neuralanalog.com/mcp",
     "url": "https://api.neuralanalog.com/mcp"
   },
+  "mcx-octen-mcpk": {
+    "legacy": "mcx-octen",
+    "auth_mode": "key",
+    "auth_env": "OCTEN_API_KEY",
+    "auth_style": "x-api-key",
+    "description": "Search the live web and news, extract page content, and monitor changes with Octen.",
+    "docs": "https://docs.octen.ai/integrations/octen-mcp-server",
+    "read": [
+      "monitor-list",
+      "--limit",
+      "1"
+    ],
+    "url": "https://mcp.octen.ai/mcp"
+  },
   "mcx-openrouter-tools-mcpo": {
     "legacy": "mcx-openrouter-tools",
     "auth_mode": "oauth",

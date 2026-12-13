@@ -28,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
         group = commands.add_parser(kind, help=f"install or check {kind} integrations")
         group.add_argument("action", choices=("install", "try", "login") if kind == "mcp" else ("install", "try"))
     commands.add_parser("auth", help="authorize installed providers with browser OAuth or API keys")
+    commands.add_parser("check", help="check installed providers for connectivity, authentication and balance")
     commands.add_parser("uninstall", help="remove an integration and exclude it from future setup")
     runner = commands.add_parser("run", help="invoke a provider with its original arguments")
     runner.add_argument("name", metavar="NAME")
@@ -43,6 +44,10 @@ def main(argv: list[str] | None = None) -> int:
         return search(args[1:])
     if args[:1] == ["auth"]:
         return auth(args[1:])
+    if args[:1] == ["check"]:
+        from .health import main as check
+
+        return check(args[1:])
     if args[:1] == ["uninstall"]:
         from .uninstall import main as uninstall
 

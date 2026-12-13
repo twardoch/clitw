@@ -153,10 +153,17 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
         return
     url = expand(raw, conf)
     u = parts(url)
+    anonymous_check = os.getenv("CLITW_MCP_ANONYMOUS_CHECK") == "1"
+    if anonymous_check and (
+        source != "catalog" or mode != "direct" or raw != url or args != ["--refresh", "--list", "--compact", "--json"]
+    ):
+        raise ValueError("anonymous check requires bundled discovery")
     if oauth and (os.getenv("CLITW_MCP_NONINTERACTIVE") == "1" or mode == "proxy"):
         raise ValueError("interactive OAuth is disabled for this invocation")
     key_redactions = []
-    if mode == "proxy":
+    if anonymous_check:
+        headers = {}
+    elif mode == "proxy":
         key = conf.get("api_key")
         headers = {"X-API-Key": expand(key, conf)} if key else {}
     else:

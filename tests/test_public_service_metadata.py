@@ -86,6 +86,7 @@ def test_research_tag_finds_bundled_services_in_a_clean_profile(tmp_path, monkey
         "mcx-exa-apik",
         "mcx-exa-search-mcpk",
         "mcx-linkup-apik",
+        "mcx-octen-mcpk",
         "mcx-parallel-apik",
         "mcx-parallel-search-mcpk",
         "mcx-parallel-task-mcpk",
