@@ -21,6 +21,7 @@ dependencies = [
   "PyYAML>=6,<7",
   "platformdirs>=4,<6",
   "pydantic>=2.10,<3",
+  "keyring>=25,<26",
 ]
 
 [project.urls]

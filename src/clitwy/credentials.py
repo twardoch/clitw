@@ -6,10 +6,8 @@ from __future__ import annotations
 import argparse
 import getpass
 import hashlib
-import json
 import os
 import re
-import stat
 import sys
 import warnings
 from collections import defaultdict
@@ -18,31 +16,16 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
+from clitwy.core.registry import binding_path, records
 from clitwy.names import UnknownProvider, resolve_provider
-from clitwy.paths import home, install_lock, provider_path, registry_dir, uninstalled_names
+from clitwy.paths import home, provider_path, uninstalled_names
 
 
 def saved_values() -> dict[str, str]:
     """Read the private credential store, rejecting links and overly broad POSIX permissions."""
-    path = home() / "credentials.json"
-    if path.is_symlink():
-        raise ValueError("The clitwy credentials file must be a regular private file.")
-    try:
-        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-        with os.fdopen(os.open(path, flags), encoding="utf-8") as f:
-            info = os.fstat(f.fileno())
-            if not stat.S_ISREG(info.st_mode) or (
-                os.name == "posix" and (info.st_mode & 0o077 or info.st_uid != os.getuid())
-            ):
-                raise ValueError("The clitwy credentials file must be private (chmod 600).")
-            values = json.load(f)
-    except FileNotFoundError:
-        return {}
-    except (UnicodeError, json.JSONDecodeError):
-        raise ValueError("Invalid clitwy credentials file.") from None
-    if not isinstance(values, dict) or not all(isinstance(v, str) for v in values.values()):
-        raise ValueError("Invalid clitwy credentials file.")
-    return values
+    from clitwy.secrets.store import FileStore
+
+    return FileStore(home() / "credentials.json").read()
 
 
 def available_keys(file: Path | None = None) -> dict[str, str]:
@@ -67,14 +50,9 @@ def available_keys(file: Path | None = None) -> dict[str, str]:
 
 
 def save_key(name: str, value: str) -> None:
-    from clitwy.openapi.state import atomic
+    from clitwy.secrets.store import FileStore
 
-    if not value.strip() or any(ord(c) < 32 or ord(c) == 127 for c in value):
-        raise ValueError("The credential must be a nonempty single-line value.")
-    with install_lock():
-        values = saved_values()
-        values[name] = value
-        atomic(home() / "credentials.json", (json.dumps(values) + "\n").encode(), 0o600)
+    FileStore(home() / "credentials.json").update(name, value)
 
 
 def reviewed_openapi(name: str, entry: dict) -> bool:
@@ -144,7 +122,7 @@ def custom_mcp_value(name: str, conf: dict) -> str | None:
 
 
 def installed_keys() -> dict[str, set[str]]:
-    from clitwy.mcp.config import auth_variables, load, presets
+    from clitwy.mcp.config import auth_variables, presets
     from clitwy.mcp.install import owned
     from clitwy.openapi._catalog import providers
     from clitwy.openapi.state import registry
@@ -160,10 +138,10 @@ def installed_keys() -> dict[str, set[str]]:
         if hashlib.sha256(launcher.read_bytes()).hexdigest() == entry.get("wrapper_sha256"):
             tool, probe = providers()[name]
             result[name] = binding_variables(tool.auth) | binding_variables(probe.auth)
-    baked = registry_dir() / "baked.json"
+    baked = binding_path("mcp")
     if baked.is_file():
         catalogue = presets()
-        for name, entry in load(baked).items():
+        for name, entry in records(baked).items():
             if name in removed or not isinstance(entry, dict) or not isinstance(entry.get("clitw_mcp"), dict):
                 continue
             preset = catalogue.get(name, {})
