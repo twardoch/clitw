@@ -12,9 +12,15 @@ requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = [
-  "filelock>=3.16", "httpx>=0.28,<1", "mcp>=2.3,<3", "mcp2cli==3.9.0",
+  "filelock>=3.16",
+  "httpx>=0.28,<1",
+  "mcp>=2.3,<3",
+  "mcp2cli==3.9.0",
   "distlib>=0.4,<1; sys_platform == 'win32'",
-  "python-dotenv>=1,<2", "PyYAML>=6,<7", "platformdirs>=4,<6",
+  "python-dotenv>=1,<2",
+  "PyYAML>=6,<7",
+  "platformdirs>=4,<6",
+  "pydantic>=2.10,<3",
 ]
 
 [project.urls]
@@ -51,6 +57,15 @@ cache-keys = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = ["-m", "not (network or node or chrome or agents or gui or slow)"]
+markers = [
+  "network: contacts live services",
+  "node: requires Node.js",
+  "chrome: requires Chrome and its extension",
+  "agents: exercises agent configuration in a temporary home",
+  "gui: exercises the graphical interface",
+  "slow: runs long enough to exclude from the default suite",
+]
 
 [tool.ruff]
 line-length = 120
