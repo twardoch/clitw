@@ -2,6 +2,7 @@
 """Select profiles and manage their environment and secret references."""
 
 from pathlib import Path
+from typing import Annotated
 
 import typer
 
@@ -79,7 +80,12 @@ def env_show(ctx: typer.Context, provider: str | None = None) -> None:
 
 
 @env.command("set")
-def env_set(ctx: typer.Context, key: str, value: str, provider: str | None = None) -> None:
+def env_set(
+    ctx: typer.Context, key: str, value: Annotated[str | None, typer.Argument()] = None, provider: str | None = None
+) -> None:
+    """Set a variable. Omit VALUE for a hidden prompt."""
+    if value is None:
+        value = typer.prompt("Value", hide_input=True, err=True)
     emit(ctx, service.env_set(key, value, *_scope(ctx, provider)))
 
 
@@ -89,10 +95,18 @@ def env_unset(ctx: typer.Context, key: str, provider: str | None = None) -> None
 
 
 @env.command("import")
-def env_import(ctx: typer.Context, path: Path, provider: str | None = None) -> None:
+def env_import(
+    ctx: typer.Context, path: Annotated[Path | None, typer.Argument()] = None, provider: str | None = None
+) -> None:
+    if path is None:
+        path = Path(typer.prompt("File to import", err=True))
     emit(ctx, service.env_import(path, *_scope(ctx, provider)))
 
 
 @env.command("export")
-def env_export(ctx: typer.Context, path: Path, provider: str | None = None) -> None:
+def env_export(
+    ctx: typer.Context, path: Annotated[Path | None, typer.Argument()] = None, provider: str | None = None
+) -> None:
+    if path is None:
+        path = Path(typer.prompt("File to export", err=True))
     emit(ctx, service.env_export(path, *_scope(ctx, provider)))

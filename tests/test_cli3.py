@@ -38,6 +38,17 @@ def test_global_home_and_profile(tmp_path):
     assert "CLITWY_HOME" not in os.environ
 
 
+def test_env_set_prompts_only_for_missing_values():
+    from clitwy.secrets.profiles import get_env
+
+    args = ["env", "set", "TEST"]
+    result = CliRunner().invoke(app, args, input="private-value\n")
+    assert result.exit_code == 0 and "private-value" not in result.output
+    assert get_env()["TEST"] == "private-value"
+    invoke(*args, "")
+    assert get_env()["TEST"] == ""
+
+
 def test_capture_and_argv(tmp_path):
     wrapper = tmp_path / "legacy/bin" / ("mcx-fixture.py" if os.name == "nt" else "mcx-fixture")
     wrapper.parent.mkdir(parents=True)
