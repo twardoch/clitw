@@ -67,6 +67,9 @@ overrides:
     pricing: {price: 5}
 """)
     service = CatalogService(load_catalog(path), installed={"local:demo"})
+    assert service.info("local:demo")["origin"] == "user"
+    assert service.info("local:demo")["sources"]["tags"] == "user"
+    assert CatalogService(load_catalog(path), installed=()).info("Demo")["availability"] == "user-defined"
     assert service.info("octen")["note"] == "Example"
     assert service.info("octen")["sources"]["price"] == "user"
     assert service.search(tags=["custom"], auth="api_key", backend="mcp", kind="cli")[0]["price"] == 5
@@ -94,7 +97,8 @@ def test_invalid_overlay_fails(tmp_path: Path, data: str) -> None:
 def test_service_goldens_and_full_search() -> None:
     catalog = load_catalog(include_user=False)
     service = CatalogService(catalog, installed=())
-    assert {row["name"]: row for row in service.search()} == service_catalog(
+    assert service.info("graphql:countries")["backend"] == "graphql"
+    assert {row["name"]: row for row in service.search() if row["name"].startswith("mcx-")} == service_catalog(
         include_user=False, include_installed=False
     )
     rows = [service.info(name) for name in ("mcp:octen", "mcx-crates-io-apik")]
@@ -120,11 +124,36 @@ def test_service_goldens_and_full_search() -> None:
 
 
 def test_installed_ignores_held_and_disabled(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from clitwy.core.registry import binding_path, save_uninstalled, write
+    from clitwy.core.registry import binding_path, registry_dir, save_uninstalled, write
 
     monkeypatch.setenv("CLITWY_HOME", str(tmp_path))
     write(binding_path("mcp"), {"mcx-octen-mcpk": {"clitw_mcp": {}}, "mcx-aimlapi-mcpk": {"clitw_mcp": {"hold": True}}})
     write(binding_path("openapi"), {"mcx-crates-io-apik": {}})
+    write(registry_dir() / "graphql.json", {"graphql:countries": "https://countries.trevorblades.com/"})
     save_uninstalled({"mcx-crates-io-apik"})
     service = CatalogService(load_catalog(include_user=False))
-    assert [row["name"] for row in service.search(installed=True)] == ["mcx-octen-mcpk"]
+    assert [row["name"] for row in service.search(installed=True)] == ["Countries", "mcx-octen-mcpk"]
+
+
+@pytest.mark.parametrize(
+    "collision",
+    [
+        {"name": "mcx-octen-mcpk"},
+        {"launchers": ["mcx-octen-mcpk"]},
+        {"legacy_names": ["mcx-octen"]},
+        {"name": "mcp:octen"},
+    ],
+)
+def test_custom_provider_cannot_shadow_bundled_provider(tmp_path: Path, collision: dict) -> None:
+    custom = {
+        "id": "local:demo",
+        "name": "Demo",
+        "backend": "local",
+        "kind": ["cli"],
+        "source": {"origin": "local", "version": "1", "generated_at": "2026-01-01T00:00:00Z"},
+        "install": {"backend": "local", "command": "demo"},
+    }
+    path = tmp_path / "overlay.yaml"
+    path.write_text(yaml.safe_dump({"providers": [custom | collision]}))
+    with pytest.raises(ValueError, match="overlay"):
+        load_catalog(path)

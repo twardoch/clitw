@@ -4,14 +4,16 @@
 from collections.abc import Collection, Mapping
 
 from clitwy.core.catalog import load_catalog
-from clitwy.core.models import MCPInstall, OpenAPIInstall, Provider
-from clitwy.core.registry import binding_path, records, uninstalled_names
+from clitwy.core.models import GraphQLInstall, MCPInstall, OpenAPIInstall, Provider
+from clitwy.core.registry import binding_path, records, registry_dir, uninstalled_names
 from clitwy.service_info import TYPED, _fields, _merge, _record, resolve_service
 
 
 def _details(provider: Provider, installed: bool) -> dict:
     name = provider.name
-    availability = "installed" if installed else "bundled"
+    custom = getattr(provider, "_custom", False)
+    origin = "user" if custom else "bundled"
+    availability = "installed" if installed else "user-defined" if custom else "bundled"
     spec = provider.install
     fields = {
         "info": provider.description,
@@ -21,7 +23,7 @@ def _details(provider: Provider, installed: bool) -> dict:
         **provider.pricing,
     }
     if isinstance(spec, (MCPInstall, OpenAPIInstall)) and TYPED.fullmatch(name):
-        row = _record(name, availability, "bundled")
+        row = _record(name, availability, origin)
         if isinstance(spec, OpenAPIInstall):
             fields["openapi"] = spec.spec
             fields["url"] = provider.homepage or spec.base
@@ -38,7 +40,7 @@ def _details(provider: Provider, installed: bool) -> dict:
             "sources": {},
         }
     row["aliases"] = [alias for alias in provider.legacy_names if alias != name]
-    _merge(row, _fields(fields), "bundled")
+    _merge(row, _fields(fields, private=custom), origin)
     changes = getattr(provider, "_overrides", set())
     edits = dict(provider.pricing) if "pricing" in changes else {}
     if "tags" in changes:
@@ -49,8 +51,11 @@ def _details(provider: Provider, installed: bool) -> dict:
     return row
 
 
-def _installed_names() -> set[str]:
-    names = set()
+def _installed_names(providers: Mapping[str, Provider]) -> set[str]:
+    graphql = records(registry_dir() / "graphql.json")
+    names = {
+        p.id for p in providers.values() if isinstance(p.install, GraphQLInstall) and graphql.get(p.id) == p.install.url
+    }
     for backend in ("mcp", "openapi"):
         for name, binding in records(binding_path(backend)).items():
             if not isinstance(binding, dict):
@@ -68,7 +73,7 @@ class CatalogService:
         self, providers: Mapping[str, Provider] | None = None, *, installed: Collection[str] | None = None
     ) -> None:
         self.providers = load_catalog() if providers is None else providers
-        self.installed = _installed_names() if installed is None else set(installed)
+        self.installed = _installed_names(self.providers) if installed is None else set(installed)
 
     def _installed(self, p: Provider) -> bool:
         return p.id in self.installed or p.name in self.installed or bool(self.installed.intersection(p.launchers))

@@ -88,6 +88,7 @@ def generate(destination: Path) -> None:
             if name in health:
                 record["health"] = health[name]
             merged.append(record)
+    merged.extend(json.loads((ROOT / "catalog/sources/graphql.json").read_bytes()))
     write_json(folder / "health.json", health)
     (folder / "pricing.yaml").write_text(
         yaml.safe_dump({k: v for k, v in prices.items() if v}, allow_unicode=True), encoding="utf-8"

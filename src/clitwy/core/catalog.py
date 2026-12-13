@@ -24,6 +24,7 @@ def _prices(value: Options | None) -> Options | None:
 
 
 class CatalogEntry(Provider):
+    _custom: bool = PrivateAttr(default=False)
     _overrides: set[str] = PrivateAttr(default_factory=set)
 
     note: Text | None = None
@@ -48,6 +49,10 @@ def overlay_path() -> Path:
     return legacy if not current.exists() and legacy.exists() else current
 
 
+def _names(provider: Provider) -> set[str]:
+    return {name.casefold() for name in (provider.id, provider.name, *provider.launchers, *provider.legacy_names)}
+
+
 def _index(providers: list[CatalogEntry]) -> dict[str, CatalogEntry]:
     entries = {p.id: p for p in providers}
     if len(entries) != len(providers):
@@ -66,8 +71,14 @@ def load_catalog(overlay: Path | None = None, *, include_user: bool = True) -> d
         return _index(providers)
     try:
         extra = Overlay.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+        reserved = {name for p in providers for name in _names(p)}
         for provider in extra.providers:
+            names = _names(provider)
+            if reserved & names:
+                raise ValueError("Duplicate provider name, launcher or alias")
+            reserved.update(names)
             _prices(provider.pricing)
+            provider._custom = True
         entries = _index(providers + extra.providers)
         for key, edit in extra.overrides.items():
             changes = edit.model_dump(exclude_none=True)
@@ -75,4 +86,6 @@ def load_catalog(overlay: Path | None = None, *, include_user: bool = True) -> d
             entries[key]._overrides = set(changes)
         return entries
     except (OSError, ValueError, KeyError, yaml.YAMLError, RecursionError):
-        raise ValueError("Invalid catalog overlay. Check provider IDs, notes, tags and pricing.") from None
+        raise ValueError(
+            "Invalid catalog overlay. Check provider IDs, names, aliases, notes, tags and pricing."
+        ) from None
