@@ -22,6 +22,10 @@ dependencies = [
   "platformdirs>=4,<6",
   "pydantic>=2.10,<3",
   "keyring>=25,<26",
+  "typer>=0.29.3,<0.30",
+  "rich>=15,<16",
+  "tomlkit>=0.13,<1",
+  "jsonc-document>=2026.10.15",
 ]
 
 [project.urls]
