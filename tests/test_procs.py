@@ -42,6 +42,11 @@ def test_run_when_provider_fails_then_maps_exit_and_masks_error(code, error):
     with pytest.raises(error) as exc:
         run([sys.executable, "-c", script], redact=["sensitive"])
     assert type(exc.value) is error
+    result = exc.value.result
+    assert result is not None and result.exit_code == code
+    assert "sensitive" not in result.model_dump_json()
+    assert "[REDACTED]" in (result.stdout if code >= 66 else result.stderr)
+    assert "[REDACTED]" in json.dumps(result.data)
     message = str(exc.value)
     assert "sensitive" not in message and "failed" in message and "retry" in message and str(code) in message
 

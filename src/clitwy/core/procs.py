@@ -132,7 +132,11 @@ def run(
     stderr, diagnostic, _ = _decode(err, secrets)
     if proc.returncode and isinstance(diagnostic, dict) and not failed:
         data = diagnostic
+    result = RunResult(exit_code=proc.returncode, stdout=stdout, stderr=stderr, data=data)
     if check and (proc.returncode or failed):
         failure = _FAILURES.get(proc.returncode, errors.ClitwyError)
-        raise failure(f"Command failed (exit {proc.returncode}): {(stdout if failed else stderr or stdout).strip()}")
-    return RunResult(exit_code=proc.returncode, stdout=stdout, stderr=stderr, data=data)
+        error = failure(f"Command failed (exit {proc.returncode}): {(stdout if failed else stderr or stdout).strip()}")
+        if proc.returncode:
+            error.result = result
+        raise error
+    return result

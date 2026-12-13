@@ -1,8 +1,14 @@
 # this_file: src/clitwy/core/errors.py
 """Service failures with stable CLI and HTTP translations."""
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from clitwy.core.models import RunResult
+
 
 class ClitwyError(Exception):
+    result: "RunResult | None" = None
     exit_code = 1
     http_status = 500
 

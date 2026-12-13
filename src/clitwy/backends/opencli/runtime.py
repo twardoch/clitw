@@ -48,7 +48,9 @@ def invoke(args: list[str], **kwargs) -> RunResult:
     try:
         return procs.run([*command(), *args], **kwargs)
     except BridgeUnavailable as exc:
-        raise BridgeUnavailable("OpenCLI browser bridge unavailable. Run opencli doctor.") from exc
+        error = BridgeUnavailable("OpenCLI browser bridge unavailable. Run opencli doctor.")
+        error.result = exc.result
+        raise error from exc
 
 
 def change(provider: Provider, action: str) -> None:
