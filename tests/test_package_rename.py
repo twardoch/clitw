@@ -112,3 +112,50 @@ def test_retired_entry_stays_held_with_new_private_module(tmp_path, monkeypatch)
     upgraded = after[name]
     assert upgraded["clitw_mcp"] == row["clitw_mcp"] and not provider_path(name).exists()
     assert shlex.split(upgraded["source"])[1:] == ["-m", "clitwy.mcp.runtime", "--private", name]
+
+
+@pytest.mark.parametrize("lazy", [False, True])
+def test_previous_clitwy_wrapper_keeps_pinned_home_and_migrates(tmp_path, monkeypatch, lazy):
+    import subprocess
+    import sys
+
+    monkeypatch.setenv("CLITWY_HOME", str(tmp_path / "pinned"))
+    name = "mcx-fixture-api"
+    path = provider_path(name)
+    current = wrapper(name)
+    old = current.replace(b"CLITWY_HOME", b"CLITW_HOME")
+    atomic(path, old, 0o755)
+    disabled = registry_dir() / "uninstalled.json"
+    atomic(disabled, json.dumps([name]))
+    other = str(tmp_path / "other")
+
+    def invoke() -> None:
+        result = subprocess.run(
+            [sys.executable, path, "--list"],
+            env=dict(os.environ, CLITWY_HOME=other, CLITW_HOME=other),
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        assert result.returncode == 2 and "provider was uninstalled" in result.stderr
+
+    invoke()
+    disabled.unlink()
+    source = b'{"paths":{}}'
+    snapshot = home() / "openapi" / name / (hashlib.sha256(source).hexdigest() + ".json")
+    atomic(snapshot, source)
+    entry = {"source": str(snapshot), "base_url": "https://fixture.example", "customized": True}
+    state = registry_dir() / "openapi.json"
+    atomic(state, json.dumps({name: dict(entry, wrapper_sha256="wrong")}))
+    upgrade.migrate_names([name])
+    assert path.read_bytes() == old
+    atomic(state, json.dumps({name: dict(entry, wrapper_sha256=hashlib.sha256(old).hexdigest())}))
+    if lazy:
+        provider_argv(name)
+    else:
+        upgrade.migrate_names([name])
+    assert path.read_bytes() == current
+    assert json.loads(state.read_bytes())[name]["wrapper_sha256"] == hashlib.sha256(current).hexdigest()
+    atomic(disabled, json.dumps([name]))
+    invoke()

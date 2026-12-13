@@ -11,7 +11,7 @@ from pathlib import Path
 
 from clitwy.backends import mcp2cli_adapter as adapter
 from clitwy.credentials import available_keys, reviewed_openapi
-from clitwy.paths import home, uninstalled_names
+from clitwy.paths import home, legacy_openapi, uninstalled_names
 
 from .state import HEADER, NO_BASE, header_args, registry, scoped_environment, valid_url
 
@@ -28,6 +28,12 @@ def blocked(arg: str) -> bool:
 
 def execute(name: str, argv: list[str]) -> int:
     try:
+        # A standalone 2.x script sets only CLITW_HOME before importing execute.
+        pinned = os.getenv("CLITW_HOME")
+        if pinned and os.getenv("CLITWY_HOME") not in (None, pinned):
+            launcher = Path(sys.argv[0])
+            if launcher.is_file() and launcher.stat().st_size <= 16384 and legacy_openapi(launcher.read_bytes()):
+                os.environ["CLITWY_HOME"] = pinned
         if name in uninstalled_names():
             raise ValueError("provider was uninstalled")
         entry = registry()[name]
