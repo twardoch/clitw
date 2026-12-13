@@ -1,0 +1,5 @@
+usage: clitwy groups list [-h] [--md]
+
+options:
+  -h, --help  show this help message and exit
+  --md        write a Markdown section for each server or tag

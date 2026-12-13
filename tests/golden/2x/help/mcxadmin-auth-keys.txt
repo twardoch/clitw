@@ -1,0 +1,10 @@
+usage: clitwy auth keys [-h] [--list] [NAME ...]
+
+List credential bindings or offer to save missing keys from a terminal.
+
+positional arguments:
+  NAME        restrict to named installed providers
+
+options:
+  -h, --help  show this help message and exit
+  --list      show variable names and configuration status without prompting

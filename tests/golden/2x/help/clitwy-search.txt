@@ -1,0 +1,23 @@
+usage: clitwy search [-h] [--file FILE] [--data-path] [--json | --md]
+                     [--tag TAG] [--substring SUBSTRING]
+                     [--sort {key,tag,url,price}]
+                     [WORD ...]
+
+Find providers by words, tag or substring. All supplied filters must match.
+
+positional arguments:
+  WORD                  case-insensitive search terms
+
+options:
+  -h, --help            show this help message and exit
+  --file FILE           select a local service metadata overlay
+  --data-path           print the selected metadata file path and exit
+  --json                write a JSON object keyed by provider name
+  --md                  write a Markdown section for each provider
+  --tag TAG             exact tag, ignoring case
+  --substring SUBSTRING
+                        text occurring in a service name, tag or description
+                        field
+  --sort {key,tag,url,price}
+                        sort ascending by name, first tag, URL or numeric
+                        price; missing values last

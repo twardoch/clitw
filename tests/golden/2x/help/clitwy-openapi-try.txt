@@ -1,0 +1,19 @@
+usage: clitwy openapi try [-h] [--jobs JOBS] [--timeout TIMEOUT]
+                          [--output OUTPUT] [--env-file ENV_FILE]
+                          [--probe-get /PATH]
+                          [names ...]
+
+Run a reviewed read through each installed OpenAPI CLI and emit body-free JSON
+Lines.
+
+positional arguments:
+  names
+
+options:
+  -h, --help           show this help message and exit
+  --jobs JOBS
+  --timeout TIMEOUT
+  --output OUTPUT      JSONL report path (default: stdout)
+  --env-file ENV_FILE  optional dotenv credentials; process environment takes
+                       precedence
+  --probe-get /PATH    explicit read-only GET for a single user-selected API

@@ -1,0 +1,8 @@
+usage: clitwy groups tag [-h] [--md] [targets]
+
+positional arguments:
+  targets
+
+options:
+  -h, --help  show this help message and exit
+  --md        write a Markdown section for each server or tag

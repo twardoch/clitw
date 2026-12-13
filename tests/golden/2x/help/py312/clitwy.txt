@@ -1,0 +1,25 @@
+usage: clitwy [-h] [--version]
+              {info,search,catalog,openapi,mcp,auth,check,uninstall,run,groups,doctor}
+              ...
+
+Install and run MCP and OpenAPI command-line tools.
+
+positional arguments:
+  {info,search,catalog,openapi,mcp,auth,check,uninstall,run,groups,doctor}
+    info                describe providers, authentication and pricing
+    search              find providers by purpose, text or tag
+    catalog             list bundled integrations offline
+    openapi             install or check openapi integrations
+    mcp                 install or check mcp integrations
+    auth                authorize installed providers with browser OAuth or
+                        API keys
+    check               check installed providers for connectivity,
+                        authentication and balance
+    uninstall           remove an integration and exclude it from future setup
+    run                 invoke a provider with its original arguments
+    groups              run the groups utility
+    doctor              run the doctor utility
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

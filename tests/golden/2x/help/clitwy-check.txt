@@ -1,0 +1,17 @@
+usage: clitwy check [-h] [--json] [--env-file ENV_FILE] [--timeout TIMEOUT]
+                    [--jobs JOBS] [--allow-paid]
+                    [NAME ...]
+
+Check installed provider commands using fresh discovery and catalogued account
+reads.
+
+positional arguments:
+  NAME                 installed names or aliases (default: all)
+
+options:
+  -h, --help           show this help message and exit
+  --json               emit a JSON array
+  --env-file ENV_FILE  dotenv credentials (exported values take precedence)
+  --timeout TIMEOUT    seconds per provider
+  --jobs JOBS          concurrent providers (1–16)
+  --allow-paid         allow catalogued billable balance checks

@@ -1,0 +1,13 @@
+usage: mcxadmin-oauth [-h] [--list] [--timeout SECONDS] [NAME ...]
+
+Guide one interactive MCP authorization at a time, with fresh tools/list
+verification.
+
+positional arguments:
+  NAME               Choose installed MCP providers (default: all)
+
+options:
+  -h, --help         show this help message and exit
+  --list             Check installed wrappers without prompting or opening a
+                     browser
+  --timeout SECONDS  Timeout for discovery checks (default: 15)

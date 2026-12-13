@@ -1,0 +1,22 @@
+usage: clitwy mcp install [-h] [--bin-dir BIN_DIR]
+                          [--config CONFIG | --endpoint NAME URL | --stdio NAME EXECUTABLE | --migrate-names]
+                          [--auth {anonymous,key,oauth}]
+                          [NAME ...]
+
+Install MCP wrappers and export their commands.
+
+positional arguments:
+  NAME                  Install selected servers; default: all from selected
+                        source
+
+options:
+  -h, --help            show this help message and exit
+  --bin-dir BIN_DIR     directory for generated mcx-NAME executables
+  --config CONFIG       Read a private MCPProxy or MCP client JSON
+                        configuration
+  --endpoint NAME URL   Install a public HTTP/SSE endpoint
+  --stdio NAME EXECUTABLE
+                        Install a local MCP executable
+  --migrate-names       Rename installed MCP commands offline
+  --auth {anonymous,key,oauth}
+                        Credential method for a direct --endpoint

@@ -1,0 +1,7 @@
+usage: clitwy run [-h] NAME
+
+positional arguments:
+  NAME
+
+options:
+  -h, --help  show this help message and exit

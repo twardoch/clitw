@@ -1,0 +1,7 @@
+usage: clitwy openapi [-h] {install,try}
+
+positional arguments:
+  {install,try}
+
+options:
+  -h, --help     show this help message and exit

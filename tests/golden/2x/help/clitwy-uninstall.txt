@@ -1,0 +1,10 @@
+usage: clitwy uninstall [-h] NAME
+
+Remove an owned provider and remember its exclusion from the local
+installation.
+
+positional arguments:
+  NAME        provider name shown by clitwy catalog or auth --list
+
+options:
+  -h, --help  show this help message and exit

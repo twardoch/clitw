@@ -1,0 +1,7 @@
+usage: clitwy groups scan [-h] [targets]
+
+positional arguments:
+  targets
+
+options:
+  -h, --help  show this help message and exit

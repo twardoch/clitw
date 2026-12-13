@@ -1,0 +1,7 @@
+usage: clitwy mcp [-h] {install,try,login}
+
+positional arguments:
+  {install,try,login}
+
+options:
+  -h, --help           show this help message and exit

@@ -1,0 +1,9 @@
+usage: clitwy catalog [-h] [--json | --md] [{openapi,mcp}]
+
+positional arguments:
+  {openapi,mcp}
+
+options:
+  -h, --help     show this help message and exit
+  --json         write a name-to-description JSON object
+  --md           write a Markdown section for each provider

@@ -1,0 +1,14 @@
+usage: clitwy mcp try [-h] [--output OUTPUT] [--timeout TIMEOUT] [--jobs JOBS]
+                      [NAME ...]
+
+Probe installed MCP clients with fresh discovery and a vetted read-only
+operation where available.
+
+positional arguments:
+  NAME
+
+options:
+  -h, --help         show this help message and exit
+  --output OUTPUT    Write JSON Lines to a file (default: stdout)
+  --timeout TIMEOUT  Seconds per wrapper, including its optional operation
+  --jobs JOBS        Concurrent wrappers (1–16)

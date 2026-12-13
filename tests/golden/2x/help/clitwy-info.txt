@@ -1,0 +1,13 @@
+usage: clitwy info [-h] [--file FILE] [--data-path] [--json | --md] [NAME ...]
+
+List all services or show details for named providers.
+
+positional arguments:
+  NAME         canonical name, historical name or unique service name
+
+options:
+  -h, --help   show this help message and exit
+  --file FILE  select a local service metadata overlay
+  --data-path  print the selected metadata file path and exit
+  --json       write a JSON object keyed by provider name
+  --md         write a Markdown section for each provider

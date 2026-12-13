@@ -1,0 +1,13 @@
+usage: clitwy auth [-h] [--list] [--skip-through NAME] [NAME ...]
+
+Guide OAuth and API key setup for the current installation.
+
+positional arguments:
+  NAME                 select installed providers, or use all (default)
+
+options:
+  -h, --help           show this help message and exit
+  --list               show OAuth and API key status without prompting
+  --skip-through NAME  resume bulk authorization after this provider
+
+Use 'clitwy auth oauth' or 'clitwy auth keys' to select a method.

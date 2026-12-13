@@ -1,0 +1,20 @@
+usage: clitwy openapi install [-h] [--migrate-names] [--name NAME]
+                              [--spec SPEC] [--base-url BASE_URL]
+                              [--auth-header HEADER:[SCHEME ]env:VARIABLE]
+                              [--description DESCRIPTION] [--jobs JOBS]
+                              [names ...]
+
+Install selected catalog or user-defined API wrappers under CLITW_HOME.
+
+positional arguments:
+  names                 named providers (default: entire catalog)
+
+options:
+  -h, --help            show this help message and exit
+  --migrate-names       rename owned installed OpenAPI wrappers offline
+  --name NAME           name for a user-defined wrapper
+  --spec SPEC           OpenAPI file or public HTTPS URL
+  --base-url BASE_URL   API origin and path prefix for one wrapper
+  --auth-header HEADER:[SCHEME ]env:VARIABLE
+  --description DESCRIPTION
+  --jobs JOBS

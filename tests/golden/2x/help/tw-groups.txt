@@ -1,0 +1,17 @@
+usage: clitwy groups [-h] [--bridge-dir BRIDGE_DIR] [--config CONFIG]
+                     [--tags TAGS] [--socket SOCKET] [--md]
+                     {list,all,tag,on,off,scan} ...
+
+Manage MCPProxy servers by name or YAML tag over its Unix socket or on disk.
+
+positional arguments:
+  {list,all,tag,on,off,scan}
+
+options:
+  -h, --help            show this help message and exit
+  --bridge-dir BRIDGE_DIR
+                        MCPProxy directory (or CLITW_MCPROXY_DIR)
+  --config CONFIG       Path to mcp_config.json
+  --tags TAGS           Path to server/tag YAML
+  --socket SOCKET       Path to MCPProxy's Unix domain socket
+  --md                  write a Markdown section for each server or tag

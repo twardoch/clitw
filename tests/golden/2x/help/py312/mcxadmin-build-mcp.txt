@@ -1,0 +1,26 @@
+usage: mcxadmin-build-mcp [-h] [--bin-dir BIN_DIR] [--jobs JOBS]
+                          [--timeout TIMEOUT]
+                          [--config CONFIG | --endpoint NAME URL | --stdio NAME EXECUTABLE | --migrate-names]
+                          [--auth {anonymous,key,oauth}]
+                          [NAME ...]
+
+Build independent mcx-NAME programs and publish them in a user-selected
+executable directory.
+
+positional arguments:
+  NAME                  Install selected servers; default: all from selected
+                        source
+
+options:
+  -h, --help            show this help message and exit
+  --bin-dir BIN_DIR     directory for generated mcx-NAME executables
+  --jobs JOBS           maximum concurrent schema checks
+  --timeout TIMEOUT     seconds per MCP schema check
+  --config CONFIG       Read a private MCPProxy or MCP client JSON
+                        configuration
+  --endpoint NAME URL   Install a public HTTP/SSE endpoint
+  --stdio NAME EXECUTABLE
+                        Install a local MCP executable
+  --migrate-names       Rename installed MCP commands offline
+  --auth {anonymous,key,oauth}
+                        Credential method for a direct --endpoint

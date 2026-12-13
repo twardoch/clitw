@@ -1,0 +1,23 @@
+usage: mcxadmin-build-openapi [-h] [--bin-dir BIN_DIR] [--migrate-names]
+                              [--name NAME] [--spec SPEC]
+                              [--base-url BASE_URL]
+                              [--auth-header HEADER:[SCHEME ]env:VARIABLE]
+                              [--description DESCRIPTION] [--jobs JOBS]
+                              [names ...]
+
+Build independent mcx-NAME programs and publish them in a user-selected
+executable directory.
+
+positional arguments:
+  names                 named providers (default: entire catalog)
+
+options:
+  -h, --help            show this help message and exit
+  --bin-dir BIN_DIR     directory for generated mcx-NAME executables
+  --migrate-names       rename owned installed OpenAPI wrappers offline
+  --name NAME           name for a user-defined wrapper
+  --spec SPEC           OpenAPI file or public HTTPS URL
+  --base-url BASE_URL   API origin and path prefix for one wrapper
+  --auth-header HEADER:[SCHEME ]env:VARIABLE
+  --description DESCRIPTION
+  --jobs JOBS

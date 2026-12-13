@@ -1,0 +1,11 @@
+usage: clitwy doctor [-h] [--kind {all,mcp,openapi,spec}] [--only ONLY]
+                     [--limit LIMIT] [--timeout TIMEOUT]
+
+Discover commands on package-installed wrappers and inspect command help.
+
+options:
+  -h, --help            show this help message and exit
+  --kind {all,mcp,openapi,spec}
+  --only ONLY           Comma-separated name substrings
+  --limit LIMIT
+  --timeout TIMEOUT     Maximum seconds per wrapper
