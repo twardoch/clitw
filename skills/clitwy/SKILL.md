@@ -7,23 +7,31 @@ metadata:
 
 # Use a provider with clitwy
 
-1. Find a provider with `clitwy catalog --help` or `clitwy search WORD --json`. Read `clitwy info NAME --json` and preserve the canonical provider ID.
-2. Run `clitwy install NAME` after reviewing the runtime and authentication requirements. Check `clitwy profile --help` to select an account and `clitwy auth --list NAME` before signing in. Use `clitwy --profile PROFILE run NAME --help` for a named profile.
+1. Browse all backends offline with `clitwy catalog --all --json` or narrow the search with `clitwy search WORD --json`. Keep the catalog ID (such as `openapi:archive-wayback`). Use `clitwy info ID --json` to find the launcher name (such as `mcx-archive-wayback-api`).
+2. Review prerequisites and credentials before running `clitwy install ID`. Check `clitwy status ID`. For installed MCP and OpenAPI integrations, check `clitwy auth --list NAME` with the launcher name. If sign-in is needed, use `clitwy auth NAME` and let the user handle credentials.
 3. For MCP and OpenAPI providers, inspect `clitwy run NAME --list --json`. Find the operation that implements the requested action, then read `clitwy run NAME OPERATION --help` to confirm argument names and required values.
 4. Execute exactly the requested operation. Pass each argument as a separate string when using Python or a process API. For a paid, destructive or externally visible action, establish the user's intent and relevant limits first.
 5. Check the exit status and the result payload. Report the requested fields, such as the capture timestamp or job ID. State whether you verified discovery, a live read, or a completed job. If a job submission times out, check the saved ID before submitting again.
 
+## Choose an account
+
+List profiles with `clitwy profile ls ID`. Create one with `clitwy profile add ID PROFILE` if requested. Use `clitwy run --profile PROFILE ID --help` for one invocation. Arguments after the ID go to the provider. Use `clitwy profile use ID PROFILE` only to change the default.
+
 ## Share a provider with an agent
 
-Preview instructions with `clitwy skill show NAME`. Use `clitwy agent expose NAME --to claude-code --as skill --dry-run` to review the change, then remove the dry-run flag to apply it. Use `clitwy skill ls` to find stale skills and `clitwy skill sync NAME` to update them. For a graphical interface, check `clitwy --help` for GUI availability in the installed version.
+Preview instructions with `clitwy skill show ID`. Review the diff with `clitwy agent expose ID --to claude-code --as skill --dry-run`, then remove `--dry-run` to apply it. To share this guide itself, use `clitwy agent expose clitwy --as skill` for the shared Codex skills directory. Check `clitwy skill ls` for stale skills and refresh one with `clitwy skill sync --name ID`.
+
+## Open the local interface
+
+With the `clitwy[gui]` extra installed, run `clitwy gui` to open the dashboard in a browser. Use `clitwy gui --no-browser` to print the local URL instead. Keep that URL private because it contains the session token.
 
 ## Find a historical copy of a page
 
 ```sh
-clitwy install mcx-archive-wayback-api
-clitwy run archive-wayback-api --list --json
-clitwy run archive-wayback-api get-wayback-v1-available --help
-clitwy run archive-wayback-api get-wayback-v1-available --url https://example.com/
+clitwy install openapi:archive-wayback
+clitwy run mcx-archive-wayback-api --list --json
+clitwy run mcx-archive-wayback-api get-wayback-v1-available --help
+clitwy run mcx-archive-wayback-api get-wayback-v1-available --url https://example.com/
 ```
 
 Read `archived_snapshots.closest.url` and `timestamp` from the result. An empty `archived_snapshots` object means the lookup completed without finding a snapshot.

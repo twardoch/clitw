@@ -175,8 +175,21 @@ def test_skill_help_and_expose(tmp_path):
     assert result.exit_code == 0, (result.exception, result.output)
     text = (tmp_path / ".claude/skills/clitwy-clitwy/SKILL.md").read_text()
     help_text = runner.invoke(app, ["--help"]).stdout
-    for cmd in set(re.findall(r"\bclitwy ([a-z][a-z-]*)", text)):
+    examples = re.findall(r"(?:`|^)clitwy ([^`\n]+)", text, re.MULTILINE)
+    commands = {example.split()[0] for example in examples}
+    assert {"catalog", "install", "auth", "profile", "agent", "gui"} <= commands
+    for cmd in commands:
         assert re.search(rf"\b{cmd}\b", help_text), cmd
+
+    for example in examples:
+        args = example.split()
+        depth = 2 if args[0] in {"agent", "profile", "skill", "mcp", "openapi"} else 1
+        result = runner.invoke(app, [*args[:depth], "--help"])
+        assert result.exit_code == 0, (example, result.output)
+        # Arguments after the provider name belong to the provider.
+        options = args[depth:] if args[0] != "run" else args[1:2]
+        for flag in (arg for arg in options if arg.startswith("--")):
+            assert flag in result.stdout, example
 
 
 def test_upgrade_service_refreshes_skills(provider, tmp_path, monkeypatch):
