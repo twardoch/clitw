@@ -71,7 +71,14 @@ def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 def test_help(command: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     argv = [*command.split(), "--help"]
     monkeypatch.setattr(sys, "argv", argv)
-    (entry,) = distribution("clitwy").entry_points.select(group="console_scripts", name=argv[0])
+    from importlib.metadata import EntryPoint
+
+    from clitwy.shims import ALIASES as retired
+
+    if argv[0] in retired:
+        entry = EntryPoint(name=argv[0], value=retired[argv[0]], group="console_scripts")
+    else:
+        (entry,) = distribution("clitwy").entry_points.select(group="console_scripts", name=argv[0])
     try:
         status = entry.load()()
     except SystemExit as exc:
