@@ -229,7 +229,7 @@ def main(argv: list[str]) -> int:
     opts = parser.parse_args(argv)
     if opts.jobs <= 0 or opts.timeout <= 0:
         parser.error("jobs and timeout must be positive")
-    from .upgrade import migrate_for_cli
+    from clitwy.migrate.upgrade import migrate_for_cli
 
     if migrate_for_cli(opts.names, require_exports=False) is None:
         return 1

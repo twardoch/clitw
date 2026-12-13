@@ -146,13 +146,25 @@ def test_missing_and_invalid_user_files_only_report_generic_errors(tmp_path, cle
         assert "private-fragment" not in str(exc.value) and "!unsafe" not in str(exc.value)
 
 
-def test_platform_directory_uses_reverse_dns_application_id(monkeypatch, tmp_path):
-    def location(application, appauthor):
-        assert application == "com.twardoch.clitw" and appauthor is False
-        return tmp_path
+def test_overlays_prefer_current_application_id_and_read_legacy_files(monkeypatch, tmp_path):
+    from clitwy.core.catalog import load_catalog, overlay_path
 
-    monkeypatch.setattr(si, "user_data_path", location)
-    assert si.user_metadata_path() == tmp_path / "data" / "envinfo.yaml"
+    def location(application, appauthor):
+        assert appauthor is False
+        return tmp_path / application
+
+    monkeypatch.setattr("clitwy.core.paths.user_data_path", location)
+    current = tmp_path / "com.twardoch.clitwy/data"
+    legacy = tmp_path / "com.twardoch.clitw/data"
+    assert si.user_metadata_path() == current / "envinfo.yaml"
+    assert overlay_path() == current / "catalog.yaml"
+    provider = next(iter(load_catalog(include_user=False)))
+    for folder, note in ((legacy, "old"), (current, "new")):
+        folder.mkdir(parents=True)
+        (folder / "envinfo.yaml").write_text(f"mcx-pika-mcpo: {{note: {note}}}")
+        assert si.service_catalog(include_installed=False)["mcx-pika-mcpo"]["note"] == note
+        (folder / "catalog.yaml").write_text(yaml.safe_dump({"overrides": {provider: {"note": note}}}))
+        assert load_catalog()[provider].note == note
 
 
 def test_customized_registered_endpoint_does_not_inherit_public_price_or_url(tmp_path, clean):

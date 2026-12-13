@@ -39,7 +39,7 @@ def execute(name: str, argv: list[str]) -> int:
         entry = registry()[name]
         if (expected := os.getenv("CLITWY_OPENAPI_RECEIPT")) and expected != receipt_hash(entry):
             raise ValueError("OpenAPI binding changed before launch")
-        from .upgrade import RETIRED, former_default, intact
+        from clitwy.migrate.upgrade import RETIRED, former_default, intact
 
         if name in RETIRED and former_default(name, entry) and intact(name, entry):
             raise ValueError("this bundled integration was retired; configure a new --spec to use a custom service")

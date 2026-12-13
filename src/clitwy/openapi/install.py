@@ -134,7 +134,7 @@ def main(argv: list[str], *, installed: set[str] | None = None, parser: argparse
     catalog = providers()
     if opts.jobs < 1:
         parser.error("--jobs must be positive")
-    from .upgrade import migrate_for_cli
+    from clitwy.migrate.upgrade import migrate_for_cli
 
     if opts.migrate_names:
         if opts.spec or opts.name or opts.base_url or opts.auth_header:
@@ -192,7 +192,7 @@ def main(argv: list[str], *, installed: set[str] | None = None, parser: argparse
     if migrate_for_cli([t.name for t in selected] if opts.spec else names) is None:
         return 1
     if not names and preset:
-        from .upgrade import reconcile
+        from clitwy.migrate.upgrade import reconcile
 
         try:
             for old in reconcile():

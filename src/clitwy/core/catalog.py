@@ -9,12 +9,12 @@ from importlib.resources import files
 from pathlib import Path
 
 import yaml
-from platformdirs import user_data_path
 from pydantic import Field, PrivateAttr, TypeAdapter, field_validator
 
 from clitwy.service_info import PRICING, _fields
 
 from .models import Options, Provider, ProviderId, Record, Text
+from .paths import user_overlay
 
 
 def _prices(value: Options | None) -> Options | None:
@@ -44,9 +44,7 @@ class Overlay(Record):
 
 
 def overlay_path() -> Path:
-    current = user_data_path("com.twardoch.clitwy", appauthor=False) / "data/catalog.yaml"
-    legacy = user_data_path("com.twardoch.clitw", appauthor=False) / "data/catalog.yaml"
-    return legacy if not current.exists() and legacy.exists() else current
+    return user_overlay("catalog.yaml")
 
 
 def _names(provider: Provider) -> set[str]:

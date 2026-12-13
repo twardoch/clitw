@@ -20,10 +20,10 @@ from pathlib import Path
 
 from clitwy.core.registry import binding_path, export_path, records
 
-from .. import health_legacy
 from ..credentials import available_keys, binding_variables, reviewed_openapi
 from ..mcp import config as mcp
 from ..mcp import probe as mcp_probe
+from ..migrate import legacy as health_legacy
 from ..names import resolve_provider
 from ..openapi import _catalog as api
 from ..openapi import probe as api_probe

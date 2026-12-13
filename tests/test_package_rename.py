@@ -9,9 +9,18 @@ import shlex
 import pytest
 
 from clitwy.mcp import install as mcp
-from clitwy.openapi import upgrade
+from clitwy.migrate import upgrade
 from clitwy.openapi.state import atomic, wrapper
 from clitwy.paths import home, provider_argv, provider_path, registry_dir
+
+
+def test_legacy_imports_reference_moved_modules():
+    from clitwy import health_legacy
+    from clitwy.migrate import legacy
+    from clitwy.openapi import upgrade as old_upgrade
+
+    assert health_legacy is legacy
+    assert old_upgrade is upgrade
 
 
 @pytest.mark.parametrize("lazy", [False, True])

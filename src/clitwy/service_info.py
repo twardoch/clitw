@@ -13,8 +13,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import yaml
-from platformdirs import user_data_path
 
+from clitwy.core.paths import user_overlay
 from clitwy.core.registry import binding_path
 from clitwy.core.registry import records as registry_records
 
@@ -48,7 +48,7 @@ PRICING = {"price", "price_unit", "currency", "price_model", "price_note", "pric
 
 def user_metadata_path() -> Path:
     """Location of the optional personal service descriptions, separate from installed provider state."""
-    return user_data_path("com.twardoch.clitw", appauthor=False) / "data" / "envinfo.yaml"
+    return user_overlay("envinfo.yaml")
 
 
 def _text(value: object) -> str | None:

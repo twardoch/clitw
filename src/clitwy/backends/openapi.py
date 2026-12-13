@@ -7,12 +7,12 @@ from pathlib import Path
 from clitwy.core.errors import NotInstalled
 from clitwy.core.models import AuthState, InstallState, Job, OpenAPIInstall, Options, Profile, Provider
 from clitwy.credentials import available_keys, binding_variables, reviewed_openapi
+from clitwy.migrate.upgrade import intact
 from clitwy.openapi._catalog import Tool, providers
 from clitwy.openapi.install import install_one
 from clitwy.openapi.install import main as cli_install
 from clitwy.openapi.probe import main as cli_try
 from clitwy.openapi.state import receipt_hash, registry, valid_url
-from clitwy.openapi.upgrade import intact
 from clitwy.paths import uninstalled_names
 from clitwy.secrets.profiles import resolve_env
 

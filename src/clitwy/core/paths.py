@@ -6,6 +6,8 @@ import sysconfig
 from hashlib import sha256
 from pathlib import Path, PurePath
 
+from platformdirs import user_data_path
+
 
 def state_path[P: PurePath](base: P, legacy_exists: bool, current: P | None, legacy: P | None) -> P:
     return current or legacy or base / ("clitw" if legacy_exists else "clitwy")
@@ -42,3 +44,10 @@ def registry_dir() -> Path:
 def profile_dir(provider_id: str, name: str) -> Path:
     """Hash free text to avoid traversal, reserved device names and case folding."""
     return home() / "profiles" / sha256(provider_id.encode()).hexdigest() / sha256(name.encode()).hexdigest()
+
+
+def user_overlay(filename: str) -> Path:
+    """Read the legacy overlay only when its replacement is absent."""
+    current = user_data_path("com.twardoch.clitwy", appauthor=False) / "data" / filename
+    legacy = user_data_path("com.twardoch.clitw", appauthor=False) / "data" / filename
+    return legacy if not current.exists() and legacy.exists() else current

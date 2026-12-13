@@ -27,7 +27,7 @@ def provider_argv(name: str) -> list[str]:
     if path.is_file() and not path.is_symlink() and path.stat().st_size <= 16384:
         body = path.read_bytes()
         if legacy_openapi(body):
-            from .openapi.upgrade import migrate_names
+            from .migrate.upgrade import migrate_names
 
             migrate_names([name], require_exports=False)
         elif b"# managed by clitw mcp\n" in body and b"clitw.mcp.runtime" in body:

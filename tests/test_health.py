@@ -9,9 +9,10 @@ from contextlib import nullcontext
 import httpx
 import pytest
 
-from clitwy import health, health_legacy, health_probes
+from clitwy import health, health_probes
 from clitwy.cli import main
 from clitwy.mcp.install import cli_install
+from clitwy.migrate import legacy as health_legacy
 
 
 @pytest.mark.parametrize(("amount", "expected"), [("3.25", "positive"), ("0", "empty"), ("bad", "unknown")])

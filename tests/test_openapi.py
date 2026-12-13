@@ -90,7 +90,7 @@ def test_public_catalog_when_offline_then_all_bindings_are_safe():
     data = catalog()
     assert len(data) == 258
     assert sum(bool(tool.base) for tool, _ in providers().values()) == 236
-    from clitwy.openapi.upgrade import RETIRED
+    from clitwy.migrate.upgrade import RETIRED
 
     assert len(RETIRED) == 14 and not (set(RETIRED) & data.keys())
     assert {
@@ -454,7 +454,7 @@ def test_catalog_and_auth_names_match_the_shipped_wrapper_binding():
 def test_migrate_from_another_python_path_preserves_the_native_schema(provider, tmp_path):
     import os
 
-    from clitwy.openapi.upgrade import migrate_names
+    from clitwy.migrate.upgrade import migrate_names
 
     base, events, spec = provider
     executable = str(tmp_path / "prior env" / "python") if os.name == "posix" else str(tmp_path / "python.exe")
