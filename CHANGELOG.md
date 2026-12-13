@@ -6,6 +6,8 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Signing out of a copied thenavidm profile now removes its reference to the original profile’s credential while leaving the original signed in. Job events reject nonfinite numbers so replay preserves the data.
+
 - Added runtime execution for Flow and GSC. Checked the access level and live help for all 22 commands. Regenerated the 39 thenavidm records from pinned sources and corrected the Flodesk authentication setting.
 - Preserved 2.x launcher and metadata compatibility, added one-time migration guidance and made credential import opt-in. The upgrade rehearsal verified all 382 public launcher hashes and zero changes on rerun (L13-03 through L13-07).
 - Documented dependencies and the hub workflows. The offline suite, isolated wheel, GUI startup, 69 documentation examples, 717 catalog records and two asset licenses passed local checks (L14-01, L14-03, L14-04, L14-06 and L15-05). No release tag was created.

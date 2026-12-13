@@ -176,3 +176,11 @@ Upgraded an unpinned uv tool installation from the v2.0.1 source wheel to a loca
 The offline test script passed 587 tests and verified the wheel, loopback dashboard and 69 shell commands or Python blocks across 27 fences. Strict documentation, Ruff and formatting passed. The c2d5658 test wheel repeated the migration and installed examples. Inline plugin build instructions were tested separately. Windows runs portable contracts, examples and browser smoke tests in the workflow. No hosted CI or tag creation took place.
 
 Under heavy host load the dashboard missed the 300 ms first paint budget even after preloading the catalog and removing unnecessary script downloads. Chrome 159 measured 388 ms, a 27 ms request and 80 ms input to results. The Playwright shell measured 412 ms, 29 ms and 79 ms. Both runs passed the other 47 GUI tests. The timing threshold remains unchanged.
+
+## Issue 102 — final review at 5c6e713
+
+The reviewer reproduced a copied Bluesky profile retaining access after logout. Signing out now detaches the copy’s reference and preserves the original credential. Job events also reject nested NaN and infinity values before serialization. All four regression cases failed before the fix and passed afterward. Independent re-review cleared both findings.
+
+Python 3.14 and a clean Python 3.12 clone without vendor checkouts each passed 591 offline tests. The browser suite passed all 47 functional checks in the clean clone. A separate timing check passed once and then recorded 360 ms first paint, a 19 ms request and 69 ms input to results. L15-04 stays open. Seven connector lifecycle tests passed with Homebrew npx first on PATH. The local pnpm shim rejected the version probe.
+
+Ruff, formatting, strict docs and the installed wheel checks passed. The local upgrade rehearsal again verified 382 launcher hashes, zero changes on rerun and 69 installed examples. Of 136 tasks, 131 have verification evidence. PLAN lists the remaining five.
