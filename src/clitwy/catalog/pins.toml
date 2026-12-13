@@ -1,0 +1,220 @@
+# this_file: src/clitwy/catalog/pins.toml
+# Repository names are keys. Package names and versions come from the pinned manifests.
+
+[cli-anything]
+source_commit = "34f519533bc175d2fe287ab8316b0dd99bb9cc43"
+
+[mcp2cli]
+source_commit = "bed40af2feeb4dbadf444c24687ef4ec60d825c2"
+python = "mcp2cli"
+version = "3.9.0"
+
+[opencli]
+source_commit = "249b403e4ba5f3fd899fa94f8571237e4b9afcbf"
+npm = "@jackwener/opencli"
+version = "2.1.0"
+
+[opencli-plugins.opencli-plugin-flow]
+source_commit = "96562531c1aa1ad8974cb027192d9bc9a4ac3ba0"
+npm = "opencli-plugin-flow"
+version = "0.2.0"
+
+[opencli-plugins.opencli-plugin-gsc]
+source_commit = "e0042b21cb50550b635fdbaf1d302e13ee20afcc"
+npm = "opencli-plugin-gsc"
+version = "0.1.0"
+
+[thenavidm.apple-photos-mcp-cli]
+source_commit = "7aa1220e5a1175a7d8d4362eac4d0169fdfaeefe"
+npm = "@thenavidm/apple-photos-mcp-cli"
+version = "2.0.0"
+
+[thenavidm.apple-podcasts-mcp-cli]
+source_commit = "bf94efff9f0c5b60aaec756e931950368419f842"
+npm = "@thenavidm/apple-podcasts-mcp-cli"
+version = "2.0.1"
+
+[thenavidm.bannerbear-mcp-cli]
+source_commit = "c61ed6b2645d094814c03b87641d3f3db7f0acf1"
+npm = "@thenavidm/bannerbear-mcp-cli"
+version = "3.0.1"
+
+[thenavidm.beehiiv-mcp-cli]
+source_commit = "9d08595384e2321b65a91835cf0dc7891e1ec2d5"
+npm = "@thenavidm/beehiiv-mcp-cli"
+version = "3.0.1"
+
+[thenavidm.bluesky-mcp-cli]
+source_commit = "7fd8bd770611a183fd9867c556e4af29770a2c59"
+npm = "@thenavidm/bluesky-mcp-cli"
+version = "2.1.0"
+
+[thenavidm.brandfetch-mcp-cli]
+source_commit = "d7daaf16c3af79eefeb23ffd7a5867e8510c9c3c"
+npm = "@thenavidm/brandfetch-mcp-cli"
+version = "3.0.1"
+
+[thenavidm.buffer-mcp-cli]
+source_commit = "157b1f511cdcdfd4aabbf17310702b6006feef55"
+npm = "@thenavidm/buffer-mcp-cli"
+version = "3.0.1"
+
+[thenavidm.calendly-mcp-cli]
+source_commit = "a46ec1356403e944d79387a308a04f693dd95a24"
+npm = "@thenavidm/calendly-mcp-cli"
+version = "3.0.1"
+
+[thenavidm.circle-mcp-cli]
+source_commit = "61e4ae98bf938ddc34424e16e5f44e2e59b178af"
+npm = "@thenavidm/circle-mcp-cli"
+version = "3.0.1"
+
+[thenavidm.cloudflare-mcp-cli]
+source_commit = "3dbe84cd66cd63236bbf0eb6e3e3323881a47a39"
+npm = "@thenavidm/cloudflare-mcp-cli"
+version = "3.0.1"
+
+[thenavidm.creatomate-mcp-cli]
+source_commit = "da71184e019860d4d8581fc0cd5453dd755eac1f"
+npm = "@thenavidm/creatomate-mcp-cli"
+version = "3.0.1"
+
+[thenavidm.dub-mcp-cli]
+source_commit = "41ba4d816a6126a5a172a8f4d67553e1ca8c24ca"
+npm = "@thenavidm/dub-mcp-cli"
+version = "3.0.1"
+
+[thenavidm.facebook-ad-library-mcp]
+source_commit = "5f9e4c3870e1cb474be90b3bdec68daca48a48fa"
+npm = "@thenavidm/facebook-ad-library-mcp-cli"
+version = "0.6.1"
+
+[thenavidm.facebook-mcp-cli]
+source_commit = "4d8bfc2ea40ab57479561b23b47edd34f414afa0"
+npm = "@thenavidm/facebook-mcp-cli"
+version = "0.4.0"
+
+[thenavidm.fal-ai-mcp-cli]
+source_commit = "a0d739fd75b5f3fdcfef7e6faac43394027be7f1"
+npm = "@thenavidm/fal-ai-mcp-cli"
+version = "3.0.1"
+
+[thenavidm.firefly-mcp-cli]
+source_commit = "17534e9589d3b1f836b880d95867461c26c59933"
+npm = "@thenavidm/firefly-mcp-cli"
+version = "3.0.0"
+
+[thenavidm.flodesk-mcp-cli]
+source_commit = "913eb626fa8af132f8d86033b436f43336fade51"
+npm = "@thenavidm/flodesk-mcp-cli"
+version = "3.0.0"
+
+[thenavidm.fourthwall-mcp-cli]
+source_commit = "bf8cdd2824fe2cfcc9573838728933399f278797"
+npm = "@thenavidm/fourthwall-mcp-cli"
+version = "3.0.0"
+
+[thenavidm.google-photos-mcp-cli]
+source_commit = "34f300297b70ba5dd3e60bff5c7fad34273a408c"
+npm = "@thenavidm/google-photos-mcp-cli"
+version = "2.0.1"
+
+[thenavidm.google-search-console-mcp]
+source_commit = "536768137429b3ea0dddf6533b3dc52a6e8890ad"
+npm = "@thenavidm/google-search-console-mcp-cli"
+version = "0.3.0"
+
+[thenavidm.google-workspace-mcp-cli]
+source_commit = "8c80afa1dac120945ff76209e9d99b15d42e6749"
+npm = "@thenavidm/google-workspace-mcp-cli"
+version = "0.3.0"
+
+[thenavidm.gumloop-mcp-cli]
+source_commit = "db71f6600a70cffe6b3ca271172741776a2db550"
+npm = "@thenavidm/gumloop-mcp-cli"
+version = "3.0.0"
+
+[thenavidm.gumroad-mcp-cli]
+source_commit = "c980d31db710ebe25cf51a3adb36ccf55ac29461"
+npm = "@thenavidm/gumroad-mcp-cli"
+version = "3.0.0"
+
+[thenavidm.imessage-mcp-cli]
+source_commit = "282df1d35ec9d8e2682f47c00cd41c1138c934ef"
+npm = "@thenavidm/imessage-mcp-cli"
+version = "0.4.0"
+
+[thenavidm.instagram-mcp]
+source_commit = "2f782fb9044d8c3b6d75e436f5ae218f1e811a5c"
+python = "thenavidm-instagram-mcp"
+version = "0.5.0"
+
+[thenavidm.kit-mcp-cli]
+source_commit = "810db028b4ba13e9ae6ac2f6e291b16b4f41457d"
+npm = "@thenavidm/kit-mcp-cli"
+version = "3.0.0"
+
+[thenavidm.lemonsqueezy-mcp-cli]
+source_commit = "acc31ad4ffe4fba7c51ee3adf25614c5f3bdabde"
+npm = "@thenavidm/lemonsqueezy-mcp-cli"
+version = "3.0.0"
+
+[thenavidm.mastodon-mcp-cli]
+source_commit = "771927125aef277bfd9540420acdeb709133a0b6"
+npm = "@thenavidm/mastodon-mcp-cli"
+version = "2.0.1"
+
+[thenavidm.midjourney-mcp-cli]
+source_commit = "43fa6072e4ffbaec1a7c66ad8b5e9c3878c45e17"
+npm = "@thenavidm/midjourney-mcp-cli"
+version = "2.0.1"
+
+[thenavidm.podcastindex-mcp-cli]
+source_commit = "7738f34446dee1a2487f636355b166217af96a1d"
+npm = "@thenavidm/podcastindex-mcp-cli"
+version = "2.0.1"
+
+[thenavidm.reddit-research-agent]
+source_commit = "1a914ee44fc5aa1f940597714313e5da2407d07b"
+npm = "@thenavidm/reddit-research-agent"
+version = "0.1.0"
+
+[thenavidm.scrapecreators-mcp-cli]
+source_commit = "1b6b5ea828efcae41e00cbe743aca5897903533c"
+npm = "@thenavidm/scrapecreators-mcp-cli"
+version = "3.0.0"
+
+[thenavidm.shotstack-mcp-cli]
+source_commit = "350b97a6cf7deca39904db9f9f8c7c03b0bfdf66"
+npm = "@thenavidm/shotstack-mcp-cli"
+version = "3.0.0"
+
+[thenavidm.telegram-mcp-cli]
+source_commit = "b68af1cb5f0d0d7876e5ae8fae15cf241c59b194"
+npm = "@thenavidm/telegram-mcp-cli"
+version = "0.5.0"
+
+[thenavidm.threads-mcp-cli]
+source_commit = "b899e297975643bb39837b6d7a8a2f32f13f3fa1"
+npm = "@thenavidm/threads-mcp-cli"
+version = "2.0.1"
+
+[thenavidm.tiktok-mcp-cli]
+source_commit = "e0b71f1f57c337d2bd88109c041b1f4cd3c474eb"
+npm = "@thenavidm/tiktok-mcp-cli"
+version = "2.1.1"
+
+[thenavidm.whatsapp-mcp]
+source_commit = "706e57eb06ff892f5dd6fa7c3fdfbba6bd9d16a6"
+npm = "@thenavidm/whatsapp-mcp"
+version = "0.5.0"
+
+[thenavidm.wise-mcp-cli]
+source_commit = "5bcf1d0ba1469ffbde87c2fdccc2787cb80f991e"
+npm = "@thenavidm/wise-mcp-cli"
+version = "1.2.0"
+
+[thenavidm.youtube-mcp-cli]
+source_commit = "4eabcbf8ad9d7a4a100ce1c6d1d00c982ce32e5e"
+npm = "@thenavidm/youtube-mcp-cli"
+version = "3.1.0"
