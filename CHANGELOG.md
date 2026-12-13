@@ -6,6 +6,8 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Verified tenant-specific OpenAPI installs and upgrades, matching receipts before launch or removal, and local and stdio catalog status. All 423 tests passed in the W1 integration run (L2-05, L15-02).
+
 - Added local, MCP and GraphQL backends and upgrade checks (L2-04, L2-06, L2-08, L2-09). The isolated wheel discovered two Cloudflare Docs tools and six Countries GraphQL commands.
 - Isolated named OAuth profiles and added opt-in keyring storage (L3-04 through L3-06). Tests verified that a locked store reports failure without exposing the underlying exception.
 - Recorded the OpenCLI 2.1.0 contracts, including pagination and unsupported JSON options. All six fixture replay tests passed (L4-01).

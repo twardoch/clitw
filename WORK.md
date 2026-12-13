@@ -136,3 +136,9 @@ The review reproduction with a locked fake keyring now returns unknown status an
 ### Backend checks
 
 The isolated 09c8389 worktree passed 393 tests with one deselected on Python 3.14. A later combined run passed 418 tests with two optional tests deselected. Strict docs, Ruff and formatting passed. CodeGraph identified 16 affected test modules in the original checkout. Anonymous wheel checks reached Cloudflare Docs, crates.io and Countries GraphQL. No authenticated account or browser was used.
+
+### W1 integration sign-off
+
+The Python 3.12 suite passed all 423 tests including the network and slow checks. The final targeted integration rerun passed 28 tests. Ruff, formatting on 110 files, strict documentation and distribution builds passed. Independent review signed off L15-02 after 1b370a9 restored local and stdio status agreement. Only the adapter accesses mcp2cli internals, only the registry names baked.json and the shared filesystem module owns atomic writes. Tenant URLs survive OpenAPI upgrades. Mismatched MCP and OpenAPI bindings survive uninstall attempts. No remote delivery was performed.
+
+L1-07 real catalog timing remains open until the three additional vendor imports land. Next are W2 vendor backends, agents, skills and CLI integration.

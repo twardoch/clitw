@@ -43,7 +43,7 @@ Owns: `backends/mcp2cli_adapter.py`, `backends/mcp.py`, `backends/openapi.py`, `
 - [x] L2-02: Contract tests for each adapter-used mcp2cli symbol (signature, behaviour) at 3.9.0 · depends: L2-01 · verify: tests fail when run against a deliberately mismatched stub
 - [x] L2-03: Move the Higgsfield, DocuSign and LMNT special cases into `quirks/`, registered by provider id · depends: L2-01 · verify: grep finds no provider names in core or backends; affected provider tests pass
 - [x] L2-04: `backends/mcp.py` implementing `Backend` (install, status, auth, run, serve_command, skill = generated) by porting `mcp/install.py`, `runtime.py`, `login.py`, `oauth.py`, `probe.py` and `config.py`, with shared install/try helpers · depends: L1-04, L2-01 · verify: existing MCP tests pass through the new backend; isolated-wheel `mcp try` on an anonymous provider
-- [ ] L2-05: `backends/openapi.py`, ported from `openapi/*`, including Swagger 2 conversion and spec snapshots · depends: L1-04, L2-01 · verify: existing OpenAPI tests pass; `mcx-crates-io-apik get-site-metadata` works from an isolated wheel
+- [x] L2-05: `backends/openapi.py`, ported from `openapi/*`, including Swagger 2 conversion and spec snapshots · depends: L1-04, L2-01 · verify: existing OpenAPI tests pass; `mcx-crates-io-apik get-site-metadata` works from an isolated wheel
 - [x] L2-06: `backends/local.py`, generalising `mcp install --stdio` to any local stdio MCP executable or plain CLI · depends: L2-04 · verify: the DaVinci-Resolve-style fixture executable lists its tools
 - [x] L2-07: Split `health/` (from health.py and health_probes.py) to read recipes from `catalog/health.json`; `health_legacy.py` stays where it is and is imported unchanged (L13-04 moves it later) · depends: L1-03 · verify: test_health passes unchanged
 - [x] L2-08: The `upgrade` operation for mcp and openapi providers (re-snapshot the spec, re-pin) · depends: L2-04, L2-05 · verify: test upgrades a fixture spec and keeps the old snapshot
@@ -207,7 +207,7 @@ Owns: `README.md`, `CHANGELOG.md`, `DEPENDENCIES.md`, `src_docs/md/*` (except ad
 Owns: none; read-only, reports into WORK.md.
 
 - [x] L15-01: W0 review: contracts cover every backend's needs (check against PLAN §4 and the lane items) · depends: W0 · verify: verifier sign-off in WORK.md
-- [ ] L15-02: W1 review: full suite, Ruff, docs build; grep checks (mcp2cli internals only in the adapter, single atomic(), no baked.json outside the registry) · depends: W1 · verify: sign-off with command outputs
+- [x] L15-02: W1 review: full suite, Ruff, docs build; grep checks (mcp2cli internals only in the adapter, single atomic(), no baked.json outside the registry) · depends: W1 · verify: sign-off with command outputs
 - [ ] L15-03: W2 review: secrets never in agent configs or logs (grep a temporary HOME after an expose of every backend); write gating works; no shell execution of registry strings · depends: W2 · verify: sign-off
 - [ ] L15-04: W3 review: GUI security (token, origin, CSRF, masking), performance targets, accessibility report · depends: W3 · verify: sign-off
 - [ ] L15-05: W4 review: a 2.0.1 → 3.0 migration on a copy of a real home directory; isolated-wheel acceptance; release audit · depends: W4 · verify: sign-off; only then move ticked items into CHANGELOG.md
