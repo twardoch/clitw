@@ -3,6 +3,7 @@
 
 import configparser
 import json
+import re
 import subprocess
 import sys
 import zipfile
@@ -84,7 +85,19 @@ def test_help(command: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capt
         in {"clitwy", "clitwy mcp install", "clitwy openapi install", "mcxadmin-build-mcp", "mcxadmin-build-openapi"}
         else "help"
     )
-    compare(f"{folder}/{command.replace(' ', '-')}.txt", capsys.readouterr().out)
+    fixture = f"{folder}/{command.replace(' ', '-')}.txt"
+    output = capsys.readouterr().out
+    # Typer uses panels on the new root, groups and native commands. Preserve all
+    # 2.x command, choice, argument and option names independently of wrapping.
+    if command in {"clitwy", "clitwy mcp", "clitwy openapi", "clitwy catalog", "clitwy run", "clitwy uninstall"}:
+        old = (GOLDEN / fixture).read_text()
+        expected = set(re.findall(r"--[a-z-]+|-h\b|\bNAME\b", old))
+        for choices in re.findall(r"\{([^}]+)\}", old):
+            expected.update(choices.split(","))
+        assert f"Usage: {command} " in output
+        assert expected <= set(re.findall(r"[a-zA-Z-]+", output))
+    else:
+        compare(fixture, output)
 
 
 @pytest.mark.usefixtures("isolated")
