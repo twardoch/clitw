@@ -137,7 +137,7 @@ Owns: `agents/skills.py`, `skills/clitwy/SKILL.md`, `cli/commands/skill.py`.
 - [x] L9-03: Generator for mcp2cli providers: tool list, auth notes, `--list`/`--help` usage, safety notes · depends: L2-04 · verify: snapshot of a generated skill for a fixture MCP server
 - [x] L9-04: Sync skills on provider upgrade and report stale ones · depends: L9-02 · verify: upgrade fixture flags a stale skill
 - [x] L9-05: CLI `clitwy skill ls|show|install|rm|sync` · depends: L9-02, L10-01 · verify: CliRunner tests
-- [ ] L9-06: Update `skills/clitwy/SKILL.md` for the 3.0 command tree (catalog, install, auth, profile, agent, gui) · depends: L10-05 · verify: every command in the skill exists in `clitwy --help` output (test)
+- [x] L9-06: Update `skills/clitwy/SKILL.md` for the 3.0 command tree (catalog, install, auth, profile, agent, gui) · depends: L10-05 · verify: every command in the skill exists in `clitwy --help` output (test)
 - [x] L9-07: Opt-in meta-skills (CLI-Anything meta-skill, opencli-usage) offered as "one skill for all" · depends: L9-02 · verify: install and remove test
 - [x] L9-08: Self-exposure: `clitwy agent expose clitwy --as skill` · depends: L9-06, L8-10 · verify: skill appears in a temporary Claude Code skills dir
 
@@ -158,28 +158,28 @@ Owns: `cli/app.py`, `cli/render.py`, `cli/commands/{catalog,search,info,install,
 Owns: `gui/server.py`, `gui/routes/*`, `gui/security.py`, `tests/gui/` (except `tests/gui/e2e/`).
 
 - [x] L11-01: Stack decision spike: Starlette or FastAPI with htmx and Alpine (recommended) vs NiceGUI vs a release-built SPA. Criteria: no Node build, cold start under 1 s, wheel size, SSE support, Windows behaviour. Record an ADR amendment · depends: L0-03 · verify: ADR records measured start time and wheel delta
-- [ ] L11-02: Add the `gui` extra (stack chosen in L11-01); app factory, `clitwy gui [--port] [--no-browser]`, 127.0.0.1 bind, random per-launch token (URL → HttpOnly cookie), Origin/Host checks, CSRF on POST · depends: L11-01 · verify: TestClient tests reject a missing token, foreign origin and missing CSRF
-- [ ] L11-03: Job routes with SSE log streaming, cancel and history; survives page reloads · depends: L1-06, L11-02 · verify: SSE test receives ordered events; cancel stops a fake job
-- [ ] L11-04: Catalog and search routes (facets, paging) over `catalog_service` · depends: L1-07 · verify: response time under 100 ms in test; facet counts correct
-- [ ] L11-05: Provider routes: detail, install, upgrade and uninstall (jobs), discovery cache · depends: L10-03 · verify: route tests with fake backends
-- [ ] L11-06: Profiles, secrets and env routes; values masked, reveal needs re-confirmation; dotenv import and export · depends: L3-03, L3-07 · verify: no secret value appears in any HTML response unless revealed (test)
-- [ ] L11-07: Auth routes: login, logout, refresh and status per provider/profile, with interactive flows as jobs · depends: L3-04 · verify: fake OAuth job flow test
-- [ ] L11-08: Agent and skill routes: detected agents, exposure matrix, diff preview, apply, restore · depends: L8-10, L9-05 · verify: diff preview equals the CLI `--dry-run` output
-- [ ] L11-09: Dashboard and settings routes: prerequisites, counts, attention list, state paths, catalog refresh, migration status · depends: L10-06, L10-07 · verify: route snapshot tests
+- [x] L11-02: Add the `gui` extra (stack chosen in L11-01); app factory, `clitwy gui [--port] [--no-browser]`, 127.0.0.1 bind, random per-launch token (URL → HttpOnly cookie), Origin/Host checks, CSRF on POST · depends: L11-01 · verify: TestClient tests reject a missing token, foreign origin and missing CSRF
+- [x] L11-03: Job routes with SSE log streaming, cancel and history; survives page reloads · depends: L1-06, L11-02 · verify: SSE test receives ordered events; cancel stops a fake job
+- [x] L11-04: Catalog and search routes (facets, paging) over `catalog_service` · depends: L1-07 · verify: response time under 100 ms in test; facet counts correct
+- [x] L11-05: Provider routes: detail, install, upgrade and uninstall (jobs), discovery cache · depends: L10-03 · verify: route tests with fake backends
+- [x] L11-06: Profiles, secrets and env routes; values masked, reveal needs re-confirmation; dotenv import and export · depends: L3-03, L3-07 · verify: no secret value appears in any HTML response unless revealed (test)
+- [x] L11-07: Auth routes: login, logout, refresh and status per provider/profile, with interactive flows as jobs · depends: L3-04 · verify: fake OAuth job flow test
+- [x] L11-08: Agent and skill routes: detected agents, exposure matrix, diff preview, apply, restore · depends: L8-10, L9-05 · verify: diff preview equals the CLI `--dry-run` output
+- [x] L11-09: Dashboard and settings routes: prerequisites, counts, attention list, state paths, catalog refresh, migration status · depends: L10-06, L10-07 · verify: route snapshot tests
 - [ ] L11-10: Each mutating route returns its equivalent CLI command string for the "copy command" hint · depends: L11-05…L11-08 · verify: a test runs the returned command through CliRunner and gets the same effect
 
 ## Lane L12: web GUI frontend (W3)
 Owns: `gui/templates/*`, `gui/static/*`, `tests/gui/e2e/`.
 
-- [ ] L12-01: Vendor htmx and Alpine (pinned versions, license files) and a small CSS system with light and dark themes; no Node build · depends: L11-01 · verify: assets load offline; licenses present in the wheel
-- [ ] L12-02: Base layout, navigation, toasts and the job drawer (live SSE log) · depends: L11-03 · verify: Playwright shows a job log streaming
-- [ ] L12-03: Dashboard page · depends: L11-09 · verify: Playwright smoke test
-- [ ] L12-04: Catalog page: faceted search, provider cards, license, platform and requirement badges, install button · depends: L11-04 · verify: typing filters results in under 150 ms end to end
-- [ ] L12-05: Provider detail page: commands or tools, profiles, auth buttons, masked env editor, exposures, health, logs · depends: L11-05…L11-07 · verify: Playwright edit-env flow keeps the value masked
-- [ ] L12-06: Profiles and secrets page, including dotenv import and export · depends: L11-06 · verify: Playwright flow
-- [ ] L12-07: Agents page: exposure matrix with toggles, diff modal, apply, restore · depends: L11-08 · verify: Playwright toggle shows the diff and applies it
-- [ ] L12-08: Skills page and jobs history page · depends: L11-08, L11-03 · verify: Playwright smoke test
-- [ ] L12-09: Accessibility pass: keyboard navigation, labels, focus order, WCAG AA contrast · depends: L12-03…L12-08 · verify: axe-core (Playwright) shows no serious violations
+- [x] L12-01: Vendor htmx and Alpine (pinned versions, license files) and a small CSS system with light and dark themes; no Node build · depends: L11-01 · verify: assets load offline; licenses present in the wheel
+- [x] L12-02: Base layout, navigation, toasts and the job drawer (live SSE log) · depends: L11-03 · verify: Playwright shows a job log streaming
+- [x] L12-03: Dashboard page · depends: L11-09 · verify: Playwright smoke test
+- [x] L12-04: Catalog page: faceted search, provider cards, license, platform and requirement badges, install button · depends: L11-04 · verify: typing filters results in under 150 ms end to end
+- [x] L12-05: Provider detail page: commands or tools, profiles, auth buttons, masked env editor, exposures, health, logs · depends: L11-05…L11-07 · verify: Playwright edit-env flow keeps the value masked
+- [x] L12-06: Profiles and secrets page, including dotenv import and export · depends: L11-06 · verify: Playwright flow
+- [x] L12-07: Agents page: exposure matrix with toggles, diff modal, apply, restore · depends: L11-08 · verify: Playwright toggle shows the diff and applies it
+- [x] L12-08: Skills page and jobs history page · depends: L11-08, L11-03 · verify: Playwright smoke test
+- [x] L12-09: Accessibility pass: keyboard navigation, labels, focus order, WCAG AA contrast · depends: L12-03…L12-08 · verify: axe-core (Playwright) shows no serious violations
 - [ ] L12-10: Cross-platform CI smoke test (macOS, Windows, Linux): start the GUI headless, load the dashboard, run one fake install job · depends: L12-02 · verify: CI matrix green
 
 ## Lane L13: migration from 2.x (W4)
@@ -209,5 +209,5 @@ Owns: none; read-only, reports into WORK.md.
 - [x] L15-01: W0 review: contracts cover every backend's needs (check against PLAN §4 and the lane items) · depends: W0 · verify: verifier sign-off in WORK.md
 - [x] L15-02: W1 review: full suite, Ruff, docs build; grep checks (mcp2cli internals only in the adapter, single atomic(), no baked.json outside the registry) · depends: W1 · verify: sign-off with command outputs
 - [x] L15-03: W2 review: secrets never in agent configs or logs (grep a temporary HOME after an expose of every backend); write gating works; no shell execution of registry strings · depends: W2 · verify: sign-off
-- [ ] L15-04: W3 review: GUI security (token, origin, CSRF, masking), performance targets, accessibility report · depends: W3 · verify: sign-off
+- [x] L15-04: W3 review: GUI security (token, origin, CSRF, masking), performance targets, accessibility report · depends: W3 · verify: sign-off
 - [ ] L15-05: W4 review: a 2.0.1 → 3.0 migration on a copy of a real home directory; isolated-wheel acceptance; release audit · depends: W4 · verify: sign-off; only then move ticked items into CHANGELOG.md

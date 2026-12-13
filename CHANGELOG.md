@@ -6,6 +6,9 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Added optional loopback administration with catalog filters, provider installs, profile and environment editing, agent previews, skills and live job logs. Chrome discovered six operations after installing Countries and wrote a Codex skill in a temporary home. The wheel includes pinned assets and both licenses (L9-06, L11-02 through L11-09, L12-01 through L12-09, L15-04).
+- Fixed browser form submission with strict origin checks, stopped nested processes on cancellation, isolated unreadable agent configurations and made copied environment commands prompt for values.
+
 - Added 171 OpenCLI sites with 1,226 commands, 39 thenavidm connectors and 108 CLI-Anything records. The installed wheel searched 717 providers in 50 ms and kept all 398 2.x entries in the Python catalog. Of the 108 CLI-Anything records, 84 have automated installers, 19 require manual setup and five are bundles (L1-07, L4–L6).
 - Added eight client configuration adapters, ownership checks, backup and restore, MCP transport bridging, and skill publication and sync (L8, L9-01 through L9-05, L9-07 and L9-08). Independent review checked all seven backends for secret exposure in an isolated home (L15-03).
 - Added Typer commands, Python services and shell completions. Wheels expose only `clitwy` and `mcx`. An isolated upgrade restored seven commands and the next migration made no changes (L10, L13-01, L13-02).

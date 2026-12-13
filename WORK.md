@@ -154,3 +154,13 @@ Independent W2 review approved agent ownership, profile selection, multi-target 
 Windows behaviour remains fixture-tested. The GUI command in the meta-skill still needs verification when the web interface lands.
 
 At 5161f35 the combined default suite passed 539 tests, with 19 optional tests deselected. Ruff, formatting on 154 files, strict docs and the distribution build passed.
+
+## Issue 102 — browser administration at a338a1c
+
+The default suite passed 541 tests during integration. The GUI run passed 47 with one expected private-store warning. On macOS, Chrome measured 176 ms to first contentful paint, a 12 ms catalog request and 68 ms from input to results. Axe reported no serious or critical violations across eight pages in light desktop and dark mobile layouts. Preview and apply also worked without JavaScript.
+
+A separate real browser session installed Countries, discovered six live commands and applied a Codex skill in a disposable home. The local OpenAPI fixture exercised install, discovery, upgrade, removal and restore through GUI jobs. The installed GUI wheel returned HTTP 200 after 816 ms cold and 226 and 212 ms on repeat launches. Both static asset licenses were present. Strict docs, the sdist and wheel build, Ruff and formatting passed.
+
+Independent backend and UI reviews approved the fixes for nested cancellation, invalid agent configuration, secret prompts and form origin checks. A CLI process cannot cancel another process’s GUI job yet (L11-10). Windows process cleanup and the three-platform CI matrix await native runs (L12-10). An inaccessible or reparented descendant may survive cancellation.
+
+The combined run initially exposed a cached keyring warning across test modules. After isolating the fake backend and warning cache in f8ad3d8, 589 tests passed together with 20 optional cases deselected. The wheel GUI also installed OpenCLI 2.1.0. Its REST Countries lookup for Poland returned EMPTY_RESULT, identical to the direct upstream command. The global npm test install was removed and the separate system launcher retained.
