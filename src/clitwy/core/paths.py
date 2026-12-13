@@ -28,9 +28,11 @@ def bin_dir() -> Path:
 
 
 def default_bin() -> Path:
+    if directory := os.getenv("XDG_BIN_HOME") or os.getenv("UV_TOOL_BIN_DIR"):
+        return Path(directory)
     if os.name == "nt":
         return Path(sysconfig.get_path("scripts", scheme="nt_user"))
-    return Path(os.getenv("XDG_BIN_HOME") or Path.home() / ".local/bin")
+    return Path.home() / ".local/bin"
 
 
 def registry_dir() -> Path:

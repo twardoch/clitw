@@ -10,59 +10,19 @@ import math
 import os
 import re
 import sys
-import tempfile
 from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 
+from clitwy.core.models import MCPInstall, Provider
 from clitwy.core.paths import default_bin as _default_bin
 from clitwy.core.registry import binding_path, export_path, records, write
 
 from .openapi.state import NAME
 from .paths import bin_dir, install_lock, provider_path
-
-
-def _windows_exe(name: str, target: Path, work: Path) -> bytes:
-    """Build a native console launcher with the same argv semantics as pip's console scripts."""
-    from distlib.scripts import ScriptMaker
-
-    source, out = work / "source", work / "built"
-    source.mkdir()
-    out.mkdir()
-    filename = name + ".py"
-    (source / filename).write_text(
-        f"#!python\nimport runpy, sys\nsys.argv[0] = {str(target)!r}\nrunpy.run_path(sys.argv[0], run_name='__main__')\n",
-        encoding="utf-8",
-    )
-    maker = ScriptMaker(str(source), str(out))
-    maker.make(filename)
-    return (out / (name + ".exe")).read_bytes()
-
-
-def _outfile(directory: Path, name: str) -> Path:
-    return directory / (name + ".exe" if os.name == "nt" else name)
-
-
-def _identity(path: Path, source: Path) -> str | None:
-    if path.is_symlink():
-        return "link" if os.readlink(path) == str(source) else None
-    if os.name == "nt" and path.is_file() and path.stat().st_size < 8_000_000:
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-    return None
-
-
-def _create(path: Path, source: Path, data: bytes | None = None) -> str:
-    if os.name != "nt":
-        path.symlink_to(source)
-        return "link"
-    # Hard-link the completed file into place; an unrelated command created concurrently wins.
-    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".mcx-") as tmp:
-        work = Path(tmp)
-        payload = data if data is not None else _windows_exe(source.stem, source, work)
-        stage = work / "launcher.exe"
-        stage.write_bytes(payload)
-        os.link(stage, path)
-        return hashlib.sha256(payload).hexdigest()
+from .shims import create, current, render
+from .shims import identity as _identity
+from .shims import outfile as _outfile
 
 
 @lru_cache(maxsize=1)
@@ -115,6 +75,8 @@ def _export(
     renamed: dict[str, str] | None = None,
     *,
     only: str | None = None,
+    quiet: bool = False,
+    reconcile: bool = True,
 ) -> int:
     """Publish this run's successes; reconcile only recorded exports whose native binding disappeared."""
     ledger = export_path(kind)
@@ -135,7 +97,7 @@ def _export(
             if old := meta.get("previous_name"):
                 renamed.setdefault(old, canonical)
         try:
-            for folder, entries in list(exports.items()):
+            for folder, entries in list(exports.items()) if reconcile else ():
                 for name, identity in list(entries.items()):
                     if only is not None and name != only:
                         continue
@@ -143,7 +105,7 @@ def _export(
                         NAME.fullmatch(name)
                         and Path(folder).is_absolute()
                         and isinstance(identity, str)
-                        and (identity == "link" if os.name != "nt" else re.fullmatch(r"[a-f0-9]{64}", identity))
+                        and (identity == "link" or re.fullmatch(r"[a-f0-9]{64}", identity))
                     ):
                         raise ValueError("invalid export receipt")
                     entry = registry.get(name)
@@ -181,7 +143,7 @@ def _export(
                         if Path(folder).is_dir():
                             targets.add((Path(folder), new_name))
                     if _identity(dest, source) == identity:
-                        data = dest.read_bytes() if os.name == "nt" else None
+                        data = None if dest.is_symlink() else dest.read_bytes()
                         dest.unlink()
                         undo.append(("removed", dest, source, identity, data))
                     del entries[name]
@@ -198,13 +160,17 @@ def _export(
                     continue
                 known = exports.get(str(folder_path), {}).get(name)
                 if os.path.lexists(dest):
-                    if (known and _identity(dest, source) == known) or _packaged(name, dest):
+                    if known and _identity(dest, source) == known:
+                        if known != "link" and current(dest, name):
+                            continue
+                        data = None if dest.is_symlink() else dest.read_bytes()
+                        dest.unlink()
+                        undo.append(("removed", dest, source, known, data))
+                    else:
+                        print(f"{name}: PATH destination is occupied; existing file retained", file=sys.stderr)
+                        errors += 1
                         continue
-                    print(f"{name}: PATH destination is occupied; existing file retained", file=sys.stderr)
-                    errors += 1
-                    continue
-                folder_path.mkdir(parents=True, exist_ok=True)
-                identity = _create(dest, source)
+                identity = create(dest, render(name))
                 undo.append(("created", dest, source, identity, None))
                 exports.setdefault(str(folder_path), {})[name] = identity
             if exports != previous:
@@ -214,10 +180,10 @@ def _export(
                 if action == "created" and _identity(dest, source) == identity:
                     dest.unlink()
                 elif action == "removed" and not os.path.lexists(dest):
-                    _create(dest, source, data)
+                    dest.symlink_to(source) if data is None else create(dest, data)
             raise
     count = len(installed) - errors
-    if count > 0 and directory is not None:
+    if count > 0 and directory is not None and not quiet:
         print(f"{count} mcx command(s) available in {directory}")
     return int(bool(errors))
 
@@ -279,3 +245,41 @@ def mcp_install_main(argv: list[str]) -> int:
 def openapi_main(argv: list[str] | None = None) -> int:
     """Console entry point for mcxadmin-build-openapi."""
     return _run("openapi", argv)
+
+
+def openapi_install_main(argv: list[str]) -> int:
+    """Preserve the 2.x parser and publish only successful installs."""
+    from .openapi.install import main
+
+    installed: set[str] = set()
+    result = main(argv, installed=installed)
+    return max(result, _export("openapi", installed, _default_bin(), quiet=True))
+
+
+def sync_shims(provider: Provider, action: str) -> None:
+    """Publish provider launchers after a successful managed install."""
+    local_mcp = isinstance(provider.install, MCPInstall) and provider.install.command
+    if provider.backend in ("mcp", "openapi") and not local_mcp:
+        if action != "uninstall" and _export(
+            provider.backend, set(provider.launchers or [provider.name]), _default_bin(), quiet=True
+        ):
+            raise ValueError("Provider installed but launcher export failed")
+        return
+    # Native package managers own CLI-Anything and local command locations.
+    if not provider.launchers or provider.backend in ("clianything", "local"):
+        return
+    from .core.models import NAME as command_name
+    from .shims import publish
+
+    if any(not re.fullmatch(command_name, n) for n in provider.launchers):
+        raise ValueError("Invalid launcher")
+    commands = {n: "serve" if n.endswith("-mcp") or "cli" not in provider.kind else "run" for n in provider.launchers}
+    with install_lock():
+        if provider.backend == "navidm" and action != "uninstall":
+            from .backends.navidm.install import receipt
+
+            if receipt(provider).get("mode") in ("global", "uv"):
+                return
+        _, conflicts = publish(_default_bin().expanduser().resolve(), commands, remove=action == "uninstall")
+        if conflicts:
+            raise ValueError(f"Existing PATH commands retained: {', '.join(conflicts)}")

@@ -14,9 +14,12 @@ def test_exported_openapi_command_runs_without_clitwy_or_state_environment(tmp_p
     home.mkdir()
     state = tmp_path / "private state"
     public = tmp_path / "selected bin"
-    builder = shutil.which("mcxadmin-build-openapi", path=sysconfig.get_path("scripts"))
-    assert builder, "Install the project so that its public console entry points are available"
+    command = shutil.which("clitwy", path=sysconfig.get_path("scripts"))
+    assert command, "Install the project so that its public console entry points are available"
     env = {**os.environ, "HOME": str(home), "CLITW_HOME": str(state)}
+    subprocess.run([command, "migrate", "--bin-dir", str(public)], env=env, check=True, timeout=30)
+    builder = shutil.which("mcxadmin-build-openapi", path=str(public))
+    assert builder
     built = subprocess.run(
         [builder, "--bin-dir", str(public), "mcx-archive-wayback-api"],
         env=env,

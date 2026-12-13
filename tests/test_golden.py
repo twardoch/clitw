@@ -127,8 +127,22 @@ def test_python_api() -> None:
 
 
 def test_launchers() -> None:
-    scripts = distribution("clitwy").entry_points.select(group="console_scripts", value="clitwy.cli:provider_main")
-    compare("launchers.txt", "".join(f"{name}\n" for name in sorted(entry.name for entry in scripts)))
+    from clitwy.core.catalog import load_catalog
+    from clitwy.shims import ALIASES as retired
+
+    scripts = {
+        name
+        for p in load_catalog(include_user=False).values()
+        if p.backend in ("openapi", "mcp")
+        for name in p.launchers
+    }
+    legacy = {name: "clitwy.cli:provider_main" for name in scripts}
+    legacy.update(retired)
+    legacy["clitwy"] = "clitwy.cli:main"
+    compare("wheel.json", json.dumps(legacy, indent=2, sort_keys=True) + "\n")
+    compare(
+        "launchers.txt", "".join(f"{name}\n" for name in sorted(legacy) if legacy[name] == "clitwy.cli:provider_main")
+    )
 
 
 def test_wheel_scripts(tmp_path: Path) -> None:
@@ -143,4 +157,4 @@ def test_wheel_scripts(tmp_path: Path) -> None:
         (path,) = [name for name in archive.namelist() if name.endswith(".dist-info/entry_points.txt")]
         entries = configparser.ConfigParser(interpolation=None)
         entries.read_string(archive.read(path).decode())
-    compare("wheel.json", json.dumps(dict(entries["console_scripts"]), indent=2, sort_keys=True) + "\n")
+    assert dict(entries["console_scripts"]) == dict.fromkeys(("clitwy", "mcx"), "clitwy.cli:main")

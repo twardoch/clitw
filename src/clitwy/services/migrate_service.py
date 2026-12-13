@@ -1,0 +1,98 @@
+# this_file: src/clitwy/services/migrate_service.py
+"""Inventory installed 2.x bindings offline, then restore their public launchers."""
+
+import os
+import shutil
+from contextlib import nullcontext
+from pathlib import Path
+
+from clitwy.builders import _export, _intact
+from clitwy.core.paths import default_bin, home, registry_dir
+from clitwy.core.registry import binding_path, export_path, install_lock, records, uninstalled_names
+from clitwy.health import path_commands
+from clitwy.openapi.state import NAME
+from clitwy.paths import provider_path
+from clitwy.shims import ALIASES, current, identity, outfile, publish
+
+
+def _console_script(path: Path) -> bool:
+    try:
+        with path.open("rb") as stream:
+            body = stream.read(16384)
+    except OSError:
+        return False
+    if b"sys.exit(" not in body or b"sys.argv[0]=" in body:
+        return False
+    return any(
+        f"from {mod} import {func}".encode() in body for mod, func in (v.split(":") for v in set(ALIASES.values()))
+    )
+
+
+def detect() -> dict:
+    """Only inspect file presence and launcher names. Never read credentials."""
+    paths = path_commands()
+    paths.update({name: Path(path) for name in ALIASES if (path := shutil.which(name))})
+    return {
+        "registry": registry_dir().is_dir(),
+        "baked": binding_path("mcp").is_file(),
+        "credentials": (home() / "credentials.json").is_file(),
+        "openapi": binding_path("openapi").is_file(),
+        "exports": [kind for kind in ("openapi", "mcp") if export_path(kind).is_file()],
+        "path": sorted(paths),
+        "console_scripts": sorted(name for name, path in paths.items() if path.is_file() and _console_script(path)),
+    }
+
+
+def _providers(kind: str, directory: Path, dry_run: bool) -> tuple[list[str], list[str]]:
+    bindings = records(binding_path(kind))
+    exports = records(export_path(kind))
+    targets = {directory: set()}
+    blocked = uninstalled_names()
+    for folder, entries in exports.items():
+        if not Path(folder).is_absolute() or not isinstance(entries, dict):
+            raise ValueError("Invalid export receipt")
+        targets.setdefault(Path(folder), set()).update(entries)
+    for name, row in bindings.items():
+        if kind == "mcp" and not row.get("clitw_mcp"):
+            continue
+        targets[directory].add(name)
+    changes, conflicts = [], []
+    for folder, names in targets.items():
+        selected = set()
+        for name in sorted(names):
+            if not NAME.fullmatch(name):
+                raise ValueError("Invalid installed provider name")
+            row = bindings.get(name, {})
+            if name in blocked or row.get("clitw_mcp", {}).get("mode") == "held":
+                continue
+            source, dest = provider_path(name), outfile(folder, name)
+            known = exports.get(str(folder), {}).get(name)
+            if not _intact(source, row, kind):
+                conflicts.append(name)
+                continue
+            if dest == source:
+                continue
+            if os.path.lexists(dest):
+                if not known or identity(dest, source) != known:
+                    conflicts.append(name)
+                    continue
+                if known != "link" and current(dest, name):
+                    continue
+            selected.add(name)
+        if selected and not dry_run and _export(kind, selected, folder, quiet=True, reconcile=False):
+            conflicts.extend(selected)
+        else:
+            changes.extend(selected)
+    return changes, conflicts
+
+
+def migrate(directory: Path | None = None, *, dry_run: bool = False) -> dict:
+    directory = (directory or default_bin()).expanduser().resolve()
+    state = detect()
+    with nullcontext() if dry_run else install_lock():
+        changes, conflicts = publish(directory, dict.fromkeys(ALIASES, "alias"), dry_run=dry_run)
+        for kind in ("mcp", "openapi"):
+            updated, blocked = _providers(kind, directory, dry_run)
+            changes.extend(updated)
+            conflicts.extend(blocked)
+    return {"state": state, "dry_run": dry_run, "changes": sorted(set(changes)), "conflicts": sorted(set(conflicts))}

@@ -93,7 +93,7 @@ def test_standalone_build_and_invoke_without_tw(layout):
     assert openapi_main(flags) == 0
     exe = published(publish, "mcx-archive-wayback-api")
     if os.name != "nt":
-        assert exe.is_symlink() and exe.resolve() == provider_path("mcx-archive-wayback-api").resolve()
+        assert '-m clitwy run mcx-archive-wayback-api "$@"' in exe.read_text()
     assert json.loads(subprocess.check_output([str(exe), "--list", "--json"]))[0]["path"] == "/wayback/available"
     before = exe.lstat()
     assert openapi_main(flags) == 0 and exe.lstat().st_mtime_ns == before.st_mtime_ns

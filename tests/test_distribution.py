@@ -41,17 +41,12 @@ def test_release_archives_ship_public_entry_points_and_license(tmp_path: Path) -
         assert any(dep.lower().startswith("mcp2cli") for dep in metadata.get_all("Requires-Dist", []))
         entries = configparser.ConfigParser(interpolation=None)
         entries.read_string(archive.read(str(record.with_name("entry_points.txt"))).decode())
-        assert entries["console_scripts"]["clitwy"] == "clitwy.cli:main"
-        assert "tw" not in entries["console_scripts"]
-        assert entries["console_scripts"]["mcxadmin-build-mcp"] == "clitwy.builders:mcp_main"
-        assert entries["console_scripts"]["mcxadmin-build-openapi"] == "clitwy.builders:openapi_main"
-        assert entries["console_scripts"]["mcxadmin-auth"] == "clitwy.cli:auth"
-        assert entries["console_scripts"]["mcxadmin-oauth"] == "clitwy.mcp.login:main"
+        assert dict(entries["console_scripts"]) == dict.fromkeys(("clitwy", "mcx"), "clitwy.cli:main")
         providers = set(json.loads(archive.read("clitwy/mcp/catalog.json")))
         assert "clitwy/health_catalog.json" not in archive.namelist()
         health_checks = json.loads(archive.read("clitwy/catalog/health.json"))
         assert health_checks["mcx-octen-mcpk"]["tool"] == "monitor-list"
-        assert "mcx-octen-mcpk" in entries["console_scripts"]
+        assert "mcx-octen-mcpk" in providers
         openapi = json.loads(archive.read("clitwy/openapi/catalog.json"))
         providers.update(name for name, preset in openapi.items() if preset["base"])
         manual = openapi.keys() - providers
@@ -60,8 +55,6 @@ def test_release_archives_ship_public_entry_points_and_license(tmp_path: Path) -
         assert "mcx-imdb-apidev-api" not in entries["console_scripts"]
         assert {"mcx-mailersend-mcpo", "mcx-elevenlabs-tools-mcpo"}.isdisjoint(providers)
         assert "mcx-elevenlabs-apik" in providers
-        assert providers == {name for name in entries["console_scripts"] if name.startswith("mcx-")}
-        assert {"tw-doctor", "tw-groups"} == {name for name in entries["console_scripts"] if name.startswith("tw-")}
         assert any(path.name == "LICENSE" and path.is_relative_to(record.parent) for path in wheel_paths)
         assert any(path.as_posix() == "clitwy/__main__.py" for path in wheel_paths)
     assert any(path.name == "LICENSE" for path in source_paths)

@@ -66,6 +66,8 @@ class OpenAPIBackend(ManagedBackend):
         return InstallState(installed=bool(entry), version=Path(entry["source"]).stem if entry else None)
 
     def _launch_env(self, provider: Provider, profile: Profile) -> dict[str, str]:
+        # Resolve 2.x launchers before hashing the receipt their migration updates.
+        self.command(provider)
         if not (entry := _receipt(provider)):
             raise NotInstalled(provider.id)
         return {"CLITWY_OPENAPI_RECEIPT": receipt_hash(entry)}
