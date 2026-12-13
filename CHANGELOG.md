@@ -6,6 +6,11 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Protected standalone launchers from conflicting state directories and prevented user catalog records from replacing bundled identities. Preserved all 398 legacy views in the merged catalog (L1-02, L1-03).
+- Registered provider quirks under canonical and historical names. Moved health probes into a package with the same 135 recipes (L2-03, L2-07).
+- Added profile management and masked environment import and export. Malformed imports fail before writing and validation errors hide private values (L3-03, L3-07, L3-08).
+- Checked application discovery against 69 CLI-Anything harnesses and added platform-specific prerequisite instructions (L7-03, L7-04).
+
 - Centralised atomic writes and registry reads. Added cancellable subprocesses and job streams with redaction and replay (L1-01, L1-04 through L1-06). All 29 job and process tests passed, including serialized JSON secrets.
 - Isolated mcp2cli hooks, tested the pinned API and prepared local upstream drafts (L2-01, L2-02, L2-10).
 - Added file and keyring secret stores (L3-01 and L3-02). Tests used simulated keyring backends.

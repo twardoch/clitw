@@ -114,3 +114,11 @@ An isolated install of @jackwener/opencli 2.1.0 rejected list --catalog with com
 The npm registry had 34 of 38 exact thenavidm versions. Built Bluesky 2.1.0, Facebook 0.4.0, TikTok 2.1.1 and YouTube 3.1.0 from git archives of the pinned repositories with npm ci --ignore-scripts, tsc and npm pack. Installed all four tarballs in a temporary prefix. Each CLI reported the pinned version.
 
 Bluesky fixtures in tests/fixtures/navidm/bluesky came from the isolated installation with an empty environment except HOME and PATH. The agent-context fixture retains only identity, framework, binaries, exit codes and settings. Use agent-context JSON for Slipway settings when available. It reported 45 commands. The tools --json invocation returned text. The doctor JSON reported unconfigured with exit 10. No account login was attempted.
+
+## Issue 102 infrastructure
+
+An isolated worktree at 17ef3e7 passed all 377 default tests on Python 3.12 with one optional test deselected. Ruff and formatting passed. An earlier concurrent run saw ten failures while catalog validation and launcher changes were being edited. The isolated run included both fixes.
+
+Separate review then verified that an old standalone launcher kept its original home, duplicate overlay names were rejected, malformed environment imports left the previous state intact, and private validation values stayed masked. The review also checked Safari prerequisite discovery through npx, noninteractive Linux installation arguments, the new health package and canonical provider IDs. A 720-record timing test used synthetic additions. Repeat it with the vendor catalogs before accepting L1-07.
+
+OpenCLI 2.1.0 returned 1,293 unique command names across 13 pages with a limit of 100. Its JSON doctor flag also returned commander.unknownOption. Keep both failure fixtures.
