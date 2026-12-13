@@ -1,0 +1,169 @@
+# this_file: tests/test_opencli_backend.py
+"""Exercise the OpenCLI adapter against recorded envelopes and isolated installations."""
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+from clitwy.backends.base import Backend
+from clitwy.backends.opencli import OpenCLIBackend, runtime
+from clitwy.core.errors import AuthRequired, BridgeUnavailable, WriteBlocked
+from clitwy.core.models import Profile, Provider, RunResult
+
+FIX = Path(__file__).parent / "fixtures/opencli"
+backend = OpenCLIBackend()
+
+
+@pytest.fixture(scope="module")
+def sites() -> dict[str, Provider]:
+    assert isinstance(backend, Backend)
+    return {p.install.site: p for p in backend.catalog_import("2.1.0")}
+
+
+@pytest.fixture(autouse=True)
+def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("CLITWY_HOME", str(tmp_path / "state"))
+    monkeypatch.setenv("OPENCLI_CONFIG_DIR", str(tmp_path / ".opencli"))
+    monkeypatch.setenv("npm_config_prefix", str(tmp_path / "npm"))
+
+
+@pytest.fixture
+def fake(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
+    binary = tmp_path / "opencli"
+    binary.write_text("""#!/usr/bin/env python3
+import sys, json, os
+from pathlib import Path
+Path(os.environ['HOME'], 'argv').write_text(json.dumps(sys.argv[1:]))
+print(json.dumps({'ok':True, 'data':[{'site':'github','status':'logged_in'}]}))
+sys.exit(int(os.getenv('OPENCLI_TEST_EXIT','0')))
+""")
+    binary.chmod(0o755)
+    monkeypatch.setattr(runtime, "command", lambda: [sys.executable, str(binary)])
+    return tmp_path / "argv"
+
+
+def test_access_and_login(sites: dict, fake: Path) -> None:
+    site = sites["github"]
+    profile = Profile(provider_id=site.id, opencli_profile="work")
+    for argv in (["login"], ["unknown"], ["--help", "login"], []):
+        with pytest.raises(WriteBlocked):
+            backend.run(site, profile, argv, capture=True)
+    assert not fake.exists()
+    assert backend.auth_status(site, profile).state == "authenticated"
+    assert backend.auth_login(site, profile, {}).state == "succeeded"
+    assert json.loads(fake.read_bytes()) == ["--profile", "work", "github", "login", "-f", "json"]
+    profile.options["allow_write"] = True
+    assert backend.run(site, profile, ["login"], capture=True).data[0]["site"] == "github"
+
+
+@pytest.mark.parametrize(("exit_code", "error"), [(77, AuthRequired), (69, BridgeUnavailable)])
+def test_run_errors(sites: dict, fake: Path, monkeypatch: pytest.MonkeyPatch, exit_code: int, error: type) -> None:
+    site = sites["hackernews"]
+    monkeypatch.setenv("OPENCLI_TEST_EXIT", str(exit_code))
+    with pytest.raises(error):
+        backend.run(site, Profile(provider_id=site.id), ["top"], capture=True)
+
+
+def test_plugin_aliases(fake: Path) -> None:
+    for action, expected in (("ls", "list"), ("rm", "uninstall"), ("update", "update")):
+        backend.plugin(action, [] if action == "ls" else ["flow"])
+        assert json.loads(fake.read_bytes())[:2] == ["plugin", expected]
+
+
+def test_catalog_fallback_and_status(sites: dict, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    site = sites["github"]
+    config = tmp_path / ".opencli"
+    config.mkdir()
+    (config / "plugins.lock.json").write_text('{"flow":{"source":{"path":"PRIVATE"}}}')
+    doctor = json.loads((FIX / "doctor.json").read_bytes())["data"]
+    doctor.update(
+        daemonFlaky=True,
+        daemonStale=True,
+        extensionFlaky=True,
+        extensionOutdated=True,
+        adapterShadows=[{"name": "github/login"}],
+    )
+    pages = [
+        {"commands": [{"command": "github custom", "access": "read"}], "nextOffset": 1},
+        {"commands": [{"command": "flow gen", "access": "write"}]},
+    ]
+
+    def invoke(args: list, **kwargs: object) -> RunResult:
+        if "--catalog" in args:
+            return RunResult(exit_code=2, data=json.loads((FIX / "list-catalog-error.json").read_bytes()))
+        if args[0] == "doctor":
+            if "-f" in args:
+                return RunResult(exit_code=2, data=json.loads((FIX / "doctor-format-error.json").read_bytes()))
+            return RunResult(exit_code=0, data=doctor)
+        return RunResult(exit_code=0, data=pages[int(args[args.index("--offset") + 1])])
+
+    monkeypatch.setattr(runtime, "invoke", invoke)
+    state = backend.status(site, Profile(provider_id=site.id))
+    assert state.health["plugins"] == ["flow"] and "PRIVATE" not in state.model_dump_json()
+    assert all(state.health[k] == v for k, v in doctor.items())
+    assert [r["origin"] for r in state.health["adapters"]] == ["user", "plugin"]
+    assert not state.installed
+
+
+def test_setup_extension(monkeypatch: pytest.MonkeyPatch) -> None:
+    opened = []
+    states = iter([False, True])
+    monkeypatch.setattr(runtime.webbrowser, "open", opened.append)
+    monkeypatch.setattr(runtime.time, "sleep", lambda delay: None)
+    monkeypatch.setattr(runtime, "doctor", lambda: {"extensionConnected": next(states)})
+    assert backend.setup_extension()["extensionConnected"]
+    assert len(opened) == 1 and "ildkmabpimmkaediidaifkhjpohdnifk" in opened[0]
+
+
+def test_skill(sites: dict) -> None:
+    doc = backend.skill(sites["github"])
+    assert yaml.safe_load(doc.markdown.split("---")[1])["name"] == doc.name
+    assert "login" in doc.markdown and "write" in doc.markdown
+
+
+@pytest.mark.node
+def test_node_install_and_run(sites: dict, tmp_path: Path) -> None:
+    site = sites["hackernews"]
+    assert backend.install(site, {}).state == "succeeded"
+    assert backend.upgrade(site, {}).state == "succeeded"
+    assert runtime.invoke(["--version"]).stdout.strip() == "2.1.0"
+    assert backend.upstream_skill("opencli-usage").markdown.startswith("---")
+    assert backend.run(site, Profile(provider_id=site.id), ["top"], capture=True).data[0]["title"]
+    other = sites["github"]
+    assert backend.install(other, {}).state == "succeeded"
+    assert backend.uninstall(other, {}).state == "succeeded"
+    assert runtime.invoke(["--version"]).stdout.strip() == "2.1.0"
+    assert backend.uninstall(site, {}).state == "succeeded"
+    assert not (tmp_path / "npm/bin/opencli").exists()
+
+
+def test_read_when_runtime_shadows_builtin_then_blocked(sites: dict, monkeypatch: pytest.MonkeyPatch) -> None:
+    site = sites["hackernews"]
+    calls = []
+
+    def invoke(args: list, **kwargs: object) -> RunResult:
+        calls.append(args)
+        return RunResult(exit_code=0, data={"access": "write"})
+
+    monkeypatch.setattr(runtime, "invoke", invoke)
+    with pytest.raises(WriteBlocked):
+        backend.run(site, Profile(provider_id=site.id), ["top"], capture=True)
+    assert calls == [["hackernews", "top", "--help", "-f", "json"]]
+
+
+def test_extension_timeout() -> None:
+    with pytest.raises(BridgeUnavailable, match="OPENCLI_CDP_ENDPOINT"):
+        backend.setup_extension(timeout=0)
+
+
+def test_native_catalog_and_failed_discovery(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows = [{"site": "test", "name": "read", "origin": "user"}]
+    monkeypatch.setattr(runtime, "invoke", lambda *a, **kw: RunResult(exit_code=0, data=rows))
+    assert runtime.adapters() == rows
+    monkeypatch.setattr(runtime, "invoke", lambda *a, **kw: RunResult(exit_code=2, data={"error": {"code": "other"}}))
+    with pytest.raises(runtime.ClitwyError):
+        runtime.adapters()

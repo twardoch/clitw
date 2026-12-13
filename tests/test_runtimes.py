@@ -43,9 +43,18 @@ def test_node_versions(binaries, version, opencli, navidm):
     assert node.detect("navidm").available is navidm
 
 
+def test_opencli_when_npx_shadowed_then_npm_is_sufficient(binaries):
+    executable(binaries / "node", "echo v22.0.0")
+    executable(binaries / "npm", "echo 11.20.0")
+    executable(binaries / "npx", "exit 1")
+    assert node.require("opencli").available
+    with pytest.raises(PrereqMissing, match="npx"):
+        node.require("navidm")
+
+
 def test_missing_and_failed_probes(binaries):
     executable(binaries / "node", "exit 1")
-    assert {r.name for r in node.detect("opencli").missing} == {"node", "npm", "npx"}
+    assert {r.name for r in node.detect("opencli").missing} == {"node", "npm"}
     with pytest.raises(PrereqMissing):
         node.require("navidm")
     assert uv.detect() is None

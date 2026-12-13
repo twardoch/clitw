@@ -1,0 +1,147 @@
+# this_file: src/clitwy/backends/opencli/runtime.py
+"""OpenCLI npm ownership, transport and runtime discovery."""
+
+import os
+import socket
+import time
+import tomllib
+import webbrowser
+from importlib.resources import files
+from pathlib import Path
+
+from clitwy.core import procs
+from clitwy.core.errors import BridgeUnavailable, ClitwyError, NotInstalled, Unconfigured
+from clitwy.core.models import Provider, RunResult
+from clitwy.core.registry import install_lock, records, registry_dir, write
+from clitwy.runtimes import node, probe
+
+PIN = tomllib.loads(files("clitwy").joinpath("catalog/pins.toml").read_text())["opencli"]
+STORE = "https://chromewebstore.google.com/detail/ildkmabpimmkaediidaifkhjpohdnifk"
+
+
+def entry(prefix: str) -> Path:
+    base = Path(prefix) if os.name == "nt" else Path(prefix) / "lib"
+    return base / "node_modules/@jackwener/opencli/dist/src/main.js"
+
+
+def command() -> list[str]:
+    # The OpenCLIApp shim may precede the npm binary on PATH.
+    prefix = probe("npm", "prefix", "-g")
+    if not prefix or not entry(prefix).is_file():
+        raise NotInstalled("Install OpenCLI with clitwy install opencli:hackernews")
+    return ["node", str(entry(prefix))]
+
+
+def invoke(args: list[str], **kwargs) -> RunResult:
+    try:
+        return procs.run([*command(), *args], **kwargs)
+    except BridgeUnavailable as exc:
+        raise BridgeUnavailable("OpenCLI browser bridge unavailable. Run opencli doctor.") from exc
+
+
+def change(provider: Provider, action: str) -> None:
+    prefix = node.require("opencli").details["prefix"]
+    if not prefix:
+        raise Unconfigured("Cannot determine npm prefix")
+    with install_lock():
+        path = registry_dir() / "opencli.json"
+        rows = records(path)
+        if action != "install" and provider.id not in rows:
+            raise NotInstalled(provider.id)
+        if provider.id in rows and rows[provider.id]["prefix"] != prefix:
+            raise Unconfigured("npm prefix changed")
+        shared = [row for row in rows.values() if row["prefix"] == prefix]
+        version = probe("node", str(entry(prefix)), "--version") if entry(prefix).is_file() else None
+        managed = shared[0]["managed"] if shared else not entry(prefix).exists()
+        if action == "uninstall":
+            receipt = rows.pop(provider.id)
+            if managed and len(shared) == 1 and version and version == receipt["version"]:
+                procs.run(["npm", "uninstall", "-g", PIN["npm"]], timeout=180)
+        else:
+            if not managed and version != PIN["version"]:
+                raise Unconfigured("Existing npm OpenCLI does not match the pin")
+            if managed and (action == "upgrade" or version != PIN["version"]):
+                procs.run(["npm", "i", "-g", f"{PIN['npm']}@{PIN['version']}"], timeout=180)
+                if probe("node", str(entry(prefix)), "--version") != PIN["version"]:
+                    raise Unconfigured("OpenCLI version mismatch")
+            rows[provider.id] = {"prefix": prefix, "version": PIN["version"], "managed": managed}
+        write(path, rows)
+
+
+def unknown_option(result: RunResult, flag: str) -> bool:
+    data = result.data
+    error = data.get("error", {}) if isinstance(data, dict) else {}
+    if isinstance(error, dict) and error.get("code") == "commander.unknownOption" and flag in error.get("message", ""):
+        return True
+    if result.exit_code or error:
+        raise ClitwyError("OpenCLI discovery failed")
+    return False
+
+
+def doctor() -> dict:
+    report = invoke(["doctor", "-f", "json"], check=False)
+    if unknown_option(report, "-f"):
+        report = invoke(["doctor"])
+    if not isinstance(report.data, dict):
+        raise ClitwyError("Invalid OpenCLI doctor report")
+    return report.data
+
+
+def setup_extension(timeout: float = 120) -> dict:
+    deadline = time.monotonic() + timeout
+    opened = False
+    while time.monotonic() < deadline:
+        report = doctor()
+        if report.get("extensionConnected") is True:
+            return report
+        if not opened:
+            webbrowser.open(STORE)
+            opened = True
+        time.sleep(2)
+    raise BridgeUnavailable(f"Install the extension at {STORE} or set OPENCLI_CDP_ENDPOINT for headless use")
+
+
+def port_owner(running: bool) -> str:
+    if running:
+        return "opencli"
+    with socket.socket() as sock:
+        try:
+            sock.bind(("127.0.0.1", 19825))
+        except OSError:
+            return "occupied"
+    return "free"
+
+
+def adapters() -> list[dict]:
+    result = invoke(["list", "--catalog", "-f", "json"], check=False)
+    if not unknown_option(result, "--catalog"):
+        if not isinstance(result.data, list):
+            raise ClitwyError("Invalid OpenCLI catalog")
+        return result.data
+    rows = []
+    offset = 0
+    while True:
+        page = invoke(["list", "--limit", "100", "--offset", str(offset), "-f", "json"]).data
+        if not isinstance(page, dict) or not isinstance(page.get("commands"), list):
+            raise ClitwyError("Invalid OpenCLI list")
+        for item in page["commands"]:
+            site, _, name = item["command"].partition(" ")
+            if name and "access" in item:
+                rows.append(dict(item, site=site, name=name))
+        if "nextOffset" not in page:
+            return rows
+        next_offset = page["nextOffset"]
+        if not isinstance(next_offset, int) or next_offset <= offset:
+            raise ClitwyError("Invalid OpenCLI list offset")
+        offset = next_offset
+
+
+def additions(sites: list[Provider], plugins: list[str]) -> list[dict]:
+    known = {(p.install.site, c["name"]) for p in sites for c in p.install.commands}
+    extra = []
+    for row in adapters():
+        site, name = row["site"], row["name"]
+        if row.get("origin") in {"plugin", "user"} or (site, name) not in known:
+            origin = row.get("origin") or ("plugin" if site in plugins else "user")
+            extra.append(dict(row, origin=origin))
+    return extra

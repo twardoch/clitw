@@ -16,7 +16,8 @@ MINIMUM = {"opencli": (20, 18, 1), "navidm": (22, 0, 0)}
 def detect(backend: Backend) -> RuntimeReport:
     minimum = MINIMUM[backend]
     versions = {name: probe(name, "--version") for name in ("node", "npm", "npx")}
-    missing = [Requirement(kind="runtime", name=name) for name in ("npm", "npx") if not versions[name]]
+    required = ("npm",) if backend == "opencli" else ("npm", "npx")
+    missing = [Requirement(kind="runtime", name=name) for name in required if not versions[name]]
     match = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", versions["node"] or "")
     if not match or tuple(map(int, match.groups())) < minimum:
         missing.insert(0, Requirement(kind="runtime", name="node", version=">=" + ".".join(map(str, minimum))))

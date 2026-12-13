@@ -20,9 +20,12 @@ def generate(checkout: Path, destination: Path) -> None:
     git = ["git", "-C", str(checkout), "show"]
     manifest = json.loads(subprocess.check_output([*git, f"{commit}:cli-manifest.json"]))
     timestamp = subprocess.check_output([*git, "-s", "--format=%cI", commit], text=True).strip()
-    source = dict(
-        origin=f"{REPO}/blob/{commit}/cli-manifest.json", commit=commit, version=pin["version"], generated_at=timestamp
-    )
+    source = {
+        "origin": f"{REPO}/blob/{commit}/cli-manifest.json",
+        "commit": commit,
+        "version": pin["version"],
+        "generated_at": timestamp,
+    }
     sites = defaultdict(list)
     for row in manifest:
         if row["access"] not in {"read", "write"}:
@@ -32,10 +35,10 @@ def generate(checkout: Path, destination: Path) -> None:
     providers = []
     for site, commands in sorted(sites.items()):
         access = {c["access"] for c in commands}
-        requires = [dict(kind="runtime", name="node", version=">=20.18.1")]
+        requires = [{"kind": "runtime", "name": "node", "version": ">=20.18.1"}]
         browser = any(c["browser"] for c in commands)
         if browser:
-            requires.append(dict(kind="app", name="Chromium with OpenCLI extension"))
+            requires.append({"kind": "app", "name": "Chromium with OpenCLI extension"})
         provider = Provider(
             id=f"opencli:{site}",
             name=f"opencli-{site}",
@@ -46,10 +49,10 @@ def generate(checkout: Path, destination: Path) -> None:
             source=source,
             license="Apache-2.0",
             requires=requires,
-            auth=[dict(kind="browser_session" if browser else "none")],
-            install=dict(backend="opencli", site=site, commands=commands),
+            auth=[{"kind": "browser_session" if browser else "none"}],
+            install={"backend": "opencli", "site": site, "commands": commands},
             access=access.pop() if len(access) == 1 else "mixed",
-            skills=[dict(kind="generated"), dict(kind="command", value="opencli skills read opencli-browser -f json")],
+            skills=[{"kind": "generated"}, {"kind": "command", "value": "opencli skills read opencli-browser -f json"}],
         )
         providers.append(provider.model_dump(mode="json", exclude_unset=True))
     destination.parent.mkdir(exist_ok=True, parents=True)
