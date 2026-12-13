@@ -135,3 +135,39 @@ def test_run_when_secret_is_serialized_json_then_masks_it_even_inside_envelope()
         result = run([sys.executable, "-c", f"print({payload!r})"], redact=[secret])
         assert "sensitive" not in result.model_dump_json()
         assert result.data == "[REDACTED]"
+
+
+def test_run_when_cancelled_then_stops_nested_installer(tmp_path):
+    cancel = Event()
+    installer = """
+import pathlib, time
+pathlib.Path("ready").touch()
+time.sleep(0.6)
+pathlib.Path("installed").touch()
+"""
+    wrapper = f"import sys; from clitwy.core.procs import run; run([sys.executable, '-c', {installer!r}])"
+    with ThreadPoolExecutor() as pool:
+        future = pool.submit(run, [sys.executable, "-c", wrapper], cwd=tmp_path, cancel=cancel, timeout=10)
+        for _ in range(500):
+            if (tmp_path / "ready").exists() or future.done():
+                break
+            time.sleep(0.01)
+        cancel.set()
+        with pytest.raises(CancelledError):
+            future.result(timeout=3)
+    assert (tmp_path / "ready").exists()
+    time.sleep(0.7)
+    assert not (tmp_path / "installed").exists()
+
+
+def test_run_when_process_inspection_fails_then_still_stops_command(monkeypatch):
+    import psutil
+
+    def inaccessible(self, recursive):
+        raise psutil.AccessDenied(self.pid)
+
+    monkeypatch.setattr(psutil.Process, "children", inaccessible)
+    start = time.monotonic()
+    with pytest.raises(TimeoutError):
+        run([sys.executable, "-c", "import time; time.sleep(5)"], timeout=0.1)
+    assert time.monotonic() - start < 3

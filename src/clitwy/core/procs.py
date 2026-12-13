@@ -13,6 +13,7 @@ from contextlib import suppress
 from pathlib import Path
 from threading import Event
 
+import psutil
 from pydantic import JsonValue
 
 from clitwy.core import errors
@@ -89,11 +90,18 @@ def _communicate(proc: subprocess.Popen, deadline: float, cancel: Event | None) 
             except subprocess.TimeoutExpired:
                 continue
     except BaseException:
+        # Nested installers can start their own sessions. Snapshot before killing the wrapper.
+        descendants: list[psutil.Process] = []
+        with suppress(psutil.Error, OSError):
+            descendants = psutil.Process(proc.pid).children(recursive=True)
         with suppress(ProcessLookupError):
             if os.name == "posix":
                 os.killpg(proc.pid, signal.SIGKILL)
             else:
                 proc.kill()
+        for child in descendants:
+            with suppress(psutil.Error, OSError):
+                child.kill()
         raise
 
 
