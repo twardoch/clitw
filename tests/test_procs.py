@@ -1,0 +1,115 @@
+# this_file: tests/test_procs.py
+"""Run real local subprocesses against both vendor conventions."""
+
+import json
+import os
+import sys
+import time
+from concurrent.futures import CancelledError, ThreadPoolExecutor
+from threading import Event
+
+import pytest
+
+from clitwy.core import errors
+from clitwy.core.procs import run
+
+
+@pytest.mark.parametrize(
+    ("code", "error"),
+    [
+        (1, errors.ClitwyError),
+        (2, errors.ClitwyError),
+        (3, errors.ClitwyError),
+        (4, errors.AuthRequired),
+        (5, errors.ClitwyError),
+        (7, errors.RateLimited),
+        (10, errors.Unconfigured),
+        (66, errors.NotInstalled),
+        (69, errors.BridgeUnavailable),
+        (75, errors.RateLimited),
+        (77, errors.AuthRequired),
+        (78, errors.Unconfigured),
+        (130, errors.ClitwyError),
+    ],
+)
+def test_run_when_provider_fails_then_maps_exit_and_masks_error(code, error):
+    detail = {"error": "failed: sensitive", "code": "error", "hint": "retry"}
+    stream = "sys.stderr"
+    if code >= 66:
+        detail = {"ok": False, "error": {"message": "failed: sensitive", "hint": "retry"}}
+        stream = "sys.stdout"
+    script = f"import sys; print({json.dumps(detail)!r}, file={stream}); sys.exit({code})"
+    with pytest.raises(error) as exc:
+        run([sys.executable, "-c", script], redact=["sensitive"])
+    assert type(exc.value) is error
+    message = str(exc.value)
+    assert "sensitive" not in message and "failed" in message and "retry" in message and str(code) in message
+
+
+def test_run_when_env_scoped_then_masks_json_and_keeps_parent(monkeypatch, tmp_path):
+    monkeypatch.setenv("PARENT_ONLY", "hidden")
+    token = 'sensitive"\n雪'
+    script = """import os, json
+assert 'PARENT_ONLY' not in os.environ
+print(json.dumps(dict(ok=True, data=[os.environ['TOKEN'], os.getcwd()])))
+"""
+    result = run([sys.executable, "-c", script], cwd=tmp_path, env={"TOKEN": token}, redact=["", "sen", token])
+    assert os.environ["PARENT_ONLY"] == "hidden"
+    assert result.data == ["[REDACTED]", str(tmp_path.resolve())]
+    assert json.loads(result.stdout)["data"] == result.data
+
+
+def test_run_when_raw_or_unchecked_then_preserves_output():
+    command = [sys.executable, "-c"]
+    assert run([*command, "print('<post>hello</post>')"]).stdout == "<post>hello</post>\n"
+    assert run([*command, "print('[1,2]')"]).data == [1, 2]
+    script = """import sys; print('{"error":"denied"}', file=sys.stderr); sys.exit(4)"""
+    result = run([*command, script], check=False)
+    assert result.exit_code == 4 and result.data == {"error": "denied"}
+    with pytest.raises(errors.ClitwyError, match="denied"):
+        run([*command, """print('{"ok":false,"error":{"message":"denied"}}')"""])
+
+
+def test_run_when_spawn_fails_or_timeout_then_stops(tmp_path):
+    with pytest.raises(errors.PrereqMissing):
+        run([str(tmp_path / "missing")])
+    for timeout in (0, -1, float("inf"), float("nan")):
+        with pytest.raises(ValueError):
+            run([sys.executable], timeout=timeout)
+    with pytest.raises(TimeoutError):
+        run([sys.executable, "-c", "import time; time.sleep(10)"], timeout=0.1)
+
+
+def test_run_when_cancelled_then_reaps_process(tmp_path):
+    cancel = Event()
+    script = "import time,os,pathlib; pathlib.Path('pid').write_text(str(os.getpid())); time.sleep(10)"
+    with ThreadPoolExecutor() as pool:
+        future = pool.submit(run, [sys.executable, "-c", script], cwd=tmp_path, cancel=cancel, timeout=5)
+        for _ in range(200):
+            if (tmp_path / "pid").exists():
+                break
+            time.sleep(0.01)
+        cancel.set()
+        with pytest.raises(CancelledError):
+            future.result(timeout=2)
+    pid = int((tmp_path / "pid").read_text())
+    if os.name == "posix":
+        with pytest.raises(ProcessLookupError):
+            os.kill(pid, 0)
+    with pytest.raises(CancelledError):
+        run(["never-spawn-this"], cancel=cancel)
+
+
+def test_run_when_secret_is_numeric_or_embedded_in_log_then_masks_both_channels():
+    secret = 'private"\n雪'
+    script = f"import sys; print(786251); print('warn', {json.dumps(secret)!r}, file=sys.stderr)"
+    result = run([sys.executable, "-c", script], redact=["786251", secret])
+    assert result.data == "[REDACTED]"
+    assert "private" not in result.stderr and "786251" not in result.stdout
+
+
+def test_run_when_json_contains_duplicate_keys_then_raw_log_is_safe():
+    script = """print('{"key":"sensitive","key":"public"}')"""
+    result = run([sys.executable, "-c", script], redact=["sensitive"])
+    assert "sensitive" not in result.stdout
+    assert result.data == {"key": "public"}
