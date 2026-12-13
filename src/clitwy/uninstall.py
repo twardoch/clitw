@@ -2,26 +2,24 @@
 """Remove an owned provider and remember its exclusion from the local installation."""
 
 import argparse
-import json
 import sys
 
-from .builders import _export, _intact, _records
+from clitwy.core.registry import binding_path, records, save_uninstalled
+
+from .builders import _export, _intact
 from .mcp.config import legacy_aliases as mcp_aliases
 from .mcp.install import commit, owned
 from .names import resolve_provider
 from .openapi._catalog import legacy_aliases as api_aliases
-from .openapi.state import atomic
-from .paths import install_lock, provider_path, registry_dir, uninstalled_names
+from .paths import install_lock, provider_path, uninstalled_names
 
 
 def remove(selector: str) -> str:
     from .api import KINDS, integration
 
-    directory = registry_dir()
-    paths = {"openapi": directory / "openapi.json", "mcp": directory / "baked.json"}
     with install_lock():
-        apis = _records(paths["openapi"])
-        baked = _records(paths["mcp"])
+        apis = records(binding_path("openapi"))
+        baked = records(binding_path("mcp"))
         mcp = {name: row for name, row in baked.items() if isinstance(row, dict) and row.get("clitw_mcp")}
         blocked = uninstalled_names()
         presets = {name: kind for kind in KINDS for name in integration(kind).catalog()}
@@ -44,10 +42,10 @@ def remove(selector: str) -> str:
         ):
             raise ValueError(f"{name}: existing executable has a different owner")
         if name not in blocked:
-            atomic(directory / "uninstalled.json", (json.dumps(sorted(blocked | {name}), indent=2) + "\n").encode())
+            save_uninstalled(blocked | {name})
         if name in mcp or name in apis:
             entries = baked if name in mcp else apis
-            commit(paths[kind], entries, {n: row for n, row in entries.items() if n != name}, {name: None})
+            commit(binding_path(kind), entries, {n: row for n, row in entries.items() if n != name}, {name: None})
     for kind in kinds:
         _export(kind, set(), None, only=name)
     return name

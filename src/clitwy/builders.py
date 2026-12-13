@@ -6,25 +6,20 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
-import json
 import math
 import os
 import re
 import sys
-import sysconfig
 import tempfile
 from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 
-from .openapi.state import NAME, atomic
-from .paths import bin_dir, install_lock, provider_path, registry_dir
+from clitwy.core.paths import default_bin as _default_bin
+from clitwy.core.registry import binding_path, export_path, records, write
 
-
-def _default_bin() -> Path:
-    if os.name == "nt":
-        return Path(sysconfig.get_path("scripts", scheme="nt_user"))
-    return Path(os.getenv("XDG_BIN_HOME") or Path.home() / ".local/bin")
+from .openapi.state import NAME
+from .paths import bin_dir, install_lock, provider_path
 
 
 def _windows_exe(name: str, target: Path, work: Path) -> bytes:
@@ -107,15 +102,6 @@ def _intact(source: Path, row: dict, kind: str) -> bool:
     )
 
 
-def _records(path: Path) -> dict:
-    if path.is_symlink():
-        raise ValueError("export registry is a symlink")
-    records = json.loads(path.read_bytes()) if path.exists() else {}
-    if not isinstance(records, dict):
-        raise TypeError("invalid export registry")
-    return records
-
-
 def migrate_exports(kind: str, renamed: dict[str, str]) -> None:
     """Move launcher exports previously created by this installation to their new provider names."""
     if _export(kind, set(), None, renamed):
@@ -131,15 +117,15 @@ def _export(
     only: str | None = None,
 ) -> int:
     """Publish this run's successes; reconcile only recorded exports whose native binding disappeared."""
-    ledger = registry_dir() / (kind + "-exports.json")
+    ledger = export_path(kind)
     if not installed and not ledger.exists():
         return 0
     directory = directory.expanduser().resolve() if directory is not None else None
     errors = 0
     with install_lock():
-        path = registry_dir() / ("baked.json" if kind == "mcp" else "openapi.json")
-        registry = _records(path)
-        previous = _records(ledger)
+        path = binding_path(kind)
+        registry = records(path)
+        previous = records(ledger)
         exports = {k: dict(v) for k, v in previous.items()}
         undo = []
         targets = {(directory, n) for n in installed if directory is not None}
@@ -222,7 +208,7 @@ def _export(
                 undo.append(("created", dest, source, identity, None))
                 exports.setdefault(str(folder_path), {})[name] = identity
             if exports != previous:
-                atomic(ledger, (json.dumps(exports, sort_keys=True, indent=2) + "\n").encode())
+                write(ledger, exports, sort_keys=True)
         except (ValueError, OSError):
             for action, dest, source, identity, data in reversed(undo):
                 if action == "created" and _identity(dest, source) == identity:

@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import json
 import math
 import os
 import re
@@ -16,12 +15,15 @@ from urllib.parse import unquote, urlsplit
 import yaml
 from platformdirs import user_data_path
 
+from clitwy.core.registry import binding_path
+from clitwy.core.registry import records as registry_records
+
 from .mcp.config import auth_variables, presets
 from .mcp.config import legacy_aliases as mcp_aliases
 from .names import resolve_provider
 from .openapi._catalog import legacy_aliases as api_aliases
 from .openapi._catalog import providers
-from .paths import bin_dir, registry_dir
+from .paths import bin_dir
 
 TYPED = re.compile(r"mcx-[a-z0-9]+(?:-[a-z0-9]+)*-(api|mcp)([ko]?)")
 NAME = re.compile(r"mcx-[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -181,12 +183,10 @@ def _register_alias(record: dict, value: object) -> None:
 
 
 def _installed(records: dict, variables: dict) -> None:
-    for kind, filename in (("api", "openapi.json"), ("mcp", "baked.json")):
+    for kind, backend in (("api", "openapi"), ("mcp", "mcp")):
         try:
-            registry = json.loads((registry_dir() / filename).read_bytes())
-        except (FileNotFoundError, ValueError, OSError):
-            continue
-        if not isinstance(registry, dict):
+            registry = registry_records(binding_path(backend))
+        except (TypeError, ValueError, OSError):
             continue
         for name, entry in registry.items():
             match = TYPED.fullmatch(name)

@@ -12,15 +12,13 @@ import tempfile
 import time
 
 from clitwy import paths
+from clitwy.core.registry import binding_path, records
 
 
 def _inventory() -> dict[str, str]:
     result = {}
-    for filename, kind in (("openapi.json", "openapi"), ("baked.json", "mcp")):
-        path = paths.registry_dir() / filename
-        if not path.is_file():
-            continue
-        rows = json.loads(path.read_text())
+    for kind in ("openapi", "mcp"):
+        rows = records(binding_path(kind))
         for name, row in rows.items():
             if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
                 continue

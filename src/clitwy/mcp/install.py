@@ -5,14 +5,14 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import os
 import re
 import shlex
 import sys
-import tempfile
 from pathlib import Path
 
+from clitwy.core.fsutil import atomic
+from clitwy.core.registry import binding_path, records, write
 from clitwy.names import UnknownProvider, provider_name
 from clitwy.paths import bin_dir, home, install_lock, provider_path, registry_dir, uninstalled_names
 
@@ -26,23 +26,11 @@ from .config import (
     connection_pin,
     endpoint,
     held,
-    load,
     parts,
     read_config,
     resolve_name,
     server_slug,
 )
-
-
-def atomic(path: Path, body: bytes, mode: int) -> None:
-    fd, temporary = tempfile.mkstemp(dir=path.parent)
-    try:
-        with os.fdopen(fd, "wb") as out:
-            out.write(body)
-        os.chmod(temporary, mode)
-        os.replace(temporary, path)
-    finally:
-        Path(temporary).unlink(missing_ok=True)
 
 
 def wrapper(name: str, source: str, pin: str, *, executable: str | None = None, package: str = "clitwy") -> bytes:
@@ -140,7 +128,7 @@ def commit(registry_path: Path, previous: dict, registry: dict, scripts: dict[st
             else:
                 atomic(path, new, 0o755)
         if registry != previous:
-            atomic(registry_path, (json.dumps(registry, indent=2) + "\n").encode(), 0o600)
+            write(registry_path, registry)
     except OSError:
         for path, (data, mode) in reversed(undo.items()):
             if data is None:
@@ -152,7 +140,7 @@ def commit(registry_path: Path, previous: dict, registry: dict, scripts: dict[st
 
 def migrate_names(names: list[str] | None = None, *, source: str | None = None, installed: set | None = None) -> dict:
     """Rename owned MCP registrations and exports offline, using the original pinned configuration."""
-    registry_path = registry_dir() / "baked.json"
+    registry_path = binding_path("mcp")
     if not registry_path.exists():
         if names and source is None:
             raise ValueError("no installed MCP registrations")
@@ -161,7 +149,7 @@ def migrate_names(names: list[str] | None = None, *, source: str | None = None, 
     with install_lock():
         if registry_path.is_symlink():
             raise ValueError("registry is a symlink")
-        original = load(registry_path)
+        original = records(registry_path)
         entries = {
             n: r
             for n, r in original.items()
@@ -316,12 +304,12 @@ def install(
     home().mkdir(mode=0o700, parents=True, exist_ok=True)
     for path in (bin_dir(), registry_dir()):
         path.mkdir(parents=True, exist_ok=True)
-    registry_path = registry_dir() / "baked.json"
+    registry_path = binding_path("mcp")
     errors = 0
     with install_lock():
         if registry_path.is_symlink():
             raise ValueError("registry is a symlink")
-        old = load(registry_path) if registry_path.exists() else {}
+        old = records(registry_path)
         registry = dict(old)
         scripts = {}
         messages = []

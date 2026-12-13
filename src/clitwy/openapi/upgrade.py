@@ -5,14 +5,14 @@ from __future__ import annotations
 
 import errno
 import hashlib
-import json
 import os
 import shlex
 import sys
 from pathlib import Path
 
+from clitwy.core.registry import binding_path, records, write
 from clitwy.names import provider_name
-from clitwy.paths import home, install_lock, provider_path, registry_dir, uninstalled_names
+from clitwy.paths import home, install_lock, provider_path, uninstalled_names
 from clitwy.quirks import RETIREMENTS
 
 from ._catalog import auth_kind, legacy_aliases, providers
@@ -95,9 +95,11 @@ def intact(name: str, entry: dict) -> bool:
         if len(words) != 4 or words[0] != "exec" or words[2:] != ["$0", "$@"]:
             return False
         executable = words[1]
+    current = wrapper(name, executable)
+    previous = current.replace(b"os.environ['CLITWY_HOME']", b"os.environ['CLITW_HOME']", 1)
     return (
         Path(executable).is_absolute()
-        and script in (wrapper(name, executable), wrapper(name, executable, package="clitw"))
+        and script in (current, previous, wrapper(name, executable, package="clitw"))
         and entry.get("wrapper_sha256") == hashlib.sha256(script).hexdigest()
         and source.name == hashlib.sha256(source.read_bytes()).hexdigest() + ".json"
     )
@@ -118,7 +120,7 @@ def reconcile(only: set[str] | None = None) -> list[str]:
             path.unlink()
             del entries[name]
             try:
-                atomic(registry_dir() / "openapi.json", (json.dumps(entries, indent=2) + "\n").encode())
+                write(binding_path("openapi"), entries)
             except OSError:
                 atomic(path, old_script, 0o755)
                 raise
@@ -171,7 +173,7 @@ def _rename(old: str, new: str, entries: dict, other: dict) -> bool:
     )
     try:
         provider_path(old).unlink()
-        atomic(registry_dir() / "openapi.json", (json.dumps(updated, indent=2) + "\n").encode())
+        write(binding_path("openapi"), updated)
     except OSError:
         if not provider_path(old).exists():
             atomic(provider_path(old), old_script, 0o755)
@@ -194,8 +196,7 @@ def migrate_names(names=None, *, require_exports: bool = True) -> dict[str, str]
         return migrated
     with install_lock():
         entries = registry()
-        baked = registry_dir() / "baked.json"
-        other = json.loads(baked.read_bytes()) if baked.exists() else {}
+        other = records(binding_path("mcp"))
         excluded = uninstalled_names()
         for old, entry in list(entries.items()):
             if not NAME.fullmatch(old) or old in RETIREMENTS or former_default(old, entry):
@@ -218,7 +219,7 @@ def migrate_names(names=None, *, require_exports: bool = True) -> dict[str, str]
 
                     body = wrapper(old)
                     updated = {**entries, old: dict(entry, wrapper_sha256=hashlib.sha256(body).hexdigest())}
-                    commit(registry_dir() / "openapi.json", entries, updated, {old: body})
+                    commit(binding_path("openapi"), entries, updated, {old: body})
                     entries = updated
                 continue
             if _rename(old, new, entries, other):

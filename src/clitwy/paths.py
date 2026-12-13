@@ -1,21 +1,14 @@
 # this_file: src/clitwy/paths.py
 """Resolve the private clitwy installation independently from the user's mcp2cli registry."""
 
-import json
 import os
 import sys
 from pathlib import Path
 
-from filelock import FileLock
+from .core.paths import bin_dir, home, registry_dir
+from .core.registry import install_lock, uninstalled_names
 
-
-def home() -> Path:
-    default = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "clitw"
-    return Path(os.environ.get("CLITW_HOME", default)).expanduser().resolve()
-
-
-def bin_dir() -> Path:
-    return home() / "bin"
+__all__ = ["bin_dir", "home", "install_lock", "provider_argv", "provider_path", "registry_dir", "uninstalled_names"]
 
 
 def provider_path(name: str) -> Path:
@@ -39,22 +32,3 @@ def provider_argv(name: str) -> list[str]:
         if body is not None and path.exists() and path.read_bytes() == body:
             raise ValueError(f"{name}: legacy launcher does not match an installed provider receipt")
     return [sys.executable, str(path)] if os.name == "nt" else [str(path)]
-
-
-def registry_dir() -> Path:
-    return home() / "registry"
-
-
-def uninstalled_names() -> set[str]:
-    try:
-        names = json.loads((registry_dir() / "uninstalled.json").read_bytes())
-    except FileNotFoundError:
-        return set()
-    if not isinstance(names, list) or any(not isinstance(name, str) for name in names):
-        raise ValueError("invalid uninstall registry")
-    return set(names)
-
-
-def install_lock() -> FileLock:
-    home().mkdir(mode=0o700, parents=True, exist_ok=True)
-    return FileLock(home() / "install.lock", timeout=180)

@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import hashlib
-import json
 import subprocess
 import sys
 import tempfile
@@ -14,8 +13,9 @@ from dataclasses import replace
 from pathlib import Path
 from urllib.error import URLError
 
+from clitwy.core.registry import binding_path, records, write
 from clitwy.names import provider_name, resolve_provider
-from clitwy.paths import home, install_lock, provider_path, registry_dir, uninstalled_names
+from clitwy.paths import home, install_lock, provider_path, uninstalled_names
 
 from ._catalog import Tool, auth_kind, legacy_aliases, providers
 from .schema import UnusableSchema, prepare
@@ -52,8 +52,7 @@ def publish(tool: Tool, staged: Path, commands: int, preset: bool, bulk: bool) -
         previous = entries.get(tool.name)
         if bulk and customized(previous, tool):
             return False
-        baked = registry_dir() / "baked.json"
-        if baked.is_file() and tool.name in json.loads(baked.read_bytes()):
+        if tool.name in records(binding_path("mcp")):
             raise ValueError("name already belongs to an MCP integration")
         if dest.is_symlink() or (dest.exists() and not dest.is_file()):
             raise ValueError("wrapper destination is occupied")
@@ -84,7 +83,7 @@ def publish(tool: Tool, staged: Path, commands: int, preset: bool, bulk: bool) -
             entries[tool.name]["previous_name"] = previous["previous_name"]
         atomic(dest, script, 0o755)
         try:
-            atomic(registry_dir() / "openapi.json", (json.dumps(entries, indent=2) + "\n").encode())
+            write(binding_path("openapi"), entries)
         except OSError:
             if existing is None:
                 dest.unlink(missing_ok=True)

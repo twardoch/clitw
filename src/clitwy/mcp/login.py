@@ -21,6 +21,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from clitwy.core.registry import binding_path, records
+
 
 @dataclass(frozen=True)
 class Binding:
@@ -454,19 +456,19 @@ def workflow(
 def packaged_bindings() -> list[Binding]:
     """Adapt clitwy's registry using the same configuration and ownership checks as its installed wrapper."""
     from clitwy.credentials import available_keys, oauth_client_variables
-    from clitwy.mcp.config import SAFE_PATH, connection_pin, endpoint, held, load, presets, read_config
+    from clitwy.mcp.config import SAFE_PATH, connection_pin, endpoint, held, presets, read_config
     from clitwy.mcp.install import owned
     from clitwy.mcp.runtime import expand
-    from clitwy.paths import home, provider_argv, provider_path, registry_dir, uninstalled_names
+    from clitwy.paths import home, provider_argv, provider_path, uninstalled_names
 
-    registry = registry_dir() / "baked.json"
+    registry = binding_path("mcp")
     if not registry.is_file():
         return []
     catalog = presets()
     public = {p["url"]: p for p in catalog.values()}
     bindings = []
     removed = uninstalled_names()
-    for name, row in load(registry).items():
+    for name, row in records(registry).items():
         if (
             name in removed
             or not re.fullmatch(r"mcx-[a-z0-9-]+", name)

@@ -3,19 +3,15 @@
 
 from __future__ import annotations
 
-import os
 import re
 import shlex
 from pathlib import Path
 
-from .mcp.config import load
+from clitwy.core.registry import legacy_baked
+
 from .openapi.state import HEADER, STATIC, valid_url
 
-
-def baked() -> dict:
-    default = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "mcp2cli"
-    path = Path(os.environ.get("MCP2CLI_CONFIG_DIR", default)) / "baked.json"
-    return load(path) if path.is_file() else {}
+baked = legacy_baked
 
 
 def openapi(name: str, script: str, profiles: dict) -> dict | None:

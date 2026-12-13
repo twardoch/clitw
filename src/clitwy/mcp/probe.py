@@ -18,9 +18,10 @@ from collections import Counter
 from contextlib import nullcontext
 from pathlib import Path
 
-from clitwy.paths import provider_argv, provider_path, registry_dir
+from clitwy.core.registry import binding_path, records
+from clitwy.paths import provider_argv, provider_path
 
-from .config import connection_pin, endpoint, held, load, presets, read_config, resolve_name
+from .config import connection_pin, endpoint, held, presets, read_config, resolve_name
 from .install import owned
 
 
@@ -209,9 +210,8 @@ def cli_try(argv: list[str]) -> int:
     opts = parser.parse_args(argv)
     if not math.isfinite(opts.timeout) or opts.timeout <= 0 or not 1 <= opts.jobs <= 16:
         parser.error("use a positive finite timeout and 1–16 jobs")
-    registry_file = registry_dir() / "baked.json"
     try:
-        registry = load(registry_file) if registry_file.exists() else {}
+        registry = records(binding_path("mcp"))
     except (OSError, ValueError):
         parser.error("could not read clitwy registry")
     wrappers = {

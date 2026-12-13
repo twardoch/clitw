@@ -17,6 +17,8 @@ from collections import Counter
 from importlib.resources import files
 from pathlib import Path
 
+from clitwy.core.registry import binding_path, export_path, records
+
 from . import health_legacy, health_probes
 from .credentials import available_keys, binding_variables, reviewed_openapi
 from .health_probes import failed
@@ -26,7 +28,7 @@ from .names import resolve_provider
 from .openapi import _catalog as api
 from .openapi import probe as api_probe
 from .openapi.state import NAME, registry
-from .paths import provider_argv, provider_path, registry_dir, uninstalled_names
+from .paths import provider_argv, provider_path, uninstalled_names
 
 DISCOVERY = ["--refresh", "--list", "--compact", "--json"]
 
@@ -256,10 +258,10 @@ def _current_launcher(name: str, path: Path, api_entry: dict | None, mcp_entry: 
     if path.resolve() == provider_path(name).resolve():
         return True
     if os.name == "nt":
-        from .builders import _identity, _packaged, _records
+        from .builders import _identity, _packaged
 
         kind = "openapi" if api_entry is not None else "mcp"
-        recorded = _records(registry_dir() / (kind + "-exports.json")).get(str(path.parent.resolve()), {}).get(name)
+        recorded = records(export_path(kind)).get(str(path.parent.resolve()), {}).get(name)
         return _packaged(name, path) or bool(recorded and recorded == _identity(path, provider_path(name)))
     # Managed bin exports are receipt-verified copies of the wrapper, or package console scripts.
     if path.stat().st_size > 16384:
@@ -284,8 +286,7 @@ def main(argv: list[str]) -> int:
         parser.error("use a positive finite timeout and 1–16 jobs")
     try:
         installed_api = registry()
-        baked = registry_dir() / "baked.json"
-        installed_mcp = {n: r for n, r in (mcp.load(baked) if baked.is_file() else {}).items() if "clitw_mcp" in r}
+        installed_mcp = {n: r for n, r in records(binding_path("mcp")).items() if "clitw_mcp" in r}
         paths = path_commands()
         legacy_profiles = health_legacy.baked()
         removed = uninstalled_names()

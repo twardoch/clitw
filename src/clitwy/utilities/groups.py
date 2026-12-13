@@ -5,7 +5,6 @@ import argparse
 import json
 import os
 import sys
-import tempfile
 from pathlib import Path
 
 import httpx
@@ -13,6 +12,7 @@ import yaml
 from filelock import FileLock
 
 from clitwy import markdown, paths
+from clitwy.core.fsutil import atomic
 
 DEFAULT_BRIDGE = Path("~/.mcpproxy")
 
@@ -60,12 +60,7 @@ def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     # Preserve a bridge's symlink to its real configuration file.
     path = path.resolve()
-    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
-        pending = Path(directory) / "config"
-        with pending.open("w") as output:
-            output.write(text)
-        os.chmod(pending, path.stat().st_mode & 0o777 if path.exists() else 0o600)
-        os.replace(pending, path)
+    atomic(path, text, path.stat().st_mode & 0o777 if path.exists() else 0o600)
 
 
 def _sets(path: Path) -> dict[str, list[str]]:
