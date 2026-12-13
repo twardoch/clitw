@@ -14,10 +14,15 @@ TEMPLATES = jinja2.Environment(loader=jinja2.FileSystemLoader(GUI / "templates")
 
 
 def test_shell_when_offline_then_loads_licensed_local_scripts() -> None:
-    html = TEMPLATES.get_template("base.html").render(active="jobs")
-    for package in ("htmx-2.0.11", "alpine-csp-3.17.6"):
+    base = TEMPLATES.get_template("base.html")
+    dashboard = base.render(active="dashboard")
+    for package, html in (
+        ("htmx-2.0.11", base.render(active="catalog")),
+        ("alpine-csp-3.17.6", base.render(active="profiles", message="Saved")),
+    ):
         name = f"{package}.min.js"
         assert f'src="/static/{name}"' in html
+        assert name not in dashboard
         assert (GUI / "static" / name).stat().st_size > 10000
         assert "Permission" in (GUI / "static" / f"{package}.LICENSE").read_text()
 
