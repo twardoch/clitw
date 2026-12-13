@@ -19,7 +19,10 @@ def baked() -> dict:
 
 
 def openapi(name: str, script: str, profiles: dict) -> dict | None:
-    end = shlex.split(script.splitlines()[-1])
+    lines = script.rstrip().splitlines()
+    if not lines:
+        return None
+    end = shlex.split(lines[-1])
     if len(end) == 7 and (end[0], end[2], end[4], end[6]) == ("exec", "--spec", "--base-url", "$@"):
         source, base = end[3], end[5]
         headers = _templates(script)

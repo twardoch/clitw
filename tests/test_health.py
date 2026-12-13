@@ -9,7 +9,7 @@ from contextlib import nullcontext
 import httpx
 import pytest
 
-from clitwy import health, health_probes
+from clitwy import health, health_legacy, health_probes
 from clitwy.cli import main
 from clitwy.mcp.install import cli_install
 
@@ -106,8 +106,22 @@ def test_check_lists_legacy_discovery_and_reports_unsupported_external_command(t
     assert unsupported_result["reason"] == "external_launcher"
 
 
-def test_legacy_openapi_binding_preserves_per_account_environment_template(tmp_path):
-    from clitwy import health_legacy
+@pytest.mark.parametrize(("status", "expected"), [(200, 0), (401, 1), (500, 2)])
+def test_anonymous_read_outcome_preserves_reachability(monkeypatch, tmp_path, status, expected):
+    probe = {"status": "passed" if status == 200 else "failed", "http_status": status}
+    monkeypatch.setattr(health.api_probe, "check", lambda *args, **kwargs: probe)
+    row = health.result("mcx-example-api", "openapi", "anonymous")
+    report = health.api_check(row, {}, {}, {}, 1, tmp_path)
+    assert report["connectivity"] == "reachable"
+    assert health.outcome(report) == expected
+
+
+def test_blank_legacy_launcher_has_no_binding():
+    assert health_legacy.openapi("mcx-example-api", "  \n", {}) is None
+
+
+@pytest.mark.parametrize("suffix", ["", "\n", "   \n"])
+def test_legacy_openapi_binding_preserves_per_account_environment_template(tmp_path, suffix):
     from clitwy.openapi._catalog import providers
 
     spec = tmp_path / "source.json"
@@ -118,7 +132,7 @@ def test_legacy_openapi_binding_preserves_per_account_environment_template(tmp_p
         '  set -- --auth-header Authorization:env:MCX_OPENAPI_AUTH_0 "$@"\n'
         f'exec mcp2cli --spec "{spec}" --base-url https://api.elevenlabs.io "$@"\n'
     )
-    binding = health_legacy.openapi("mcx-elevenlabs-secondary-apik", body, {})
+    binding = health_legacy.openapi("mcx-elevenlabs-secondary-apik", body + suffix, {})
     assert binding["auth"] == "Authorization:Bearer env:EXAMPLE_ACCOUNT_KEY"
     assert (
         health_legacy.catalog_name("mcx-elevenlabs-secondary-apik", binding["base_url"], providers())

@@ -360,6 +360,16 @@ def outcome(row: dict) -> int:
         return 1
     if (
         connection == "reachable"
+        and row["reason"]
+        in (
+            "discovery_only",
+            "authenticated_discovery",
+            "reviewed_read",
+            "authenticated_read",
+            "account_read",
+            "proxy_upstream_ready",
+            "billable_read_succeeded",
+        )
         and auth in ("verified", "not_required")
         and balance in ("positive", "funded", "not_applicable")
     ):
