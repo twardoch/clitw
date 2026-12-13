@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
-import hashlib
 import ipaddress
 import json
 import math
@@ -15,13 +14,15 @@ import subprocess
 import sys
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from clitwy.core.models import Profile, Provider
 from clitwy.core.registry import binding_path, records
+from clitwy.secrets.oauth import cache_dir, read_record
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,8 @@ class Binding:
     client_configured: bool = False
     client_hint: str = ""
     legacy: str = ""
+    profile: Profile | None = field(default=None, repr=False, compare=False)
+    provider: Provider | None = field(default=None, repr=False, compare=False)
 
 
 @dataclass(frozen=True)
@@ -140,9 +143,17 @@ def advertises_oauth(url: str, timeout: float) -> bool | None:
     return False
 
 
-def _env(interactive: bool) -> dict[str, str]:
-    env = dict(os.environ)
+def _env(interactive: bool, binding: Binding) -> dict[str, str]:
+    profile = binding.profile
+    if profile and binding.provider:
+        from clitwy.secrets.profiles import resolve_env
+
+        env, _ = resolve_env(binding.provider, profile)
+    else:
+        env = dict(os.environ)
     env.pop("MCP2CLI_DEBUG", None)
+    if profile:
+        env.update(CLITWY_PROFILE=profile.name, CLITWY_PROVIDER_ID=profile.provider_id)
     for name in ("CLITW_MCP_NONINTERACTIVE", "MCX_MCP_NONINTERACTIVE"):
         if interactive:
             env.pop(name, None)
@@ -167,12 +178,10 @@ GOOGLE_CLIENT_HINT = (
 def cached(binding: Binding, file: str) -> dict:
     if not binding.cache_dir:
         return {}
-    key = hashlib.sha256(binding.url.encode()).hexdigest()[:16]
     try:
-        data = json.loads((Path(binding.cache_dir) / "oauth" / key / file).read_bytes())
-    except (OSError, ValueError):
+        return read_record(binding.url, Path(binding.cache_dir), file)
+    except (OSError, ValueError, TypeError):
         return {}
-    return data if isinstance(data, dict) else {}
 
 
 def saved_grant(binding: Binding) -> bool:
@@ -212,7 +221,7 @@ def _query(binding: Binding, args: list[str], timeout: float):
     try:
         proc = subprocess.run(
             [*binding.command, *args],
-            env=_env(False),
+            env=_env(False, binding),
             stdin=subprocess.DEVNULL,
             capture_output=True,
             timeout=timeout,
@@ -354,7 +363,7 @@ def login(binding: Binding) -> bool:
                 "--refresh",
                 *PROTECTED_READS.get(binding.url, ("--list",)),
             ],
-            env=_env(True),
+            env=_env(True, binding),
             stdout=subprocess.DEVNULL,
             timeout=360,
             check=False,
@@ -453,12 +462,12 @@ def workflow(
     return int(bool(failures))
 
 
-def packaged_bindings() -> list[Binding]:
+def packaged_bindings(profile: Profile | None = None, provider: Provider | None = None) -> list[Binding]:
     """Adapt clitwy's registry using the same configuration and ownership checks as its installed wrapper."""
     from clitwy.credentials import available_keys, oauth_client_variables
     from clitwy.mcp.config import SAFE_PATH, connection_pin, endpoint, held, presets, read_config
     from clitwy.mcp.install import owned
-    from clitwy.mcp.runtime import expand
+    from clitwy.mcp.runtime import expand, wrapper_profile
     from clitwy.paths import home, provider_argv, provider_path, uninstalled_names
 
     registry = binding_path("mcp")
@@ -475,6 +484,8 @@ def packaged_bindings() -> list[Binding]:
             or not isinstance(row, dict)
             or "clitw_mcp" not in row
         ):
+            continue
+        if provider and name not in (provider.launchers or [provider.name]):
             continue
         meta = row["clitw_mcp"]
         if not isinstance(meta, dict):
@@ -532,17 +543,20 @@ def packaged_bindings() -> list[Binding]:
                     client_configured = bool(oauth.get("client_id") and expand(oauth["client_id"], conf))
                 except ValueError:
                     client_configured = False
+        selected = profile or wrapper_profile(name)
         bindings.append(
             Binding(
                 name,
                 tuple(provider_argv(name)) if not skip else (),
                 url if not skip else "",
                 skip or "",
-                str(home() / "cache" / "mcp2cli"),
+                str(cache_dir(selected) if selected else home() / "cache" / "mcp2cli"),
                 False,
                 client_configured,
                 client_hint,
                 (server or {}).get("legacy", ""),
+                selected,
+                provider,
             )
         )
     return bindings

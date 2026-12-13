@@ -5,6 +5,7 @@ import contextlib
 import os
 from collections.abc import Iterator
 from functools import wraps
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -26,7 +27,8 @@ def invoke(args: list[str], name: str, include: list[str] | None = None) -> None
     import mcp2cli
 
     profile = mcp2cli.BakeConfig(prog=name, include=include or [])
-    mcp2cli._main_impl(args, bake_config=profile)
+    with _oauth_storage():
+        mcp2cli._main_impl(args, bake_config=profile)
 
 
 def exc_leaves(exc: BaseException) -> list[BaseException]:
@@ -48,15 +50,98 @@ def native_main(name: str) -> int | None:
     try:
         if resolver := REF_RESOLVERS.get(name):
             mcp2cli.resolve_refs = resolver
-        return mcp2cli.main()
+        with _oauth_storage():
+            return mcp2cli.main()
     finally:
         mcp2cli.resolve_refs = original
 
 
-def token_storage(url: str) -> Any:
+@contextlib.contextmanager
+def _keyring_errors() -> Iterator[None]:
+    try:
+        yield
+    except Exception:  # noqa: BLE001 -- keyring plugins may include account details in their errors.
+        raise ValueError("OAuth keyring unavailable") from None
+
+
+class _KeyringEntry:
+    """mcp2cli 3.9 also accesses client registration outside the TokenStorage methods."""
+
+    def __init__(self, path: Path):
+        import keyring
+
+        with _keyring_errors():
+            self.backend = keyring.get_keyring()
+            priority = self.backend.priority
+        if priority <= 0:
+            raise ValueError("OAuth requires a working keyring when CLITWY_OAUTH_KEYRING=1")
+        self.service = f"clitwy-oauth:{path.parent.resolve()}"
+        self.name = path.name
+
+    def exists(self) -> bool:
+        with _keyring_errors():
+            return self.backend.get_password(self.service, self.name) is not None
+
+    def read_text(self) -> str:
+        with _keyring_errors():
+            value = self.backend.get_password(self.service, self.name)
+        if value is None:
+            raise FileNotFoundError(self.name)
+        return value
+
+    def write_text(self, value: str) -> None:
+        with _keyring_errors():
+            self.backend.set_password(self.service, self.name, value)
+
+    def unlink(self) -> None:
+        if self.exists():
+            with _keyring_errors():
+                self.backend.delete_password(self.service, self.name)
+
+
+def oauth_record(path: Path) -> Path | _KeyringEntry:
+    return _KeyringEntry(path) if os.getenv("CLITWY_OAUTH_KEYRING") == "1" else path
+
+
+def _storage_type(directory: Path) -> type:
     import mcp2cli
 
-    return mcp2cli.FileTokenStorage(url)
+    class ProfileStorage(mcp2cli.FileTokenStorage):
+        _clitwy_storage = True
+
+        def __init__(self, server_url: str):
+            self._dir = directory / sha256(server_url.encode()).hexdigest()[:16]
+            self._tokens_path = oauth_record(self._dir / "tokens.json")
+            self._tokens_meta_path = oauth_record(self._dir / "tokens_meta.json")
+            self._client_path = oauth_record(self._dir / "client.json")
+            if isinstance(self._tokens_path, Path):
+                self._dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+
+    return ProfileStorage
+
+
+def token_storage(url: str, cache_dir: Path | None = None) -> Any:
+    import mcp2cli
+
+    directory = cache_dir / "oauth" if cache_dir else mcp2cli.OAUTH_DIR
+    return _storage_type(directory)(url)
+
+
+@contextlib.contextmanager
+def _oauth_storage(cache: Path | None = None) -> Iterator[None]:
+    import mcp2cli
+
+    if cache is None and (
+        os.getenv("CLITWY_OAUTH_KEYRING") != "1" or getattr(mcp2cli.FileTokenStorage, "_clitwy_storage", False)
+    ):
+        yield
+        return
+    original = mcp2cli.FileTokenStorage
+    mcp2cli.FileTokenStorage = _storage_type(cache / "oauth" if cache else mcp2cli.OAUTH_DIR)
+    try:
+        yield
+    finally:
+        mcp2cli.FileTokenStorage = original
 
 
 def use_single_token_auth(provider) -> None:
@@ -74,7 +159,7 @@ def use_single_token_auth(provider) -> None:
 
 
 @contextlib.contextmanager
-def preserve_requested_scope(url: str) -> Iterator[None]:
+def preserve_requested_scope(url: str, cache: Path | None = None) -> Iterator[None]:
     """Keep the selected permission scope when the SDK processes a broad provider challenge."""
     import mcp2cli
 
@@ -98,7 +183,8 @@ def preserve_requested_scope(url: str) -> Iterator[None]:
 
     mcp2cli.build_oauth_provider = build
     try:
-        yield
+        with _oauth_storage(cache):
+            yield
     finally:
         mcp2cli.build_oauth_provider = original
 

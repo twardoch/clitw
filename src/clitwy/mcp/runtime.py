@@ -11,11 +11,14 @@ import shlex
 import sys
 import warnings
 from base64 import b64encode
+from functools import cache
+from typing import TYPE_CHECKING
 from urllib.parse import parse_qs, unquote, urlencode
 
 from clitwy.backends import mcp2cli_adapter as adapter
 from clitwy.credentials import available_keys, custom_mcp_value, oauth_client_variables
 from clitwy.paths import home, registry_dir, uninstalled_names
+from clitwy.secrets.oauth import cache_dir as oauth_cache_dir
 
 from .config import (
     HEADER_NAME,
@@ -31,6 +34,9 @@ from .config import (
     server_slug,
 )
 from .oauth import cached_bearer, preserve_requested_scope
+
+if TYPE_CHECKING:
+    from clitwy.core.models import Profile
 
 
 def expand(value: str, conf: dict, seen: tuple = ()) -> str:
@@ -111,25 +117,28 @@ class Redact:
         return getattr(self.stream, name)
 
 
-def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, challenge=None) -> None:
-    # mcp2cli binds its cache/config paths at import time; each installed wrapper is a separate process.
-    if "CLITWY_HOME" in os.environ:
-        os.environ["CLITWY_HOME"] = state
-    os.environ["CLITW_HOME"] = state
-    if name in uninstalled_names():
-        raise ValueError("server was uninstalled")
-    cache_dir = home() / "cache" / "mcp2cli"
-    (cache_dir / "oauth").mkdir(mode=0o700, parents=True, exist_ok=True)
-    adapter.configure(cache_dir, registry_dir())
+@cache
+def _bundled_ids() -> dict[str, str]:
+    from clitwy.core.catalog import load_catalog
 
-    conf, rows = read_config(source, name)
-    row = rows.get(name)
-    if row is None or held(row):
-        raise ValueError("server is removed, disabled or quarantined")
-    mode, raw, transport = endpoint(row, conf, source=source)
-    auth_mode = row["auth_mode"]
-    if connection_pin(mode, raw, transport) != pin:
-        raise ValueError("server endpoint changed; rerun clitwy mcp install")
+    return {name: p.id for p in load_catalog(include_user=False).values() if p.backend == "mcp" for name in p.launchers}
+
+
+def wrapper_profile(name: str) -> Profile | None:
+    """Backend children receive an explicit selection. Direct launchers use the saved default."""
+    if (provider_id := os.getenv("CLITWY_PROVIDER_ID")) and (profile := os.getenv("CLITWY_PROFILE")):
+        from clitwy.core.models import Profile
+
+        return Profile(provider_id=provider_id, name=profile)
+    if not (home() / "profiles.json").exists():
+        return None
+    from clitwy.secrets.profiles import get_profile
+
+    provider_id = _bundled_ids().get(name)
+    return get_profile(provider_id) if provider_id else None
+
+
+def pinned_args(args: list[str], auth_mode: str) -> tuple[set[str], bool]:
     # Subcommand arguments with these names still belong to the upstream tool.
     globals_, _ = adapter.split_args(args)
     flags = {arg.split("=", 1)[0] for arg in globals_}
@@ -147,6 +156,30 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
     oauth = any(flag.startswith("--oauth") for flag in flags)
     if oauth and auth_mode != "oauth":
         raise ValueError("this MCP binding is not configured for OAuth")
+    return flags, oauth
+
+
+def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, challenge=None) -> None:
+    # mcp2cli binds its cache/config paths at import time; each installed wrapper is a separate process.
+    if "CLITWY_HOME" in os.environ:
+        os.environ["CLITWY_HOME"] = state
+    os.environ["CLITW_HOME"] = state
+    if name in uninstalled_names():
+        raise ValueError("server was uninstalled")
+    profile = wrapper_profile(name)
+    cache_dir = oauth_cache_dir(profile) if profile else home() / "cache" / "mcp2cli"
+    (cache_dir / "oauth").mkdir(mode=0o700, parents=True, exist_ok=True)
+    adapter.configure(cache_dir, registry_dir())
+
+    conf, rows = read_config(source, name)
+    row = rows.get(name)
+    if row is None or held(row):
+        raise ValueError("server is removed, disabled or quarantined")
+    mode, raw, transport = endpoint(row, conf, source=source)
+    auth_mode = row["auth_mode"]
+    if connection_pin(mode, raw, transport) != pin:
+        raise ValueError("server endpoint changed; rerun clitwy mcp install")
+    flags, oauth = pinned_args(args, auth_mode)
     if mode == "stdio":
         command = f'"{raw}"' if os.name == "nt" else shlex.quote(raw)
         adapter.invoke(["--mcp-stdio", command, *args], name)
@@ -270,7 +303,7 @@ def invoke(state: str, source: str, name: str, pin: str, args: list[str], *, cha
     with (
         contextlib.redirect_stderr(Redact(sys.stderr, redactions)),
         contextlib.redirect_stdout(Redact(sys.stdout, redactions)),
-        preserve_requested_scope(url) if oauth else contextlib.nullcontext(),
+        preserve_requested_scope(url, cache_dir) if oauth else contextlib.nullcontext(),
         adapter.schema_stream(name, url),
     ):
         # Prevent an SDK logger retaining the original stderr from emitting an unredacted URL.
