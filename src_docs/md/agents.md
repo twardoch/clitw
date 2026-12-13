@@ -48,7 +48,8 @@ Use an absolute executable path if the graphical client cannot find `clitwy`. Co
 
 The client must see the environment variable when it connects. A variable passed to a stdio child may be unavailable to the client's HTTP transport. The following spellings come from the client references above.
 
-- **Claude Code** uses `type: http`, `url` and `headers` with `${TOKEN}`. **Cursor** uses `url` and `headers` with `${env:TOKEN}`. Cursor's `envFile` applies only to stdio.
+- **Claude Code** uses `type: http`, `url` and `headers` with `${TOKEN}`. It expands certain protected names such as `ANTHROPIC_AUTH_TOKEN` to an empty string in remote headers and URLs. Use a provider-specific variable.
+- **Cursor** uses `url` and `headers` with `${env:TOKEN}`. Cursor's `envFile` applies only to stdio.
 - **Claude Desktop** connects through an account-level remote connector. Anthropic's servers must reach the endpoint. A local shell variable cannot supply that connection.
 - **Codex CLI** accepts `url` with `bearer_token_env_var = "TOKEN"` or `env_http_headers = { "X-Api-Key" = "API_KEY" }`. Both settings name variables.
 - **Gemini CLI** uses `httpUrl` for Streamable HTTP and `url` for SSE. Settings strings support `${TOKEN}`. Verify expansion in `headers` separately from the documented stdio `env` examples.
