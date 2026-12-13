@@ -1,11 +1,15 @@
 # this_file: scripts/importers/navidm.py
 """Read pinned Git objects and isolated <slug>-cli agent-context --json captures."""
 
+import argparse
+import io
 import json
+import os
 import subprocess
-import sys
+import tarfile
 import tomllib
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import yaml
 
@@ -43,7 +47,24 @@ def _metadata(manifest: dict, context: dict) -> list[dict]:
     return list(settings.values())
 
 
-def _provider(repo: Path, pin: dict, captures: Path) -> Provider:
+def _capture(repo: Path, commit: str, launcher: str, entry: str) -> bytes:
+    """Build the pinned tree outside the checkout and run with no inherited credentials."""
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        env = {"HOME": tmp, "PATH": os.environ["PATH"], "npm_config_prefix": str(root / "prefix")}
+        data = subprocess.check_output(["git", "-C", str(repo), "archive", commit], env=env, timeout=60)
+        with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+            archive.extractall(root, filter="data")
+        for command in (
+            ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
+            ["node", "node_modules/typescript/bin/tsc"],
+        ):
+            subprocess.run(command, cwd=root, env=env, check=True, timeout=300)
+        (root / launcher).symlink_to(entry)
+        return subprocess.check_output(["node", launcher, "agent-context", "--json"], cwd=root, env=env, timeout=30)
+
+
+def _provider(repo: Path, pin: dict, captures: Path, capture: bool = False) -> Provider:
     commit = pin["source_commit"]
     slug = repo.name.removesuffix("-cli").removesuffix("-mcp")
     origin = f"https://github.com/thenavidm/{repo.name}"
@@ -87,11 +108,20 @@ def _provider(repo: Path, pin: dict, captures: Path) -> Provider:
             kind = {"mcp"}
             settings = [{"name": "REDDIT_CLIENT_ID"}, {"name": "REDDIT_CLIENT_SECRET", "secret": True}]
         else:
-            context = json.loads((captures / f"{slug}-cli.json").read_text())
-            if context["version"] != version or any(s.get("set") for s in context["settings"]):
+            launcher = f"{slug}-cli"
+            path = captures / f"{launcher}.json"
+            raw = _capture(repo, commit, launcher, pkg["bin"][launcher]) if capture else path.read_bytes()
+            context = json.loads(raw)
+            if (
+                context["binaries"]["cli"] != launcher
+                or context["version"] != version
+                or any(s.get("set") or (s.get("secret") and s.get("value")) for s in context["settings"])
+            ):
                 raise ValueError(f"Expected clean agent-context for {slug} {version}")
             settings = _metadata(json.loads(read("desktop-extension/manifest.json")), context)
             health["exit_codes"] = context["exit_codes"]
+            if capture:
+                path.write_bytes(raw)
         if UNPUBLISHED.get(slug) == version:
             requires.append({"kind": "runtime", "name": "git"})
             health["source_build"] = True
@@ -136,14 +166,22 @@ def _provider(repo: Path, pin: dict, captures: Path) -> Provider:
     )
 
 
-def generate(checkout: Path, captures: Path, destination: Path) -> None:
+def generate(checkout: Path, captures: Path, destination: Path, *, capture: bool = False) -> None:
     pins = tomllib.loads((CATALOG / "pins.toml").read_text())["thenavidm"]
     providers = []
     for name, pin in pins.items():
-        p = _provider(checkout / name, pin, captures)
+        if capture:
+            print(f"{len(providers) + 1}/{len(pins)} {name}", flush=True)
+        p = _provider(checkout / name, pin, captures, capture)
         providers.append(p.model_dump(mode="json", exclude_unset=True) | {"kind": sorted(p.kind)})
     destination.write_text(json.dumps(providers, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    generate(Path(sys.argv[1]), Path(sys.argv[2]), CATALOG / "sources/navidm.json")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkout", type=Path)
+    parser.add_argument("captures", type=Path, help="directory of agent-context JSON files")
+    parser.add_argument("--capture", action="store_true", help="rebuild captures with npm ci and TypeScript")
+    parser.add_argument("--output", type=Path, default=CATALOG / "sources/navidm.json")
+    args = parser.parse_args()
+    generate(args.checkout, args.captures, args.output, capture=args.capture)

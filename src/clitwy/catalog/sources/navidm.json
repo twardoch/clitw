@@ -2807,7 +2807,7 @@
       },
       {
         "name": "FLODESK_AUTH_TYPE",
-        "description": "basic or bearer: how the key or token is sent.",
+        "description": "api_key or oauth: what the key or token file holds; api_key when unset.",
         "secret": false,
         "required": false
       },
