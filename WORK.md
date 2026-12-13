@@ -106,3 +106,11 @@ The W0 suite passed all 286 tests in 49.43 seconds on Python 3.14. Ruff check an
 L15-01 approved f843ca6 after correcting URL normalization, missing legacy install fields and package-name validation. Tests round-trip all 140 MCP and 258 OpenAPI install records. Independent review verified all 44 upstream revisions and 43 package manifests. The contributor guide, marker selection, health fixes, typed errors, protocols and compatibility fixtures passed review.
 
 Next are runtime implementations, registry and catalog conversion, profiles and the mcp2cli adapter. No external delivery, live provider, Windows or Linux acceptance is claimed.
+
+## Issue 102 vendor probes
+
+An isolated install of @jackwener/opencli 2.1.0 rejected list --catalog with commander.unknownOption. Plain JSON list returned data.commands, total 1293 and nextOffset 25. The checked-in manifest has 1226 commands. Keep runtime additions separate. The system opencli command is an unrelated OpenCLIApp shim.
+
+The npm registry had 34 of 38 exact thenavidm versions. Built Bluesky 2.1.0, Facebook 0.4.0, TikTok 2.1.1 and YouTube 3.1.0 from git archives of the pinned repositories with npm ci --ignore-scripts, tsc and npm pack. Installed all four tarballs in a temporary prefix. Each CLI reported the pinned version.
+
+Bluesky fixtures in tests/fixtures/navidm/bluesky came from the isolated installation with an empty environment except HOME and PATH. The agent-context fixture retains only identity, framework, binaries, exit codes and settings. Use agent-context JSON for Slipway settings when available. It reported 45 commands. The tools --json invocation returned text. The doctor JSON reported unconfigured with exit 10. No account login was attempted.

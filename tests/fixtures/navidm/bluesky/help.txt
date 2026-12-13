@@ -1,0 +1,32 @@
+
+Bluesky 2.1.0
+
+  bluesky-cli                      list the commands
+  bluesky-cli <command> --help     what one takes, and its flags
+  bluesky-cli which <words>        find the command for a task
+  bluesky-cli doctor [--network]   check the setup
+  bluesky-cli login                how to connect an account
+  bluesky-cli install <client>     add the server to an MCP client
+  bluesky-mcp                      the MCP server; --http [--port N] serves HTTP
+  Also: schema <command>, agent-context (all of this as JSON), completion <shell>.
+
+Settings:
+  BLUESKY_IDENTIFIER                Your full handle, for example you.bsky.social.
+  BLUESKY_APP_PASSWORD              An app password from bsky.app/settings/app-passwords.
+  BLUESKY_ACCOUNTS                  Several accounts at once: [{"handle":"…","app_password":"…"}].
+  BLUESKY_SERVICE_URL               Your PDS. Defaults to https://bsky.social.
+  BLUESKY_DEFAULT_ACCOUNT           Which handle acts when a tool names none.
+  BLUESKY_REQUEST_TIMEOUT_MS        Per-request deadline. Defaults to 30000.
+  BLUESKY_MIN_REQUEST_INTERVAL_MS   Spacing between requests. Defaults to 120.
+  BLUESKY_MAX_RETRIES               Retries on 429 and 5xx. Defaults to 3.
+  BLUESKY_PUBLIC_API                Public API for reads that need no account. Defaults to https://public.api.bsky.app.
+  BLUESKY_VIDEO_SERVICE             Video upload service. Defaults to https://video.bsky.app.
+  BLUESKY_VIDEO_SERVICE_DID         The video service's DID. Defaults to did:web:video.bsky.app.
+  BLUESKY_USER_AGENT                Sent on every request. Defaults to bluesky-mcp.
+  BLUESKY_READ_ONLY=1               hide and refuse every write
+  BLUESKY_ALLOW_DESTRUCTIVE=0       refuse the irreversible writes
+  And 9 more, for tuning and --http: agent-context describes each.
+
+Exit codes: 0 ok, 1 unexpected, 2 usage or refused, 3 not found, 4 auth, 5 API, 7 rate limited, 10 not configured
+
+https://github.com/thenavidm/bluesky-mcp-cli

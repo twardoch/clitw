@@ -1,0 +1,54 @@
+
+bluesky-cli 2.1.0: 45 commands
+
+    list-accounts            List connected accounts
+    whoami                   Verify credentials
+    get-video-job-status     Check a video upload job
+  ! create-post              Post to Bluesky
+  ! create-thread            Post a thread
+  ! delete-post              Delete a post
+    get-post-thread          Read a thread
+  * like-post                Like a post
+  * unlike-post              Remove a like
+  * repost                   Repost
+  * unrepost                 Undo a repost
+  * follow                   Follow an account
+  * unfollow                 Unfollow an account
+  * mute-account             Mute an account
+  * unmute-account           Unmute an account
+  ! block-account            Block an account
+  * unblock-account          Unblock an account
+  * set-reply-permissions    Change who can reply
+    get-timeline             Read your home timeline
+    get-author-feed          Read an account's posts
+    get-liked-posts          Read posts you have liked
+    get-post-likes           See who liked a post
+    get-reposted-by          See who reposted a post
+    get-quotes               See who quoted a post
+    search-posts             Search posts
+    search-actors            Search accounts
+    search-feeds             Search custom feeds
+    get-feed                 Read a custom feed
+    get-pinned-feeds         List your pinned feeds
+    get-list-posts           Read a list feed
+    get-trends               See what is trending
+    get-suggested-follows    Get follow suggestions
+    get-profile              Read a profile
+    get-followers            List followers
+    get-follows              List who an account follows
+    get-relationships        Check follow relationships
+    get-lists                List an account's lists
+    get-list-members         List the accounts on a list
+    get-notifications        Read notifications
+    get-unread-count         Count unread notifications
+  * mark-notifications-seen  Mark notifications read
+    rank-posts               Rank posts by engagement
+    get-post-stats           Engagement on one post
+    get-engagement-summary   Engagement summary
+    get-posting-patterns     When your posts do best
+
+  * writes    ! public or irreversible, needs --confirm
+
+  bluesky-cli <command> --help    what one takes, with examples
+  bluesky-cli which <words>       find the command for a task
+  bluesky-cli --help              flags, settings and setup

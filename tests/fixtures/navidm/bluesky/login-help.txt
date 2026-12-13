@@ -1,0 +1,8 @@
+Bluesky needs an app password, never your account password.
+
+1. Open bsky.app/settings/app-passwords and create one.
+2. Set BLUESKY_IDENTIFIER to your full handle, for example you.bsky.social.
+3. Set BLUESKY_APP_PASSWORD to the app password.
+
+For several accounts, set BLUESKY_ACCOUNTS to a JSON array of {handle, app_password}.
+Public reads work with nothing set. Run `bluesky-cli doctor --network` to check.

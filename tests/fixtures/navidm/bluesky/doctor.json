@@ -1,0 +1,38 @@
+{
+  "ok": false,
+  "exit_code": 10,
+  "checks": [
+    {
+      "name": "Node.js",
+      "ok": true,
+      "detail": "v26.13.1"
+    },
+    {
+      "name": "Version",
+      "ok": true,
+      "detail": "bluesky 2.1.0"
+    },
+    {
+      "name": "Writes",
+      "ok": true,
+      "detail": "on"
+    },
+    {
+      "name": "Tools",
+      "ok": true,
+      "detail": "45 of 45 on"
+    },
+    {
+      "name": "Credentials",
+      "ok": false,
+      "detail": "nothing configured",
+      "fix": "Run `bluesky-cli login` to see how to connect an account."
+    },
+    {
+      "name": "Network",
+      "ok": true,
+      "warn": true,
+      "detail": "not checked; run with --network to call the service"
+    }
+  ]
+}
