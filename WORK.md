@@ -122,3 +122,11 @@ An isolated worktree at 17ef3e7 passed all 377 default tests on Python 3.12 with
 Separate review then verified that an old standalone launcher kept its original home, duplicate overlay names were rejected, malformed environment imports left the previous state intact, and private validation values stayed masked. The review also checked Safari prerequisite discovery through npx, noninteractive Linux installation arguments, the new health package and canonical provider IDs. A 720-record timing test used synthetic additions. Repeat it with the vendor catalogs before accepting L1-07.
 
 OpenCLI 2.1.0 returned 1,293 unique command names across 13 pages with a limit of 100. Its JSON doctor flag also returned commander.unknownOption. Keep both failure fixtures.
+
+### L3-04 through L3-06 — OAuth storage spike
+
+The default profile retains the original endpoint cache. Named profiles use hashed provider/profile directories. Status reads the local grant without contacting a server. Logout removes the local grant, expiry and client registration for that endpoint in the active store. It does not revoke the remote grant.
+
+With `CLITWY_OAUTH_KEYRING=1`, the adapter subclasses the pinned mcp2cli 3.9.0 storage class. Its three path attributes route to keyring entries because upstream also reads and writes client registration outside the async storage methods. A null backend fails closed. Switching the flag does not migrate or erase the other store. The flag remains opt-in pending upstream hooks and platform testing.
+
+The native provider test uses a fake keyring and an isolated home. It saves a confidential client, access and refresh tokens and absolute expiry, reopens them, checks profile isolation and confirms no files were created before logout. Refresh and logout may create an empty lock file. No real keychain, browser or account was exercised. The selected keyring backend controls its own persistence.
