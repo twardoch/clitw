@@ -6,9 +6,16 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
+from pydantic import ValidationError
 
 from clitwy.core.jobs import JobRegistry
 from clitwy.core.models import JobEvent
+
+
+@pytest.mark.parametrize("value", [float("inf"), float("-inf"), float("nan")])
+def test_job_event_when_nonfinite_then_rejected_before_replay(value):
+    with pytest.raises(ValidationError, match="finite"):
+        JobEvent(kind="result", data={"nested": [value]})
 
 
 def test_events_when_concurrent_then_isolated_and_replayable(tmp_path):

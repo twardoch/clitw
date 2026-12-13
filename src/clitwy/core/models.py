@@ -282,6 +282,8 @@ class SkillDoc(Record):
 
 
 class JobEvent(Record):
+    model_config = ConfigDict(allow_inf_nan=False)
+
     kind: Literal["log", "progress", "prompt", "result"]
     message: str = ""
     data: JsonValue = None

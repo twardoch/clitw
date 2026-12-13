@@ -129,6 +129,23 @@ def test_credentials_and_named_accounts(fake, monkeypatch):
     assert backend.auth_login(p, profile, {"env": {"BLUESKY_ACCOUNTS": "[]"}}).state == "failed"
 
 
+def test_logout_when_profile_copied_then_only_copy_loses_access(fake, monkeypatch):
+    from clitwy.secrets.profiles import get_profile, resolve_env
+    from clitwy.services.profile_service import profile_copy
+
+    p = rows["bluesky"]
+    key = "BLUESKY_APP_PASSWORD"
+    monkeypatch.delenv(key, raising=False)
+    prod = Profile(provider_id=p.id, name="prod")
+    assert backend.auth_login(p, prod, {"env": {key: "fixture-secret"}}).state == "succeeded"
+    profile_copy(p.id, "prod", "test")
+    copy = get_profile(p.id, "test")
+    assert resolve_env(p, copy)[0][key] == "fixture-secret"
+    assert backend.auth_logout(p, copy, {}).state == "succeeded"
+    assert key not in resolve_env(p, get_profile(p.id, "test"))[0]
+    assert resolve_env(p, get_profile(p.id, "prod"))[0][key] == "fixture-secret"
+
+
 def test_loopback_token_file_and_paste(fake, monkeypatch, tmp_path):
     from clitwy.secrets.profiles import resolve_env
 

@@ -81,9 +81,11 @@ def logout(p: Provider, profile: Profile) -> Job:
             raise Unconfigured("Revoke the sign-in with the upstream connector")
         for field in p.settings:
             ref = profile.env.get(field.name)
-            if isinstance(ref, SecretRef) and ref.path == f"clitwy/{p.id}/{profile.name}/{field.name}":
+            if not isinstance(ref, SecretRef):
+                continue
+            if ref.path == f"clitwy/{p.id}/{profile.name}/{field.name}":
                 KeyringStore().delete(ref)
-                del profile.env[field.name]
+            del profile.env[field.name]
         save_profile(profile)
 
     return job("logout", p, forget)
