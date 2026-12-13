@@ -1,0 +1,618 @@
+mcx-adyen-api:
+  price_model: Transaction fees
+  price_note: Processing fees depend on the payment method and market.
+  pricing_url: https://www.adyen.com/pricing
+mcx-aimlapi-apik:
+  price_model: Model usage
+  price_note: Each model has its own pricing parameters. Use the provider’s pricing
+    calculator for the selected model.
+  pricing_url: https://help.aimlapi.com/article/54-pricing-calculator
+mcx-aimlapi-mcpk:
+  price_model: Model usage
+  price_note: Each model has its own pricing parameters. Use the provider’s pricing
+    calculator for the selected model.
+  pricing_url: https://help.aimlapi.com/article/54-pricing-calculator
+mcx-amplitude-analytics-mcpo:
+  pricing_url: https://amplitude.com/pricing
+mcx-anthropic-apik:
+  currency: USD
+  price: 3
+  price_as_of: '2026-11-24'
+  price_note: Claude Sonnet 4.6 base input rate. Output tokens, cache writes and cache
+    reads have separate rates.
+  price_unit: million input tokens
+  pricing_url: https://platform.claude.com/docs/en/about-claude/pricing
+mcx-api-ninjas-apik:
+  pricing_url: https://api-ninjas.com/pricing
+mcx-apify-apik:
+  price_model: Usage-based compute
+  price_note: Platform charges reflect the compute an Actor consumes. Individual Actors
+    can also have developer-set pricing.
+  pricing_url: https://apify.com/pricing
+mcx-apivideo-apik:
+  price_model: Usage-based video
+  price_note: Stored video minutes and delivered video minutes are billed separately.
+  pricing_url: https://api.video/pricing/
+mcx-asana-apik:
+  price_model: Per-seat subscription
+  price_note: Published paid tiers quote a rate per user, with separate annual and
+    monthly billing.
+  pricing_url: https://asana.com/pricing
+mcx-assemblyai-apik:
+  currency: USD
+  price: 0.15
+  price_as_of: '2026-11-24'
+  price_note: Universal-2 transcription on pay-as-you-go pricing. Optional analysis
+    features can add charges.
+  price_unit: hour of recorded audio
+  pricing_url: https://www.assemblyai.com/pricing
+mcx-atlascloud-apik:
+  pricing_url: https://www.atlascloud.ai/pricing/models
+mcx-autoenhance-apik:
+  pricing_url: https://www.autoenhance.ai/pricing
+mcx-azure-cognitive-api:
+  price_model: Per transaction
+  price_note: Vision features are priced by transaction volume, operation and region.
+  pricing_url: https://azure.microsoft.com/en-us/pricing/details/computer-vision/
+mcx-azure-computervision-api:
+  price_model: Per transaction
+  price_note: Vision features are priced by transaction volume, operation and region.
+  pricing_url: https://azure.microsoft.com/en-us/pricing/details/computer-vision/
+mcx-azure-textanalytics-api:
+  pricing_url: https://azure.microsoft.com/en-us/pricing/details/language/
+mcx-baseten-apik:
+  price_model: Usage-based compute
+  price_note: On-demand inference and reserved production capacity are priced separately.
+  pricing_url: https://www.baseten.co/pricing/
+mcx-bfl-apik:
+  price_model: Pay per generation
+  price_note: Black Forest Labs lists image and video rates by model and output.
+  pricing_url: https://bfl.ai/pricing
+mcx-bitbucket-apik:
+  pricing_url: https://www.atlassian.com/software/bitbucket/pricing
+mcx-brave-search-apik:
+  currency: USD
+  price: 5
+  price_as_of: '2026-11-24'
+  price_note: Brave Search plan. The Answers product has separate query and token
+    charges.
+  price_unit: 1,000 search requests
+  pricing_url: https://api-dashboard.search.brave.com/documentation/pricing
+mcx-brevo-apik:
+  pricing_url: https://www.brevo.com/pricing/
+mcx-brevo-email-mcpk:
+  pricing_url: https://www.brevo.com/pricing/
+mcx-brightdata-mcpk:
+  pricing_url: https://brightdata.com/pricing
+mcx-browse-ai-apik:
+  price_model: Credit plans
+  price_note: Plans provide credits for robot runs.
+  pricing_url: https://www.browse.ai/pricing
+mcx-browser-use-apik:
+  pricing_url: https://browser-use.com/pricing
+mcx-capturekit-apik:
+  pricing_url: https://www.capturekit.dev/pricing
+mcx-cartesia-apik:
+  price_model: Usage credits
+  price_note: Speech synthesis consumes credits by character. Transcription consumes
+    credits by audio duration.
+  pricing_url: https://www.cartesia.ai/pricing
+mcx-cerebras-apik:
+  pricing_url: https://www.cerebras.ai/pricing
+mcx-chutes-apik:
+  pricing_url: https://chutes.ai/pricing
+mcx-circleci-apik:
+  price_model: Compute credits
+  price_note: Each executing resource class consumes credits at its own per-minute
+    rate.
+  pricing_url: https://circleci.com/pricing/
+mcx-cloudflare-api-mcpo:
+  price_model: Product plans
+  price_note: Charges depend on the underlying Cloudflare services used by the account.
+  pricing_url: https://www.cloudflare.com/plans/
+mcx-cloudflare-browser-mcpo:
+  price_model: Browser time
+  price_note: Browser Run measures browser hours across methods. Plan allowances and
+    concurrency also affect billing.
+  pricing_url: https://developers.cloudflare.com/browser-run/pricing/
+mcx-cloudflare-rest-apik:
+  price_model: Product plans
+  price_note: Charges depend on the underlying Cloudflare services used by the account.
+  pricing_url: https://www.cloudflare.com/plans/
+mcx-cloudinary-apik:
+  price_model: Credit plans
+  price_note: Cloudinary publishes monthly platform credit allowances for its plans.
+    The pricing page describes the underlying media service.
+  pricing_url: https://cloudinary.com/pricing
+mcx-cloudinary-asset-mgmt-mcpo:
+  price_model: Credit plans
+  price_note: Cloudinary publishes monthly platform credit allowances for its plans.
+    The pricing page describes the underlying media service.
+  pricing_url: https://cloudinary.com/pricing
+mcx-cloudinary-env-config-mcpo:
+  price_model: Credit plans
+  price_note: Cloudinary publishes monthly platform credit allowances for its plans.
+    The pricing page describes the underlying media service.
+  pricing_url: https://cloudinary.com/pricing
+mcx-cloudinary-smd-mcpo:
+  price_model: Credit plans
+  price_note: Cloudinary publishes monthly platform credit allowances for its plans.
+    The pricing page describes the underlying media service.
+  pricing_url: https://cloudinary.com/pricing
+mcx-cohere-apik:
+  pricing_url: https://cohere.com/pricing
+mcx-confluence-api:
+  pricing_url: https://www.atlassian.com/software/confluence/pricing
+mcx-context7-mcpk:
+  pricing_url: https://context7.com/pricing
+mcx-dashscope-apik:
+  pricing_url: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+mcx-dataforseo-apik:
+  price_model: Pay per use
+  price_note: The requested endpoint and its parameters determine the rate.
+  pricing_url: https://dataforseo.com/pricing
+mcx-datalab-apik:
+  price_model: Document processing
+  price_note: Conversion and extraction have different rates. Documents are metered
+    by page, while spreadsheet processing is metered by cells.
+  pricing_url: https://www.datalab.to/pricing
+mcx-deapi-apik:
+  pricing_url: https://deapi.ai/pricing
+mcx-deepai-apik:
+  pricing_url: https://deepai.org/pricing
+mcx-deepgram-apik:
+  price_model: Metered audio
+  price_note: Transcription is metered by processed audio duration, including each
+    channel of multichannel audio.
+  pricing_url: https://deepgram.com/pricing
+mcx-deepinfra-apik:
+  pricing_url: https://deepinfra.com/pricing
+mcx-deepl-apik:
+  price_model: Character-based usage
+  price_note: Translation and document limits depend on the API plan.
+  pricing_url: https://developers.deepl.com/docs/resources/usage-limits
+mcx-deepseek-apik:
+  currency: USD
+  price: 0.3
+  price_as_of: '2026-11-24'
+  price_note: Peak rate for uncached input to deepseek-flash. Off-peak traffic, output
+    and cache hits have different rates.
+  price_unit: million input tokens
+  pricing_url: https://api-docs.deepseek.com/quick_start/pricing/
+mcx-deepwiki-github-search-mcp:
+  currency: USD
+  price: 0
+  price_as_of: '2026-11-24'
+  price_model: Free public access
+  price_note: Public repository wikis are available without a subscription or an API
+    key.
+  price_unit: access to the hosted MCP server
+  pricing_url: https://docs.devin.ai/work-with-devin/deepwiki-mcp
+mcx-digitalocean-apik:
+  price_model: Infrastructure usage
+  price_note: Pricing varies by resource, including compute instances, databases and
+    storage.
+  pricing_url: https://www.digitalocean.com/pricing
+mcx-document360-apik:
+  pricing_url: https://document360.com/pricing/
+mcx-doppio-apik:
+  pricing_url: https://doppio.sh/pricing
+mcx-dropbox-apio:
+  pricing_url: https://www.dropbox.com/plans
+mcx-edenai-apik:
+  pricing_url: https://www.edenai.co/pricing
+mcx-elevenlabs-apik:
+  price_model: Metered audio
+  price_note: Text-to-speech pricing is expressed per thousand characters. Other audio
+    products have their own units.
+  pricing_url: https://elevenlabs.io/pricing/api
+mcx-emaillistverify-apik:
+  pricing_url: https://emaillistverify.com/pricing
+mcx-exa-apik:
+  currency: USD
+  price: 7
+  price_as_of: '2026-11-24'
+  price_note: Auto or fast search with up to ten results per request. Additional results
+    and page summaries are billed separately.
+  price_unit: 1,000 search requests
+  pricing_url: https://exa.ai/pricing
+mcx-exa-search-mcpk:
+  currency: USD
+  price: 7
+  price_as_of: '2026-11-24'
+  price_note: Auto or fast search with up to ten results per request. Additional results
+    and page summaries are billed separately.
+  price_unit: 1,000 search requests
+  pricing_url: https://exa.ai/pricing
+mcx-exchangerate-api:
+  price_model: Free and paid plans
+  price_note: Request allowances and the frequency of currency-rate updates vary by
+    plan.
+  pricing_url: https://www.exchangerate-api.com/
+mcx-fal-apik:
+  price_model: Model output
+  price_note: Video models are billed per second of output or per completed video,
+    depending on the model.
+  pricing_url: https://fal.ai/pricing
+mcx-featherless-apik:
+  price_model: Subscription
+  price_note: Featherless offers recurring inference subscriptions.
+  pricing_url: https://featherless.ai/pricing
+mcx-firecrawl-mcpk:
+  price_model: Credit plans
+  price_note: Plans allocate credits for web scraping and extraction.
+  pricing_url: https://www.firecrawl.dev/pricing
+mcx-fireworks-apik:
+  pricing_url: https://fireworks.ai/pricing
+mcx-fly-apik:
+  price_model: Resource usage
+  price_note: Machines, memory, volumes and network traffic have separate rates.
+  pricing_url: https://docs.fly.io/about/pricing
+mcx-friendli-apik:
+  pricing_url: https://friendli.ai/pricing
+mcx-g-docs-apio:
+  price_model: Quota-based
+  price_note: Standard API use within Google’s quotas carries no additional charge.
+    The published limits describe upcoming billing changes.
+  pricing_url: https://developers.google.com/workspace/docs/api/limits
+mcx-g-drive-apio:
+  price_model: Quota-based
+  price_note: Daily quota-unit and data-egress thresholds apply to the Drive API.
+    Usage below the documented thresholds carries no additional charge.
+  pricing_url: https://developers.google.com/workspace/drive/api/guides/limits
+mcx-g-gmail-apio:
+  price_model: Quota-based
+  price_note: Usage below the published daily quota-unit threshold carries no additional
+    charge. Individual Gmail methods consume different numbers of quota units.
+  pricing_url: https://developers.google.com/workspace/gmail/api/reference/quota
+mcx-g-vision-apik:
+  currency: USD
+  price: 1.5
+  price_as_of: '2026-11-24'
+  price_note: Standard on-demand OCR tier after the first 1,000 monthly units and
+    up to five million. Each feature applied to an image counts separately.
+  price_unit: 1,000 text-detection units
+  pricing_url: https://cloud.google.com/vision/pricing
+mcx-gemini-apik:
+  price_model: Model usage
+  price_note: Rates depend on the model, modality and input or output volume.
+  pricing_url: https://aistudio.google.com/docs/pricing
+mcx-github-apik:
+  pricing_url: https://github.com/pricing
+mcx-google-custom-search-apik:
+  currency: USD
+  price: 5
+  price_as_of: '2026-11-24'
+  price_note: Existing customers receive 100 free queries per day. The API is closed
+    to new customers and is scheduled to discontinue on January 1, 2027.
+  price_unit: 1,000 additional queries
+  pricing_url: https://developers.google.com/custom-search/v1/overview
+mcx-groq-apik:
+  currency: USD
+  price: 0.075
+  price_as_of: '2026-11-24'
+  price_note: Groq-hosted OpenAI GPT OSS 20B. The published output rate for this model
+    is 0.30 USD per million tokens.
+  price_unit: million input tokens
+  pricing_url: https://console.groq.com/docs/models
+mcx-hasdata-apik:
+  pricing_url: https://hasdata.com/prices
+mcx-helicone-apik:
+  pricing_url: https://www.helicone.ai/pricing
+mcx-heygen-mcpo:
+  price_model: API credits
+  price_note: HeyGen publishes pay-as-you-go API credit rates for avatar video and
+    translation. Its web subscriptions are priced separately.
+  pricing_url: https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained
+mcx-hf-hub-apik:
+  pricing_url: https://huggingface.co/pricing
+mcx-hibp-apik:
+  pricing_url: https://haveibeenpwned.com/Subscription
+mcx-huggingface-mcpk:
+  pricing_url: https://huggingface.co/pricing
+mcx-hunter-apik:
+  pricing_url: https://hunter.io/pricing
+mcx-imagepipeline-apik:
+  pricing_url: https://www.imagepipeline.io/pricing
+mcx-imgix-apik:
+  pricing_url: https://www.imgix.com/pricing
+mcx-jina-apik:
+  pricing_url: https://jina.ai/api-dashboard/pricing/
+mcx-jina-reader-apik:
+  pricing_url: https://jina.ai/api-dashboard/pricing/
+mcx-jira-api:
+  pricing_url: https://www.atlassian.com/software/jira/pricing
+mcx-keenable-apik:
+  pricing_url: https://keenable.ai/pricing
+mcx-keenable-mcpk:
+  pricing_url: https://keenable.ai/pricing
+mcx-klaviyo-apik:
+  pricing_url: https://www.klaviyo.com/pricing
+mcx-krakenai-api:
+  pricing_url: https://kraken.io/pricing
+mcx-lalal-apik:
+  pricing_url: https://www.lalal.ai/pricing/
+mcx-langsearch-apik:
+  pricing_url: https://langsearch.com/pricing
+mcx-langsearch-mcpk:
+  pricing_url: https://langsearch.com/pricing
+mcx-linkup-apik:
+  pricing_url: https://www.linkup.so/pricing
+mcx-listclean-apik:
+  pricing_url: https://listclean.xyz/pricing/
+mcx-mailchimp-api:
+  price_model: Contact-based plans
+  price_note: Marketing plan rates vary with the number of contacts.
+  pricing_url: https://mailchimp.com/pricing/marketing/
+mcx-mailchimp-transactional-api:
+  price_model: Email blocks
+  price_note: Transactional email is purchased in blocks, with a volume-dependent
+    price per block.
+  pricing_url: https://mailchimp.com/pricing/transactional-email/
+mcx-mailersend-apik:
+  pricing_url: https://www.mailersend.com/pricing
+mcx-mem0-apik:
+  pricing_url: https://mem0.ai/pricing
+mcx-minimax-apik:
+  pricing_url: https://platform.minimax.io/docs/pricing/overview
+mcx-mistral-apik:
+  pricing_url: https://mistral.ai/pricing/
+mcx-mixedbread-apik:
+  pricing_url: https://www.mixedbread.com/pricing
+mcx-modelslab-apik:
+  pricing_url: https://modelslab.com/pricing
+mcx-monday-apik:
+  pricing_url: https://monday.com/pricing
+mcx-moonshot-apik:
+  pricing_url: https://platform.kimi.com/docs/pricing/chat
+mcx-morph-apik:
+  pricing_url: https://www.morphllm.com/pricing
+mcx-msft-computervision-api:
+  price_model: Per transaction
+  price_note: Vision features are priced by transaction volume, operation and region.
+  pricing_url: https://azure.microsoft.com/en-us/pricing/details/computer-vision/
+mcx-nlpcloud-apik:
+  pricing_url: https://nlpcloud.com/pricing.html
+mcx-nomic-apik:
+  pricing_url: https://www.nomic.ai/pricing
+mcx-novita-apik:
+  pricing_url: https://novita.ai/pricing
+mcx-octen-mcpk:
+  pricing_url: https://octen.ai/pricing
+mcx-olostep-apik:
+  pricing_url: https://www.olostep.com/pricing
+mcx-openai-apik:
+  price_model: Model usage
+  price_note: Text models have separate input, cached-input and output token rates.
+    The model and processing tier determine the rates.
+  pricing_url: https://developers.openai.com/api/docs/pricing
+mcx-opencode-zen-apik:
+  pricing_url: https://opencode.ai/docs/console/models/
+mcx-openrouter-apik:
+  pricing_url: https://openrouter.ai/pricing
+mcx-opper-apik:
+  pricing_url: https://opper.ai/pricing
+mcx-parallel-apik:
+  pricing_url: https://parallel.ai/pricing
+mcx-parallel-search-mcpk:
+  pricing_url: https://parallel.ai/pricing
+mcx-parallel-task-mcpk:
+  pricing_url: https://parallel.ai/pricing
+mcx-parasail-apik:
+  pricing_url: https://www.parasail.io/pricing
+mcx-perplexity-apik:
+  pricing_url: https://docs.perplexity.ai/docs/getting-started/pricing
+mcx-pika-apik:
+  price_model: Model usage
+  price_note: The Pika Developer API lists rates by model and output type, including
+    video seconds, images and tokens.
+  pricing_url: https://dev.pika.art/pricing
+mcx-pinecone-control-apik:
+  price_model: Database usage
+  price_note: Storage, reads and writes are priced separately. Plan minimums and allowances
+    depend on the deployment.
+  pricing_url: https://www.pinecone.io/pricing/
+mcx-pipedream-apik:
+  pricing_url: https://pipedream.com/pricing
+mcx-plaid-apik:
+  pricing_url: https://plaid.com/pricing/
+mcx-pollo-apik:
+  pricing_url: https://api.pollo.ai/pricing
+mcx-pollo-mcpo:
+  pricing_url: https://api.pollo.ai/pricing
+mcx-publicwww-apik:
+  pricing_url: https://publicwww.com/prices.html
+mcx-qdrant-api:
+  pricing_url: https://qdrant.tech/pricing/
+mcx-qwen-apik:
+  pricing_url: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+mcx-ragie-apik:
+  price_model: Document pages
+  price_note: Document ingestion uses page counts. For some non-paginated formats
+    Ragie converts character counts into pages.
+  pricing_url: https://www.ragie.ai/pricing
+mcx-remove-bg-apik:
+  pricing_url: https://www.remove.bg/pricing
+mcx-replicate-apik:
+  price_model: Model or compute usage
+  price_note: Many models bill by hardware runtime. Other models have output-specific
+    rates such as a price per image or second of video.
+  pricing_url: https://replicate.com/pricing
+mcx-requesty-apik:
+  pricing_url: https://www.requesty.ai/pricing
+mcx-resend-apik:
+  currency: USD
+  price: 20
+  price_as_of: '2026-11-24'
+  price_note: Transactional Pro tier with 50,000 emails per month. Overage and optional
+    add-ons cost extra.
+  price_unit: month
+  pricing_url: https://resend.com/pricing.md
+mcx-runcomfy-apik:
+  pricing_url: https://www.runcomfy.com/pricing
+mcx-runpod-apik:
+  pricing_url: https://www.runpod.io/pricing
+mcx-runwayml-apik:
+  currency: USD
+  price: 0.01
+  price_as_of: '2026-11-24'
+  price_note: Runway Developer API credits. Generation consumes credits according
+    to the model and output; sales tax may apply.
+  price_unit: developer credit
+  pricing_url: https://docs.dev.runwayml.com/guides/pricing/
+mcx-runwayml-dev-mcpo:
+  currency: USD
+  price: 0.01
+  price_as_of: '2026-11-24'
+  price_note: Runway Developer API credits. Generation consumes credits according
+    to the model and output; sales tax may apply.
+  price_unit: developer credit
+  pricing_url: https://docs.dev.runwayml.com/guides/pricing/
+mcx-scrape-do-apik:
+  pricing_url: https://scrape.do/pricing/
+mcx-screenshotone-apik:
+  pricing_url: https://screenshotone.com/pricing/
+mcx-segmind-apik:
+  pricing_url: https://www.segmind.com/pricing
+mcx-serper-apik:
+  price_model: Prepaid query credits
+  price_note: Query credits are sold in top-ups with volume pricing.
+  pricing_url: https://serper.dev/
+mcx-shotstack-apik:
+  price_model: Rendering credits
+  price_note: Video duration determines credit usage. Render minutes per credit vary
+    by plan.
+  pricing_url: https://shotstack.io/pricing/
+mcx-siliconflow-apik:
+  pricing_url: https://www.siliconflow.com/pricing
+mcx-snyk-apik:
+  pricing_url: https://snyk.io/plans/
+mcx-spoonacular-apik:
+  price_model: Daily points allowance
+  price_note: Each endpoint has a point cost. Some requests consume additional points
+    for the number of results.
+  pricing_url: https://spoonacular.com/food-api/pricing
+mcx-stability-apik:
+  currency: USD
+  price: 0.01
+  price_as_of: '2026-11-24'
+  price_note: Stability AI API credit. Each model and operation consumes a specified
+    number of credits.
+  price_unit: API credit
+  pricing_url: https://docs.stability.ai/pricing
+mcx-stakpak-apik:
+  pricing_url: https://stakpak.dev/pricing
+mcx-statusbrew-apik:
+  pricing_url: https://statusbrew.com/pricing
+mcx-steel-apik:
+  pricing_url: https://steel.dev/pricing
+mcx-stripe-mcpo:
+  price_model: Transaction fees
+  price_note: Fees for the underlying Stripe products depend on the transaction type,
+    payment method and market.
+  pricing_url: https://stripe.com/pricing
+mcx-supabase-apik:
+  pricing_url: https://supabase.com/pricing
+mcx-sync-apik:
+  pricing_url: https://sync.so/pricing
+mcx-synthetic-apik:
+  pricing_url: https://synthetic.new/pricing
+mcx-tavily-apik:
+  currency: USD
+  price: 0.008
+  price_as_of: '2026-11-24'
+  price_note: Pay-as-you-go rate. The free plan includes 1,000 credits each month.
+    The number of credits a request uses depends on the operation.
+  price_unit: API credit
+  pricing_url: https://docs.tavily.com/documentation/api-credits
+mcx-tavily-search-mcpk:
+  currency: USD
+  price: 0.008
+  price_as_of: '2026-11-24'
+  price_note: Pay-as-you-go rate. The free plan includes 1,000 credits each month.
+    The number of credits a request uses depends on the operation.
+  price_unit: API credit
+  pricing_url: https://docs.tavily.com/documentation/api-credits
+mcx-tineye-apik:
+  pricing_url: https://services.tineye.com/TinEyeAPI
+mcx-together-apik:
+  price_model: Model usage
+  price_note: Language models quote input and output prices per million tokens. Other
+    model types use different units.
+  pricing_url: https://www.together.ai/pricing
+mcx-twelvelabs-apik:
+  pricing_url: https://www.twelvelabs.io/pricing
+mcx-twilio-apik:
+  pricing_url: https://www.twilio.com/en-us/pricing
+mcx-twilio-messaging-apik:
+  price_model: Message usage
+  price_note: SMS rates vary by destination, message segments and carrier fees. Phone
+    number charges can also apply.
+  pricing_url: https://www.twilio.com/en-us/pricing/messaging
+mcx-unstructured-apik:
+  currency: USD
+  price: 0.015
+  price_as_of: '2026-11-24'
+  price_note: Pay-as-you-go document processing after the initial allowance of 10,000
+    free pages.
+  price_unit: document page
+  pricing_url: https://unstructured.io/pricing
+mcx-upstash-qstash-apik:
+  currency: USD
+  price: 1
+  price_as_of: '2026-11-24'
+  price_note: Pay-as-you-go messaging rate. Fixed-volume plans have separate allowances.
+  price_unit: 100,000 messages
+  pricing_url: https://upstash.com/pricing/qstash
+mcx-upstash-redis-api:
+  currency: USD
+  price: 0.2
+  price_as_of: '2026-11-24'
+  price_note: Pay-as-you-go command rate. Other usage and plan charges can apply.
+  price_unit: 100,000 commands
+  pricing_url: https://upstash.com/pricing/redis
+mcx-upstash-vector-api:
+  currency: USD
+  price: 0.4
+  price_as_of: '2026-11-24'
+  price_note: Pay-as-you-go request rate; storage and fixed plans are priced separately.
+  price_unit: 100,000 requests
+  pricing_url: https://upstash.com/pricing/vector
+mcx-urlbox-apik:
+  pricing_url: https://urlbox.com/pricing
+mcx-useapi-apik:
+  currency: USD
+  price: 15
+  price_as_of: '2026-11-24'
+  price_note: First UseAPI subscription. Third-party model provider accounts and their
+    charges are separate.
+  price_unit: month
+  pricing_url: https://useapi.net/docs/subscription
+mcx-val-town-apik:
+  pricing_url: https://www.val.town/pricing
+mcx-vectara-apik:
+  pricing_url: https://www.vectara.com/pricing
+mcx-vercel-apik:
+  price_model: Plan and metered usage
+  price_note: Pro includes usage credits and supports additional pay-as-you-go consumption.
+  pricing_url: https://vercel.com/pricing
+mcx-voyage-apik:
+  currency: USD
+  price: 0.06
+  price_as_of: '2026-11-24'
+  price_note: Voyage AI's voyage-3.5 embedding model. Other embedding and reranking
+    models have separate rates.
+  price_unit: million input tokens
+  pricing_url: https://docs.voyageai.com/docs/pricing
+mcx-wavespeed-apik:
+  pricing_url: https://wavespeed.ai/pricing
+mcx-webflow-apik:
+  pricing_url: https://webflow.com/pricing
+mcx-webflow-mcpo:
+  pricing_url: https://webflow.com/pricing
+mcx-xai-apik:
+  pricing_url: https://docs.x.ai/developers/models
+mcx-zai-apik:
+  pricing_url: https://docs.z.ai/guides/overview/pricing
+mcx-zilliz-api:
+  pricing_url: https://zilliz.com/pricing

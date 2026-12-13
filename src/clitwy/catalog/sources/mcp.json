@@ -1,0 +1,4843 @@
+[
+  {
+    "id": "mcp:aimlapi",
+    "name": "mcx-aimlapi-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Explore AI/ML API models and services.",
+    "docs": "https://aimlapi.com/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "AIMLAPI_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.aimlapi.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "AIMLAPI_KEY",
+      "read": [
+        "ping"
+      ]
+    },
+    "launchers": [
+      "mcx-aimlapi-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-aimlapi"
+    ]
+  },
+  {
+    "id": "mcp:amplitude-analytics",
+    "name": "mcx-amplitude-analytics-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access Amplitude projects and product analytics in the US region.",
+    "docs": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/service-accounts",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.amplitude.com/mcp",
+      "auth_mode": "oauth",
+      "read": [
+        "get-amplitude-context"
+      ]
+    },
+    "launchers": [
+      "mcx-amplitude-analytics-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-amplitude-analytics"
+    ]
+  },
+  {
+    "id": "mcp:brevo-email",
+    "name": "mcx-brevo-email-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Work with Brevo contacts, campaigns and deals.",
+    "docs": "https://developers.brevo.com/docs/mcp-protocol",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "BREVO_MCP_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.brevo.com/v1/brevo/mcp",
+      "auth_mode": "key",
+      "auth_env": "BREVO_MCP_API_KEY"
+    },
+    "launchers": [
+      "mcx-brevo-email-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-brevo-email"
+    ]
+  },
+  {
+    "id": "mcp:brightdata",
+    "name": "mcx-brightdata-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the web and retrieve public page content with Bright Data.",
+    "docs": "https://github.com/brightdata/brightdata-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "BRIGHTDATA_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.brightdata.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "BRIGHTDATA_API_KEY",
+      "auth_style": "query:token"
+    },
+    "launchers": [
+      "mcx-brightdata-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-brightdata"
+    ]
+  },
+  {
+    "id": "mcp:cloudflare-api",
+    "name": "mcx-cloudflare-api-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access Cloudflare APIs.",
+    "docs": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.cloudflare.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-cloudflare-api-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-cloudflare-api"
+    ]
+  },
+  {
+    "id": "mcp:cloudflare-autorag",
+    "name": "mcx-cloudflare-autorag-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Query Cloudflare AutoRAG instances through its deprecated product-specific server.",
+    "docs": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://autorag.mcp.cloudflare.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-cloudflare-autorag-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-cloudflare-autorag"
+    ]
+  },
+  {
+    "id": "mcp:cloudflare-browser",
+    "name": "mcx-cloudflare-browser-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access Cloudflare Browser Run.",
+    "docs": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://browser.mcp.cloudflare.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-cloudflare-browser-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-cloudflare-browser"
+    ]
+  },
+  {
+    "id": "mcp:cloudflare-dns",
+    "name": "mcx-cloudflare-dns-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Read Cloudflare DNS analytics through its deprecated product-specific server.",
+    "docs": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://dns-analytics.mcp.cloudflare.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-cloudflare-dns-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-cloudflare-dns"
+    ]
+  },
+  {
+    "id": "mcp:cloudflare-docs",
+    "name": "mcx-cloudflare-docs-mcp",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Read Cloudflare product documentation.",
+    "docs": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "none"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://docs.mcp.cloudflare.com/mcp",
+      "auth_mode": "anonymous",
+      "read": [
+        "migrate-pages-to-workers-guide"
+      ]
+    },
+    "launchers": [
+      "mcx-cloudflare-docs-mcp"
+    ],
+    "legacy_names": [
+      "mcx-cloudflare-docs"
+    ]
+  },
+  {
+    "id": "mcp:cloudinary-asset-mgmt",
+    "name": "mcx-cloudinary-asset-mgmt-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage Cloudinary media assets and look up transformation options.",
+    "docs": "https://github.com/cloudinary/mcp-servers",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://asset-management.mcp.cloudinary.com/mcp",
+      "auth_mode": "oauth",
+      "read": [
+        "get-tx-reference"
+      ]
+    },
+    "launchers": [
+      "mcx-cloudinary-asset-mgmt-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-cloudinary-asset-mgmt"
+    ]
+  },
+  {
+    "id": "mcp:cloudinary-env-config",
+    "name": "mcx-cloudinary-env-config-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage Cloudinary product environment settings.",
+    "docs": "https://github.com/cloudinary/mcp-servers",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://environment-config.mcp.cloudinary.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-cloudinary-env-config-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-cloudinary-env-config"
+    ]
+  },
+  {
+    "id": "mcp:cloudinary-smd",
+    "name": "mcx-cloudinary-smd-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage Cloudinary structured metadata fields.",
+    "docs": "https://github.com/cloudinary/mcp-servers",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://structured-metadata.mcp.cloudinary.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-cloudinary-smd-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-cloudinary-smd"
+    ]
+  },
+  {
+    "id": "mcp:context7",
+    "name": "mcx-context7-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Find documentation for software libraries.",
+    "docs": "https://github.com/upstash/context7",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "CONTEXT7_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.context7.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "CONTEXT7_API_KEY",
+      "auth_style": "CONTEXT7_API_KEY"
+    },
+    "launchers": [
+      "mcx-context7-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-context7"
+    ]
+  },
+  {
+    "id": "mcp:deepwiki-github-search",
+    "name": "mcx-deepwiki-github-search-mcp",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Read documentation for public GitHub repositories.",
+    "docs": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "none"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "auth_mode": "anonymous",
+      "read": [
+        "read-wiki-structure",
+        "--repo-name",
+        "modelcontextprotocol/python-sdk"
+      ]
+    },
+    "launchers": [
+      "mcx-deepwiki-github-search-mcp"
+    ],
+    "legacy_names": [
+      "mcx-deepwiki-github-search"
+    ]
+  },
+  {
+    "id": "mcp:exa-search",
+    "name": "mcx-exa-search-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the web with Exa.",
+    "docs": "https://exa.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "EXAAI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.exa.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "EXAAI_API_KEY",
+      "auth_style": "x-api-key"
+    },
+    "launchers": [
+      "mcx-exa-search-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-exa-search"
+    ]
+  },
+  {
+    "id": "mcp:firecrawl",
+    "name": "mcx-firecrawl-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the web and extract page content with Firecrawl.",
+    "docs": "https://github.com/firecrawl/firecrawl-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "FIRECRAWL_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.firecrawl.dev/v2/mcp",
+      "auth_mode": "key",
+      "auth_env": "FIRECRAWL_API_KEY"
+    },
+    "launchers": [
+      "mcx-firecrawl-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-firecrawl"
+    ]
+  },
+  {
+    "id": "mcp:gmail",
+    "name": "mcx-gmail-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access Gmail messages and labels with Google Workspace OAuth.",
+    "docs": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gmailmcp.googleapis.com/mcp/v1",
+      "auth_mode": "oauth",
+      "oauth": {
+        "client_id": "${env:GOOGLE_MCP_CLIENT_ID}",
+        "client_secret": "${env:GOOGLE_MCP_CLIENT_SECRET}",
+        "scopes": [
+          "https://www.googleapis.com/auth/gmail.metadata"
+        ]
+      }
+    },
+    "launchers": [
+      "mcx-gmail-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-gmail"
+    ]
+  },
+  {
+    "id": "mcp:google-drive",
+    "name": "mcx-google-drive-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access Google Drive files with Google Workspace OAuth.",
+    "docs": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://drivemcp.googleapis.com/mcp/v1",
+      "auth_mode": "oauth",
+      "oauth": {
+        "client_id": "${env:GOOGLE_MCP_CLIENT_ID}",
+        "client_secret": "${env:GOOGLE_MCP_CLIENT_SECRET}",
+        "scopes": [
+          "https://www.googleapis.com/auth/drive.metadata.readonly"
+        ]
+      }
+    },
+    "launchers": [
+      "mcx-google-drive-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-google-drive"
+    ]
+  },
+  {
+    "id": "mcp:heygen",
+    "name": "mcx-heygen-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access HeyGen avatar and video tools.",
+    "docs": "https://www.heygen.com/model-context-protocol",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.heygen.com/mcp/v1",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-heygen-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-heygen"
+    ]
+  },
+  {
+    "id": "mcp:higgsfield",
+    "name": "mcx-higgsfield-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Explore Higgsfield models and creative tools.",
+    "docs": "https://higgsfield.ai/enterprise-help-center/platform/integrations",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.higgsfield.ai/mcp",
+      "auth_mode": "oauth",
+      "read": [
+        "list-website-categories"
+      ]
+    },
+    "launchers": [
+      "mcx-higgsfield-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-higgsfield"
+    ]
+  },
+  {
+    "id": "mcp:huggingface",
+    "name": "mcx-huggingface-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Explore Hugging Face models, datasets and Spaces.",
+    "docs": "https://github.com/huggingface/hf-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "HF_TOKEN"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://huggingface.co/mcp",
+      "auth_mode": "key",
+      "auth_env": "HF_TOKEN",
+      "read": [
+        "hub-repo-details",
+        "--repo-ids",
+        "[\"google-bert/bert-base-uncased\"]"
+      ]
+    },
+    "launchers": [
+      "mcx-huggingface-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-huggingface"
+    ]
+  },
+  {
+    "id": "mcp:iura-io",
+    "name": "mcx-iura-io-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access Polish legal databases through IURA.",
+    "docs": "https://iura.io/en/documentation/claude-desktop/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "IURA_IO_MCP_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.iura.io/",
+      "auth_mode": "key",
+      "auth_env": "IURA_IO_MCP_KEY"
+    },
+    "launchers": [
+      "mcx-iura-io-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-iura-io"
+    ]
+  },
+  {
+    "id": "mcp:jina-tools",
+    "name": "mcx-jina-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the web and read pages using Jina AI.",
+    "docs": "https://github.com/jina-ai/MCP",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "JINA_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.jina.ai/v1",
+      "auth_mode": "key",
+      "auth_env": "JINA_API_KEY"
+    },
+    "launchers": [
+      "mcx-jina-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-jina-tools"
+    ]
+  },
+  {
+    "id": "mcp:keenable",
+    "name": "mcx-keenable-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the web and fetch page contents with Keenable.",
+    "docs": "https://docs.keenable.ai/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "KEENABLE_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.keenable.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "KEENABLE_API_KEY",
+      "auth_style": "X-API-Key"
+    },
+    "launchers": [
+      "mcx-keenable-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-keenable"
+    ]
+  },
+  {
+    "id": "mcp:langsearch",
+    "name": "mcx-langsearch-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the web using LangSearch.",
+    "docs": "https://github.com/langsearch-ai/langsearch",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "LANGSEARCH_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.langsearch.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "LANGSEARCH_API_KEY"
+    },
+    "launchers": [
+      "mcx-langsearch-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-langsearch"
+    ]
+  },
+  {
+    "id": "mcp:magnific",
+    "name": "mcx-magnific-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Explore Magnific image, video and audio tools.",
+    "docs": "https://www.magnific.com/ai/docs/magnific-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.magnific.com",
+      "auth_mode": "oauth",
+      "read": [
+        "images-models-list"
+      ]
+    },
+    "launchers": [
+      "mcx-magnific-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-magnific"
+    ]
+  },
+  {
+    "id": "mcp:mistral-tools",
+    "name": "mcx-mistral-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Work with Mistral Studio resources and tools.",
+    "docs": "https://docs.mistral.ai/resources/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "MISTRAL_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.mistral.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "MISTRAL_API_KEY"
+    },
+    "launchers": [
+      "mcx-mistral-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-mistral-tools"
+    ]
+  },
+  {
+    "id": "mcp:parallel-search",
+    "name": "mcx-parallel-search-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the web with Parallel.",
+    "docs": "https://docs.parallel.ai/integrations/mcp/search-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "PARALLEL_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://search.parallel.ai/mcp-oauth",
+      "auth_mode": "key",
+      "auth_env": "PARALLEL_API_KEY"
+    },
+    "launchers": [
+      "mcx-parallel-search-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-parallel-search"
+    ]
+  },
+  {
+    "id": "mcp:parallel-task",
+    "name": "mcx-parallel-task-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access Parallel research tasks.",
+    "docs": "https://docs.parallel.ai/integrations/mcp/task-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "PARALLEL_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://task-mcp.parallel.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "PARALLEL_API_KEY"
+    },
+    "launchers": [
+      "mcx-parallel-task-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-parallel-task"
+    ]
+  },
+  {
+    "id": "mcp:pika",
+    "name": "mcx-pika-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Explore Pika creative apps and tools.",
+    "docs": "https://pika.art/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.pika.art/mcp",
+      "auth_mode": "oauth",
+      "read": [
+        "list-apps"
+      ]
+    },
+    "launchers": [
+      "mcx-pika-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-pika"
+    ]
+  },
+  {
+    "id": "mcp:pollo",
+    "name": "mcx-pollo-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Explore Pollo image, video and audio models.",
+    "docs": "https://pollo.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.pollo.ai/mcp",
+      "auth_mode": "oauth",
+      "read": [
+        "list-models"
+      ]
+    },
+    "launchers": [
+      "mcx-pollo-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-pollo"
+    ]
+  },
+  {
+    "id": "mcp:runway",
+    "name": "mcx-runway-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Explore Runway media tools.",
+    "docs": "https://help.runwayml.com/hc/en-us/articles/51931843164691-Connecting-to-Runway-MCP",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.runwayml.com/mcp",
+      "auth_mode": "oauth",
+      "read": [
+        "get-skill",
+        "--name",
+        "resize-image"
+      ]
+    },
+    "launchers": [
+      "mcx-runway-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-runway"
+    ]
+  },
+  {
+    "id": "mcp:runwayml-dev",
+    "name": "mcx-runwayml-dev-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access the Runway developer portal.",
+    "docs": "https://docs.dev.runwayml.com/guides/mcp/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://dev.runwayml.com/mcp",
+      "auth_mode": "oauth",
+      "read": [
+        "get-workflows-setup-guide"
+      ]
+    },
+    "launchers": [
+      "mcx-runwayml-dev-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-runwayml-dev"
+    ]
+  },
+  {
+    "id": "mcp:searchcode",
+    "name": "mcx-searchcode-mcp",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search and inspect code in public Git repositories.",
+    "docs": "https://searchcode.com/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "none"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.searchcode.com/v1/mcp",
+      "auth_mode": "anonymous"
+    },
+    "launchers": [
+      "mcx-searchcode-mcp"
+    ],
+    "legacy_names": [
+      "mcx-searchcode"
+    ]
+  },
+  {
+    "id": "mcp:stripe",
+    "name": "mcx-stripe-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Connect to Stripe account tools.",
+    "docs": "https://docs.stripe.com/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.stripe.com",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-stripe-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-stripe"
+    ]
+  },
+  {
+    "id": "mcp:suno",
+    "name": "mcx-suno-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access Suno music creation tools.",
+    "docs": "https://help.suno.com/en/articles/14551425",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.suno.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-suno-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-suno"
+    ]
+  },
+  {
+    "id": "mcp:tavily-search",
+    "name": "mcx-tavily-search-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search and extract web content using Tavily.",
+    "docs": "https://docs.tavily.com/documentation/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "TAVILY_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.tavily.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "TAVILY_API_KEY",
+      "auth_style": "query:tavilyApiKey"
+    },
+    "launchers": [
+      "mcx-tavily-search-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-tavily-search"
+    ]
+  },
+  {
+    "id": "mcp:webflow",
+    "name": "mcx-webflow-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Work with Webflow sites, content and collections.",
+    "docs": "https://developers.webflow.com/mcp/reference/how-it-works",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.webflow.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-webflow-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-webflow"
+    ]
+  },
+  {
+    "id": "mcp:webflow-dev",
+    "name": "mcx-webflow-dev-mcp",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the Webflow developer documentation.",
+    "docs": "https://developers.webflow.com/mcp/installing/documentation-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "none"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://developers.webflow.com/api/fern-docs/mcp",
+      "auth_mode": "anonymous",
+      "read": [
+        "search-docs",
+        "--query",
+        "authentication",
+        "--top-k",
+        "1"
+      ]
+    },
+    "launchers": [
+      "mcx-webflow-dev-mcp"
+    ],
+    "legacy_names": [
+      "mcx-webflow-dev"
+    ]
+  },
+  {
+    "id": "mcp:youcom-search",
+    "name": "mcx-youcom-search-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the web with You.com.",
+    "docs": "https://you.com/docs/agents/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "YDC_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.you.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "YDC_API_KEY"
+    },
+    "launchers": [
+      "mcx-youcom-search-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-youcom-search"
+    ]
+  },
+  {
+    "id": "mcp:api-ninjas",
+    "name": "mcx-api-ninjas-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Query data through API Ninjas tools.",
+    "docs": "https://api-ninjas.com/blog/how-to-connect-ai-agents-to-real-world-data-with-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "APININJAS_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.api-ninjas.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "APININJAS_API_KEY",
+      "auth_style": "X-Api-Key"
+    },
+    "launchers": [
+      "mcx-api-ninjas-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-api-ninjas"
+    ]
+  },
+  {
+    "id": "mcp:apify-tools",
+    "name": "mcx-apify-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Find and run Apify Actors and retrieve results.",
+    "docs": "https://github.com/apify/apify-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "APIFY_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.apify.com",
+      "auth_mode": "key",
+      "auth_env": "APIFY_API_KEY"
+    },
+    "launchers": [
+      "mcx-apify-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-apify-tools"
+    ]
+  },
+  {
+    "id": "mcp:assemblyai-tools",
+    "name": "mcx-assemblyai-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Transcribe and analyze audio with AssemblyAI.",
+    "docs": "https://github.com/AssemblyAI/assemblyai-skill/blob/main/skills/assemblyai/SKILL.md",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "ASSEMBLYAI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.assemblyai.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "ASSEMBLYAI_API_KEY"
+    },
+    "launchers": [
+      "mcx-assemblyai-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-assemblyai-tools"
+    ]
+  },
+  {
+    "id": "mcp:bria",
+    "name": "mcx-bria-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate and edit images with Bria.",
+    "docs": "https://docs.bria.ai/mcp-authentication",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "BRIA_API_KEY_MCP"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.prod.bria-api.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "BRIA_API_KEY_MCP",
+      "auth_style": "api_token"
+    },
+    "launchers": [
+      "mcx-bria-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-bria"
+    ]
+  },
+  {
+    "id": "mcp:browser-use",
+    "name": "mcx-browser-use-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage Browser Use Cloud browser sessions and tasks.",
+    "docs": "https://browser-use.com/posts/best-cloud-browser-mcp-servers",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "BROWSER_USE_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.browser-use.com/v3/mcp",
+      "auth_mode": "key",
+      "auth_env": "BROWSER_USE_API_KEY"
+    },
+    "launchers": [
+      "mcx-browser-use-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-browser-use"
+    ]
+  },
+  {
+    "id": "mcp:browserless",
+    "name": "mcx-browserless-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Use Browserless browser automation tools.",
+    "docs": "https://docs.browserless.io/mcp/browserless-mcp-server/setup",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "BROWSERLESSIO_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.browserless.io/mcp",
+      "auth_mode": "key",
+      "auth_env": "BROWSERLESSIO_API_KEY"
+    },
+    "launchers": [
+      "mcx-browserless-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-browserless"
+    ]
+  },
+  {
+    "id": "mcp:capturekit",
+    "name": "mcx-capturekit-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Capture screenshots and extract page content.",
+    "docs": "https://github.com/capturekitdev/capturekit-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "CAPTUREKIT_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.capturekit.dev/",
+      "auth_mode": "key",
+      "auth_env": "CAPTUREKIT_API_KEY",
+      "auth_style": "x-api-key"
+    },
+    "launchers": [
+      "mcx-capturekit-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-capturekit"
+    ]
+  },
+  {
+    "id": "mcp:deapi",
+    "name": "mcx-deapi-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Run media and inference tools using deAPI.",
+    "docs": "https://github.com/deapi-ai/mcp-server-deapi/blob/main/server.json",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "DEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.deapi.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "DEAPI_API_KEY"
+    },
+    "launchers": [
+      "mcx-deapi-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-deapi"
+    ]
+  },
+  {
+    "id": "mcp:decodo",
+    "name": "mcx-decodo-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Retrieve web data using the Decodo Web Data API.",
+    "docs": "https://github.com/Decodo/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "DECODO_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.decodo.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "DECODO_API_KEY"
+    },
+    "launchers": [
+      "mcx-decodo-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-decodo"
+    ]
+  },
+  {
+    "id": "mcp:github",
+    "name": "mcx-github-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Work with GitHub repositories, issues and pull requests.",
+    "docs": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server?tool=xcode",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "GITHUB_API_TOKEN"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "auth_mode": "key",
+      "auth_env": "GITHUB_API_TOKEN"
+    },
+    "launchers": [
+      "mcx-github-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-github"
+    ]
+  },
+  {
+    "id": "mcp:hasdata",
+    "name": "mcx-hasdata-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search and extract web data with HasData.",
+    "docs": "https://github.com/HasData/hasdata-mcp/blob/main/README.md",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "HASDATA_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.hasdata.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "HASDATA_API_KEY",
+      "auth_style": "x-api-key"
+    },
+    "launchers": [
+      "mcx-hasdata-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-hasdata"
+    ]
+  },
+  {
+    "id": "mcp:hunter",
+    "name": "mcx-hunter-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Find and verify email addresses with Hunter.",
+    "docs": "https://hunter.io/mcp/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "HUNTER_IO_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.hunter.io/mcp",
+      "auth_mode": "key",
+      "auth_env": "HUNTER_IO_API_KEY",
+      "auth_style": "X-API-KEY"
+    },
+    "launchers": [
+      "mcx-hunter-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-hunter"
+    ]
+  },
+  {
+    "id": "mcp:keirolabs",
+    "name": "mcx-keirolabs-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access Keiro Labs hosted API tools.",
+    "docs": "https://docs.keirolabs.cloud/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "KEIRO_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.keirolabs.cloud/mcp/api",
+      "auth_mode": "key",
+      "auth_env": "KEIRO_API_KEY"
+    },
+    "launchers": [
+      "mcx-keirolabs-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-keirolabs"
+    ]
+  },
+  {
+    "id": "mcp:linkup-tools",
+    "name": "mcx-linkup-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search and fetch web content with Linkup.",
+    "docs": "https://github.com/LinkupPlatform/linkup-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "LINKUP_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.linkup.so/mcp",
+      "auth_mode": "key",
+      "auth_env": "LINKUP_API_KEY"
+    },
+    "launchers": [
+      "mcx-linkup-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-linkup-tools"
+    ]
+  },
+  {
+    "id": "mcp:modelslab",
+    "name": "mcx-modelslab-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate media using ModelsLab models.",
+    "docs": "https://docs.modelslab.com/mcp-web-api/overview",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "MODELSLAB_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://modelslab.com/mcp/v7",
+      "auth_mode": "key",
+      "auth_env": "MODELSLAB_API_KEY"
+    },
+    "launchers": [
+      "mcx-modelslab-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-modelslab"
+    ]
+  },
+  {
+    "id": "mcp:olostep-tools",
+    "name": "mcx-olostep-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Crawl, scrape and search the web with Olostep.",
+    "docs": "https://www.olostep.com/integrations/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "OLOSTEP_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.olostep.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "OLOSTEP_API_KEY"
+    },
+    "launchers": [
+      "mcx-olostep-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-olostep-tools"
+    ]
+  },
+  {
+    "id": "mcp:pollinations",
+    "name": "mcx-pollinations-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate media and text using Pollinations.",
+    "docs": "https://github.com/pollinations/pollinations/blob/main/packages/mcp/README.md",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/pollinations",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY"
+    },
+    "launchers": [
+      "mcx-pollinations-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations"
+    ]
+  },
+  {
+    "id": "mcp:publicwww",
+    "name": "mcx-publicwww-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search website source code using PublicWWW.",
+    "docs": "https://publicwww.com/docs/mcp/developers/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "PUBLICWWW_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.publicwww.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "PUBLICWWW_API_KEY"
+    },
+    "launchers": [
+      "mcx-publicwww-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-publicwww"
+    ]
+  },
+  {
+    "id": "mcp:resend-tools",
+    "name": "mcx-resend-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage email workflows with Resend.",
+    "docs": "https://resend.com/changelog/remote-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "RESEND_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.resend.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "RESEND_API_KEY"
+    },
+    "launchers": [
+      "mcx-resend-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-resend-tools"
+    ]
+  },
+  {
+    "id": "mcp:runpod-tools",
+    "name": "mcx-runpod-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage Runpod GPU infrastructure and workloads.",
+    "docs": "https://github.com/runpod/docs/blob/main/get-started/mcp-servers.mdx",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "RUNPOD_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.runpod.io/",
+      "auth_mode": "key",
+      "auth_env": "RUNPOD_API_KEY"
+    },
+    "launchers": [
+      "mcx-runpod-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-runpod-tools"
+    ]
+  },
+  {
+    "id": "mcp:search1api",
+    "name": "mcx-search1api-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search and extract web content using Search1API.",
+    "docs": "https://s1.dev/docs/integrations/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "SEARCH1API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.search1api.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "SEARCH1API_KEY"
+    },
+    "launchers": [
+      "mcx-search1api-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-search1api"
+    ]
+  },
+  {
+    "id": "mcp:serpapi",
+    "name": "mcx-serpapi-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Retrieve search engine results through SerpApi.",
+    "docs": "https://serpapi.com/integrations/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "SERPAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.serpapi.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "SERPAPI_API_KEY"
+    },
+    "launchers": [
+      "mcx-serpapi-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-serpapi"
+    ]
+  },
+  {
+    "id": "mcp:shotstack-tools",
+    "name": "mcx-shotstack-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Work with Shotstack video editing and rendering.",
+    "docs": "https://help.shotstack.io/en/articles/16332341-using-shotstack-agents-cli-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "SHOTSTACK_API_KEY_PROD"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.shotstack.io/",
+      "auth_mode": "key",
+      "auth_env": "SHOTSTACK_API_KEY_PROD",
+      "auth_style": "x-api-key"
+    },
+    "launchers": [
+      "mcx-shotstack-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-shotstack-tools"
+    ]
+  },
+  {
+    "id": "mcp:steel",
+    "name": "mcx-steel-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Create browser sessions and retrieve web content with Steel.",
+    "docs": "https://steel.dev/docs/control/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "STEEL_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.steel.dev/mcp",
+      "auth_mode": "key",
+      "auth_env": "STEEL_API_KEY"
+    },
+    "launchers": [
+      "mcx-steel-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-steel"
+    ]
+  },
+  {
+    "id": "mcp:wavespeed",
+    "name": "mcx-wavespeed-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Discover models and generate media using WaveSpeed.",
+    "docs": "https://wavespeed.ai/docs/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "WAVESPEED_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.wavespeed.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "WAVESPEED_API_KEY"
+    },
+    "launchers": [
+      "mcx-wavespeed-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-wavespeed"
+    ]
+  },
+  {
+    "id": "mcp:useapi-acemusic",
+    "name": "mcx-useapi-acemusic-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Make songs, covers and stems with ACE Music through UseAPI.",
+    "docs": "https://useapi.net/docs/api-acemusic-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/acemusic/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-acemusic-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-acemusic"
+    ]
+  },
+  {
+    "id": "mcp:useapi-dreamina",
+    "name": "mcx-useapi-dreamina-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate images and video with Dreamina through UseAPI.",
+    "docs": "https://useapi.net/docs/api-dreamina-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/dreamina/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-dreamina-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-dreamina"
+    ]
+  },
+  {
+    "id": "mcp:useapi-flowmusic",
+    "name": "mcx-useapi-flowmusic-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate songs, lyrics and stems with Flow Music through UseAPI.",
+    "docs": "https://useapi.net/docs/api-flowmusic-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/flowmusic/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-flowmusic-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-flowmusic"
+    ]
+  },
+  {
+    "id": "mcp:useapi-gemini-notebook",
+    "name": "mcx-useapi-gemini-notebook-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Work with notebooks and sources in NotebookLM through UseAPI.",
+    "docs": "https://useapi.net/docs/api-gemini-notebook-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/gemini-notebook/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-gemini-notebook-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-gemini-notebook"
+    ]
+  },
+  {
+    "id": "mcp:useapi-google-flow",
+    "name": "mcx-useapi-google-flow-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage Google Flow Agent conversations and assets through UseAPI.",
+    "docs": "https://useapi.net/docs/api-google-flow-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/google-flow/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-google-flow-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-google-flow"
+    ]
+  },
+  {
+    "id": "mcp:useapi-google-vids",
+    "name": "mcx-useapi-google-vids-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Create videos and avatars in Google Vids through UseAPI.",
+    "docs": "https://useapi.net/docs/api-google-vids-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/google-vids/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-google-vids-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-google-vids"
+    ]
+  },
+  {
+    "id": "mcp:useapi-kling",
+    "name": "mcx-useapi-kling-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate Kling images and video through UseAPI.",
+    "docs": "https://useapi.net/docs/api-kling-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/kling/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-kling-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-kling"
+    ]
+  },
+  {
+    "id": "mcp:useapi-minimax",
+    "name": "mcx-useapi-minimax-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate video, images, speech and music with MiniMax through UseAPI.",
+    "docs": "https://useapi.net/docs/api-minimax-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/minimax/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-minimax-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-minimax"
+    ]
+  },
+  {
+    "id": "mcp:useapi-mureka",
+    "name": "mcx-useapi-mureka-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Make songs, stems and sheet music with Mureka through UseAPI.",
+    "docs": "https://useapi.net/docs/api-mureka-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/mureka/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-mureka-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-mureka"
+    ]
+  },
+  {
+    "id": "mcp:useapi-muse",
+    "name": "mcx-useapi-muse-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Create images and video and chat with Meta Muse through UseAPI.",
+    "docs": "https://useapi.net/docs/api-muse-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/muse/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-muse-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-muse"
+    ]
+  },
+  {
+    "id": "mcp:useapi-pixverse",
+    "name": "mcx-useapi-pixverse-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate PixVerse video, images and music through UseAPI.",
+    "docs": "https://useapi.net/docs/api-pixverse-v2/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v2/pixverse/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-pixverse-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-pixverse"
+    ]
+  },
+  {
+    "id": "mcp:useapi-runwayml",
+    "name": "mcx-useapi-runwayml-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate images and video with Runway through UseAPI.",
+    "docs": "https://useapi.net/docs/api-runwayml-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/runwayml/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-runwayml-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-runwayml"
+    ]
+  },
+  {
+    "id": "mcp:useapi-tempolor",
+    "name": "mcx-useapi-tempolor-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Make songs, instrumentals and stems with TemPolor through UseAPI.",
+    "docs": "https://useapi.net/docs/api-tempolor-v1/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "USEAPI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.useapi.net/v1/tempolor/mcp",
+      "auth_mode": "key",
+      "auth_env": "USEAPI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-useapi-tempolor-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-useapi-tempolor"
+    ]
+  },
+  {
+    "id": "mcp:atlas-cloud",
+    "name": "mcx-atlas-cloud-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access model inference and media generation through Atlas Cloud.",
+    "docs": "https://github.com/AtlasCloudAI/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.atlascloud.ai/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-atlas-cloud-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-atlas-cloud"
+    ]
+  },
+  {
+    "id": "mcp:bfl-tools",
+    "name": "mcx-bfl-tools-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate and edit images using FLUX.",
+    "docs": "https://help.bfl.ai/articles/2286461195-what-is-the-flux-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.bfl.ai",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-bfl-tools-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-bfl-tools"
+    ]
+  },
+  {
+    "id": "mcp:cartesia",
+    "name": "mcx-cartesia-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Use Cartesia voice and audio tools.",
+    "docs": "https://www.cartesia.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.cartesia.ai/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-cartesia-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-cartesia"
+    ]
+  },
+  {
+    "id": "mcp:cellcog",
+    "name": "mcx-cellcog-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Run multimodal agent tasks through CellCog.",
+    "docs": "https://cellcog.ai/support/mcp-connector-guide",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://cellcog.ai/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-cellcog-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-cellcog"
+    ]
+  },
+  {
+    "id": "mcp:ceramic",
+    "name": "mcx-ceramic-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search and analyze documents with Ceramic.",
+    "docs": "https://docs.ceramic.ai/mcp/ceramic-mcp.md",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.ceramic.ai/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-ceramic-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-ceramic"
+    ]
+  },
+  {
+    "id": "mcp:cheapestinference",
+    "name": "mcx-cheapestinference-mcp",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Discover model and account management tools for CheapestInference.",
+    "docs": "https://www.cheapestinference.com/docs/guides/mcp/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "none"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.cheapestinference.com/mcp",
+      "auth_mode": "anonymous"
+    },
+    "launchers": [
+      "mcx-cheapestinference-mcp"
+    ],
+    "legacy_names": [
+      "mcx-cheapestinference"
+    ]
+  },
+  {
+    "id": "mcp:cloudinary-analysis",
+    "name": "mcx-cloudinary-analysis-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Analyze assets in Cloudinary.",
+    "docs": "https://cloudinary.com/documentation/cloudinary_llm_mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://analysis.mcp.cloudinary.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-cloudinary-analysis-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-cloudinary-analysis"
+    ]
+  },
+  {
+    "id": "mcp:deepl-tools",
+    "name": "mcx-deepl-tools-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Translate and improve text with DeepL.",
+    "docs": "https://www.deepl.com/en/ai-agents",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.deepl.com/v1/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-deepl-tools-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-deepl-tools"
+    ]
+  },
+  {
+    "id": "mcp:fish-audio",
+    "name": "mcx-fish-audio-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate audio and other media with Fish Audio.",
+    "docs": "https://fish.audio/blog/image-video-generation-mcp/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.fish.audio/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-fish-audio-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-fish-audio"
+    ]
+  },
+  {
+    "id": "mcp:godaddy-tools",
+    "name": "mcx-godaddy-tools-mcp",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search for domain names via the GoDaddy MCP server.",
+    "docs": "https://developer.godaddy.com/en/docs/api-users/mcp/set-up",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "none"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.godaddy.com",
+      "auth_mode": "anonymous"
+    },
+    "launchers": [
+      "mcx-godaddy-tools-mcp"
+    ],
+    "legacy_names": [
+      "mcx-godaddy-tools"
+    ]
+  },
+  {
+    "id": "mcp:kilo",
+    "name": "mcx-kilo-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Use Kilo Apps and cloud agent tools.",
+    "docs": "https://blog.kilo.ai/p/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.kiloapps.io/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-kilo-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-kilo"
+    ]
+  },
+  {
+    "id": "mcp:myemailverifier",
+    "name": "mcx-myemailverifier-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Verify email addresses through MyEmailVerifier.",
+    "docs": "https://mcp.myemailverifier.com/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.myemailverifier.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-myemailverifier-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-myemailverifier"
+    ]
+  },
+  {
+    "id": "mcp:neuralanalog",
+    "name": "mcx-neuralanalog-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Restore and master audio, separate stems, and transcribe music to MIDI.",
+    "docs": "https://neuralanalog.com/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.neuralanalog.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-neuralanalog-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-neuralanalog"
+    ]
+  },
+  {
+    "id": "mcp:octen",
+    "name": "mcx-octen-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the live web and news, extract page content, and monitor changes with Octen.",
+    "docs": "https://docs.octen.ai/integrations/octen-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "OCTEN_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.octen.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "OCTEN_API_KEY",
+      "auth_style": "x-api-key",
+      "read": [
+        "monitor-list",
+        "--limit",
+        "1"
+      ]
+    },
+    "launchers": [
+      "mcx-octen-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-octen"
+    ]
+  },
+  {
+    "id": "mcp:openrouter-tools",
+    "name": "mcx-openrouter-tools-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Discover models and providers and run inference with OpenRouter.",
+    "docs": "https://openrouter.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.openrouter.ai/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-openrouter-tools-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-openrouter-tools"
+    ]
+  },
+  {
+    "id": "mcp:opper",
+    "name": "mcx-opper-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Discover models and use Opper account tools.",
+    "docs": "https://docs.opper.ai/developer-tools/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.opper.ai/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-opper-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-opper"
+    ]
+  },
+  {
+    "id": "mcp:partnerstack",
+    "name": "mcx-partnerstack-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Work with partner programs and account data in PartnerStack.",
+    "docs": "https://support.partnerstack.com/hc/en-us/articles/52836928453523-Connecting-PartnerStack-MCP",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.partnerstack.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-partnerstack-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-partnerstack"
+    ]
+  },
+  {
+    "id": "mcp:pipedream",
+    "name": "mcx-pipedream-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access connected applications and workflows through Pipedream.",
+    "docs": "https://mcp.pipedream.com/configuration",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.pipedream.net/v2",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-pipedream-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-pipedream"
+    ]
+  },
+  {
+    "id": "mcp:pixelbin",
+    "name": "mcx-pixelbin-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Transform and generate media through PixelBin.",
+    "docs": "https://www.pixelbin.io/ai-tools/pixelbin-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.pixelbin.io/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-pixelbin-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-pixelbin"
+    ]
+  },
+  {
+    "id": "mcp:qdrant-cloud",
+    "name": "mcx-qdrant-cloud-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage Qdrant Cloud infrastructure.",
+    "docs": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.cloud.qdrant.io/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-qdrant-cloud-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-qdrant-cloud"
+    ]
+  },
+  {
+    "id": "mcp:quiverai",
+    "name": "mcx-quiverai-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Work with vector graphics generation and conversion through QuiverAI.",
+    "docs": "https://quiver.ai/integrations/mcp/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://app.quiver.ai/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-quiverai-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-quiverai"
+    ]
+  },
+  {
+    "id": "mcp:replicate-tools",
+    "name": "mcx-replicate-tools-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Discover and use models on Replicate.",
+    "docs": "https://mcp.replicate.com/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.replicate.com/sse",
+      "auth_mode": "oauth",
+      "protocol": "sse"
+    },
+    "launchers": [
+      "mcx-replicate-tools-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-replicate-tools"
+    ]
+  },
+  {
+    "id": "mcp:screenshotone",
+    "name": "mcx-screenshotone-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Capture website screenshots through ScreenshotOne.",
+    "docs": "https://screenshotone.com/docs/mcp/other-clients/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.screenshotone.com",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-screenshotone-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-screenshotone"
+    ]
+  },
+  {
+    "id": "mcp:segmind",
+    "name": "mcx-segmind-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Run image and video generation workflows in Segmind.",
+    "docs": "https://www.segmind.com/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.segmind.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-segmind-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-segmind"
+    ]
+  },
+  {
+    "id": "mcp:sync-labs",
+    "name": "mcx-sync-labs-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Use video lip-sync workflows from Sync Labs.",
+    "docs": "https://sync.so/docs/plugins-and-extensions/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.sync.so/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-sync-labs-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-sync-labs"
+    ]
+  },
+  {
+    "id": "mcp:twelvelabs-jockey",
+    "name": "mcx-twelvelabs-jockey-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search and analyze video collections with TwelveLabs Jockey.",
+    "docs": "https://docs.twelvelabs.io/agents/advanced/model-context-protocol",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.twelvelabs.io/jockey/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-twelvelabs-jockey-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-twelvelabs-jockey"
+    ]
+  },
+  {
+    "id": "mcp:unstructured-transform",
+    "name": "mcx-unstructured-transform-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Use document transformation tools from Unstructured.",
+    "docs": "https://github.com/Unstructured-IO/unstructured-mcp-integrations",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.transform.unstructured.io",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-unstructured-transform-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-unstructured-transform"
+    ]
+  },
+  {
+    "id": "mcp:webshare",
+    "name": "mcx-webshare-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage proxy resources through Webshare.",
+    "docs": "https://apidocs.webshare.io/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.webshare.io/",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-webshare-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-webshare"
+    ]
+  },
+  {
+    "id": "mcp:zerobounce",
+    "name": "mcx-zerobounce-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Validate email addresses through ZeroBounce.",
+    "docs": "https://github.com/zerobounce/zerobounce-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.zerobounce.net/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-zerobounce-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-zerobounce"
+    ]
+  },
+  {
+    "id": "mcp:cloudinary-video",
+    "name": "mcx-cloudinary-video-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Work with Cloudinary video generation, analysis and streaming tools.",
+    "docs": "https://registry.modelcontextprotocol.io/v0.1/servers/com.cloudinary%2Fvideo-mcp/versions/latest",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "CLOUDINARY_API_CLOUD"
+      },
+      {
+        "kind": "api_key",
+        "env": "CLOUDINARY_API_KEY"
+      },
+      {
+        "kind": "api_key",
+        "env": "CLOUDINARY_API_SECRET"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://video.mcp.cloudinary.com/mcp",
+      "auth_mode": "key",
+      "auth_headers": {
+        "cloudinary-cloud-name": "CLOUDINARY_API_CLOUD",
+        "cloudinary-api-key": "CLOUDINARY_API_KEY",
+        "cloudinary-api-secret": "CLOUDINARY_API_SECRET"
+      }
+    },
+    "launchers": [
+      "mcx-cloudinary-video-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-cloudinary-video"
+    ]
+  },
+  {
+    "id": "mcp:autom",
+    "name": "mcx-autom-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search web data with Autom.",
+    "docs": "https://docs.autom.dev/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "AUTOMDEV_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.autom.dev/",
+      "auth_mode": "key",
+      "auth_env": "AUTOMDEV_API_KEY",
+      "auth_style": "x-api-key"
+    },
+    "launchers": [
+      "mcx-autom-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-autom"
+    ]
+  },
+  {
+    "id": "mcp:eden-ai",
+    "name": "mcx-eden-ai-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Use Eden AI media, text and document tools.",
+    "docs": "https://www.edenai.co/feature/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "EDENAI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.edenai.run/mcp",
+      "auth_mode": "key",
+      "auth_env": "EDENAI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-eden-ai-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-eden-ai"
+    ]
+  },
+  {
+    "id": "mcp:interfaze",
+    "name": "mcx-interfaze-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Use Interfaze web, vision, speech and forecasting tools.",
+    "docs": "https://interfaze.ai/docs/integrations/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "INTERFAZE_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.interfaze.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "INTERFAZE_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-interfaze-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-interfaze"
+    ]
+  },
+  {
+    "id": "mcp:perplexity-tools",
+    "name": "mcx-perplexity-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search and retrieve web information through Perplexity.",
+    "docs": "https://docs.perplexity.ai/guides/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "PERPLEXITY_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.perplexity.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "PERPLEXITY_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-perplexity-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-perplexity-tools"
+    ]
+  },
+  {
+    "id": "mcp:artificial-analysis",
+    "name": "mcx-artificial-analysis-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Find independent AI model benchmarks.",
+    "docs": "https://artificialanalysis.ai/data-api/docs/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "ARTIFICIALANALYSIS_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.artificialanalysis.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "ARTIFICIALANALYSIS_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-artificial-analysis-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-artificial-analysis"
+    ]
+  },
+  {
+    "id": "mcp:mem0-tools",
+    "name": "mcx-mem0-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Store, search and retrieve memories through Mem0.",
+    "docs": "https://github.com/mem0ai/mem0/blob/main/docs/platform/mem0-mcp.mdx",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "MEM0_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.mem0.ai/mcp/",
+      "auth_mode": "key",
+      "auth_env": "MEM0_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-mem0-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-mem0-tools"
+    ]
+  },
+  {
+    "id": "mcp:fal-tools",
+    "name": "mcx-fal-tools-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Discover and run media generation models on fal.",
+    "docs": "https://fal.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "FAL_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.fal.ai/mcp-relay",
+      "auth_mode": "key",
+      "auth_env": "FAL_KEY",
+      "auth_style": "authorization:Key"
+    },
+    "launchers": [
+      "mcx-fal-tools-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-fal-tools"
+    ]
+  },
+  {
+    "id": "mcp:parallel",
+    "name": "mcx-parallel-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search and fetch web content with Parallel.",
+    "docs": "https://parallel.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "PARALLEL_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.parallel.ai/mcp",
+      "auth_mode": "key",
+      "auth_env": "PARALLEL_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-parallel-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-parallel"
+    ]
+  },
+  {
+    "id": "mcp:zai-web-search",
+    "name": "mcx-zai-web-search-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the web through Z.AI.",
+    "docs": "https://docs.z.ai/devpack/mcp/search-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "ZAI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+      "auth_mode": "key",
+      "auth_env": "ZAI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-zai-web-search-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-zai-web-search"
+    ]
+  },
+  {
+    "id": "mcp:zai-web-reader",
+    "name": "mcx-zai-web-reader-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Read web pages through Z.AI.",
+    "docs": "https://docs.z.ai/devpack/mcp/reader-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "ZAI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.z.ai/api/mcp/web_reader/mcp",
+      "auth_mode": "key",
+      "auth_env": "ZAI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-zai-web-reader-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-zai-web-reader"
+    ]
+  },
+  {
+    "id": "mcp:zai-zread",
+    "name": "mcx-zai-zread-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Read repository documentation and code through ZRead.",
+    "docs": "https://docs.z.ai/devpack/mcp/zread-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "ZAI_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.z.ai/api/mcp/zread/mcp",
+      "auth_mode": "key",
+      "auth_env": "ZAI_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-zai-zread-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-zai-zread"
+    ]
+  },
+  {
+    "id": "mcp:d-id",
+    "name": "mcx-d-id-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Explore the D-ID API and its video tools.",
+    "docs": "https://docs.d-id.com/docs/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "D_ID_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://docs.d-id.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "D_ID_API_KEY",
+      "auth_style": "basic"
+    },
+    "launchers": [
+      "mcx-d-id-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-d-id"
+    ]
+  },
+  {
+    "id": "mcp:twelvelabs-single-video",
+    "name": "mcx-twelvelabs-single-video-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Analyze individual videos with TwelveLabs.",
+    "docs": "https://www.twelvelabs.io/blog/twelve-labs-mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "TL_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp-alpic.twelvelabs.io/mcp",
+      "auth_mode": "key",
+      "auth_env": "TL_API_KEY",
+      "auth_style": "X-api-key"
+    },
+    "launchers": [
+      "mcx-twelvelabs-single-video-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-twelvelabs-single-video"
+    ]
+  },
+  {
+    "id": "mcp:modelslab-v8",
+    "name": "mcx-modelslab-v8-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Generate media with ModelsLab v8.",
+    "docs": "https://github.com/ModelsLab/modelslab-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "MODELSLAB_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://modelslab.com/mcp/v8",
+      "auth_mode": "key",
+      "auth_env": "MODELSLAB_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-modelslab-v8-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-modelslab-v8"
+    ]
+  },
+  {
+    "id": "mcp:oxylabs",
+    "name": "mcx-oxylabs-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access Oxylabs Web Scraper API tools.",
+    "docs": "https://github.com/oxylabs/oxylabs-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "OXYLABS_API_PASS"
+      },
+      {
+        "kind": "api_key",
+        "env": "OXYLABS_API_USER"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.oxylabs.io/mcp",
+      "auth_mode": "key",
+      "auth_headers": {
+        "X-Oxylabs-Username": "OXYLABS_API_USER",
+        "X-Oxylabs-Password": "OXYLABS_API_PASS"
+      }
+    },
+    "launchers": [
+      "mcx-oxylabs-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-oxylabs"
+    ]
+  },
+  {
+    "id": "mcp:reka-research",
+    "name": "mcx-reka-research-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Verify claims and find related material with Reka Research.",
+    "docs": "https://github.com/reka-ai/reka-research-mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "REKA_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp-server-nine-bice.vercel.app/mcp",
+      "auth_mode": "key",
+      "auth_env": "REKA_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-reka-research-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-reka-research"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-ask-jev",
+    "name": "mcx-pollinations-ask-jev-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Evaluate choices, scores and probabilities with Pollinations.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/ask-jev",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-ask-jev-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-ask-jev"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-ffmpeg",
+    "name": "mcx-pollinations-ffmpeg-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Convert and edit audio and video through Pollinations.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/ffmpeg",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-ffmpeg-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-ffmpeg"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-exa",
+    "name": "mcx-pollinations-exa-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the web and fetch page content with Exa through Pollinations.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/exa",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-exa-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-exa"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-composio",
+    "name": "mcx-pollinations-composio-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Connect Pollinations tools to supported external accounts.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/composio",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-composio-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-composio"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-computer",
+    "name": "mcx-pollinations-computer-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage persistent files and compute in Pollinations.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/computer",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-computer-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-computer"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-machines",
+    "name": "mcx-pollinations-machines-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Manage Linux sandboxes and files through Pollinations.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/machines",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-machines-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-machines"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-calculators",
+    "name": "mcx-pollinations-calculators-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Use Pollinations time, text and calculation utilities.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/calculators",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-calculators-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-calculators"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-network",
+    "name": "mcx-pollinations-network-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Look up public DNS and domain registration data with Pollinations.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/network",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-network-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-network"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-packages",
+    "name": "mcx-pollinations-packages-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Look up public package, model and space metadata through Pollinations.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/packages",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-packages-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-packages"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-news",
+    "name": "mcx-pollinations-news-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Read news feeds through Pollinations.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/news",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-news-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-news"
+    ]
+  },
+  {
+    "id": "mcp:pollinations-research",
+    "name": "mcx-pollinations-research-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Research topics using public sources through Pollinations.",
+    "docs": "https://gen.pollinations.ai/mcp",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "POLLINATIONS_ENTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://gen.pollinations.ai/mcp/research",
+      "auth_mode": "key",
+      "auth_env": "POLLINATIONS_ENTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-pollinations-research-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-pollinations-research"
+    ]
+  },
+  {
+    "id": "mcp:emaillistverify",
+    "name": "mcx-emaillistverify-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Validate email addresses and inspect verification tasks with EmailListVerify.",
+    "docs": "https://emaillistverify.com/mcp-server",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "EMAILLISTVERIFY_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://api.emaillistverify.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "EMAILLISTVERIFY_API_KEY",
+      "auth_style": "query:secret"
+    },
+    "launchers": [
+      "mcx-emaillistverify-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-emaillistverify"
+    ]
+  },
+  {
+    "id": "mcp:runcomfy",
+    "name": "mcx-runcomfy-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access RunComfy generation workflows and skills.",
+    "docs": "https://www.runcomfy.com/skills",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.runcomfy.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-runcomfy-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-runcomfy"
+    ]
+  },
+  {
+    "id": "mcp:runcomfy-read",
+    "name": "mcx-runcomfy-read-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Discover RunComfy models and inspect deployments and balances.",
+    "docs": "https://mcp.runcomfy.com/claude/",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.runcomfy.com/claude/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-runcomfy-read-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-runcomfy-read"
+    ]
+  },
+  {
+    "id": "mcp:treg",
+    "name": "mcx-treg-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Discover and access APIs through the Treg tool registry.",
+    "docs": "https://github.com/superdesigndev/treg/blob/main/docs/context/architecture/mcp-oauth.md",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "TREG_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://treg.to/mcp/",
+      "auth_mode": "key",
+      "auth_env": "TREG_API_KEY"
+    },
+    "launchers": [
+      "mcx-treg-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-treg"
+    ]
+  },
+  {
+    "id": "mcp:unorouter",
+    "name": "mcx-unorouter-mcpk",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Search the UnoRouter model catalog, check published model prices, and call models through UnoRouter.",
+    "docs": "https://github.com/unorouter/unorouter-mcp/blob/9fa0c1e2127d2c69617e0bfc252696ca1970a25f/src/http.ts",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec",
+      "generated_at": "2026-12-13T15:44:55Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "UNOROUTER_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://mcp.unorouter.com/mcp",
+      "auth_mode": "key",
+      "auth_env": "UNOROUTER_API_KEY",
+      "auth_style": "bearer"
+    },
+    "launchers": [
+      "mcx-unorouter-mcpk"
+    ],
+    "legacy_names": [
+      "mcx-unorouter"
+    ]
+  }
+]
