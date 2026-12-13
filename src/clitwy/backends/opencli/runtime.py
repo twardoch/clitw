@@ -2,6 +2,7 @@
 """OpenCLI npm ownership, transport and runtime discovery."""
 
 import os
+import re
 import socket
 import time
 import tomllib
@@ -11,7 +12,7 @@ from pathlib import Path
 
 from clitwy.core import procs
 from clitwy.core.errors import BridgeUnavailable, ClitwyError, NotInstalled, Unconfigured
-from clitwy.core.models import Provider, RunResult
+from clitwy.core.models import NAME, Provider, RunResult
 from clitwy.core.registry import install_lock, records, registry_dir, write
 from clitwy.runtimes import node, probe
 
@@ -161,3 +162,18 @@ def additions(sites: list[Provider], plugins: list[str]) -> list[dict]:
             origin = row.get("origin") or ("plugin" if site in plugins else "user")
             extra.append(dict(row, origin=origin))
     return extra
+
+
+def plugin_commands(site: str, rows: list, known: set[str]) -> list[dict]:
+    """OpenCLI 2.1 omits origin. Restrict its results to commands absent from the pinned manifest."""
+    commands = []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("origin", "user") not in ("plugin", "user"):
+            continue
+        label = row.get("command")
+        if not isinstance(label, str) or not label.startswith(f"{site} "):
+            continue
+        name = label.removeprefix(f"{site} ")
+        if name not in known and re.fullmatch(NAME, name) and row.get("access") in ("read", "write"):
+            commands.append({"name": name, "access": row["access"]})
+    return commands

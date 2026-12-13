@@ -3,7 +3,9 @@
 
 import json
 import os
+import re
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -11,19 +13,22 @@ import yaml
 from clitwy.backends.common import ManagedBackend, job
 from clitwy.core.errors import NotInstalled, Unconfigured, WriteBlocked
 from clitwy.core.models import (
+    NAME,
     AuthState,
     InstallState,
     Job,
+    OpenCLIInstall,
     Options,
     Profile,
     Provider,
     RunResult,
     RuntimeReport,
     SkillDoc,
+    Source,
 )
 from clitwy.core.registry import records, registry_dir
 from clitwy.runtimes import chrome, node
-from clitwy.secrets.profiles import resolve_env
+from clitwy.secrets.profiles import get_profile, resolve_env
 
 from . import runtime
 
@@ -127,6 +132,65 @@ class OpenCLIBackend(ManagedBackend):
             sys.stdout.write(result.stdout)
             sys.stderr.write(result.stderr)
         return result
+
+    def _plugin_target(self, site: str) -> Provider:
+        if not re.fullmatch(NAME, site):
+            raise WriteBlocked("Invalid OpenCLI site")
+        for provider in self.catalog_import(""):
+            if provider.install.site == site:
+                return provider
+        return Provider(
+            id=f"opencli:{site}",
+            name=site,
+            backend="opencli",
+            kind={"cli"},
+            license="NOASSERTION",
+            source=Source(origin="opencli list", version=runtime.PIN["version"], generated_at=datetime.now(UTC)),
+            install=OpenCLIInstall(backend="opencli", site=site),
+        )
+
+    def plugin_site(
+        self, site: str, command: str | None = None, profile: str | None = None
+    ) -> tuple[Provider, Profile]:
+        """Resolve runtime additions without registering them in the offline catalog."""
+        provider = self._plugin_target(site)
+        known = {c["name"] for c in provider.install.commands}
+        if command in known:
+            raise WriteBlocked(f"Use clitwy run {provider.id} {command} for this bundled command")
+        if command is not None and not re.fullmatch(NAME, command):
+            raise WriteBlocked("Invalid OpenCLI command")
+        selected = get_profile(provider.id, profile)
+        query = [f"{site} {command}"] if command else []
+        page = self._invoke(provider, selected, ["list", "--site", site, *query, "--limit", "100"]).data
+        rows = page.get("commands") if isinstance(page, dict) else None
+        if not isinstance(rows, list):
+            raise WriteBlocked("Invalid OpenCLI command list")
+        if query:
+            rows = [r for r in rows if isinstance(r, dict) and r.get("command") == query[0]]
+            if len(rows) != 1:
+                raise WriteBlocked("Missing or ambiguous OpenCLI command")
+        additions = runtime.plugin_commands(site, rows, known)
+        if not additions:
+            raise WriteBlocked("Unknown OpenCLI plugin or user command")
+        provider.install.commands = additions
+        return provider, selected
+
+    def run_plugin(
+        self, site: str, command: str, args: list[str], *, profile: str | None = None, allow_write: bool = False
+    ) -> RunResult:
+        """Run only runtime additions whose listing and live help agree."""
+        provider, selected = self.plugin_site(site, command, profile)
+        access = provider.install.commands[0]["access"]
+        if access == "write" and allow_write is not True:
+            raise WriteBlocked("OpenCLI write requires --allow-write")
+        help_result = self._invoke(provider, selected, [site, command, "--help"])
+        live = help_result.data
+        expected = {"site": site, "name": command, "access": access}
+        if not isinstance(live, dict) or any(live.get(k) != v for k, v in expected.items()):
+            raise WriteBlocked("OpenCLI help does not confirm the listed command and access")
+        if args == ["--help"]:
+            return help_result
+        return self._invoke(provider, selected, [site, command, *args])
 
     def plugin(self, action: str, args: list[str]) -> RunResult:
         actions = {"install": "install", "ls": "list", "rm": "uninstall", "update": "update"}

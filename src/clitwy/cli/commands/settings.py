@@ -8,6 +8,7 @@ import typer
 
 from clitwy.backends import resolve
 from clitwy.core.models import Profile, SecretRef
+from clitwy.names import UnknownProvider
 from clitwy.services import profile_service as service
 
 from ..output import emit
@@ -38,40 +39,53 @@ def secret_remove(ctx: typer.Context, ref: str) -> None:
     emit(ctx, service.secret_remove(SecretRef(path=ref)))
 
 
+def _provider_id(provider: str) -> str:
+    try:
+        return resolve(provider).id
+    except UnknownProvider:
+        if not provider.startswith("opencli:"):
+            raise
+        from clitwy.backends.opencli import OpenCLIBackend
+
+        site, _ = OpenCLIBackend().plugin_site(provider.removeprefix("opencli:"))
+        return site.id
+
+
 @profile.command("ls")
 def profile_list(ctx: typer.Context, provider: str) -> None:
-    emit(ctx, service.profile_list(resolve(provider).id))
+    emit(ctx, service.profile_list(_provider_id(provider)))
 
 
 @profile.command("add")
 def profile_add(ctx: typer.Context, provider: str, name: str, opencli_profile: str | None = None) -> None:
     emit(
-        ctx, service.profile_add(Profile(provider_id=resolve(provider).id, name=name, opencli_profile=opencli_profile))
+        ctx,
+        service.profile_add(Profile(provider_id=_provider_id(provider), name=name, opencli_profile=opencli_profile)),
     )
 
 
 @profile.command("show")
 def profile_show(ctx: typer.Context, provider: str, name: str | None = typer.Argument(None)) -> None:
-    emit(ctx, service.profile_show(resolve(provider).id, name or ctx.obj["profile"]))
+    emit(ctx, service.profile_show(_provider_id(provider), name or ctx.obj["profile"]))
 
 
 @profile.command("copy")
 def profile_copy(ctx: typer.Context, provider: str, source: str, name: str) -> None:
-    emit(ctx, service.profile_copy(resolve(provider).id, source, name))
+    emit(ctx, service.profile_copy(_provider_id(provider), source, name))
 
 
 @profile.command("rm")
 def profile_remove(ctx: typer.Context, provider: str, name: str) -> None:
-    emit(ctx, service.profile_remove(resolve(provider).id, name))
+    emit(ctx, service.profile_remove(_provider_id(provider), name))
 
 
 @profile.command("use")
 def profile_use(ctx: typer.Context, provider: str, name: str) -> None:
-    emit(ctx, service.profile_use(resolve(provider).id, name))
+    emit(ctx, service.profile_use(_provider_id(provider), name))
 
 
 def _scope(ctx: typer.Context, provider: str | None) -> tuple[str | None, str | None]:
-    return resolve(provider).id if provider else None, ctx.obj["profile"]
+    return _provider_id(provider) if provider else None, ctx.obj["profile"]
 
 
 @env.command("show")

@@ -6,6 +6,7 @@ from typing import Annotated, Literal
 import typer
 
 from clitwy.backends.opencli import OpenCLIBackend
+from clitwy.core.models import RunResult
 
 from ..output import emit
 
@@ -18,7 +19,26 @@ def plugin(
     action: Literal["install", "ls", "rm", "update"],
     args: Annotated[list[str] | None, typer.Argument()] = None,
 ) -> None:
-    result = OpenCLIBackend().plugin(action, args or [])
+    _output(ctx, OpenCLIBackend().plugin(action, args or []))
+
+
+@app.command(context_settings={"allow_interspersed_args": False})
+def run(
+    ctx: typer.Context,
+    site: str,
+    command: str,
+    args: Annotated[list[str] | None, typer.Argument()] = None,
+    profile: str | None = None,
+    allow_write: bool = typer.Option(False, "--allow-write"),
+) -> None:
+    """Run an installed plugin or user adapter. Put --allow-write before SITE."""
+    result = OpenCLIBackend().run_plugin(
+        site, command, args or [], profile=profile or ctx.obj["profile"], allow_write=allow_write
+    )
+    _output(ctx, result)
+
+
+def _output(ctx: typer.Context, result: RunResult) -> None:
     if ctx.obj["json"]:
         emit(ctx, result)
     else:
