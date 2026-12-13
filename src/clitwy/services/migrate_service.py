@@ -46,20 +46,26 @@ def detect() -> dict:
     }
 
 
-def _providers(kind: str, directory: Path, dry_run: bool) -> tuple[list[str], list[str]]:
-    bindings = records(binding_path(kind))
-    exports = records(export_path(kind))
+def _providers(kind: str, directory: Path) -> tuple[dict[Path, set[str]], list[str]]:
+    """Plan all exports before any launcher is published."""
+    try:
+        bindings = records(binding_path(kind))
+        exports = records(export_path(kind))
+    except (TypeError, ValueError):
+        raise ValueError(f"Invalid {kind} registry or export receipt") from None
     targets: dict[Path, set[str]] = {directory: set()}
     blocked = uninstalled_names()
     for folder, entries in exports.items():
         if not Path(folder).is_absolute() or not isinstance(entries, dict):
             raise ValueError("Invalid export receipt")
         targets.setdefault(Path(folder), set()).update(entries)
+    if any(not isinstance(row, dict) or not isinstance(row.get("clitw_mcp", {}), dict) for row in bindings.values()):
+        raise ValueError(f"Invalid {kind} registry entry")
     for name, row in bindings.items():
         if kind == "mcp" and not row.get("clitw_mcp"):
             continue
         targets[directory].add(name)
-    changes: list[str] = []
+    planned = {}
     conflicts: list[str] = []
     for folder, names in targets.items():
         selected = set()
@@ -83,11 +89,9 @@ def _providers(kind: str, directory: Path, dry_run: bool) -> tuple[list[str], li
                 if known != "link" and current(dest, name):
                     continue
             selected.add(name)
-        if selected and not dry_run and _export(kind, selected, folder, quiet=True, reconcile=False):
-            conflicts.extend(selected)
-        else:
-            changes.extend(selected)
-    return changes, conflicts
+        if selected:
+            planned[folder] = selected
+    return planned, conflicts
 
 
 def migrate(directory: Path | None = None, *, dry_run: bool = False, auto: bool = False, confirm: bool = False) -> dict:
@@ -96,17 +100,21 @@ def migrate(directory: Path | None = None, *, dry_run: bool = False, auto: bool 
     directory = (directory or default_bin()).expanduser().resolve()
     state = detect()
     with nullcontext() if dry_run else install_lock():
-        changes, conflicts = publish(directory, dict.fromkeys(ALIASES, "alias"), dry_run=dry_run)
-        for kind in ("mcp", "openapi"):
-            updated, blocked = _providers(kind, directory, dry_run)
-            changes.extend(updated)
-            conflicts.extend(blocked)
+        plans = {kind: _providers(kind, directory) for kind in ("mcp", "openapi")}
         imported: list[str] = []
         retained: list[str] = []
         if confirm and state["credentials"]:
             from clitwy.migrate.credentials import import_credentials
 
             imported, retained = import_credentials(dry_run=dry_run)
+        changes, conflicts = publish(directory, dict.fromkeys(ALIASES, "alias"), dry_run=dry_run)
+        for kind, (planned, blocked) in plans.items():
+            conflicts.extend(blocked)
+            for folder, selected in planned.items():
+                if not dry_run and _export(kind, selected, folder, quiet=True, reconcile=False):
+                    conflicts.extend(selected)
+                else:
+                    changes.extend(selected)
         marker = home() / ".migrated-3"
         if not dry_run and not conflicts and not retained and not os.path.lexists(marker):
             atomic(marker, "3\n")

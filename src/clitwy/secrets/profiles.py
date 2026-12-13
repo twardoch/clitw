@@ -125,6 +125,15 @@ def resolve_env(
         if s.default is not None
     }
     explicit = read_env(extra_env_file) if extra_env_file else {}
+    if (
+        not extra_env_file
+        and profile.name == "default"
+        and profile.env
+        and (os.getenv("CLITWY_DOTENV") or os.getenv("CLITW_DOTENV"))
+    ):
+        from clitwy.migrate.credentials import dotenv_overrides
+
+        explicit = dotenv_overrides(profile)
     global_env = _read().env
     merged = {**defaults, **global_env, **profile.env, **explicit, **os.environ}
     sensitive = {s.name for s in provider.settings if s.secret}

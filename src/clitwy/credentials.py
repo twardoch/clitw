@@ -30,11 +30,15 @@ def saved_values() -> dict[str, str]:
 
 def available_keys(file: Path | None = None) -> dict[str, str]:
     """Exported values override the selected dotenv, which overrides locally saved keys."""
+    return {**saved_values(), **explicit_keys(file)}
+
+
+def explicit_keys(file: Path | None = None) -> dict[str, str]:
+    """Resolve process and dotenv overrides without consulting stored credentials."""
     if file is None and (selected := os.getenv("CLITWY_DOTENV") or os.getenv("CLITW_DOTENV")):
         file = Path(selected).expanduser()
     if file and not file.is_file():
         raise ValueError("The selected dotenv file does not exist.")
-    values = saved_values()
     explicit = {
         **(dotenv_values(file, interpolate=False) if file else {}),
         **{k: v for k, v in os.environ.items() if v},
@@ -45,8 +49,7 @@ def available_keys(file: Path | None = None) -> dict[str, str]:
             return ""
         return re.sub(r"\$\{([A-Za-z_][A-Za-z_0-9]*)\}", lambda m: resolve(m[1], seen | {key}), explicit.get(key) or "")
 
-    values.update({key: resolved for key in explicit if (resolved := resolve(key, set()))})
-    return values
+    return {key: resolved for key in explicit if (resolved := resolve(key, set()))}
 
 
 def save_key(name: str, value: str) -> None:
@@ -70,7 +73,7 @@ def reviewed_openapi(name: str, entry: dict) -> bool:
 def binding_variables(auth: str) -> set[str]:
     from clitwy.openapi.state import HEADER
 
-    result = set()
+    result: set[str] = set()
     for header in auth.split(","):
         match = HEADER.fullmatch(header)
         if match and match[1].lower() != "user-agent":
@@ -103,7 +106,7 @@ def bundled_variables() -> set[str]:
     from clitwy.mcp.config import auth_variables, presets
     from clitwy.openapi._catalog import providers
 
-    names = set()
+    names: set[str] = set()
     for tool, probe in providers().values():
         names.update(binding_variables(tool.auth), binding_variables(probe.auth))
     for name, preset in presets().items():

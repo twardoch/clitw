@@ -2,7 +2,8 @@
 """Exercise confirmed imports against private state and a simulated keyring."""
 
 import json
-from unittest.mock import Mock
+import os
+from unittest.mock import Mock, patch
 
 import keyring
 import pytest
@@ -27,6 +28,7 @@ def legacy(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
     monkeypatch.delenv(KEY, raising=False)
     monkeypatch.delenv("CLITW_DOTENV", raising=False)
+    monkeypatch.delenv("CLITWY_DOTENV", raising=False)
     monkeypatch.setattr(keyring, "get_keyring", lambda: pytest.fail("unexpected keyring access"))
     path = tmp_path / "credentials.json"
     atomic(path, json.dumps({KEY: "legacy-value", "MAGNIFIC_API_KEY": "other-value", "unknown": "retained"}))
@@ -107,3 +109,50 @@ def test_malformed_source_fails_without_exposing_values(legacy, capsys):
     assert main(["migrate", "--confirm"]) != 0
     assert "legacy-value" not in str(capsys.readouterr())
     assert legacy.read_text() == '{"unknown":["legacy-value"]}'
+
+
+@pytest.mark.parametrize("variable", ["CLITW_DOTENV", "CLITWY_DOTENV"])
+def test_selected_dotenv_still_overrides_migrated_secret(legacy, backend, monkeypatch, variable):
+    dotenv = legacy.parent / "selected.env"
+    dotenv.write_text("PREFERRED=preferred\nOCTEN_API_KEY=${PREFERRED}\n")
+    monkeypatch.setenv(variable, str(dotenv))
+    monkeypatch.delenv("PREFERRED", raising=False)
+    seen = []
+
+    def invoke(argv, *, env, **kwargs):
+        with patch.dict(os.environ, env, clear=True):
+            seen.append(available_keys()[KEY])
+        return RunResult(exit_code=0)
+
+    monkeypatch.setattr(procs, "run", invoke)
+    assert run("mcp:octen", ["--list"], capture=True).exit_code == 0
+    assert REF.path in migrate(confirm=True)["imported"]
+    assert run("mcp:octen", ["--list"], capture=True).exit_code == 0
+    monkeypatch.setenv(KEY, "exported")
+    assert run("mcp:octen", ["--list"], capture=True).exit_code == 0
+    assert seen == ["preferred", "preferred", "exported"]
+    assert KeyringStore().get(REF) == "legacy-value"
+
+
+def test_probe_only_credentials_are_not_attached_to_tenant_endpoints(legacy):
+    from clitwy.credentials import binding_variables, bundled_variables
+    from clitwy.migrate.credentials import _bindings
+    from clitwy.openapi._catalog import providers
+
+    excluded = bundled_variables() - set().union(*_bindings().values())
+    tenant_probes = set().union(
+        *(binding_variables(probe.auth) for tool, probe in providers().values() if not tool.base)
+    )
+    assert excluded == tenant_probes
+    atomic(legacy, json.dumps(dict.fromkeys(excluded, "private")))
+    assert not migrate(confirm=True)["imported"]
+    assert set(available_keys()) >= excluded
+
+
+@pytest.mark.parametrize("data", [[], {"mcx-test": None}, {"mcx-test": {"clitw_mcp": "malformed"}}])
+def test_bad_registry_stops_before_publishing_or_importing(legacy, data, capsys):
+    atomic(legacy.parent / "registry/baked.json", json.dumps(data))
+    assert main(["migrate", "--confirm"]) != 0
+    assert "registry" in capsys.readouterr().err
+    assert not (legacy.parent / "test-bin").exists()
+    assert not (legacy.parent / ".migrated-3").exists()

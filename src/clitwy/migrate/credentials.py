@@ -4,8 +4,8 @@
 from keyring.errors import KeyringError
 
 from clitwy.core.catalog import load_catalog
-from clitwy.core.models import SecretRef
-from clitwy.credentials import binding_variables, oauth_client_variables, saved_values
+from clitwy.core.models import Profile, SecretRef
+from clitwy.credentials import binding_variables, explicit_keys, oauth_client_variables, saved_values
 from clitwy.mcp.config import auth_variables, presets
 from clitwy.openapi._catalog import providers
 from clitwy.secrets import profiles
@@ -27,6 +27,19 @@ def _bindings() -> dict[str, set[str]]:
         elif provider.backend == "openapi" and name in openapi and openapi[name][0].base:
             bindings[provider.id] = binding_variables(openapi[name][0].auth)
     return bindings
+
+
+def dotenv_overrides(profile: Profile) -> dict[str, str]:
+    """Preserve 2.x precedence only for reviewed, canonical default references."""
+    keys = {
+        key
+        for key in _bindings().get(profile.provider_id, set())
+        if profile.env.get(key) == SecretRef(path=f"clitwy/{profile.provider_id}/default/{key}")
+    }
+    if not keys:
+        return {}
+    values = explicit_keys()
+    return {key: values[key] for key in keys & values.keys()}
 
 
 def import_credentials(*, dry_run: bool) -> tuple[list[str], list[str]]:
