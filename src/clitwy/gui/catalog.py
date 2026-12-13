@@ -33,10 +33,7 @@ class Snapshot:
 
 
 def snapshot(request: Request) -> Snapshot:
-    state = request.app.state
-    if not hasattr(state, "catalog"):
-        state.catalog = Snapshot()
-    return state.catalog
+    return request.app.state.catalog
 
 
 def _values(p: Provider, installed: bool) -> dict:

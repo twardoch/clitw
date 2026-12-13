@@ -43,6 +43,17 @@ def login(client: TestClient) -> str:
     return client.app.state.csrf
 
 
+def test_catalog_when_serving_pages_then_reuse_startup_snapshot(client: TestClient):
+    snapshot = client.app.state.catalog
+    assert snapshot.providers
+    login(client)
+    assert client.get("/").status_code == 200
+    assert client.get("/catalog").status_code == 200
+    assert client.app.state.catalog is snapshot
+    with TestClient(create_app(), base_url=ORIGIN) as other:
+        assert other.app.state.catalog is not snapshot
+
+
 def test_access_when_token_origin_or_csrf_invalid_then_forbidden(client: TestClient):
     assert client.get("/jobs").status_code == client.get("/?token=wrong").status_code == 403
     csrf = login(client)

@@ -19,6 +19,7 @@ from starlette.staticfiles import StaticFiles
 from clitwy.core.errors import ClitwyError
 from clitwy.services.job_service import Jobs
 
+from .catalog import Snapshot
 from .routes import agents, catalog, dashboard, jobs, profiles
 from .security import LocalAccess
 
@@ -47,6 +48,7 @@ def create_app(token: str | None = None) -> Starlette:
     )
     app.state.token = token or secrets.token_urlsafe(32)
     app.state.csrf = secrets.token_urlsafe(32)
+    app.state.catalog = Snapshot()
     app.state.jobs = Jobs()
     return app
 
