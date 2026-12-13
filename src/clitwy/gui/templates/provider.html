@@ -13,9 +13,11 @@
       {% if installed %}
       <span class="badge success">Installed {{ version }}</span>
       <form method="post" action="/providers/{{ provider.id }}/upgrade">{{ token() }}<button>Upgrade</button></form>
+      {% if not provider.install.members %}
       <form method="post" action="/providers/{{ provider.id }}/uninstall" data-confirm="Uninstall {{ provider.name }}?">
         {{ token() }}<button class="secondary">Uninstall</button>
       </form>
+      {% endif %}
       {% elif not manual %}
       <form method="post" action="/providers/{{ provider.id }}/install" class="row">
         {{ token() }}
@@ -28,6 +30,15 @@
     </div>
   </header>
   <p>{{ provider.description }}</p>
+  {% if provider.install.members %}
+  <section class="panel stack">
+    <h2>Bundle members</h2>
+    <p>To uninstall a member, open its provider page.</p>
+    <div class="row">
+      {% for member in provider.install.members %}<a href="/providers/{{ member }}">{{ member }}</a>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
   <div class="row">
     {% for kind in provider.kind|sort %}<span class="badge">{{ kind|upper }}</span>{% endfor %}
     <span>Catalog version <code>{{ provider.source.version or provider.source.commit }}</code></span>

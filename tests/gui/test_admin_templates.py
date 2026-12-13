@@ -54,3 +54,11 @@ def test_unavailable_agent_when_rendered_then_warns_and_omits_actions(templates:
     assert "Configuration unavailable for codex" in html
     assert "No agent access configured" not in html
     assert "/agents/preview" not in html and "/agents/restore" not in html
+
+
+def test_installed_bundle_when_rendered_then_links_to_individual_uninstalls(templates: jinja.Environment) -> None:
+    bundle = load_catalog()["cla:3d-cad"]
+    html = templates.get_template("provider.html").render(provider=bundle, installed=True)
+    assert "/uninstall" not in html
+    for member in bundle.install.members:
+        assert f'href="/providers/{member}"' in html
