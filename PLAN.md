@@ -14,7 +14,7 @@ Out of scope, unless the user asks: telemetry or analytics in clitwy itself, a h
 
 ## Qualification and remaining work
 
-The implementation lives on `issue-102`. Treat the phase descriptions below as the design record. See [TODO.md](TODO.md) for individual acceptance checks and [WORK.md](WORK.md) for runs and limitations.
+The issue 102 implementation is on `main`. Treat the phase descriptions below as the design record. See [TODO.md](TODO.md) for individual acceptance checks and [WORK.md](WORK.md) for runs and limitations.
 
 - L11-10 still needs a CLI equivalent for cancelling an in-memory GUI job. Confirm cancellation in the issuing server session, reject unknown jobs and preserve loopback authentication before offering a copyable command.
 - L12-10 and L14-05 require green hosted runs on macOS, Linux and Windows. The Windows job currently runs portable contracts, installed examples and the browser suite. Port the remaining POSIX fixtures before claiming equivalent full-suite coverage.

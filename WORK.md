@@ -4,6 +4,16 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-12-13 — main integration and private inventory support
+
+Fast-forwarded main through the 89 issue 102 commits at d33f2ac. Compared the in-flight provider checks with their baseline, preserved drafts locally and verified branch ancestry before removing the merged worktree.
+
+Added a count-only inventory audit and exact MCP catalog fallback. The private overlay reached 11 additional bundled services. Installed state is excluded from coverage. No input metadata was copied into the distribution.
+
+Three staged plugins on OpenCLI 2.1.0 exposed 279 commands across 86 sites, including six writes. Two helper-based entries required bundling in the staging copy. Verified discovery, named-profile help and the exact filtered result without running account actions. One site lookup fell from 8.16 seconds to 0.71 seconds on this machine.
+
+After updating the compatibility check for the additive help option, the original 2.x fixture remained unchanged. Python 3.12 passed 597 offline tests and 70 installed examples. Python 3.14 passed 79 focused checks and 47 functional browser tests. The wheel audit verified 717 providers and two licensed assets. Ruff, formatting, strict docs and independent review passed. Hosted CI and consistent first paint remain open in PLAN.
+
 ## 2026-12-03 — Octen MCP and installed provider checks
 
 Added and installed `mcx-octen-mcpk`. The hosted MCP server returned 21 tools. Its monitor-list read accepted the configured key and returned HTTP 401 for a deliberately invalid key. The same read passed from an isolated wheel installation. The public Octen API has no balance endpoint. The optional billable Pulse Search probe was tested with a fixture and left unrun against the live account.

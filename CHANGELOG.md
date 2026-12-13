@@ -6,6 +6,9 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Added a count-only inventory audit with `clitwy info --file FILE --coverage`. A single exact bundled MCP reference can now resolve a record when command and variable mappings are absent.
+- Added `clitwy opencli commands [SITE]` to list runtime additions and their read or write access. Site queries request only the matching pages. The OpenCLI guide covers plugins with multiple sites and helper-based registration.
+
 - Signing out of a copied thenavidm profile now removes its reference to the original profile’s credential while leaving the original signed in. Job events reject nonfinite numbers so replay preserves the data.
 
 - Added runtime execution for Flow and GSC. Checked the access level and live help for all 22 commands. Regenerated the 39 thenavidm records from pinned sources and corrected the Flodesk authentication setting.

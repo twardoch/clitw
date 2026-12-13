@@ -55,6 +55,10 @@ Start `clitwy gui` with the GUI extra installed. Open **Catalog**, search for **
 | [CLI-Anything](src_docs/md/clianything.md) | Preview package installations and check which applications a harness needs. |
 | [Local](src_docs/md/local.md) | Register existing commands without copying their executables. |
 
+To check a private inventory without displaying its contents, run `clitwy info --file ~/env/envinfo.yaml --coverage`. The [metadata guide](src_docs/md/integrations.md) explains how records match bundled services.
+
+After installing a trusted OpenCLI plugin, run `clitwy opencli commands` to see which sites and commands the runtime discovered. Add a site name to limit the lookup to that site.
+
 Browse the [getting started guide](src_docs/md/index.md), [profiles and credentials](src_docs/md/profiles.md), [agent setup and skills](src_docs/md/exposure.md) and [Python API](src_docs/md/automation.md). The [operations guide](src_docs/md/operations.md) covers groups and provider checks.
 
 ## Development
