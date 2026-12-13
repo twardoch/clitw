@@ -54,3 +54,18 @@ def test_check_uses_selected_profile_and_explicit_env(tmp_path, monkeypatch):
     calls.clear()
     assert api.check("octen")[0]["connectivity"] == "reachable"
     assert calls == [("work", "profile-key")] * 2
+
+
+def test_first_run_does_not_mix_install_output_into_provider_streams(monkeypatch, capsys):
+    from clitwy.backends import get_backend
+    from clitwy.core.models import RunResult
+    from clitwy.paths import provider_path
+
+    def execute(provider, profile, argv, *, capture):
+        assert provider_path(provider.name).is_file()
+        return RunResult(exit_code=0, stdout="[]", data=[])
+
+    monkeypatch.setattr(get_backend("mcp"), "run", execute)
+    result = api.run("mcp:octen", capture=True)
+    assert result.data == [] and result.stdout == "[]"
+    assert capsys.readouterr() == ("", "")

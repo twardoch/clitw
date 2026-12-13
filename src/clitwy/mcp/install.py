@@ -287,6 +287,7 @@ def install(
     auth_mode: str | None = None,
     installed: set[str] | None = None,
     discover=None,
+    quiet: bool = False,
 ) -> int:
     conf, rows = read_config(source, direct_name, auth_mode=auth_mode)
     chosen = {resolve_name(n, rows) for n in names}
@@ -353,7 +354,8 @@ def install(
                 registry[name], scripts[name] = data, script
                 messages.append(f"Installed {name}")
             except ValueError as exc:
-                print(f"{name}: {exc}", file=sys.stderr)
+                if not quiet:
+                    print(f"{name}: {exc}", file=sys.stderr)
                 errors += 1
         # A direct invocation adds one binding. It has no list of removed servers.
         for name, reg in ({} if source.startswith(DIRECT_SOURCES) else old).items():
@@ -374,8 +376,9 @@ def install(
         commit(registry_path, old, registry, scripts)
         if installed is not None:
             installed.update(n for n, body in scripts.items() if body is not None)
-        for line in messages:
-            print(line)
+        if not quiet:
+            for line in messages:
+                print(line)
     return int(bool(errors))
 
 

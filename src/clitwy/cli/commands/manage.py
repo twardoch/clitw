@@ -1,8 +1,6 @@
 # this_file: src/clitwy/cli/commands/manage.py
 """Unified installation and upgrade jobs."""
 
-import sys
-from contextlib import redirect_stdout
 from typing import Literal
 
 import typer
@@ -16,7 +14,7 @@ from ..output import show_job
 
 
 def _change(ctx: typer.Context, name: str, **opts) -> None:
-    with Console(stderr=True).status(f"{ctx.info_name} {name}"), redirect_stdout(sys.stderr):
+    with Console(stderr=True).status(f"{ctx.info_name} {name}"):
         result = change(ctx.info_name, name, **opts)
     show_job(ctx, result)
 

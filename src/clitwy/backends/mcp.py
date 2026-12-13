@@ -54,7 +54,7 @@ def _publish(provider: Provider) -> int:
     if preset := presets().get(name):
         if preset["url"] != spec.url:
             raise ValueError("Bundled provider endpoint mismatch")
-        return install("catalog", [name])
+        return install("catalog", [name], quiet=True)
 
     config, data = _config(provider)
     with install_lock():
@@ -65,7 +65,7 @@ def _publish(provider: Provider) -> int:
         try:
             if name not in read_config(str(config))[1]:
                 raise ValueError("MCP name does not match the auth method")
-            success = install(str(config), [name]) == 0
+            success = install(str(config), [name], quiet=True) == 0
             return int(not success)
         finally:
             if not success:
