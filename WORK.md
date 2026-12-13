@@ -130,3 +130,9 @@ The default profile retains the original endpoint cache. Named profiles use hash
 With `CLITWY_OAUTH_KEYRING=1`, the adapter subclasses the pinned mcp2cli 3.9.0 storage class. Its three path attributes route to keyring entries because upstream also reads and writes client registration outside the async storage methods. A null backend fails closed. Switching the flag does not migrate or erase the other store. The flag remains opt-in pending upstream hooks and platform testing.
 
 The native provider test uses a fake keyring and an isolated home. It saves a confidential client, access and refresh tokens and absolute expiry, reopens them, checks profile isolation and confirms no files were created before logout. Refresh and logout may create an empty lock file. No real keychain, browser or account was exercised. The selected keyring backend controls its own persistence.
+
+The review reproduction with a locked fake keyring now returns unknown status and a terminal failed logout job without leaking the backend exception. Explicit login and subsequent verification resolve profile environment values in the child process. The combined run passed 85 tests before the locked-keyring fix, followed by 53 focused passing tests including both regression cases. Ruff and diff checks passed.
+
+### Backend checks
+
+The isolated 09c8389 worktree passed 393 tests with one deselected on Python 3.14. A later combined run passed 418 tests with two optional tests deselected. Strict docs, Ruff and formatting passed. CodeGraph identified 16 affected test modules in the original checkout. Anonymous wheel checks reached Cloudflare Docs, crates.io and Countries GraphQL. No authenticated account or browser was used.

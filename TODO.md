@@ -42,12 +42,12 @@ Owns: `backends/mcp2cli_adapter.py`, `backends/mcp.py`, `backends/openapi.py`, `
 - [x] L2-01: Move every mcp2cli private symbol and monkeypatch (`_main_impl`, `_split_at_subcommand`, `_build_main_parser`, `_exc_leaves`, `_json_pointer_*`, `build_oauth_provider`, `resolve_refs`, `streamable_http_client`) into `mcp2cli_adapter.py` · depends: L0-07 · verify: grep finds `mcp2cli.` only in the adapter; all tests pass
 - [x] L2-02: Contract tests for each adapter-used mcp2cli symbol (signature, behaviour) at 3.9.0 · depends: L2-01 · verify: tests fail when run against a deliberately mismatched stub
 - [x] L2-03: Move the Higgsfield, DocuSign and LMNT special cases into `quirks/`, registered by provider id · depends: L2-01 · verify: grep finds no provider names in core or backends; affected provider tests pass
-- [ ] L2-04: `backends/mcp.py` implementing `Backend` (install, status, auth, run, serve_command, skill = generated) by porting `mcp/install.py`, `runtime.py`, `login.py`, `oauth.py`, `probe.py` and `config.py`, with shared install/try helpers · depends: L1-04, L2-01 · verify: existing MCP tests pass through the new backend; isolated-wheel `mcp try` on an anonymous provider
+- [x] L2-04: `backends/mcp.py` implementing `Backend` (install, status, auth, run, serve_command, skill = generated) by porting `mcp/install.py`, `runtime.py`, `login.py`, `oauth.py`, `probe.py` and `config.py`, with shared install/try helpers · depends: L1-04, L2-01 · verify: existing MCP tests pass through the new backend; isolated-wheel `mcp try` on an anonymous provider
 - [ ] L2-05: `backends/openapi.py`, ported from `openapi/*`, including Swagger 2 conversion and spec snapshots · depends: L1-04, L2-01 · verify: existing OpenAPI tests pass; `mcx-crates-io-apik get-site-metadata` works from an isolated wheel
-- [ ] L2-06: `backends/local.py`, generalising `mcp install --stdio` to any local stdio MCP executable or plain CLI · depends: L2-04 · verify: the DaVinci-Resolve-style fixture executable lists its tools
+- [x] L2-06: `backends/local.py`, generalising `mcp install --stdio` to any local stdio MCP executable or plain CLI · depends: L2-04 · verify: the DaVinci-Resolve-style fixture executable lists its tools
 - [x] L2-07: Split `health/` (from health.py and health_probes.py) to read recipes from `catalog/health.json`; `health_legacy.py` stays where it is and is imported unchanged (L13-04 moves it later) · depends: L1-03 · verify: test_health passes unchanged
-- [ ] L2-08: The `upgrade` operation for mcp and openapi providers (re-snapshot the spec, re-pin) · depends: L2-04, L2-05 · verify: test upgrades a fixture spec and keeps the old snapshot
-- [ ] L2-09: `backends/graphql.py` through the adapter, plus one curated, tested public GraphQL entry · depends: L2-01 · verify: `-m network` test lists GraphQL commands
+- [x] L2-08: The `upgrade` operation for mcp and openapi providers (re-snapshot the spec, re-pin) · depends: L2-04, L2-05 · verify: test upgrades a fixture spec and keeps the old snapshot
+- [x] L2-09: `backends/graphql.py` through the adapter, plus one curated, tested public GraphQL entry · depends: L2-01 · verify: `-m network` test lists GraphQL commands
 - [x] L2-10: Upstream issues or PR drafts for mcp2cli public hooks (OAuth provider factory, ref resolver, runtime-configurable dirs), saved in `issues/` · depends: L2-02 · verify: drafts exist and cite the adapter lines
 
 ## Lane L3: secrets, profiles, env, OAuth (W1)
@@ -56,9 +56,9 @@ Owns: `secrets/*`, `services/profile_service.py`, `services/auth_service.py`. (T
 - [x] L3-01: `FileStore`, ported from `credentials.py` (0600, owner check, symlink refusal) · depends: L0-07 · verify: existing test_credentials passes against FileStore
 - [x] L3-02: Add the `keyring` dependency; `KeyringStore` using `keyring`, with automatic fallback and a one-time warning when no backend exists · depends: L3-01 · verify: tests with a fake keyring backend and with the null backend (fallback path)
 - [x] L3-03: `secrets/profiles.py`: profile CRUD, default profile per provider, `resolve_env()` with ADR-3 precedence and a redaction list · depends: L3-01 · verify: precedence matrix tests (env > --env-file > profile > global > catalog default)
-- [ ] L3-04: `services/auth_service.py`: login, logout, status and refresh dispatched to each backend; `auth --list` and `--skip-through` kept · depends: L3-03, L2-04 · verify: test_cli auth cases pass; status JSON schema test
-- [ ] L3-05: `secrets/oauth.py`: per-profile mcp2cli token dirs, a status reader and logout (moved from `mcp/oauth.py`, refresh and scope preservation kept) · depends: L3-03, L2-01 · verify: two profiles for one provider keep separate token dirs; refresh test passes
-- [ ] L3-06: Spike: keyring-backed mcp2cli `TokenStorage` through the adapter behind `CLITWY_OAUTH_KEYRING=1` · depends: L3-05 · verify: a written report in WORK.md, plus a test proving tokens never touch disk when the flag is on
+- [x] L3-04: `services/auth_service.py`: login, logout, status and refresh dispatched to each backend; `auth --list` and `--skip-through` kept · depends: L3-03, L2-04 · verify: test_cli auth cases pass; status JSON schema test
+- [x] L3-05: `secrets/oauth.py`: per-profile mcp2cli token dirs, a status reader and logout (moved from `mcp/oauth.py`, refresh and scope preservation kept) · depends: L3-03, L2-01 · verify: two profiles for one provider keep separate token dirs; refresh test passes
+- [x] L3-06: Spike: keyring-backed mcp2cli `TokenStorage` through the adapter behind `CLITWY_OAUTH_KEYRING=1` · depends: L3-05 · verify: a written report in WORK.md, plus a test proving tokens never touch disk when the flag is on
 - [x] L3-07: `secrets/envfiles.py`: dotenv import and export, masked show; global and per-profile env · depends: L3-03 · verify: import → export round trip with values masked on screen
 - [x] L3-08: Service functions for `secret`, `profile` and `env` operations, with typed results ready for the CLI and GUI (`services/profile_service.py`) · depends: L3-03, L3-07 · verify: service unit tests; `--json` result schemas defined
 
@@ -74,7 +74,7 @@ Owns: `runtimes/*`.
 ## Lane L4: opencli backend (W2)
 Owns: `backends/opencli*`, `scripts/importers/opencli.py`, `catalog/sources/opencli.json`, `tests/fixtures/opencli/`.
 
-- [ ] L4-01: Record contract fixtures at the pin: `opencli --version`, `list --catalog -f json`, `doctor -f json`, `auth status -f json`, `<site> <cmd> --help -f json`, success and error envelopes · depends: L0-05 · verify: fixtures committed, no personal data (grep review)
+- [x] L4-01: Record contract fixtures at the pin: `opencli --version`, `list --catalog -f json`, `doctor -f json`, `auth status -f json`, `<site> <cmd> --help -f json`, success and error envelopes · depends: L0-05 · verify: fixtures committed, no personal data (grep review)
 - [ ] L4-02: Importer from `cli-manifest.json` → `sources/opencli.json`: one provider per site with sub-commands (access, strategy, args, columns), license Apache-2.0 and provenance · depends: L1-03, L4-01 · verify: 171 sites and 1,226 commands imported; validation passes
 - [ ] L4-03: install and upgrade: `npm i -g @jackwener/opencli@<pin>` with Node prerequisite checks; uninstall · depends: L7-01, L4-01 · verify: `-m node` real install in a temporary npm prefix; `opencli --version` matches the pin
 - [ ] L4-04: Guided extension setup: open the Web Store page, poll `doctor` until `extensionConnected`, offer `OPENCLI_CDP_ENDPOINT` as the alternative · depends: L4-03, L7-02 · verify: fixture-driven state-machine test; manual `-m chrome` check logged in WORK.md

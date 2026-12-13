@@ -6,6 +6,10 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Added local, MCP and GraphQL backends and upgrade checks (L2-04, L2-06, L2-08, L2-09). The isolated wheel discovered two Cloudflare Docs tools and six Countries GraphQL commands.
+- Isolated named OAuth profiles and added opt-in keyring storage (L3-04 through L3-06). Tests verified that a locked store reports failure without exposing the underlying exception.
+- Recorded the OpenCLI 2.1.0 contracts, including pagination and unsupported JSON options. All six fixture replay tests passed (L4-01).
+
 - Protected standalone launchers from conflicting state directories and prevented user catalog records from replacing bundled identities. Preserved all 398 legacy views in the merged catalog (L1-02, L1-03).
 - Registered provider quirks under canonical and historical names. Moved health probes into a package with the same 135 recipes (L2-03, L2-07).
 - Added profile management and masked environment import and export. Malformed imports fail before writing and validation errors hide private values (L3-03, L3-07, L3-08).
