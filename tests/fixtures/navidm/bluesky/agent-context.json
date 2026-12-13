@@ -1,0 +1,142 @@
+{
+  "name": "bluesky",
+  "version": "2.1.0",
+  "framework": {
+    "name": "slipway",
+    "version": "0.1.24"
+  },
+  "binaries": {
+    "mcp": "bluesky-mcp",
+    "cli": "bluesky-cli"
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "unexpected error",
+    "2": "usage error, or a write the guard refused",
+    "3": "not found",
+    "4": "authentication or permission",
+    "5": "upstream API error or timeout",
+    "7": "rate limited",
+    "10": "nothing configured"
+  },
+  "settings": [
+    {
+      "env": "BLUESKY_IDENTIFIER",
+      "set": false,
+      "description": "Your full handle, for example you.bsky.social."
+    },
+    {
+      "env": "BLUESKY_APP_PASSWORD",
+      "set": false,
+      "secret": true,
+      "description": "An app password from bsky.app/settings/app-passwords."
+    },
+    {
+      "env": "BLUESKY_ACCOUNTS",
+      "set": false,
+      "secret": true,
+      "description": "Several accounts at once: [{\"handle\":\"…\",\"app_password\":\"…\"}]."
+    },
+    {
+      "env": "BLUESKY_SERVICE_URL",
+      "set": false,
+      "description": "Your PDS. Defaults to https://bsky.social."
+    },
+    {
+      "env": "BLUESKY_DEFAULT_ACCOUNT",
+      "set": false,
+      "description": "Which handle acts when a tool names none."
+    },
+    {
+      "env": "BLUESKY_REQUEST_TIMEOUT_MS",
+      "set": false,
+      "description": "Per-request deadline. Defaults to 30000."
+    },
+    {
+      "env": "BLUESKY_MIN_REQUEST_INTERVAL_MS",
+      "set": false,
+      "description": "Spacing between requests. Defaults to 120."
+    },
+    {
+      "env": "BLUESKY_MAX_RETRIES",
+      "set": false,
+      "description": "Retries on 429 and 5xx. Defaults to 3."
+    },
+    {
+      "env": "BLUESKY_PUBLIC_API",
+      "set": false,
+      "description": "Public API for reads that need no account. Defaults to https://public.api.bsky.app."
+    },
+    {
+      "env": "BLUESKY_VIDEO_SERVICE",
+      "set": false,
+      "description": "Video upload service. Defaults to https://video.bsky.app."
+    },
+    {
+      "env": "BLUESKY_VIDEO_SERVICE_DID",
+      "set": false,
+      "description": "The video service's DID. Defaults to did:web:video.bsky.app."
+    },
+    {
+      "env": "BLUESKY_USER_AGENT",
+      "set": false,
+      "description": "Sent on every request. Defaults to bluesky-mcp."
+    },
+    {
+      "env": "BLUESKY_READ_ONLY",
+      "value": false,
+      "description": "hide and refuse every write"
+    },
+    {
+      "env": "BLUESKY_ALLOW_DESTRUCTIVE",
+      "value": true,
+      "description": "allow public or irreversible writes"
+    },
+    {
+      "env": "BLUESKY_SURFACE",
+      "value": "full",
+      "description": "full tool list, or search for very large catalogs"
+    },
+    {
+      "env": "BLUESKY_AUDIT_LOG",
+      "value": null,
+      "description": "file that records every attempted write"
+    },
+    {
+      "env": "BLUESKY_TOOL_TIMEOUT_MS",
+      "value": null,
+      "description": "deadline for any tool"
+    },
+    {
+      "env": "BLUESKY_CONFIRM",
+      "value": "human",
+      "description": "who confirms a confirmed call over MCP: human asks a person where the client can, model accepts confirm: true"
+    },
+    {
+      "env": "BLUESKY_HTTP_PORT",
+      "value": null,
+      "description": "port for --http, 8787 when unset"
+    },
+    {
+      "env": "BLUESKY_HTTP_HOST",
+      "value": null,
+      "description": "address for --http, 127.0.0.1 when unset; any other needs a token"
+    },
+    {
+      "env": "BLUESKY_HTTP_TOKEN",
+      "set": false,
+      "secret": true,
+      "description": "bearer token --http requires"
+    },
+    {
+      "env": "BLUESKY_HTTP_ALLOWED_ORIGINS",
+      "value": null,
+      "description": "browser origins beyond localhost that may call --http, comma-separated"
+    },
+    {
+      "env": "BLUESKY_DEBUG",
+      "value": false,
+      "description": "print debug lines on stderr"
+    }
+  ]
+}

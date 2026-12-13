@@ -309,10 +309,11 @@ Exit criterion: the existing behaviour suite passes unchanged, apart from intend
 - **Prerequisites:** Node ≥20.18.1 (`runtimes/node.py`); Chrome, Edge, Brave or Arc; the extension, checked through `opencli doctor -f json` (`extensionConnected`, `extensionVersion`); daemon port 19825 free or owned by opencli.
 - **Install and upgrade:**
   - clitwy runs `npm i -g @jackwener/opencli@<pinned>`, or an equivalent with the user's npm prefix.
+  - Resolve the npm binary explicitly. A pre-existing OpenCLIApp shim may own the same command name.
   - The extension is a guided step: clitwy opens the Chrome Web Store page (id `ildkmabpimmkaediidaifkhjpohdnifk`) and polls `doctor` until the extension is connected.
   - `CDP_ENDPOINT` is offered for headless use.
-- **Catalog:** a build-time import from `cli-manifest.json` at the pin produces one provider per **site**. Commands stay as sub-entries with `access`, `strategy`, `args` and `columns`, which keeps the catalog small. The runtime refresh is `opencli list --catalog -f json`, so user and plugin adapters show up too.
-- **Plugins:** `clitwy opencli plugin {install,ls,rm,update}` passes through to `opencli plugin …`, and `plugins.lock.json` is read for status.
+- **Catalog:** a build-time import from `cli-manifest.json` at the pin produces one provider per **site**. Commands stay as sub-entries with `access`, `strategy`, `args` and `columns`, which keeps the catalog small. Try `opencli list --catalog -f json` for builds supporting it. On a reported unknown option, page through `opencli list --limit 100 --offset N -f json` using `data.nextOffset`. Treat runtime-only commands as untrusted until their access level is known.
+- **Plugins:** `clitwy opencli plugin {install,ls,rm,update}` maps to upstream `install`, `list`, `uninstall` and `update`, and `plugins.lock.json` is read for status.
 - **Auth:** `auth_status` runs `opencli auth status -f json`. `auth_login` runs the site's `login` command in a visible browser, with `--profile` mapped from the clitwy profile. Exit code 77 maps to `AuthRequired`, and 69 maps to `BridgeUnavailable`, which leads to a `doctor` hint.
 - **Run:** `clitwy run opencli:<site> <cmd> …` executes `opencli <site> <cmd> -f json`. clitwy parses the envelope and refuses `access: write` commands unless they are allowed.
 - **Exposure:** opencli has no MCP server, so exposure is `skill` only. Its upstream skills come from `opencli skills read -f json`. A per-site generated skill lists the commands.
@@ -323,6 +324,7 @@ Exit criterion: the existing behaviour suite passes unchanged, apart from intend
 - **Install modes:**
   - `npx` (default, nothing installed globally; the version is pinned in the command).
   - `global`: `npm i -g @thenavidm/<x>-mcp-cli@<ver>`.
+  - For unpublished pins, build from the exact source SHA in a temporary directory, using the checked-in lockfile, disabled lifecycle scripts and the TypeScript compiler. Install the resulting local tarball. Never silently substitute a different version.
   - Use the WhatsApp npm launcher under `npm/` for the Go binary and the Instagram Python project through uv. Derive capabilities from each declared executable and its help.
 - **Run:** `<svc>-cli <tool> --agent`, with env injected from the profile. Exit codes map as 4 → `AuthRequired`, 10 → `Unconfigured`, 7 → `RateLimited`. Tagged-text output is passed through, and JSON is parsed only when present.
 - **Serve:** `ServeSpec` is `npx -y -p @thenavidm/<x>@<ver> <svc>-mcp` (stdio), wrapped by `clitwy serve` so secrets come from the profile.
