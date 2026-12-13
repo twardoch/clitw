@@ -13,13 +13,10 @@ from pathlib import Path
 
 from clitwy.names import provider_name
 from clitwy.paths import home, install_lock, provider_path, registry_dir, uninstalled_names
+from clitwy.quirks import RETIREMENTS
 
 from ._catalog import auth_kind, legacy_aliases, providers
 from .state import NAME, atomic, registry, wrapper
-
-# LMNT announced its shutdown at https://www.lmnt.com/. Both stock names used this exact snapshot.
-LMNT_NAMES = {"mcx-lmnt", "mcx-lmnt-apik"}
-LMNT_SNAPSHOT = "0bf07de5e45cda86364d086ae7366342bc165fe6f03895d5095fe1c450ba47dc"
 
 # Historical signatures only. These origins are never used for discovery or requests.
 RETIRED = dict.fromkeys(
@@ -43,17 +40,14 @@ RETIRED.update(
         ),
         "mcx-gemelo-api": ("https://api.gemelo.ai/", "X-API-Key:env:GEMELO_API_KEY,X-Client-Key:env:GEMELO_CLIENT_KEY"),
         "mcx-goog-io": ("https://api.goog.io", ""),
-        **dict.fromkeys(LMNT_NAMES, ("https://api.lmnt.com", "x-api-key:env:LMNT_API_KEY")),
+        **{name: rule.SIGNATURE for name, rule in RETIREMENTS.items()},
         "mcx-searchly": ("https://searchly.asuarez.dev/api/v1", ""),
     }
 )
 
 
 def former_default(name: str, entry: dict) -> bool:
-    if name in LMNT_NAMES and (
-        Path(entry.get("source", "")).name != LMNT_SNAPSHOT + ".json"
-        or entry.get("description") != "LMNT — low-latency speech synthesis"
-    ):
+    if name in RETIREMENTS and not RETIREMENTS[name].matches(entry):
         return False
     previous = RETIRED.get(name)
     recipe = legacy_aliases().get(name, name)
@@ -193,9 +187,9 @@ def migrate_names(names=None, *, require_exports: bool = True) -> dict[str, str]
     """Rename intact provider installations offline and update receipts for their external exports."""
     selected = {"mcx-" + n.removeprefix("mcx-").removeprefix("tw-") for n in names or ()}
     migrated = {}
-    if not selected or selected & LMNT_NAMES:
-        for name in reconcile(LMNT_NAMES):
-            print(f"{name}: removed retired LMNT wrapper", flush=True)
+    if not selected or selected & RETIREMENTS.keys():
+        for name in reconcile(set(RETIREMENTS)):
+            print(f"{name}: removed retired {RETIREMENTS[name].LABEL} wrapper", flush=True)
     if not registry():
         return migrated
     with install_lock():
@@ -204,7 +198,7 @@ def migrate_names(names=None, *, require_exports: bool = True) -> dict[str, str]
         other = json.loads(baked.read_bytes()) if baked.exists() else {}
         excluded = uninstalled_names()
         for old, entry in list(entries.items()):
-            if not NAME.fullmatch(old) or old in LMNT_NAMES or former_default(old, entry):
+            if not NAME.fullmatch(old) or old in RETIREMENTS or former_default(old, entry):
                 continue
             new = _target(old, entry)
             if old in excluded or new in excluded:

@@ -468,7 +468,7 @@ def test_migrate_from_another_python_path_preserves_the_native_schema(provider, 
 @pytest.mark.parametrize("name", ["mcx-lmnt", "mcx-lmnt-apik"])
 @pytest.mark.parametrize("modified", [None, "snapshot", "registration", "launcher", "custom"])
 def test_lmnt_migration_retires_only_frozen_stock(name, modified, tmp_path, monkeypatch):
-    from clitwy.openapi import upgrade
+    from clitwy.quirks import lmnt
 
     monkeypatch.setenv("CLITW_HOME", str(tmp_path))
     payload = b'{"info": {"title": "historical test schema"}}'
@@ -482,7 +482,7 @@ def test_lmnt_migration_retires_only_frozen_stock(name, modified, tmp_path, monk
         customized=modified == "custom",
     )
     source = Path(entry["source"])
-    monkeypatch.setattr(upgrade, "LMNT_SNAPSHOT", source.stem if modified != "snapshot" else "f" * 64)
+    monkeypatch.setattr(lmnt, "LMNT_SNAPSHOT", source.stem if modified != "snapshot" else "f" * 64)
     if modified == "registration":
         entry["description"] = "owner description"
     if modified == "launcher":
