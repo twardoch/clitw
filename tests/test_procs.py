@@ -113,3 +113,20 @@ def test_run_when_json_contains_duplicate_keys_then_raw_log_is_safe():
     result = run([sys.executable, "-c", script], redact=["sensitive"])
     assert "sensitive" not in result.stdout
     assert result.data == {"key": "public"}
+
+
+@pytest.mark.parametrize("secret", ["false", "true", "ok", "data"])
+def test_run_when_secret_matches_envelope_then_preserves_status_and_unwraps(secret):
+    command = [sys.executable, "-c"]
+    with pytest.raises(errors.ClitwyError, match="denied"):
+        run([*command, """print('{"ok":false,"error":"denied"}')"""], redact=[secret])
+    result = run([*command, """print('{"ok":true,"data":["allowed"]}')"""], redact=[secret])
+    assert result.data == ["allowed"]
+
+
+def test_run_when_secret_is_serialized_json_then_masks_it_even_inside_envelope():
+    secret = '[{"handle":"demo","app_password":"sensitive"}]'
+    for payload in (secret, json.dumps({"ok": True, "data": json.loads(secret)})):
+        result = run([sys.executable, "-c", f"print({payload!r})"], redact=[secret])
+        assert "sensitive" not in result.model_dump_json()
+        assert result.data == "[REDACTED]"

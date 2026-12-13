@@ -41,6 +41,12 @@ def redactions(values: Iterable[str]) -> list[str]:
 
 def mask(value: JsonValue, secrets: Sequence[str]) -> JsonValue:
     """Mask literal values after JSON decoding, including object keys."""
+    if isinstance(value, (dict, list)):
+        for secret in secrets:
+            if secret.lstrip().startswith(("{", "[")):
+                with suppress(ValueError):
+                    if json.loads(secret) == value:
+                        return "[REDACTED]"
     if isinstance(value, dict):
         return {mask(key, secrets): mask(item, secrets) for key, item in value.items()}
     if isinstance(value, list):
@@ -53,16 +59,21 @@ def mask(value: JsonValue, secrets: Sequence[str]) -> JsonValue:
     return value
 
 
-def _decode(raw: bytes, secrets: Sequence[str]) -> tuple[str, JsonValue]:
+def _decode(raw: bytes, secrets: Sequence[str]) -> tuple[str, JsonValue, bool]:
+    """Inspect protocol fields on original JSON. Return only sanitized text and data."""
     text = raw.decode("utf-8", errors="replace")
+    whole_secret = text.strip() in secrets
     try:
         payload = json.loads(text)
     except ValueError:
-        return mask(text, secrets), None
-    masked = mask(payload, secrets)
+        return mask(text, secrets), None, False
+    failed = isinstance(payload, dict) and payload.get("ok") is False
+    masked = "[REDACTED]" if whole_secret else mask(payload, secrets)
     if payload != masked or any(secret in text for secret in secrets):
         text = json.dumps(masked, ensure_ascii=False)
-    return text, masked
+    if isinstance(masked, dict) and payload.get("ok") is True and "data" in payload:
+        masked = mask(payload["data"], secrets)
+    return text, masked, failed
 
 
 def _communicate(proc: subprocess.Popen, deadline: float, cancel: Event | None) -> tuple[bytes, bytes]:
@@ -117,11 +128,8 @@ def run(
         raise errors.PrereqMissing(f"Cannot start command: {exc.strerror}") from None
     with proc:
         out, err = _communicate(proc, deadline, cancel)
-    stdout, data = _decode(out, secrets)
-    stderr, diagnostic = _decode(err, secrets)
-    failed = isinstance(data, dict) and data.get("ok") is False
-    if isinstance(data, dict) and data.get("ok") is True and "data" in data:
-        data = data["data"]
+    stdout, data, failed = _decode(out, secrets)
+    stderr, diagnostic, _ = _decode(err, secrets)
     if proc.returncode and isinstance(diagnostic, dict) and not failed:
         data = diagnostic
     if check and (proc.returncode or failed):
