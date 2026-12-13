@@ -11,7 +11,7 @@ from keyring.backends.null import Keyring
 from clitwy.core.errors import Unconfigured
 from clitwy.core.models import Profile, Provider, SecretRef
 from clitwy.secrets import profiles
-from clitwy.secrets.store import FileStore, KeyringStore
+from clitwy.secrets.store import FileStore, KeyringStore, _warn_fallback
 from clitwy.services import profile_service as api
 
 ID = "local:demo"
@@ -68,7 +68,9 @@ def test_keyring_and_secret_service(monkeypatch, tmp_path):
     assert KeyringStore().get(REF) is None
 
 
-def test_null_backend_warns_once_and_uses_file(monkeypatch):
+def test_null_backend_warns_once_and_uses_file(monkeypatch, request):
+    _warn_fallback.cache_clear()
+    request.addfinalizer(_warn_fallback.cache_clear)
     monkeypatch.setattr(keyring, "get_keyring", Keyring)
     with pytest.warns(RuntimeWarning, match="keyring") as warnings:
         first, second = KeyringStore(), KeyringStore()

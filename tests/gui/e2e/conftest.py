@@ -37,7 +37,6 @@ def server(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[tuple[st
         monkeypatch.setenv(key, str(tmp_path))
     monkeypatch.setenv("CLITW_HOME", str(tmp_path / "legacy"))
     monkeypatch.setenv("CLITWY_HOME", str(tmp_path / "state"))
-    monkeypatch.setenv("PYTHON_KEYRING_BACKEND", "keyring.backends.null.Keyring")
     monkeypatch.chdir(tmp_path)
 
     from clitwy.gui.server import create_app
