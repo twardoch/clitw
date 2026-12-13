@@ -28,8 +28,13 @@ The pinned inventory has 918 read and 308 write commands. clitwy checks the live
 
 ## Flow and GSC
 
-Flow and GSC are separate plugin repositories, outside the site count. Use the plugin subcommand's `install` action with a reviewed source or local checkout, `ls` to inspect installed plugins, `update` to refresh or `rm` to remove. A plugin executes code and can change an adapter's behaviour. Review plugins before granting access to a signed-in browser.
+[Flow](https://github.com/LingJingAI-Labs/opencli-plugin-flow/tree/96562531c1aa1ad8974cb027192d9bc9a4ac3ba0) and [GSC](https://github.com/lukeisontheroad/opencli-plugin-gsc/tree/e0042b21cb50550b635fdbaf1d302e13ee20afcc) are separate plugins, outside the 171 sites. The linked revisions contain TypeScript adapters. The following local installation used OpenCLI 2.1.0 and esbuild 0.28.2. It requires no browser sign-in.
 
-Use the OpenCLI-specific run command for installed plugins and user adapters. For example, `clitwy opencli run flow models` lists Flow models and `clitwy opencli run gsc sites --help` inspects the GSC sites command. These require the corresponding plugin. For TypeScript-only checkouts, compile the adapters to JavaScript in a separate copy before installing that directory.
+1. Review the plugin source. A plugin executes code and can change an adapter's behaviour. Run `clitwy opencli plugin ls` and check for an existing `flow` or `gsc` installation before proceeding.
+2. Extract each linked revision to a **new, persistent directory**, one per plugin. Keep the manifests and helper files. Leave the original checkouts and any existing plugin directories untouched.
+3. In each copy, next to `opencli-plugin.json`, run `esbuild *.ts --format=esm --outdir=.` in a shell that expands wildcards. This writes JavaScript beside every top-level TypeScript file, including the shared helpers. Existing JavaScript with matching names can be overwritten.
+4. From each compiled directory, run `clitwy opencli plugin install .`. Keep both directories in place because local installs use file URLs. Check `clitwy opencli plugin ls` for `flow` and `gsc`. Use the plugin subcommand's `update` or `rm` action to maintain installations.
+
+Use the OpenCLI-specific run command for installed plugins and user adapters. For example, `clitwy opencli run flow models` lists Flow models and `clitwy opencli run gsc sites --help` inspects the GSC sites command.
 
 Select a profile with `--profile work` before `opencli` to use an existing work profile. For a write such as Flow's `project-use`, put `--allow-write` between `run` and `flow`. The plugin command must appear in runtime discovery and match the live help. Unknown or inconsistent access remains blocked even with that flag.
