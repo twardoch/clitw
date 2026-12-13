@@ -24,6 +24,8 @@ def parse(markdown: str) -> SkillDoc:
         isinstance(meta.get(key), str) and meta[key].strip() for key in ("name", "description")
     ):
         raise Unconfigured("Expected SKILL.md frontmatter with name, description and a body")
+    if len(meta["name"]) > 64 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", meta["name"]):
+        raise Unconfigured("Invalid SKILL.md frontmatter name")
     return SkillDoc(name=meta["name"], markdown=markdown)
 
 

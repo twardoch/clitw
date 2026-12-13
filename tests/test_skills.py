@@ -198,3 +198,25 @@ def test_opencli_uses_generated_skill_before_manual_alternative():
 
     provider = OpenCLIBackend().catalog_import("")[0]
     assert f"clitwy run {provider.id}" in skills.document(provider).markdown
+
+
+def test_project_skills_reject_redirected_ancestor(tmp_path, monkeypatch):
+    project, outside = tmp_path / "project", tmp_path / "outside"
+    project.mkdir()
+    outside.mkdir()
+    monkeypatch.chdir(project)
+    (project / ".cursor").symlink_to(outside, target_is_directory=True)
+    for action in (skills.install, skills.remove):
+        with pytest.raises(WriteBlocked):
+            action("clitwy", "cursor", "project")
+    with pytest.raises(WriteBlocked):
+        skills.preflight("clitwy", "cursor", "project")
+    assert not list(outside.iterdir())
+
+
+@pytest.mark.parametrize("name", ["bad name with spaces", "../bad", "ab--cd", "-abc", "ABC", "a" * 65])
+def test_bad_frontmatter_name(name):
+    from clitwy.agents.skill_sources import parse
+
+    with pytest.raises(Unconfigured, match="name"):
+        parse(DOC.replace("name: demo", f"name: {name}"))

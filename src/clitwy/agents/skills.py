@@ -14,7 +14,7 @@ from clitwy.core.models import Provider
 from clitwy.core.paths import home, registry_dir
 from clitwy.core.registry import install_lock, records, write
 
-from .clients import skill_dir
+from .clients import check_ancestors, skill_dir
 from .skill_sources import SPECIAL, document, slug
 
 WINDOWS = os.name == "nt"
@@ -74,18 +74,30 @@ def _publish(path: Path, data: bytes, previous: dict | None) -> bool:
     return True
 
 
+def _checked_row(path: Path, scope: str, name: str, rows: dict) -> dict | None:
+    check_ancestors(path, scope)
+    row = rows.get(str(path))
+    if row:
+        if row["provider"] != name or not _matches(path, row):
+            raise WriteBlocked(f"Refusing to change modified skill {path}")
+    elif path.parent.exists() or path.parent.is_symlink():
+        raise WriteBlocked(f"Refusing to change unowned skill {path}")
+    return row
+
+
+def preflight(provider: Provider | str, agent: str, scope: str = "user") -> None:
+    """Check all destinations before a multi-agent exposure writes its first file."""
+    path = _target(provider, agent, scope)
+    _checked_row(path, scope, _identity(provider), records(registry_dir() / "skills.json"))
+
+
 def _change(provider: Provider | str, agent: str, scope: str, dry_run: bool, data: bytes | None) -> str:
     path = _target(provider, agent, scope)
     name = _identity(provider)
     registry = registry_dir() / "skills.json"
     with nullcontext() if dry_run else install_lock():
         rows = records(registry)
-        row = rows.get(str(path))
-        if row:
-            if row["provider"] != name or not _matches(path, row):
-                raise WriteBlocked(f"Refusing to change modified skill {path}")
-        elif path.parent.exists() or path.parent.is_symlink():
-            raise WriteBlocked(f"Refusing to change unowned skill {path}")
+        row = _checked_row(path, scope, name, rows)
         if dry_run:
             old = path.read_bytes() if row else b""
             return "".join(
