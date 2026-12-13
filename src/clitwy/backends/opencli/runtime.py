@@ -130,7 +130,9 @@ def port_owner(running: bool) -> str:
     return "free"
 
 
-def adapters() -> list[dict]:
+def adapters(site: str | None = None) -> list[dict]:
+    if site is not None:
+        return _listed_adapters(["--site", site])
     result = invoke(["list", "--catalog", "-f", "json"], check=False)
     if not unknown_option(result, "--catalog"):
         if not isinstance(result.data, list):
@@ -140,10 +142,14 @@ def adapters() -> list[dict]:
             for r in result.data
             if isinstance(r, dict) and isinstance(r.get("site"), str) and isinstance(r.get("name"), str)
         ]
+    return _listed_adapters([])
+
+
+def _listed_adapters(filters: list[str]) -> list[dict]:
     rows = []
     offset = 0
     for _ in range(MAX_LIST_PAGES):
-        page = invoke(["list", "--limit", "100", "--offset", str(offset), "-f", "json"]).data
+        page = invoke(["list", *filters, "--limit", "100", "--offset", str(offset), "-f", "json"]).data
         if not isinstance(page, dict) or not isinstance(page.get("commands"), list):
             raise ClitwyError("Invalid OpenCLI list")
         for item in page["commands"]:

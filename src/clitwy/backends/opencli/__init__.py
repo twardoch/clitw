@@ -155,7 +155,7 @@ class OpenCLIBackend(ManagedBackend):
             raise Unconfigured("Invalid OpenCLI site")
         known = {p.install.site: {c["name"] for c in p.install.commands} for p in self.catalog_import("")}
         unique = {}
-        for row in runtime.adapters():
+        for row in runtime.adapters(site):
             target, name = row["site"], row["name"]
             if (site is not None and site != target) or not re.fullmatch(NAME, target):
                 continue

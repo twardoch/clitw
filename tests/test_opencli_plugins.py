@@ -118,6 +118,7 @@ def test_plugin_discovery_rejects_bad_origin_access_and_bundled_commands() -> No
 
 
 def test_commands_when_local_plugin_spans_sites_then_list_only_runtime_names(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = []
     pages = {
         "0": {
             "commands": [
@@ -138,6 +139,7 @@ def test_commands_when_local_plugin_spans_sites_then_list_only_runtime_names(mon
     }
 
     def invoke(args: list[str], **kwargs: object) -> RunResult:
+        calls.append(args)
         assert args[0] == "list"
         if "--catalog" in args:
             return RunResult(exit_code=2, data={"error": {"code": "commander.unknownOption", "message": "--catalog"}})
@@ -151,7 +153,9 @@ def test_commands_when_local_plugin_spans_sites_then_list_only_runtime_names(mon
         {"site": "demo", "name": "view", "access": "read"},
         {"site": "demo-two", "name": "send", "access": "write"},
     ]
+    calls.clear()
     assert cli.invoke(app, ["opencli", "commands", "demo"]).stdout == "demo view\tread\n"
+    assert [args[:3] for args in calls] == [["list", "--site", "demo"]] * 2
     pages["2"]["nextOffset"] = 2
     failed = cli.invoke(app, ["opencli", "commands"])
     assert failed.exit_code == 1 and "Invalid OpenCLI list offset" in failed.output
