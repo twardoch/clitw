@@ -14,7 +14,7 @@ Preserve existing commands and Python imports while migrating each feature.
   Keep wrappers thin and exercise both entry points when shared behaviour changes.
 - `mcp/` and `openapi/` inside the package contain integrations and their
   `catalog.json` files. Check `services.yaml` for service metadata and
-  `health_catalog.json` and `health*.py` for provider checks.
+  `catalog/health.json` and `health/` for provider checks.
 - `hatch_build.py` generates console scripts. `builders.py` handles launcher
   exports. Test both paths when changing names. Hatch VCS generates
   `src/clitwy/__version__.py` from Git history.

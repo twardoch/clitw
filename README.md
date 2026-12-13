@@ -44,7 +44,7 @@ clitwy check
 clitwy check octen deepseek --env-file ~/.env --json
 ```
 
-`clitwy check` reports connectivity, authentication and remaining balance for the installed registry and `mcx-*` commands on PATH. It uses fresh MCP discovery and [bundled account probes](src/clitwy/health_catalog.json) where available. A public response may establish connectivity while leaving authentication unverified. Missing account endpoints and unsupported external launchers report an unknown status. Checks run without prompts.
+`clitwy check` reports connectivity, authentication and remaining balance for the installed registry and `mcx-*` commands on PATH. It uses fresh MCP discovery and [bundled account probes](src/clitwy/catalog/health.json) where available. A public response may establish connectivity while leaving authentication unverified. Missing account endpoints and unsupported external launchers report an unknown status. Checks run without prompts.
 
 The exit code is 0 when every selected provider is verified, 1 when a check finds a failed connection, rejected or missing credentials, an empty balance, or a payment requirement, and 2 when results are inconclusive. Use `--json` for machine-readable results.
 

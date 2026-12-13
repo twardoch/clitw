@@ -1,4 +1,4 @@
-# this_file: src/clitwy/health.py
+# this_file: src/clitwy/health/__init__.py
 """Check installed provider commands using fresh discovery and catalogued account reads."""
 
 from __future__ import annotations
@@ -19,22 +19,23 @@ from pathlib import Path
 
 from clitwy.core.registry import binding_path, export_path, records
 
-from . import health_legacy, health_probes
-from .credentials import available_keys, binding_variables, reviewed_openapi
-from .health_probes import failed
-from .mcp import config as mcp
-from .mcp import probe as mcp_probe
-from .names import resolve_provider
-from .openapi import _catalog as api
-from .openapi import probe as api_probe
-from .openapi.state import NAME, registry
-from .paths import provider_argv, provider_path, uninstalled_names
+from .. import health_legacy
+from ..credentials import available_keys, binding_variables, reviewed_openapi
+from ..mcp import config as mcp
+from ..mcp import probe as mcp_probe
+from ..names import resolve_provider
+from ..openapi import _catalog as api
+from ..openapi import probe as api_probe
+from ..openapi.state import NAME, registry
+from ..paths import provider_argv, provider_path, uninstalled_names
+from . import probes as health_probes
+from .probes import failed
 
 DISCOVERY = ["--refresh", "--list", "--compact", "--json"]
 
 
 def catalog() -> dict[str, dict]:
-    return json.loads(files(__package__).joinpath("health_catalog.json").read_text(encoding="utf-8"))
+    return json.loads(files("clitwy").joinpath("catalog", "health.json").read_text(encoding="utf-8"))
 
 
 def path_commands() -> dict[str, Path]:
@@ -75,7 +76,7 @@ def mcp_check(
     name = row["name"]
     meta = entry["clitw_mcp"] if entry else {}
     if entry:
-        from .mcp.install import owned
+        from ..mcp.install import owned
 
         wrapper = provider_path(name)
         if not wrapper.is_file() or not owned(name, entry, wrapper):
@@ -258,7 +259,7 @@ def _current_launcher(name: str, path: Path, api_entry: dict | None, mcp_entry: 
     if path.resolve() == provider_path(name).resolve():
         return True
     if os.name == "nt":
-        from .builders import _identity, _packaged
+        from ..builders import _identity, _packaged
 
         kind = "openapi" if api_entry is not None else "mcp"
         recorded = records(export_path(kind)).get(str(path.parent.resolve()), {}).get(name)

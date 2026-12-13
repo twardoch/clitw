@@ -8,6 +8,7 @@ from time import perf_counter
 import pytest
 import yaml
 
+from clitwy import health, health_probes
 from clitwy.core.catalog import load_catalog
 from clitwy.core.models import Provider
 from clitwy.service_info import PRICING, service_catalog
@@ -16,6 +17,10 @@ from clitwy.services.catalog_service import CatalogService
 ROOT = Path(__file__).parents[1]
 PACKAGE = ROOT / "src/clitwy"
 GOLDEN = ROOT / "tests/golden/2x"
+
+
+def test_legacy_probes_share_the_health_module() -> None:
+    assert health_probes is health.probes
 
 
 def test_conversion_preserves_presets_metadata_and_probes(tmp_path: Path) -> None:
@@ -27,8 +32,8 @@ def test_conversion_preserves_presets_metadata_and_probes(tmp_path: Path) -> Non
         assert (tmp_path / "catalog" / artifact).read_bytes() == (PACKAGE / "catalog" / artifact).read_bytes()
     providers = load_catalog(include_user=False)
     metadata = yaml.safe_load((PACKAGE / "services.yaml").read_text())
-    health = json.loads((PACKAGE / "health_catalog.json").read_bytes())
-    assert json.loads((tmp_path / "catalog/health.json").read_bytes()) == health
+    recipes = health.catalog()
+    assert json.loads((tmp_path / "catalog/health.json").read_bytes()) == recipes
     for backend, count in (("mcp", 140), ("openapi", 258)):
         path = f"{backend}/catalog.json"
         old = json.loads((PACKAGE / path).read_bytes())
@@ -37,7 +42,7 @@ def test_conversion_preserves_presets_metadata_and_probes(tmp_path: Path) -> Non
         for name, row in old.items():
             provider = providers[f"{backend}:{name[4:].rsplit('-', 1)[0]}"]
             assert provider.pricing == {k: v for k, v in metadata[name].items() if k in PRICING}
-            assert provider.health == health.get(name, {})
+            assert provider.health == recipes.get(name, {})
             assert provider.tags == metadata[name]["tags"]
             assert provider.description == metadata[name].get("info", row["description"])
             assert bool(provider.launchers) == (backend == "mcp" or bool(row["base"]))

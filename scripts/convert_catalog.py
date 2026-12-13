@@ -70,7 +70,7 @@ def write_json(path: Path, data: list | dict) -> None:
 def generate(destination: Path) -> None:
     folder = destination / "catalog"
     metadata = yaml.safe_load((ROOT / "services.yaml").read_text(encoding="utf-8"))
-    health = json.loads((ROOT / "health_catalog.json").read_bytes())
+    health = json.loads((ROOT / "catalog/health.json").read_bytes())
     prices = {n: {k: v for k, v in row.items() if k in PRICING} for n, row in metadata.items()}
     merged = []
     for backend in ("mcp", "openapi"):
