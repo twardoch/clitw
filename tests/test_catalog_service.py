@@ -104,23 +104,13 @@ def test_service_goldens_and_full_search() -> None:
     rows = [service.info(name) for name in ("mcp:octen", "mcx-crates-io-apik")]
     assert {row["name"]: row for row in rows} == json.loads((GOLDEN / "info.json").read_bytes())
     assert {row["name"]: row for row in service.search("octen")} == json.loads((GOLDEN / "search.json").read_bytes())
-    for i in range(len(catalog), 720):
-        site = f"site{i}"
-        provider = Provider(
-            id=f"opencli:{site}",
-            name=site,
-            backend="opencli",
-            kind={"cli"},
-            source=catalog["mcp:octen"].source,
-            license="MIT",
-            install={"backend": "opencli", "site": site},
-        )
-        catalog[provider.id] = provider
-    service = CatalogService(catalog, installed=())
+    for backend in ("clianything", "opencli", "navidm"):
+        source = json.loads((PACKAGE / f"catalog/sources/{backend}.json").read_bytes())
+        assert source and {p["id"] for p in source} == {p.id for p in catalog.values() if p.backend == backend}
     start = perf_counter()
     results = service.search()
     assert perf_counter() - start < 0.1
-    assert len(results) == 720
+    assert len(results) == len(catalog) == len({row["name"] for row in results})
 
 
 def test_installed_ignores_held_and_disabled(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -186,3 +176,49 @@ def test_installed_facet_tracks_local_command_pin(
     assert not CatalogService(catalog).search(installed=True)
     write(binding_path("mcp"), {provider.name: {"clitw_mcp": {}}})
     assert not CatalogService(catalog).search(installed=True)
+
+
+@pytest.mark.parametrize("backend", ["opencli", "navidm", "clianything"])
+def test_vendor_installation_is_scoped_to_its_registry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, backend: str
+) -> None:
+    from clitwy.core.registry import registry_dir, write
+
+    monkeypatch.setenv("CLITWY_HOME", str(tmp_path))
+    provider = next(p for p in load_catalog(include_user=False).values() if p.backend == backend)
+    rows = {provider.id: {"version": "1"}}
+    wrong = "navidm" if backend == "opencli" else "opencli"
+    write(registry_dir() / f"{wrong}.json", rows)
+    assert CatalogService().search(backend=backend, installed=True) == []
+    write(registry_dir() / f"{backend}.json", rows)
+    assert CatalogService().search(backend=backend, installed=True) == []  # Truncated receipt.
+
+
+def test_vendor_launcher_info_and_bundle_status(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from hashlib import sha256
+
+    from clitwy.backends.clianything.runtime import launcher, package
+    from clitwy.core.registry import registry_dir, write
+
+    monkeypatch.setenv("CLITWY_HOME", str(tmp_path))
+    providers = load_catalog(include_user=False)
+    bundle = providers["cla:3d-cad"]
+    rows = {}
+    for member in bundle.install.members:
+        provider = providers[member]
+        manager, name = package(provider)
+        binary = tmp_path / launcher(provider)
+        binary.write_bytes(b"fixture")
+        rows[member] = {
+            "manager": manager,
+            "package": name,
+            "path": str(binary),
+            "digest": sha256(binary.read_bytes()).hexdigest(),
+        }
+    write(registry_dir() / "clianything.json", rows)
+    service = CatalogService(providers)
+    assert service.info("apple-photos-mcp")["id"] == "navidm:apple-photos"
+    assert service.info("cli-anything-jumpserver")["license"] == providers["cla:jumpserver"].license
+    assert service.info(bundle.id)["availability"] == "installed"
+    binary.write_bytes(b"changed")
+    assert CatalogService(providers).info(bundle.id)["availability"] == "bundled"

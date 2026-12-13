@@ -88,7 +88,16 @@ def generate(destination: Path) -> None:
             if name in health:
                 record["health"] = health[name]
             merged.append(record)
-    merged.extend(json.loads((ROOT / "catalog/sources/graphql.json").read_bytes()))
+    for backend in ("graphql", "opencli", "navidm", "clianything"):
+        source = Path("sources") / f"{backend}.json"
+        rows = json.loads((ROOT / "catalog" / source).read_bytes())
+        if not rows or any(Provider.model_validate(row).backend != backend for row in rows):
+            raise ValueError(f"Invalid source catalog: {backend}")
+        write_json(folder / source, rows)
+        merged.extend(rows)
+    for field in ("id", "name"):
+        if len({row[field] for row in merged}) != len(merged):
+            raise ValueError(f"Duplicate provider {field}")
     write_json(folder / "health.json", health)
     (folder / "pricing.yaml").write_text(
         yaml.safe_dump({k: v for k, v in prices.items() if v}, allow_unicode=True), encoding="utf-8"

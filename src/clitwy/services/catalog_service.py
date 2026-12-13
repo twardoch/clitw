@@ -5,7 +5,15 @@ from collections.abc import Collection, Mapping
 
 from clitwy.backends.local import LocalBackend
 from clitwy.core.catalog import load_catalog
-from clitwy.core.models import GraphQLInstall, LocalInstall, MCPInstall, OpenAPIInstall, Profile, Provider
+from clitwy.core.models import (
+    BundleInstall,
+    GraphQLInstall,
+    LocalInstall,
+    MCPInstall,
+    OpenAPIInstall,
+    Profile,
+    Provider,
+)
 from clitwy.core.registry import binding_path, records, registry_dir, uninstalled_names
 from clitwy.service_info import TYPED, _fields, _merge, _record, resolve_service
 
@@ -35,6 +43,7 @@ def _details(provider: Provider, installed: bool) -> dict:
             "name": name,
             "id": provider.id,
             "backend": provider.backend,
+            "license": provider.license,
             "availability": availability,
             "kind": sorted(provider.kind),
             "auth": [a.kind for a in provider.auth],
@@ -52,11 +61,32 @@ def _details(provider: Provider, installed: bool) -> dict:
     return row
 
 
+def _vendor_installed(provider: Provider, row: dict) -> bool:
+    """Check local receipts without running provider diagnostics or contacting services."""
+    if provider.backend == "clianything":
+        from clitwy.backends.clianything.runtime import receipt
+
+        return bool(receipt(provider))
+    if provider.backend == "opencli":
+        from clitwy.backends.opencli import installed
+    else:
+        from clitwy.backends.navidm import installed
+    return installed(provider, row)
+
+
 def _installed_names(providers: Mapping[str, Provider]) -> set[str]:
     graphql = records(registry_dir() / "graphql.json")
     names = {
         p.id for p in providers.values() if isinstance(p.install, GraphQLInstall) and graphql.get(p.id) == p.install.url
     }
+    for backend in ("opencli", "navidm", "clianything"):
+        for key, row in records(registry_dir() / f"{backend}.json").items():
+            provider = providers.get(key)
+            if provider and provider.backend == backend and isinstance(row, dict) and _vendor_installed(provider, row):
+                names.add(key)
+    for p in providers.values():
+        if isinstance(p.install, BundleInstall) and names.issuperset(p.install.members):
+            names.add(p.id)
     for backend in ("mcp", "openapi"):
         for name, binding in records(binding_path(backend)).items():
             if not isinstance(binding, dict):
@@ -90,8 +120,11 @@ class CatalogService:
         if name in self.providers:
             provider = self.providers[name]
             return _details(provider, self._installed(provider))
+        for p in self.providers.values():
+            if name == p.name or name in p.launchers or name in p.legacy_names:
+                return _details(p, self._installed(p))
         rows = {p.name: _details(p, self._installed(p)) for p in self.providers.values()}
-        return rows[name] if name in rows else resolve_service(name, rows)
+        return resolve_service(name, rows)
 
     def search(
         self,
