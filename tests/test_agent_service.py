@@ -111,3 +111,45 @@ def test_conflicting_server_blocks_multi_agent():
     with pytest.raises(WriteBlocked):
         service.expose("mcp:octen", ["cursor", "claude-code"])
     assert not client("cursor").detect()
+
+
+def test_explicit_default_pins_launcher_with_work_active():
+    from clitwy.core.models import Profile
+    from clitwy.secrets.profiles import save_profile, use_profile
+
+    save_profile(Profile(provider_id="mcp:octen", name="work"))
+    use_profile("mcp:octen", "work")
+    service.expose("mcp:octen", ["claude-desktop"], profile="default")
+    entry = client("claude-desktop").read_entries()["clitwy-mcp-octen"]
+    assert entry["args"] == ["serve", "mcp:octen", "--profile", "default"]
+
+
+@pytest.mark.parametrize("occupied_path", [".cursor/skills/clitwy-mcp-octen/SKILL.md", ".cursor/skills"])
+def test_skill_conflict_blocks_all_writes(tmp_path, monkeypatch, occupied_path):
+    from clitwy.core.errors import WriteBlocked
+
+    monkeypatch.setattr(skills, "document", lambda p: SkillDoc(name="octen", markdown="example"))
+    occupied = tmp_path / occupied_path
+    occupied.parent.mkdir(parents=True)
+    occupied.write_text("owner")
+    with pytest.raises(WriteBlocked):
+        service.expose("mcp:octen", ["codex", "cursor"], mode="both")
+    assert occupied.read_text() == "owner"
+    assert not (tmp_path / ".agents").exists()
+    assert not client("codex").detect()
+
+
+def test_linked_project_parent_blocks_apply_and_read(tmp_path, monkeypatch):
+    from clitwy.core.errors import WriteBlocked
+
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.chdir(project)
+    adapter = client("cursor", "project")
+    change = adapter.plan("clitwy-test", adapter.launcher("local:test"))
+    (project / ".cursor").symlink_to(tmp_path, target_is_directory=True)
+    with pytest.raises(WriteBlocked):
+        adapter.apply(change)
+    with pytest.raises(WriteBlocked):
+        service.expose("mcp:octen", ["cursor"], scope="project")
+    assert not (tmp_path / "mcp.json").exists()

@@ -14,7 +14,7 @@ from clitwy.core import registry
 from clitwy.core.errors import WriteBlocked
 from clitwy.core.fsutil import atomic, private_dir
 
-from .clients import definition
+from .clients import check_ancestors, definition
 from .editor import Document
 
 
@@ -44,6 +44,7 @@ def _preview(path: Path, name: str, old: dict | None, new: dict | None) -> str:
 class AgentClient:
     path: Path
     section: str
+    scope: str
 
     @property
     def state(self) -> Path:
@@ -52,9 +53,9 @@ class AgentClient:
     def detect(self) -> bool:
         return self.path.is_file()
 
-    def launcher(self, provider: str, profile: str = "default") -> dict:
+    def launcher(self, provider: str, profile: str | None = None) -> dict:
         args = ["serve", provider]
-        if profile != "default":
+        if profile is not None:
             args.extend(["--profile", profile])
         if self.section == "mcp":
             return {"type": "local", "command": ["clitwy", *args]}
@@ -62,6 +63,7 @@ class AgentClient:
         return {**prefix, "command": "clitwy", "args": args}
 
     def _read(self) -> str | None:
+        check_ancestors(self.path, self.scope)
         if self.path.is_symlink():
             raise WriteBlocked(f"Refusing symlink {self.path}")
         try:
@@ -134,4 +136,4 @@ class AgentClient:
 
 def client(agent: str, scope: str = "user") -> AgentClient:
     spec = definition(agent)
-    return AgentClient(spec.path(scope), spec.section)
+    return AgentClient(spec.path(scope), spec.section, scope)

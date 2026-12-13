@@ -6,6 +6,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from clitwy.core.errors import WriteBlocked
+
 
 @dataclass(frozen=True)
 class Client:
@@ -56,6 +58,21 @@ def _root(scope: str) -> Path:
     if scope not in ("user", "project"):
         raise ValueError("Scope must be user or project")
     return Path.home() if scope == "user" else Path.cwd()
+
+
+def check_ancestors(path: Path, scope: str) -> None:
+    """Reject redirected config directories below the selected home or workspace."""
+    root = _root(scope)
+    if scope == "user" and sys.platform == "win32" and not path.is_relative_to(root):
+        root = _appdata()
+    if not path.is_relative_to(root):
+        raise WriteBlocked(f"Outside the {scope} directory: {path}")
+    for part in path.parent.relative_to(root).parts:
+        root = root / part
+        if part == ".." or root.is_symlink() or root.is_junction():
+            raise WriteBlocked(f"Refusing redirected directory {root}")
+        if root.exists() and not root.is_dir():
+            raise WriteBlocked(f"Expected a directory at {root}")
 
 
 def definition(agent: str) -> Client:

@@ -70,10 +70,11 @@ def expose(
         change = adapter.plan(_name(identity), entry)
         action = None
         if mode in ("skill", "both"):
-            skill_dir(agent, scope)
             action = skills.install
         elif definition(agent).skills and skills.installed(provider, agent, scope):
             action = skills.remove
+        if action:
+            skills.preflight(provider, agent, scope)
         plans.append((agent, adapter, change, action))
     rows = []
     for agent, adapter, change, action in plans:
