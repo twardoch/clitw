@@ -28,19 +28,19 @@ Owns: `AGENTS.md`, `src_docs/md/adr/`, `src/clitwy/core/models.py`, `core/errors
 ## Lane L1: core infrastructure (W1)
 Owns: `core/catalog.py`, `core/registry.py`, `core/paths.py`, `core/fsutil.py`, `core/procs.py`, `core/jobs.py` (implementation), `src/clitwy/catalog/*.json|yaml`, `services/catalog_service.py`.
 
-- [ ] L1-01: `core/fsutil.py`: atomic write, timestamped backup and owner-only permission helpers; replace the 3 `atomic()` copies · depends: L0-07 · verify: grep finds no other atomic implementations; tests pass
+- [x] L1-01: `core/fsutil.py`: atomic write, timestamped backup and owner-only permission helpers; replace the 3 `atomic()` copies · depends: L0-07 · verify: grep finds no other atomic implementations; tests pass
 - [ ] L1-02: `core/paths.py`: ADR-9 resolution (`CLITWY_HOME` > `CLITW_HOME` > existing `~/.local/share/clitw` > new `clitwy`), bin dir and per-profile dirs · depends: L0-06 · verify: tests for each resolution branch on POSIX and Windows paths
 - [ ] L1-03: `core/catalog.py` plus the converter that turns `mcp/catalog.json`, `openapi/catalog.json`, `services.yaml` and `health_catalog.json` into `catalog/providers.json`, `sources/{mcp,openapi}.json`, `pricing.yaml` and `health.json`; load-time validation and user overlay (generalising envinfo.yaml) · depends: L0-06 · verify: round-trip test shows all 140 MCP and 258 OpenAPI entries with identical auth, url, probe and pricing; invalid overlay fails loudly; additive: old `mcp/catalog.json` and `openapi/catalog.json` are still generated (from providers.json) until L10-04 removes their readers in `hatch_build.py` and `[tool.uv] cache-keys`; `uv build` succeeds
-- [ ] L1-04: `core/registry.py`: a single access point for baked.json (mcp2cli-compatible), openapi.json, exports and uninstalled, with a filelock; replace the 8+ direct readers · depends: L1-01, L1-02 · verify: grep shows `baked.json` opened only in registry.py; existing install tests pass
-- [ ] L1-05: `core/procs.py`: a subprocess runner with deadline, scoped env and redaction, JSON envelope parsing (opencli `{ok,data,error}`, slipway stderr JSON) and exit-code→error mapping · depends: L0-08 · verify: tests against fake scripts for each envelope and exit code
-- [ ] L1-06: `core/jobs.py` implementation: in-memory registry, event streaming (sync iterator and async generator), cancellation, log persistence to `state/jobs/` · depends: L0-07 · verify: tests for concurrent jobs, cancel and replay of the log
+- [x] L1-04: `core/registry.py`: a single access point for baked.json (mcp2cli-compatible), openapi.json, exports and uninstalled, with a filelock; replace the 8+ direct readers · depends: L1-01, L1-02 · verify: grep shows `baked.json` opened only in registry.py; existing install tests pass
+- [x] L1-05: `core/procs.py`: a subprocess runner with deadline, scoped env and redaction, JSON envelope parsing (opencli `{ok,data,error}`, slipway stderr JSON) and exit-code→error mapping · depends: L0-08 · verify: tests against fake scripts for each envelope and exit code
+- [x] L1-06: `core/jobs.py` implementation: in-memory registry, event streaming (sync iterator and async generator), cancellation, log persistence to `state/jobs/` · depends: L0-07 · verify: tests for concurrent jobs, cancel and replay of the log
 - [ ] L1-07: `services/catalog_service.py`: search, info and facets (backend, kind, tags, auth, license, platform, installed) over about 720 providers (opencli catalogued per site) · depends: L1-03, L0-09 · verify: search finishes in under 100 ms on the full catalog (about 720 providers; timed test); `info`/`search` outputs match the L0-09 goldens
 
 ## Lane L2: mcp2cli backends refactor (W1)
 Owns: `backends/mcp2cli_adapter.py`, `backends/mcp.py`, `backends/openapi.py`, `backends/graphql.py`, `backends/local.py`, `quirks/`, `health/`, old `src/clitwy/mcp/*` and `src/clitwy/openapi/*` (removed once ported).
 
-- [ ] L2-01: Move every mcp2cli private symbol and monkeypatch (`_main_impl`, `_split_at_subcommand`, `_build_main_parser`, `_exc_leaves`, `_json_pointer_*`, `build_oauth_provider`, `resolve_refs`, `streamable_http_client`) into `mcp2cli_adapter.py` · depends: L0-07 · verify: grep finds `mcp2cli.` only in the adapter; all tests pass
-- [ ] L2-02: Contract tests for each adapter-used mcp2cli symbol (signature, behaviour) at 3.9.0 · depends: L2-01 · verify: tests fail when run against a deliberately mismatched stub
+- [x] L2-01: Move every mcp2cli private symbol and monkeypatch (`_main_impl`, `_split_at_subcommand`, `_build_main_parser`, `_exc_leaves`, `_json_pointer_*`, `build_oauth_provider`, `resolve_refs`, `streamable_http_client`) into `mcp2cli_adapter.py` · depends: L0-07 · verify: grep finds `mcp2cli.` only in the adapter; all tests pass
+- [x] L2-02: Contract tests for each adapter-used mcp2cli symbol (signature, behaviour) at 3.9.0 · depends: L2-01 · verify: tests fail when run against a deliberately mismatched stub
 - [ ] L2-03: Move the Higgsfield, DocuSign and LMNT special cases into `quirks/`, registered by provider id · depends: L2-01 · verify: grep finds no provider names in core or backends; affected provider tests pass
 - [ ] L2-04: `backends/mcp.py` implementing `Backend` (install, status, auth, run, serve_command, skill = generated) by porting `mcp/install.py`, `runtime.py`, `login.py`, `oauth.py`, `probe.py` and `config.py`, with shared install/try helpers · depends: L1-04, L2-01 · verify: existing MCP tests pass through the new backend; isolated-wheel `mcp try` on an anonymous provider
 - [ ] L2-05: `backends/openapi.py`, ported from `openapi/*`, including Swagger 2 conversion and spec snapshots · depends: L1-04, L2-01 · verify: existing OpenAPI tests pass; `mcx-crates-io-apik get-site-metadata` works from an isolated wheel
@@ -48,13 +48,13 @@ Owns: `backends/mcp2cli_adapter.py`, `backends/mcp.py`, `backends/openapi.py`, `
 - [ ] L2-07: Split `health/` (from health.py and health_probes.py) to read recipes from `catalog/health.json`; `health_legacy.py` stays where it is and is imported unchanged (L13-04 moves it later) · depends: L1-03 · verify: test_health passes unchanged
 - [ ] L2-08: The `upgrade` operation for mcp and openapi providers (re-snapshot the spec, re-pin) · depends: L2-04, L2-05 · verify: test upgrades a fixture spec and keeps the old snapshot
 - [ ] L2-09: `backends/graphql.py` through the adapter, plus one curated, tested public GraphQL entry · depends: L2-01 · verify: `-m network` test lists GraphQL commands
-- [ ] L2-10: Upstream issues or PR drafts for mcp2cli public hooks (OAuth provider factory, ref resolver, runtime-configurable dirs), saved in `issues/` · depends: L2-02 · verify: drafts exist and cite the adapter lines
+- [x] L2-10: Upstream issues or PR drafts for mcp2cli public hooks (OAuth provider factory, ref resolver, runtime-configurable dirs), saved in `issues/` · depends: L2-02 · verify: drafts exist and cite the adapter lines
 
 ## Lane L3: secrets, profiles, env, OAuth (W1)
 Owns: `secrets/*`, `services/profile_service.py`, `services/auth_service.py`. (The CLI wiring for these is L10-09 in W2.)
 
-- [ ] L3-01: `FileStore`, ported from `credentials.py` (0600, owner check, symlink refusal) · depends: L0-07 · verify: existing test_credentials passes against FileStore
-- [ ] L3-02: Add the `keyring` dependency; `KeyringStore` using `keyring`, with automatic fallback and a one-time warning when no backend exists · depends: L3-01 · verify: tests with a fake keyring backend and with the null backend (fallback path)
+- [x] L3-01: `FileStore`, ported from `credentials.py` (0600, owner check, symlink refusal) · depends: L0-07 · verify: existing test_credentials passes against FileStore
+- [x] L3-02: Add the `keyring` dependency; `KeyringStore` using `keyring`, with automatic fallback and a one-time warning when no backend exists · depends: L3-01 · verify: tests with a fake keyring backend and with the null backend (fallback path)
 - [ ] L3-03: `secrets/profiles.py`: profile CRUD, default profile per provider, `resolve_env()` with ADR-3 precedence and a redaction list · depends: L3-01 · verify: precedence matrix tests (env > --env-file > profile > global > catalog default)
 - [ ] L3-04: `services/auth_service.py`: login, logout, status and refresh dispatched to each backend; `auth --list` and `--skip-through` kept · depends: L3-03, L2-04 · verify: test_cli auth cases pass; status JSON schema test
 - [ ] L3-05: `secrets/oauth.py`: per-profile mcp2cli token dirs, a status reader and logout (moved from `mcp/oauth.py`, refresh and scope preservation kept) · depends: L3-03, L2-01 · verify: two profiles for one provider keep separate token dirs; refresh test passes
@@ -65,11 +65,11 @@ Owns: `secrets/*`, `services/profile_service.py`, `services/auth_service.py`. (T
 ## Lane L7: runtimes and prerequisites (W1)
 Owns: `runtimes/*`.
 
-- [ ] L7-01: `runtimes/node.py`: detect node, npm and npx versions and the global prefix; compare with requirements (≥20.18.1 for opencli, ≥22 for navidm) · depends: L0-06 · verify: tests with fake PATH binaries for missing, old and ok versions
-- [ ] L7-02: `runtimes/chrome.py`: Chrome, Edge, Brave and Arc discovery per OS · depends: none · verify: unit tests on fake paths per OS; live check on macOS
+- [x] L7-01: `runtimes/node.py`: detect node, npm and npx versions and the global prefix; compare with requirements (≥20.18.1 for opencli, ≥22 for navidm) · depends: L0-06 · verify: tests with fake PATH binaries for missing, old and ok versions
+- [x] L7-02: `runtimes/chrome.py`: Chrome, Edge, Brave and Arc discovery per OS · depends: none · verify: unit tests on fake paths per OS; live check on macOS
 - [ ] L7-03: OS install hints (brew, winget or scoop, apt or dnf) printed by default and run only with `--yes` · depends: L7-01 · verify: hint snapshot tests per OS
 - [ ] L7-04: `runtimes/apps.py`: app → binary, path hints and version command map for CLI-Anything backing apps, seeded from each harness's `find_<app>()` at the pin · depends: L0-05 · verify: the map covers every in-repo harness; detection tests with fake binaries
-- [ ] L7-05: `runtimes/uv.py`: detect uv and wrap `uv tool install|upgrade|uninstall|list --json` · depends: L1-05 · verify: tests with a fake uv; a real `-m slow` install of a tiny package
+- [x] L7-05: `runtimes/uv.py`: detect uv and wrap `uv tool install|upgrade|uninstall|list --json` · depends: L1-05 · verify: tests with a fake uv; a real `-m slow` install of a tiny package
 
 ## Lane L4: opencli backend (W2)
 Owns: `backends/opencli*`, `scripts/importers/opencli.py`, `catalog/sources/opencli.json`, `tests/fixtures/opencli/`.
@@ -88,7 +88,7 @@ Owns: `backends/opencli*`, `scripts/importers/opencli.py`, `catalog/sources/open
 ## Lane L5: thenavidm backend (W2)
 Owns: `backends/navidm*`, `scripts/importers/navidm.py`, `catalog/sources/navidm.json`, `tests/fixtures/navidm/`.
 
-- [ ] L5-01: Probe first: install one MIT connector (e.g. bluesky) in a temporary prefix and record `--help`, `tools --json`, `schema <cmd>`, `doctor --json` and `login --help`, plus `agent-context`. Decide whether Slipway exposes `settings` in machine-readable form and record the decision in WORK.md · depends: L7-01 · verify: fixtures committed; decision documented
+- [x] L5-01: Probe first: install one MIT connector (e.g. bluesky) in a temporary prefix and record `--help`, `tools --json`, `schema <cmd>`, `doctor --json` and `login --help`, plus `agent-context`. Decide whether Slipway exposes `settings` in machine-readable form and record the decision in WORK.md · depends: L7-01 · verify: fixtures committed; decision documented
 - [ ] L5-02: Importer for 39 repos: package.json (name, version, bin, license, engines), desktop-extension `user_config`, SKILL.md frontmatter, README exit-code table (or the L5-01 machine output) → `sources/navidm.json` with settings, auth, license and requires · depends: L5-01, L1-03 · verify: 37 root npm packages, WhatsApp npm/ and Instagram pyproject.toml imported with exact licenses including 19 AGPL entries
 - [ ] L5-03: Prerequisite Node ≥22 and a pinned npm version per provider · depends: L7-01 · verify: status reports PrereqMissing on Node 20 (fake)
 - [ ] L5-04: install modes `npx` (default, nothing global) and `global` (`npm i -g @thenavidm/<x>@<ver>`); uninstall · depends: L5-03 · verify: `-m node` global install and uninstall in a temporary prefix, including WhatsApp. Test source builds for unpublished Bluesky, Facebook, TikTok and YouTube pins. Verify Instagram install and removal with isolated uv tools
@@ -116,7 +116,7 @@ Owns: `backends/clianything*`, `scripts/importers/clianything.py`, `catalog/sour
 ## Lane L8: coding-agent configuration (W2)
 Owns: `agents/base.py`, `agents/<client>.py`, `agents/shim.py`, `services/agent_service.py`, `cli/commands/agent.py`, `src_docs/md/agents.md`.
 
-- [ ] L8-01: Research from official docs (Context7 or vendor docs) the current MCP config path, format, scope and skills dir for Claude Code, Claude Desktop, Codex CLI, Cursor, Gemini CLI, VS Code, Windsurf and OpenCode, plus the `~/.agents/skills` convention; record links and dates in `agents.md` · depends: none · verify: every agent row has a cited source and a date
+- [x] L8-01: Research from official docs (Context7 or vendor docs) the current MCP config path, format, scope and skills dir for Claude Code, Claude Desktop, Codex CLI, Cursor, Gemini CLI, VS Code, Windsurf and OpenCode, plus the `~/.agents/skills` convention; record links and dates in `agents.md` · depends: none · verify: every agent row has a cited source and a date
 - [ ] L8-02: Add the `tomlkit` dependency; `agents/base.py`: `detect`, `read_entries`, `plan → Diff`, `apply(backup)` and `remove(owned_only)`; marker tagging; format-preserving editors (tomlkit, stable JSON, JSONC) · depends: L0-06, L1-01 · verify: idempotence test (apply twice gives no diff); foreign entries are never touched
 - [ ] L8-03: Spike: header env interpolation per agent vs a stdio↔HTTP bridge built on the `mcp` SDK for remote MCP providers; decide per agent · depends: L8-01 · verify: decision table in agents.md; bridge prototype lists the tools of one remote provider
 - [ ] L8-04: `agents/shim.py`: `clitwy serve <provider> [--profile]` resolves secrets and execs the ServeSpec (stdio) or runs the bridge · depends: L8-03, L3-03 · verify: an MCP client test lists tools through the shim; written configs contain no secret values (grep test)

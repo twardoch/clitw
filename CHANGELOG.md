@@ -6,6 +6,11 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Centralised atomic writes and registry reads. Added cancellable subprocesses and job streams with redaction and replay (L1-01, L1-04 through L1-06). All 29 job and process tests passed, including serialized JSON secrets.
+- Isolated mcp2cli hooks, tested the pinned API and prepared local upstream drafts (L2-01, L2-02, L2-10).
+- Added file and keyring secret stores (L3-01 and L3-02). Tests used simulated keyring backends.
+- Verified Node and browser detection and an isolated uv tool lifecycle (L7-01, L7-02, L7-05). Recorded a Bluesky connector contract and documented client configuration paths (L5-01, L8-01).
+
 - Captured the 2.x command and Python compatibility fixtures, updated contributor guidance and published ten architecture decisions in the documentation sources (L0-02, L0-03, L0-09).
 - Added provider, install, profile, job and error models and backend and secret-store protocols. Independent review verified exact preservation of install fields for all 398 legacy catalog records (L0-06 through L0-08, L15-01).
 - Fixed health checks for empty legacy launchers and trailing blank lines. An anonymous read returning HTTP 500 is now inconclusive.
