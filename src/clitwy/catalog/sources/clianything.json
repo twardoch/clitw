@@ -1,0 +1,4953 @@
+[
+  {
+    "id": "cla:jumpserver",
+    "name": "cla-jumpserver",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Bastion host management — manage assets, users, permissions, sessions, accounts, and audit logs via JumpServer REST API",
+    "homepage": "https://www.jumpserver.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "devops",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "jumpserver/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-jumpserver/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-jumpserver"
+    ]
+  },
+  {
+    "id": "cla:openrefine",
+    "name": "cla-openrefine",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Agent-native CLI for OpenRefine import, operation-history cleaning, row inspection, export, and session undo/redo through the real local HTTP API.",
+    "homepage": "https://openrefine.org/",
+    "tags": [
+      "harness"
+    ],
+    "category": "database",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "openrefine"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "openrefine/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-openrefine/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-openrefine"
+    ]
+  },
+  {
+    "id": "cla:cc-switch",
+    "name": "cla-cc-switch",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Manage AI coding tool configurations - inspect providers, skills, MCP servers, usage stats, and proxy settings",
+    "homepage": "https://github.com/HKUDS/CLI-Anything",
+    "tags": [
+      "harness"
+    ],
+    "category": "devops",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "cc-switch"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "cc-switch/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-ccswitch/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-ccswitch"
+    ]
+  },
+  {
+    "id": "cla:wiremock",
+    "name": "cla-wiremock",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "HTTP mock server management — create stubs, inspect requests, record traffic, and manage scenarios via WireMock REST API",
+    "homepage": "https://wiremock.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "testing",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "WIREMOCK_PASSWORD"
+      }
+    ],
+    "settings": [
+      {
+        "name": "WIREMOCK_PASSWORD",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "wiremock/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-wiremock/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-wiremock"
+    ]
+  },
+  {
+    "id": "cla:nslogger",
+    "name": "cla-nslogger",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Capture, parse, filter, export, and mirror NSLogger iOS/macOS logs from the CLI",
+    "homepage": "https://github.com/fpillet/NSLogger",
+    "tags": [
+      "harness"
+    ],
+    "category": "devops",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "nslogger/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-nslogger/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-nslogger"
+    ]
+  },
+  {
+    "id": "cla:anygen",
+    "name": "cla-anygen",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Generate docs, slides, websites and more via AnyGen cloud API",
+    "homepage": "https://anygen.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "generation",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "ANYGEN_API_KEY"
+      }
+    ],
+    "settings": [
+      {
+        "name": "ANYGEN_API_KEY",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "anygen/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-anygen/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-anygen"
+    ]
+  },
+  {
+    "id": "cla:adguardhome",
+    "name": "cla-adguardhome",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "DNS ad-blocking and network infrastructure management via AdGuardHome REST API",
+    "homepage": "https://adguard.com/adguard-home/overview.html",
+    "tags": [
+      "harness"
+    ],
+    "category": "network",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "AGH_PASSWORD"
+      }
+    ],
+    "settings": [
+      {
+        "name": "AGH_PASSWORD",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "adguardhome/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-adguardhome/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-adguardhome"
+    ]
+  },
+  {
+    "id": "cla:audacity",
+    "name": "cla-audacity",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Audio editing and processing via sox",
+    "homepage": "https://www.audacityteam.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "audio",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "audacity"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "audacity/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-audacity/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-audacity"
+    ]
+  },
+  {
+    "id": "cla:wavetone",
+    "name": "cla-wavetone",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Prepare WaveTone 2.61 audio transcription manifests, probe audio files, and launch the real Windows WaveTone executable",
+    "homepage": "http://ackiesound.ifdef.jp/",
+    "tags": [
+      "harness"
+    ],
+    "category": "audio",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "wavetone"
+      },
+      {
+        "kind": "platform",
+        "name": "windows"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "wavetone/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-wavetone/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-wavetone"
+    ]
+  },
+  {
+    "id": "cla:blender",
+    "name": "cla-blender",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "3D modeling, animation, and rendering via blender --background --python",
+    "homepage": "https://www.blender.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "3d",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "blender"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "blender/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-blender/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-blender"
+    ]
+  },
+  {
+    "id": "cla:browser",
+    "name": "cla-browser",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Browser automation via DOMShell MCP server. Maps Chrome's Accessibility Tree to a virtual filesystem for agent-native navigation.",
+    "homepage": "https://github.com/apireno/DOMShell",
+    "tags": [
+      "harness"
+    ],
+    "category": "web",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "DOMSHELL_TOKEN"
+      }
+    ],
+    "settings": [
+      {
+        "name": "DOMSHELL_TOKEN",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "browser"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "browser/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-browser/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-browser"
+    ]
+  },
+  {
+    "id": "cla:web-yu-pri",
+    "name": "cla-web-yu-pri",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Japan Post Web Yu-pri browser workflow automation for login, inspection, screenshots, dry-run planning, and contents-form filling",
+    "homepage": "https://mgr.post.japanpost.jp/C30P01Action.do",
+    "tags": [
+      "harness"
+    ],
+    "category": "web",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "web-yu-pri/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-web-yu-pri/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-web-yu-pri"
+    ]
+  },
+  {
+    "id": "cla:comfyui",
+    "name": "cla-comfyui",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "AI image generation workflow management via ComfyUI REST API",
+    "homepage": "https://github.com/comfyanonymous/ComfyUI",
+    "tags": [
+      "harness"
+    ],
+    "category": "ai",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "comfyui/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-comfyui/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-comfyui"
+    ]
+  },
+  {
+    "id": "cla:drawio",
+    "name": "cla-drawio",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Diagram creation and export via draw.io CLI",
+    "homepage": "https://www.drawio.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "diagrams",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "drawio"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "drawio/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-drawio/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-drawio"
+    ]
+  },
+  {
+    "id": "cla:eez-studio",
+    "name": "cla-eez-studio",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "EEZ Studio project, LVGL UI, and SCPI command automation via native .eez-project JSON and real EEZ Studio backend hooks",
+    "homepage": "https://www.envox.eu/studio/studio-introduction/",
+    "tags": [
+      "harness"
+    ],
+    "category": "automation",
+    "license": "GPL-3.0-only",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "eez-studio"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "eez-studio/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-eez-studio/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-eez-studio"
+    ]
+  },
+  {
+    "id": "cla:eth2-quickstart",
+    "name": "cla-eth2-quickstart",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Hardened Ethereum node deployment and operations via the eth2-quickstart automation scripts",
+    "homepage": "https://github.com/chimera-defi/eth2-quickstart",
+    "tags": [
+      "harness"
+    ],
+    "category": "devops",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "eth2-quickstart"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "eth2-quickstart/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-eth2-quickstart/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-eth2-quickstart"
+    ]
+  },
+  {
+    "id": "cla:firefly-iii",
+    "name": "cla-firefly-iii",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Personal finance management via the Firefly III REST API",
+    "homepage": "https://www.firefly-iii.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "finance",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "firefly-iii/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-firefly-iii/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-firefly-iii"
+    ]
+  },
+  {
+    "id": "cla:gimp",
+    "name": "cla-gimp",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Raster image processing via gimp -i -b (batch mode)",
+    "homepage": "https://www.gimp.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "image",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "gimp"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "gimp/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-gimp/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-gimp"
+    ]
+  },
+  {
+    "id": "cla:inkscape",
+    "name": "cla-inkscape",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "SVG vector graphics with export via inkscape --export-filename",
+    "homepage": "https://inkscape.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "image",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "inkscape"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "inkscape/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-inkscape/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-inkscape"
+    ]
+  },
+  {
+    "id": "cla:kdenlive",
+    "name": "cla-kdenlive",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Video editing and rendering via melt",
+    "homepage": "https://kdenlive.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "video",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "kdenlive"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "kdenlive/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-kdenlive/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-kdenlive"
+    ]
+  },
+  {
+    "id": "cla:krita",
+    "name": "cla-krita",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Digital painting and raster image editing via Krita CLI export pipeline",
+    "homepage": "https://krita.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "image",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "krita"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "krita/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-krita/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-krita"
+    ]
+  },
+  {
+    "id": "cla:calibre",
+    "name": "cla-calibre",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "E-book library management — list, search, metadata editing, format conversion via calibredb, ebook-convert, ebook-meta",
+    "homepage": "https://calibre-ebook.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "office",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "calibre"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "calibre/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-calibre/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-calibre"
+    ]
+  },
+  {
+    "id": "cla:libreoffice",
+    "name": "cla-libreoffice",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Create and manipulate ODF documents, export to PDF/DOCX/XLSX/PPTX via headless mode",
+    "homepage": "https://www.libreoffice.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "office",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "libreoffice"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "libreoffice/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-libreoffice/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-libreoffice"
+    ]
+  },
+  {
+    "id": "cla:lldb",
+    "name": "cla-lldb",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Stateful native debugging via LLDB with JSON CLI workflows and a stdio Debug Adapter Protocol server",
+    "homepage": "https://lldb.llvm.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "debugging",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "lldb"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "lldb/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-lldb/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-lldb"
+    ]
+  },
+  {
+    "id": "cla:zotero",
+    "name": "cla-zotero",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "CLI & MCP server for Zotero 7/8 — 52 MCP tools + 70+ CLI commands for search, import, PDF, BibTeX, notes, and more",
+    "homepage": "https://www.zotero.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "office",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.4.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "OPENAI_API_KEY"
+      }
+    ],
+    "settings": [
+      {
+        "name": "OPENAI_API_KEY",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "zotero"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "uv",
+      "package": "cli-anything-zotero"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-zotero/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-zotero"
+    ]
+  },
+  {
+    "id": "cla:mubu",
+    "name": "cla-mubu",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Knowledge management and outlining via local Mubu desktop data",
+    "homepage": "https://mubu.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "office",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "mubu"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "mubu/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-mubu/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-mubu"
+    ]
+  },
+  {
+    "id": "cla:mermaid",
+    "name": "cla-mermaid",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Mermaid Live Editor state files and renderer URLs",
+    "homepage": "https://mermaid.js.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "diagrams",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "mermaid/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-mermaid/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-mermaid"
+    ]
+  },
+  {
+    "id": "cla:notebooklm",
+    "name": "cla-notebooklm",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Experimental NotebookLM harness scaffold wrapping the installed notebooklm CLI for notebook, source, chat, artifact, download, and sharing workflows",
+    "homepage": "https://notebooklm.google.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "ai",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "notebooklm"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "notebooklm/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-notebooklm/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-notebooklm"
+    ]
+  },
+  {
+    "id": "cla:ollama",
+    "name": "cla-ollama",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Local LLM inference and model management via Ollama REST API",
+    "homepage": "https://ollama.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "ai",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "ollama"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "ollama/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-ollama/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-ollama"
+    ]
+  },
+  {
+    "id": "cla:openwebui",
+    "name": "cla-openwebui",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Operate a running OpenWebUI backend through an agent-friendly CLI",
+    "homepage": "https://openwebui.com",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "ai",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "No harness in the pinned repository, external source only"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/ashaiful/cli-anything-openwebui/blob/main/cli_anything/openwebui/skills/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-openwebui"
+    ]
+  },
+  {
+    "id": "cla:obs-studio",
+    "name": "cla-obs-studio",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Create and manage streaming/recording scenes via command line",
+    "homepage": "https://obsproject.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "streaming",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "obs-studio"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "obs-studio/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-obs-studio/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-obs-studio"
+    ]
+  },
+  {
+    "id": "cla:shotcut",
+    "name": "cla-shotcut",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Video editing and rendering via melt/ffmpeg",
+    "homepage": "https://shotcut.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "video",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "shotcut"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "shotcut/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-shotcut/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-shotcut"
+    ]
+  },
+  {
+    "id": "cla:openscreen",
+    "name": "cla-openscreen",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Screen recording editor — zoom, speed ramps, trim, crop, annotations, backgrounds, and polished exports via ffmpeg",
+    "homepage": "https://github.com/siddharthvaddem/openscreen",
+    "tags": [
+      "harness"
+    ],
+    "category": "video",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "openscreen"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "openscreen/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-openscreen/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-openscreen"
+    ]
+  },
+  {
+    "id": "cla:zoom",
+    "name": "cla-zoom",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Meeting management via Zoom REST API (OAuth2)",
+    "homepage": "https://zoom.us",
+    "tags": [
+      "harness"
+    ],
+    "category": "communication",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "zoom/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-zoom/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-zoom"
+    ]
+  },
+  {
+    "id": "cla:novita",
+    "name": "cla-novita",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Access AI models via Novita's OpenAI-compatible API (DeepSeek, GLM, MiniMax)",
+    "homepage": "https://novita.ai",
+    "tags": [
+      "harness"
+    ],
+    "category": "ai",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "NOVITA_API_KEY"
+      }
+    ],
+    "settings": [
+      {
+        "name": "NOVITA_API_KEY",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "novita/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-novita/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-novita"
+    ]
+  },
+  {
+    "id": "cla:seaclip",
+    "name": "cla-seaclip",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Kanban board, 6-agent AI pipeline, and issue management via SeaClip-Lite FastAPI + SQLite",
+    "homepage": "https://github.com/t4tarzan/cli-anything-seaclip",
+    "tags": [
+      "harness"
+    ],
+    "category": "project-management",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "seaclip/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-seaclip/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-seaclip"
+    ]
+  },
+  {
+    "id": "cla:pm2",
+    "name": "cla-pm2",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Node.js process management — list, start, stop, restart, logs, and metrics via PM2 CLI",
+    "homepage": "https://pm2.keymetrics.io",
+    "tags": [
+      "harness"
+    ],
+    "category": "devops",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "pm2"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "pm2/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-pm2/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-pm2"
+    ]
+  },
+  {
+    "id": "cla:qgis",
+    "name": "cla-qgis",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Geospatial project authoring, layout export, and processing via PyQGIS and qgis_process",
+    "homepage": "https://qgis.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "science",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "qgis"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "QGIS/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-qgis/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-qgis"
+    ]
+  },
+  {
+    "id": "cla:chromadb",
+    "name": "cla-chromadb",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Vector database operations — collections, documents, semantic search via ChromaDB HTTP API",
+    "homepage": "https://www.trychroma.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "database",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "chromadb/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-chromadb/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-chromadb"
+    ]
+  },
+  {
+    "id": "cla:musescore",
+    "name": "cla-musescore",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "CLI for music notation — transpose, export PDF/audio/MIDI, extract parts, manage instruments",
+    "homepage": "https://musescore.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "music",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "musescore"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "musescore/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-musescore/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-musescore"
+    ]
+  },
+  {
+    "id": "cla:sketch",
+    "name": "cla-sketch",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Generate Sketch design files (.sketch) from JSON design specifications via sketch-constructor",
+    "homepage": "https://www.sketch.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "design",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "app",
+        "name": "sketch"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "Local Node.js project without a published package in the registry"
+    },
+    "skills": [],
+    "launchers": [
+      "sketch-cli"
+    ]
+  },
+  {
+    "id": "cla:freecad",
+    "name": "cla-freecad",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Parametric 3D CAD modeling via FreeCAD CLI (258 commands: Part, Sketcher, PartDesign, Assembly, Mesh, TechDraw, Draft, FEM, CAM, and more)",
+    "homepage": "https://www.freecad.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "3d",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "freecad"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "freecad/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-freecad/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-freecad"
+    ]
+  },
+  {
+    "id": "cla:iterm2",
+    "name": "cla-iterm2",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Control a running iTerm2 instance — manage windows, tabs, split panes, send text, read output, run tmux -CC, broadcast keystrokes, and configure preferences.",
+    "homepage": "https://iterm2.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "devops",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "iterm2"
+      },
+      {
+        "kind": "platform",
+        "name": "macos"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "iterm2/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-iterm2/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-iterm2"
+    ]
+  },
+  {
+    "id": "cla:slay_the_spire_ii",
+    "name": "cla-slay_the_spire_ii",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Control the real Slay the Spire 2 game via local STS2_Bridge HTTP API",
+    "homepage": "https://github.com/HKUDS/CLI-Anything/tree/main/slay_the_spire_ii",
+    "tags": [
+      "harness"
+    ],
+    "category": "game",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "slay_the_spire_ii"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "slay_the_spire_ii/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-slay-the-spire-ii/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-sts2"
+    ]
+  },
+  {
+    "id": "cla:rms",
+    "name": "cla-rms",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Device management and monitoring via Teltonika RMS REST API",
+    "homepage": "https://rms.teltonika-networks.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "network",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "RMS_API_TOKEN"
+      }
+    ],
+    "settings": [
+      {
+        "name": "RMS_API_TOKEN",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "rms/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-rms/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-rms"
+    ]
+  },
+  {
+    "id": "cla:renderdoc",
+    "name": "cla-renderdoc",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "GPU frame capture analysis: pipeline state, shader export, texture inspection, draw call browsing",
+    "homepage": "https://renderdoc.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "image",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "renderdoc"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "renderdoc/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-renderdoc/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-renderdoc"
+    ]
+  },
+  {
+    "id": "cla:unrealinsights",
+    "name": "cla-unrealinsights",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Windows-first Unreal trace capture, background session control, engine-matched UnrealInsights builds, and headless Timing Insights export workflows",
+    "homepage": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine",
+    "tags": [
+      "harness"
+    ],
+    "category": "debugging",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "unrealinsights"
+      },
+      {
+        "kind": "platform",
+        "name": "windows"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "unrealinsights/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-unrealinsights/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-unrealinsights"
+    ]
+  },
+  {
+    "id": "cla:ueatelier",
+    "name": "cla-ueatelier",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Unreal Editor 5.6/5.7 MCP self-extension workbench - editor automation, build diagnostics, Task Atlas workflows, PIE smoke verification, scaffold pipeline",
+    "homepage": "https://github.com/edwinmeng163-oss/UEAtelier",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "game",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.23.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "No harness in the pinned repository, external source only"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/edwinmeng163-oss/UEAtelier/blob/main/Tools/UEAtelierCli/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-ueatelier"
+    ]
+  },
+  {
+    "id": "cla:nsight-graphics",
+    "name": "cla-nsight-graphics",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Windows-first Nsight Graphics CLI for Graphics/OpenGL capture, GPU Trace summary, Generate C++ Capture, and ngfx-replay analysis",
+    "homepage": "https://developer.nvidia.com/nsight-graphics",
+    "tags": [
+      "harness"
+    ],
+    "category": "image",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.2.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "nsight-graphics"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "nsight-graphics/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-nsight-graphics/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-nsight-graphics"
+    ]
+  },
+  {
+    "id": "cla:videocaptioner",
+    "name": "cla-videocaptioner",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "AI-powered video captioning — transcribe speech, optimize/translate subtitles, burn styled subtitles into video",
+    "homepage": "https://github.com/WEIFENG2333/VideoCaptioner",
+    "tags": [
+      "harness"
+    ],
+    "category": "video",
+    "license": "GPL-3.0-only",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "videocaptioner"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "videocaptioner/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-videocaptioner/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-videocaptioner"
+    ]
+  },
+  {
+    "id": "cla:intelwatch",
+    "name": "cla-intelwatch",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Competitive intelligence, M&A due diligence, and OSINT directly from your terminal.",
+    "homepage": "https://github.com/ashroth/intelwatch",
+    "tags": [
+      "harness"
+    ],
+    "category": "osint",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "intelwatch"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "intelwatch/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-intelwatch/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-intelwatch"
+    ]
+  },
+  {
+    "id": "cla:clibrowser",
+    "name": "cla-clibrowser",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Zero-dependency CLI browser for AI agents with search, extraction, forms, RSS, crawling, auth, and WebMCP support",
+    "homepage": "https://github.com/allthingssecurity/clibrowser",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "web",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "No harness in the pinned repository, external source only"
+    },
+    "skills": [],
+    "launchers": [
+      "clibrowser"
+    ]
+  },
+  {
+    "id": "cla:cloudcompare",
+    "name": "cla-cloudcompare",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "3D point cloud and mesh processing: load/save, color ops, normal estimation, Delaunay meshing, noise filtering, ICP registration, connected component segmentation",
+    "homepage": "https://cloudcompare.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "image",
+    "license": "GPL-3.0-only",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "cloudcompare"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "cloudcompare/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-cloudcompare/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-cloudcompare"
+    ]
+  },
+  {
+    "id": "cla:exa",
+    "name": "cla-exa",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "AI-powered web search and content extraction via the Exa API",
+    "homepage": "https://exa.ai",
+    "tags": [
+      "harness"
+    ],
+    "category": "search",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "EXA_API_KEY"
+      }
+    ],
+    "settings": [
+      {
+        "name": "EXA_API_KEY",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "exa/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-exa/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-exa"
+    ]
+  },
+  {
+    "id": "cla:godot",
+    "name": "cla-godot",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Game engine project management, scene editing, export and GDScript execution via Godot 4 headless mode",
+    "homepage": "https://godotengine.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "game",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "godot"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "godot/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-godot/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-godot"
+    ]
+  },
+  {
+    "id": "cla:sbox",
+    "name": "cla-sbox",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Game engine project management for s&box (Source 2): scenes, prefabs, materials, sounds, codegen, asset graph, project validation",
+    "homepage": "https://sbox.game",
+    "tags": [
+      "harness"
+    ],
+    "category": "game",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "sbox"
+      },
+      {
+        "kind": "platform",
+        "name": "windows"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "sbox/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-sbox/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-sbox"
+    ]
+  },
+  {
+    "id": "cla:dify-workflow",
+    "name": "cla-dify-workflow",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "CLI-Anything wrapper for the Dify workflow DSL editor covering create, inspect, validate, edit, export, and layout operations",
+    "homepage": "https://github.com/Akabane71/dify-workflow-cli",
+    "tags": [
+      "harness"
+    ],
+    "category": "ai",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "dify-workflow"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "dify-workflow/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-dify-workflow/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-dify-workflow"
+    ]
+  },
+  {
+    "id": "cla:n8n",
+    "name": "cla-n8n",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Workflow automation via n8n REST API — 55+ commands",
+    "homepage": "https://n8n.io",
+    "tags": [
+      "harness"
+    ],
+    "category": "automation",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "2.4.7",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "N8N_API_KEY"
+      }
+    ],
+    "settings": [
+      {
+        "name": "N8N_API_KEY",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "n8n"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "n8n/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-n8n/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-n8n"
+    ]
+  },
+  {
+    "id": "cla:cloudanalyzer",
+    "name": "cla-cloudanalyzer",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Point cloud and trajectory QA: Chamfer/AUC/F1, ATE/RPE/drift, ground segmentation metrics, config-driven quality gates, baseline evolution — harness wraps the CloudAnalyzer Python API",
+    "homepage": "https://github.com/rsasaki0109/CloudAnalyzer",
+    "tags": [
+      "harness"
+    ],
+    "category": "image",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "cloudanalyzer/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-cloudanalyzer/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-cloudanalyzer"
+    ]
+  },
+  {
+    "id": "cla:obsidian",
+    "name": "cla-obsidian",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Knowledge management and note-taking — manage notes, search vault, execute commands via Obsidian Local REST API",
+    "homepage": "https://obsidian.md",
+    "tags": [
+      "harness"
+    ],
+    "category": "knowledge",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "OBSIDIAN_API_KEY"
+      }
+    ],
+    "settings": [
+      {
+        "name": "OBSIDIAN_API_KEY",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "obsidian"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "obsidian/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-obsidian/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-obsidian"
+    ]
+  },
+  {
+    "id": "cla:joplin",
+    "name": "cla-joplin",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Note-taking and to-do automation — manage notebooks, notes, to-dos, tags, attachments, search, sync, and import/export via the Joplin terminal CLI",
+    "homepage": "https://joplinapp.org",
+    "tags": [
+      "harness"
+    ],
+    "category": "knowledge",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "joplin"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "joplin/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-joplin/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-joplin"
+    ]
+  },
+  {
+    "id": "cla:unimol_tools",
+    "name": "cla-unimol_tools",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Molecular property prediction — train and predict with 5 task types (classification, regression, multiclass, multilabel) for drug discovery",
+    "homepage": "https://github.com/dptech-corp/Uni-Mol/tree/main/unimol_tools",
+    "tags": [
+      "harness"
+    ],
+    "category": "science",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "unimol_tools/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-unimol-tools/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-unimol-tools"
+    ]
+  },
+  {
+    "id": "cla:safari",
+    "name": "cla-safari",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Native macOS Safari browser automation via safari-mcp — 84 tools for navigation, DOM, forms, network capture, and screenshots",
+    "homepage": "https://github.com/achiya-automation/safari-mcp",
+    "tags": [
+      "harness"
+    ],
+    "category": "web",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "safari"
+      },
+      {
+        "kind": "platform",
+        "name": "macos"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "safari/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-safari/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-safari"
+    ]
+  },
+  {
+    "id": "cla:macrocli",
+    "name": "cla-macrocli",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Layered macro runtime that converts GUI workflows into parameterized, agent-callable macros — record once, run anywhere via CLI with backend routing across native APIs, file transforms, accessibility controls, and visual template matching",
+    "homepage": "https://github.com/HKUDS/CLI-Anything/tree/main/macrocli",
+    "tags": [
+      "harness"
+    ],
+    "category": "automation",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "MACROCLI_API_KEY"
+      }
+    ],
+    "settings": [
+      {
+        "name": "MACROCLI_API_KEY",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "macrocli/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-macrocli/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-macrocli"
+    ]
+  },
+  {
+    "id": "cla:ve-twini",
+    "name": "cla-ve-twini",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Unified Twitter/X CLI bridging bird (GraphQL API) and opencli (browser automation)",
+    "homepage": "https://x.com",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "communication",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "No harness in the pinned repository, external source only"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/collectivewinca/ve-twini/blob/master/agent-harness/cli_anything/ve_twini/skills/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-ve-twini"
+    ]
+  },
+  {
+    "id": "cla:quietshrink",
+    "name": "cla-quietshrink",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Compress macOS screen recordings on Apple Silicon — 70-90% smaller files at visually lossless quality, hardware-encoded, computer stays silent",
+    "homepage": "https://github.com/achiya-automation/quietshrink",
+    "tags": [
+      "harness"
+    ],
+    "category": "video",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "quietshrink"
+      },
+      {
+        "kind": "platform",
+        "name": "macos"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "quietshrink/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-quietshrink/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-quietshrink"
+    ]
+  },
+  {
+    "id": "cla:stata",
+    "name": "cla-stata",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Run Stata do-files, batch jobs, and reproducible econometric projects from the terminal with JSON output, log parsing, project scaffolding, and security guard",
+    "homepage": "https://www.stata.com",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "science",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "No harness in the pinned repository, external source only"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/LI-Meng420/stata-cli/main/cli_anything/stata/skills/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-stata"
+    ]
+  },
+  {
+    "id": "cla:inkstitch",
+    "name": "cla-inkstitch",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Machine-embroidery digitization — set stitch params, validate, preview, and export to DST/PES/JEF/VP3 via Ink/Stitch",
+    "homepage": "https://inkstitch.org",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "design",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "uv",
+      "package": "cli-anything-inkstitch"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/bobbymarko/cli-anything-inkstitch/blob/main/skills/cli-anything-inkstitch/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-inkstitch"
+    ]
+  },
+  {
+    "id": "cla:hacker-feeds-cli",
+    "name": "cla-hacker-feeds-cli",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "CLI for GitHub Trending, Hacker News, Reddit, Product Hunt, DEV.to, Lobsters, EchoJS, and V2EX feeds",
+    "homepage": "https://github.com/collectivewinca/hacker-feeds-cli",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "search",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "No harness in the pinned repository, external source only"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/collectivewinca/hacker-feeds-cli/blob/main/cli_anything/hacker_feeds_cli/skills/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-hacker-feeds-cli"
+    ]
+  },
+  {
+    "id": "cla:mailchimp",
+    "name": "cla-mailchimp",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Mailchimp Marketing API v3.0 — manage audiences, campaigns, reports, automations, ecommerce, templates, and more from an agent-native CLI",
+    "homepage": "https://mailchimp.com/developer/marketing/",
+    "tags": [
+      "harness"
+    ],
+    "category": "web",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "MAILCHIMP_API_KEY"
+      }
+    ],
+    "settings": [
+      {
+        "name": "MAILCHIMP_API_KEY",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "mailchimp/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-mailchimp/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-mailchimp"
+    ]
+  },
+  {
+    "id": "cla:3mf",
+    "name": "cla-3mf",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Mesh geometry editor for 3D printing files — detect and resize cylindrical holes, repair meshes, compare 3MF files",
+    "homepage": "https://3mf.io",
+    "tags": [
+      "harness"
+    ],
+    "category": "image",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "3MF/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-threemf/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-3mf"
+    ]
+  },
+  {
+    "id": "cla:minimax",
+    "name": "cla-minimax",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Chat and TTS via MiniMax AI API — MiniMax-M3 and MiniMax-M2.7 chat models and speech-2.x TTS",
+    "homepage": "https://platform.minimax.io",
+    "tags": [
+      "harness"
+    ],
+    "category": "ai",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "MINIMAX_API_KEY"
+      }
+    ],
+    "settings": [
+      {
+        "name": "MINIMAX_API_KEY",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "minimax/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-minimax/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-minimax"
+    ]
+  },
+  {
+    "id": "cla:siyuan",
+    "name": "cla-siyuan",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Knowledge management and note-taking via SiYuan HTTP API — manage notebooks, documents, blocks, and search content from the command line",
+    "homepage": "https://github.com/siyuan-note/siyuan",
+    "tags": [
+      "harness"
+    ],
+    "category": "knowledge",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "SIYUAN_TOKEN"
+      }
+    ],
+    "settings": [
+      {
+        "name": "SIYUAN_TOKEN",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "siyuan/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-siyuan/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-siyuan"
+    ]
+  },
+  {
+    "id": "cla:live2d",
+    "name": "cla-live2d",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Inspect, validate, edit, lint, diff, batch-manage, and deploy Live2D Cubism models (.model3.json, .moc3, .motion3.json, .exp3.json) from the command line — 42 commands covering the full model lifecycle",
+    "homepage": "https://www.live2d.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "image",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.3.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "live2d/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-live2d/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-live2d"
+    ]
+  },
+  {
+    "id": "cla:tigris",
+    "name": "cla-tigris",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Object storage management — buckets, objects, presigned URLs, snapshots, IAM, scoped access keys. Wraps the official `tigris` CLI (S3-compatible, globally distributed, no egress fees)",
+    "homepage": "https://www.tigrisdata.com",
+    "tags": [
+      "harness"
+    ],
+    "category": "storage",
+    "license": "MIT",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      },
+      {
+        "kind": "app",
+        "name": "tigris"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "harness",
+      "subdirectory": "tigris/agent-harness"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/skills/cli-anything-tigris/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-tigris"
+    ]
+  },
+  {
+    "id": "cla:tinyfish",
+    "name": "cla-tinyfish",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "All four TinyFish products from the terminal: web search, clean page extraction, natural-language browser automation, and remote CDP browser sessions — via the REST APIs.",
+    "homepage": "https://tinyfish.ai",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "web",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "TINYFISH_API_KEY"
+      }
+    ],
+    "settings": [
+      {
+        "name": "TINYFISH_API_KEY",
+        "secret": true
+      }
+    ],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "uv",
+      "package": "cli-anything-tinyfish"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/webdevtodayjason/cli-anything-tinyfish/blob/main/cli_anything/tinyfish/skills/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-tinyfish"
+    ]
+  },
+  {
+    "id": "cla:meerk40t",
+    "name": "cla-meerk40t",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Laser cutting/engraving via the real MeerK40t kernel — elements, operations, SVG/G-code export with placement guard, and real GRBL hardware control (detect, preflight check, jog, frame) with machine profiles and --json output",
+    "homepage": "https://github.com/meerk40t/meerk40t",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "3d",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.3.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "uv",
+      "package": "cli-anything-meerk40t"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/George-RD/cli-anything-meerk40t/blob/main/skills/cli-anything-meerk40t/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-meerk40t"
+    ]
+  },
+  {
+    "id": "cla:palmier",
+    "name": "cla-palmier",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Agent-native CLI harness for the Palmier Pro local MCP video editor — drive timeline editing, media, captions, and AI generation from the command line",
+    "homepage": "https://palmier.com",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "video",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "No harness in the pinned repository, external source only"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/workcr/palmier-cli-anything/blob/main/skills/cli-anything-palmier/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-palmier"
+    ]
+  },
+  {
+    "id": "cla:magnific",
+    "name": "cla-magnific",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Agent-native CLI harness for Magnific's remote MCP media-generation server — generate and upscale images and video via mcpc OAuth without loading the full MCP schema each turn",
+    "homepage": "https://magnific.com",
+    "tags": [
+      "harness",
+      "missing-harness"
+    ],
+    "category": "ai",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "No harness in the pinned repository, external source only"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/workcr/magnific-cli-anything/blob/main/skills/cli-anything-magnific/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-magnific"
+    ]
+  },
+  {
+    "id": "cla:feishu",
+    "name": "cla-feishu",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official Lark (Feishu) CLI for managing Lark apps, bots, and cloud resources from the terminal",
+    "homepage": "https://github.com/larksuite/cli",
+    "tags": [
+      "public"
+    ],
+    "category": "communication",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "npm"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "npm",
+      "package": "@larksuite/cli"
+    },
+    "skills": [
+      {
+        "kind": "command",
+        "value": "npx skills add larksuite/cli -y -g"
+      }
+    ],
+    "launchers": [
+      "lark-cli"
+    ]
+  },
+  {
+    "id": "cla:minimax-cli",
+    "name": "cla-minimax-cli",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "MiniMax AI platform CLI for managing tokens, models, and API interactions from the command line",
+    "homepage": "https://platform.minimax.io",
+    "tags": [
+      "public"
+    ],
+    "category": "ai",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "npm"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "npm",
+      "package": "minimax-cli"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://platform.minimax.io/docs/token-plan/minimax-cli"
+      }
+    ],
+    "launchers": [
+      "minimax-cli"
+    ]
+  },
+  {
+    "id": "cla:wecom",
+    "name": "cla-wecom",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official WeCom open-platform CLI for contacts, todos, meetings, messages, calendars, docs, and smart sheets",
+    "homepage": "https://open.work.weixin.qq.com/",
+    "tags": [
+      "public"
+    ],
+    "category": "communication",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "npm"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "npm",
+      "package": "@wecom/cli"
+    },
+    "skills": [
+      {
+        "kind": "command",
+        "value": "npx skills add WeComTeam/wecom-cli -y -g"
+      }
+    ],
+    "launchers": [
+      "wecom-cli"
+    ]
+  },
+  {
+    "id": "cla:x-twitter-scraper",
+    "name": "cla-x-twitter-scraper",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "CLI for Twitter search, profile and follower exports, monitoring, webhooks, and approved X actions through Xquik. Not affiliated with X Corp.",
+    "homepage": "https://xquik.com",
+    "tags": [
+      "public"
+    ],
+    "category": "communication",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.13.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "Requires Go"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/Xquik-dev/x-twitter-scraper/blob/v2.6.5/skills/x-twitter-scraper/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "x-twitter-scraper"
+    ]
+  },
+  {
+    "id": "cla:contentful",
+    "name": "cla-contentful",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official Contentful CLI for spaces, migrations, imports, exports, seeding, and environment management",
+    "homepage": "https://www.contentful.com/",
+    "tags": [
+      "public"
+    ],
+    "category": "web",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "npm"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "npm",
+      "package": "contentful-cli"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/contentful/contentful-cli/tree/main/docs"
+      }
+    ],
+    "launchers": [
+      "contentful"
+    ]
+  },
+  {
+    "id": "cla:sanity",
+    "name": "cla-sanity",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official Sanity CLI for studios, datasets, schemas, imports, exports, and structured content workflows",
+    "homepage": "https://www.sanity.io/",
+    "tags": [
+      "public"
+    ],
+    "category": "web",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "npm"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "npm",
+      "package": "sanity"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://www.sanity.io/docs/apis-and-sdks/cli"
+      }
+    ],
+    "launchers": [
+      "sanity"
+    ]
+  },
+  {
+    "id": "cla:shopify",
+    "name": "cla-shopify",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official Shopify CLI for apps, themes, functions, extensions, and Hydrogen storefront workflows",
+    "homepage": "https://shopify.dev/docs/api/shopify-cli",
+    "tags": [
+      "public"
+    ],
+    "category": "web",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "npm"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "npm",
+      "package": "@shopify/cli"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/Shopify/cli/blob/main/packages/cli/README.md#commands"
+      }
+    ],
+    "launchers": [
+      "shopify"
+    ]
+  },
+  {
+    "id": "cla:sentry",
+    "name": "cla-sentry",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official Sentry CLI for releases, sourcemaps, debug files, monitors, and org/project automation",
+    "homepage": "https://docs.sentry.io/cli/",
+    "tags": [
+      "public"
+    ],
+    "category": "devops",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "npm"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "npm",
+      "package": "@sentry/cli"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://docs.sentry.io/cli/"
+      }
+    ],
+    "launchers": [
+      "sentry-cli"
+    ]
+  },
+  {
+    "id": "cla:1password-cli",
+    "name": "cla-1password-cli",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official 1Password CLI for vault access, secrets retrieval, item automation, and desktop-app-backed authentication",
+    "homepage": "https://developer.1password.com/docs/cli/get-started/",
+    "tags": [
+      "public"
+    ],
+    "category": "devops",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "brew"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "brew",
+      "package": "1password-cli"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://developer.1password.com/docs/cli/get-started/"
+      }
+    ],
+    "launchers": [
+      "op"
+    ]
+  },
+  {
+    "id": "cla:android-cli",
+    "name": "cla-android-cli",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official Android terminal interface for SDK setup, project creation, emulator/device management, app run/deploy workflows, docs access, and skill management for any agent",
+    "homepage": "https://developer.android.com/tools/agents/android-cli",
+    "tags": [
+      "public"
+    ],
+    "category": "mobile",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.7",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "Bundled with the upstream application"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://developer.android.com/tools/agents/android-skills"
+      }
+    ],
+    "launchers": [
+      "android"
+    ]
+  },
+  {
+    "id": "cla:generate-veo-video",
+    "name": "cla-generate-veo-video",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "CLI for generating videos with Google Veo 3.1 via Vertex AI/Gemini — text-to-video, image-to-video, reference images, frame morphing, and video extension",
+    "homepage": "https://github.com/charles-forsyth/generate-veo-video",
+    "tags": [
+      "public"
+    ],
+    "category": "ai",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.2.5",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "External Git source outside the pinned repository"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/charles-forsyth/generate-veo-video"
+      }
+    ],
+    "launchers": [
+      "generate-veo"
+    ]
+  },
+  {
+    "id": "cla:suno",
+    "name": "cla-suno",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "CLI for generating music with Suno AI from lyrics and style prompts, with batch generation, status polling, downloads, and automatic MP3 tagging",
+    "homepage": "https://github.com/slauger/suno-cli",
+    "tags": [
+      "public"
+    ],
+    "category": "music",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "External Git source outside the pinned repository"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/slauger/suno-cli/blob/main/docs/USAGE.md"
+      }
+    ],
+    "launchers": [
+      "suno"
+    ]
+  },
+  {
+    "id": "cla:elevenlabs",
+    "name": "cla-elevenlabs",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official ElevenLabs CLI for managing voice agents as code with local configs, templates, auth, push/pull sync, tests, widgets, and branch-aware workflows",
+    "homepage": "https://github.com/elevenlabs/cli",
+    "tags": [
+      "public"
+    ],
+    "category": "audio",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "npm"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "npm",
+      "package": "@elevenlabs/cli"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/elevenlabs/cli"
+      }
+    ],
+    "launchers": [
+      "elevenlabs"
+    ]
+  },
+  {
+    "id": "cla:jimeng",
+    "name": "cla-jimeng",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official ByteDance AI image and video generation CLI — text-to-image, text-to-video, image-to-video, digital human, and intelligent canvas; domestic brand is Jimeng (即梦), international brand is Dreamina",
+    "homepage": "https://jimeng.jianying.com/",
+    "tags": [
+      "public"
+    ],
+    "category": "ai",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "Requires a vendor installer"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://bytedance.larkoffice.com/wiki/FVTwwm0bGiishxkKOoScdHR2nsg"
+      }
+    ],
+    "launchers": [
+      "dreamina"
+    ]
+  },
+  {
+    "id": "cla:obsidian-cli",
+    "name": "cla-obsidian-cli",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Official Obsidian command line interface for vault automation, developer tools, screenshots, search, history, and plugin workflows",
+    "homepage": "https://obsidian.md/help/cli",
+    "tags": [
+      "public"
+    ],
+    "category": "knowledge",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "bundled",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "Bundled with the upstream application"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://obsidian.md/help/cli"
+      }
+    ],
+    "launchers": [
+      "obsidian"
+    ]
+  },
+  {
+    "id": "cla:py4csr",
+    "name": "cla-py4csr",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "GxP-compliant agent harness for CDISC Clinical Study Report (CSR) and Tables/Figures/Listings (TFL) generation",
+    "homepage": "https://github.com/yanmingyu92/py4csr",
+    "tags": [
+      "public"
+    ],
+    "category": "data-science",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "uv",
+      "package": "py4csr"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/yanmingyu92/py4csr"
+      }
+    ],
+    "launchers": [
+      "tracecsr"
+    ]
+  },
+  {
+    "id": "cla:deployhq",
+    "name": "cla-deployhq",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Deploy code, manage projects/servers, run and monitor deployments via the DeployHQ platform — for humans and AI agents",
+    "homepage": "https://www.deployhq.com",
+    "tags": [
+      "public"
+    ],
+    "category": "devops",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.16.3",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "brew"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "brew",
+      "package": "deployhq/tap/dhq"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/deployhq/deployhq-cli/blob/main/skills/deployhq/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "dhq"
+    ]
+  },
+  {
+    "id": "cla:obsidian-agent-cli",
+    "name": "cla-obsidian-agent-cli",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Full-featured CLI for Obsidian — manage notes, canvases, Excalidraw diagrams, Kanban boards, periodic notes, git, tasks, and more. Includes an AI agent skill for persistent knowledge capture and project memory.",
+    "homepage": "https://obsidian.md",
+    "tags": [
+      "public"
+    ],
+    "category": "productivity",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "uv"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "uv",
+      "package": "obsidian-agent-cli"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/ProxyLandLLC/obsidian-agent-cli/blob/v0.1.1/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "obsidian-agent"
+    ]
+  },
+  {
+    "id": "cla:arcgis-pro",
+    "name": "cla-arcgis-pro",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Agent-native CLI for ArcGIS Pro (ArcPy): professional cartography (layouts + map series), geoprocessing, and feature query/edit — plus a live-Pro MCP bridge that drives the open session.",
+    "homepage": "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview",
+    "tags": [
+      "public"
+    ],
+    "category": "science",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "platform",
+        "name": "windows"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "External Git source outside the pinned repository"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/Jasper0122/CLI-Anything-Arcgis-Pro/blob/v0.1.0/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-arcgis-pro"
+    ]
+  },
+  {
+    "id": "cla:cloakbrowser",
+    "name": "cla-cloakbrowser",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Agent-friendly CLI for CloakBrowser — stealth Chromium that passes every bot detection test. Covers fingerprint flags, humanize behaviors, page operations, content extraction, cookies, storage, network, multi-page sessions, and CDP gateway.",
+    "homepage": "https://github.com/dreamor/cloakbrowser-cli",
+    "tags": [
+      "public"
+    ],
+    "category": "web",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "latest",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "Requires three separately managed npm packages"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/dreamor/cloakbrowser-cli/blob/main/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cloak"
+    ]
+  },
+  {
+    "id": "cla:smithue-cli",
+    "name": "cla-smithue-cli",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "CLI tool for controlling Unreal Engine editor via SmithUE plugin. Enables AI agents to execute editor commands, list tools, search capabilities, and monitor editor status.",
+    "homepage": "https://github.com/123dx-svg/smithue-cli",
+    "tags": [
+      "public"
+    ],
+    "category": "devtools",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.8.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "npm"
+      },
+      {
+        "kind": "platform",
+        "name": "windows"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "npm",
+      "package": "smithue-cli"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/123dx-svg/smithue-cli/970f4b86b8b0671728585979b3c974829b4f47d0/skills/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "smithue-cli"
+    ]
+  },
+  {
+    "id": "cla:browser-cdp",
+    "name": "cla-browser-cdp",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Browser automation via raw Chrome DevTools Protocol — connects to YOUR existing Chrome, no extensions, no new browser, inherits all cookies and sessions",
+    "homepage": "https://github.com/Uname58/cdp-agent-kit",
+    "tags": [
+      "public"
+    ],
+    "category": "web",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "0.1.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "External Git source outside the pinned repository"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/Uname58/cdp-agent-kit/master/contrib/cli-anything-harness/agent-harness/SKILL.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-browser-cdp"
+    ]
+  },
+  {
+    "id": "cla:pieces",
+    "name": "cla-pieces",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Agent-native CLI for Pieces OS — persistent long-term memory for developers. Search, create, and manage memory assets, snippets, and models via Pieces OS REST API.",
+    "homepage": "https://pieces.app",
+    "tags": [
+      "public"
+    ],
+    "category": "productivity",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.0",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "manual",
+      "reason": "External Git source outside the pinned repository"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://github.com/goddardoven110907/cli-anything-pieces/blob/master/README.md"
+      }
+    ],
+    "launchers": [
+      "cli-anything-pieces"
+    ]
+  },
+  {
+    "id": "cla:vivideo",
+    "name": "cla-vivideo",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Vivideo AI video generation CLI — create avatar and text-to-video content from the terminal, scripts, CI, or agents. Supports auto and manual modes, model/avatar/voice/brand-kit listing, credit estimates, and status/wait polling.",
+    "homepage": "https://vivideo.ai",
+    "tags": [
+      "public"
+    ],
+    "category": "ai",
+    "license": "NOASSERTION",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/public_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1.0.2",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [
+      {
+        "kind": "runtime",
+        "name": "npm"
+      }
+    ],
+    "install": {
+      "backend": "clianything",
+      "kind": "package",
+      "manager": "npm",
+      "package": "@vivideo/cli"
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://vivideo.ai"
+      }
+    ],
+    "launchers": [
+      "vivideo"
+    ]
+  },
+  {
+    "id": "cla:video-creation",
+    "name": "cla-video-creation",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Capability-based matrix for end-to-end video production: storyboard planning, story/audio direction, internet video/music search/download with source triage, capture, generation, voice/music, sound design, footage analysis, transcription, high-end caption design, assembly, overlay, thumbnail, encode, and quality review with render-doctor investigation. Providers include harness CLIs, public CLIs, Python libs, native binaries, bundled scripts, agent skills, and cloud APIs.",
+    "homepage": "https://github.com/HKUDS/CLI-Anything/blob/main/docs/cli-matrix/cli-matrix-plan.md",
+    "tags": [
+      "matrix"
+    ],
+    "category": "video",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/matrix_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "3",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "bundle",
+      "members": [
+        "cla:generate-veo-video",
+        "cla:jimeng",
+        "cla:openscreen",
+        "cla:obs-studio",
+        "cla:audacity",
+        "cla:minimax-cli",
+        "cla:elevenlabs",
+        "cla:suno",
+        "cla:kdenlive",
+        "cla:shotcut",
+        "cla:videocaptioner",
+        "cla:gimp",
+        "cla:krita",
+        "cla:inkscape"
+      ]
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub-matrix/video-creation/SKILL.md"
+      }
+    ],
+    "launchers": []
+  },
+  {
+    "id": "cla:knowledge-research",
+    "name": "cla-knowledge-research",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Capability-based matrix for research, note-taking, document authoring, and publishing: web/literature search, article retrieval, citations/references, notes/PKM, outlining, multi-doc synthesis, office document authoring (DOCX/XLSX/PPTX/PDF), format conversion, PDF manipulation, diagrams, web publishing, and LaTeX builds. Providers include harness CLIs, public CLIs, Python libs, native binaries, and cloud APIs.",
+    "homepage": "https://github.com/HKUDS/CLI-Anything/blob/main/docs/cli-matrix/cli-matrix-plan.md",
+    "tags": [
+      "matrix"
+    ],
+    "category": "knowledge",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/matrix_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "bundle",
+      "members": [
+        "cla:exa",
+        "cla:browser",
+        "cla:safari",
+        "cla:clibrowser",
+        "cla:zotero",
+        "cla:obsidian",
+        "cla:mubu",
+        "cla:notebooklm",
+        "cla:intelwatch",
+        "cla:libreoffice",
+        "cla:anygen",
+        "cla:drawio",
+        "cla:mermaid"
+      ]
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub-matrix/knowledge-research/SKILL.md"
+      }
+    ],
+    "launchers": []
+  },
+  {
+    "id": "cla:3d-cad",
+    "name": "cla-3d-cad",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Capability-based matrix for 3D modeling, parametric CAD, sculpting, point clouds, photogrammetry, PBR texturing, preview/offline rendering, GPU frame debugging, fabrication (slicing and CAM), and game-engine export. Mostly offline-capable; providers include harness CLIs, Python libs, native binaries, and cloud APIs.",
+    "homepage": "https://github.com/HKUDS/CLI-Anything/blob/main/docs/cli-matrix/cli-matrix-plan.md",
+    "tags": [
+      "matrix"
+    ],
+    "category": "3d",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/matrix_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "bundle",
+      "members": [
+        "cla:blender",
+        "cla:freecad",
+        "cla:cloudcompare",
+        "cla:cloudanalyzer",
+        "cla:godot",
+        "cla:renderdoc"
+      ]
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub-matrix/3d-cad/SKILL.md"
+      }
+    ],
+    "launchers": []
+  },
+  {
+    "id": "cla:game-development",
+    "name": "cla-game-development",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Capability-based matrix for game development: engine authoring (Godot-first), 3D/2D/audio/notation assets, AI-generated assets, agent-driven playtesting, build packaging, store publishing, and telemetry/crash reporting. Providers include harness CLIs, public CLIs, Python libs, native binaries, and cloud APIs.",
+    "homepage": "https://github.com/HKUDS/CLI-Anything/blob/main/docs/cli-matrix/cli-matrix-plan.md",
+    "tags": [
+      "matrix"
+    ],
+    "category": "game",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/matrix_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "bundle",
+      "members": [
+        "cla:godot",
+        "cla:blender",
+        "cla:freecad",
+        "cla:krita",
+        "cla:inkscape",
+        "cla:audacity",
+        "cla:musescore",
+        "cla:comfyui",
+        "cla:slay_the_spire_ii"
+      ]
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub-matrix/game-development/SKILL.md"
+      }
+    ],
+    "launchers": []
+  },
+  {
+    "id": "cla:image-design",
+    "name": "cla-image-design",
+    "backend": "clianything",
+    "kind": [
+      "cli"
+    ],
+    "description": "Capability-based matrix for image and graphic design: AI image generation, raster/vector editing, UI mockups/wireframes, diagrams, super-resolution upscaling, photo library management, RAW development, and CMS publishing. GIMP/Krita/Inkscape/ComfyUI cover most work offline; cloud APIs escalate quality.",
+    "homepage": "https://github.com/HKUDS/CLI-Anything/blob/main/docs/cli-matrix/cli-matrix-plan.md",
+    "tags": [
+      "matrix"
+    ],
+    "category": "image",
+    "license": "Apache-2.0",
+    "source": {
+      "origin": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/matrix_registry.json",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "version": "1",
+      "generated_at": "2026-09-22T10:01:28+08:00"
+    },
+    "auth": [],
+    "settings": [],
+    "requires": [],
+    "install": {
+      "backend": "clianything",
+      "kind": "bundle",
+      "members": [
+        "cla:comfyui",
+        "cla:gimp",
+        "cla:krita",
+        "cla:inkscape",
+        "cla:sketch",
+        "cla:drawio",
+        "cla:mermaid"
+      ]
+    },
+    "skills": [
+      {
+        "kind": "url",
+        "value": "https://raw.githubusercontent.com/HKUDS/CLI-Anything/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub-matrix/image-design/SKILL.md"
+      }
+    ],
+    "launchers": []
+  }
+]

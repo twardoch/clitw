@@ -170,6 +170,12 @@ class PackageInstall(Record):
         return self
 
 
+class ManualInstall(Record):
+    backend: Literal["clianything"]
+    kind: Literal["manual"]
+    reason: Text
+
+
 class BundleInstall(Record):
     backend: Literal["clianything"]
     kind: Literal["bundle"]
@@ -177,7 +183,9 @@ class BundleInstall(Record):
 
 
 NavidmInstall = Annotated[NpmInstall | ConnectorInstall, Field(discriminator="runtime")]
-CLIAnythingInstall = Annotated[HarnessInstall | PackageInstall | BundleInstall, Field(discriminator="kind")]
+CLIAnythingInstall = Annotated[
+    HarnessInstall | PackageInstall | ManualInstall | BundleInstall, Field(discriminator="kind")
+]
 InstallSpec = Annotated[
     MCPInstall | OpenAPIInstall | GraphQLInstall | OpenCLIInstall | NavidmInstall | CLIAnythingInstall | LocalInstall,
     Field(discriminator="backend"),
