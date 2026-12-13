@@ -7,9 +7,11 @@ from contextlib import nullcontext
 from pathlib import Path
 
 from clitwy.builders import _export, _intact
+from clitwy.core.fsutil import atomic
 from clitwy.core.paths import default_bin, home, registry_dir
 from clitwy.core.registry import binding_path, export_path, install_lock, records, uninstalled_names
 from clitwy.health import path_commands
+from clitwy.notices import legacy_env
 from clitwy.openapi.state import NAME
 from clitwy.paths import provider_path
 from clitwy.shims import ALIASES, current, identity, outfile, publish
@@ -33,6 +35,7 @@ def detect() -> dict:
     paths = path_commands()
     paths.update({name: Path(path) for name in ALIASES if (path := shutil.which(name))})
     return {
+        "legacy_env": legacy_env(),
         "registry": registry_dir().is_dir(),
         "baked": binding_path("mcp").is_file(),
         "credentials": (home() / "credentials.json").is_file(),
@@ -46,7 +49,7 @@ def detect() -> dict:
 def _providers(kind: str, directory: Path, dry_run: bool) -> tuple[list[str], list[str]]:
     bindings = records(binding_path(kind))
     exports = records(export_path(kind))
-    targets = {directory: set()}
+    targets: dict[Path, set[str]] = {directory: set()}
     blocked = uninstalled_names()
     for folder, entries in exports.items():
         if not Path(folder).is_absolute() or not isinstance(entries, dict):
@@ -56,7 +59,8 @@ def _providers(kind: str, directory: Path, dry_run: bool) -> tuple[list[str], li
         if kind == "mcp" and not row.get("clitw_mcp"):
             continue
         targets[directory].add(name)
-    changes, conflicts = [], []
+    changes: list[str] = []
+    conflicts: list[str] = []
     for folder, names in targets.items():
         selected = set()
         for name in sorted(names):
@@ -86,7 +90,9 @@ def _providers(kind: str, directory: Path, dry_run: bool) -> tuple[list[str], li
     return changes, conflicts
 
 
-def migrate(directory: Path | None = None, *, dry_run: bool = False) -> dict:
+def migrate(directory: Path | None = None, *, dry_run: bool = False, auto: bool = False, confirm: bool = False) -> dict:
+    if auto and confirm:
+        raise ValueError("Cannot combine --auto with --confirm.")
     directory = (directory or default_bin()).expanduser().resolve()
     state = detect()
     with nullcontext() if dry_run else install_lock():
@@ -95,4 +101,20 @@ def migrate(directory: Path | None = None, *, dry_run: bool = False) -> dict:
             updated, blocked = _providers(kind, directory, dry_run)
             changes.extend(updated)
             conflicts.extend(blocked)
-    return {"state": state, "dry_run": dry_run, "changes": sorted(set(changes)), "conflicts": sorted(set(conflicts))}
+        imported: list[str] = []
+        retained: list[str] = []
+        if confirm and state["credentials"]:
+            from clitwy.migrate.credentials import import_credentials
+
+            imported, retained = import_credentials(dry_run=dry_run)
+        marker = home() / ".migrated-3"
+        if not dry_run and not conflicts and not retained and not os.path.lexists(marker):
+            atomic(marker, "3\n")
+    return {
+        "state": state,
+        "dry_run": dry_run,
+        "changes": sorted(set(changes)),
+        "conflicts": sorted(set(conflicts)),
+        "imported": imported,
+        "credential_conflicts": retained,
+    }
