@@ -6,7 +6,7 @@ this_file: src_docs/md/agents.md
 
 Choose the client and scope before editing a file. A user setting follows you across projects. A project setting can run a command on a teammate's machine after they approve it. Review shared commands and skill scripts before trusting a project.
 
-These are documented defaults checked on the dates below. [ADR-6](adr/006-agents.md) describes the planned clitwy integration. This reference does not establish that a client has run the launcher or expanded a header successfully.
+These are documented defaults checked on the dates below. [ADR-6](adr/006-agents.md) describes the clitwy integration. This reference does not establish that a client has run the launcher or expanded a header successfully.
 
 ## Where clients look
 
@@ -29,7 +29,7 @@ Verify the installed product before using a legacy path. The current Windsurf do
 
 ## Keep credentials out of configuration
 
-For stdio, the proposed launcher resolves the profile at startup. This example shows the planned command shape for a client that accepts `mcpServers`. The provider and profile names are illustrative.
+For stdio, the launcher resolves the profile at startup. This example shows the command shape for a client that accepts `mcpServers`. The provider and profile names are illustrative.
 
 ```json
 {
@@ -46,15 +46,19 @@ Use an absolute executable path if the graphical client cannot find `clitwy`. Co
 
 ## Remote MCP and environment variables
 
-The client must see the environment variable when it connects. A variable passed to a stdio child may be unavailable to the client's HTTP transport. The following spellings come from the client references above.
+The client must see the environment variable when it connects. A variable passed to a stdio child may be unavailable to the client's HTTP transport. The table uses the client references above. It covers bundled Streamable HTTP endpoints with the default profile and exported credentials. It describes what clitwy writes. Individual clients still need testing in their launch environment.
 
-- **Claude Code** uses `type: http`, `url` and `headers` with `${TOKEN}`. It expands certain protected names such as `ANTHROPIC_AUTH_TOKEN` to an empty string in remote headers and URLs. Use a provider-specific variable.
-- **Cursor** uses `url` and `headers` with `${env:TOKEN}`. Cursor's `envFile` applies only to stdio.
-- **Claude Desktop** connects through an account-level remote connector. Anthropic's servers must reach the endpoint. A local shell variable cannot supply that connection.
-- **Codex CLI** accepts `url` with `bearer_token_env_var = "TOKEN"` or `env_http_headers = { "X-Api-Key" = "API_KEY" }`. Both settings name variables.
-- **Gemini CLI** uses `httpUrl` for Streamable HTTP and `url` for SSE. Settings strings support `${TOKEN}`. Verify expansion in `headers` separately from the documented stdio `env` examples.
-- **VS Code** uses `type: http`, `url` and `headers`. Copilot uses `${TOKEN}` in native files. The editor format uses `${env:TOKEN}`. Check the active harness before sharing a root `.mcp.json` with Claude Code.
-- **Windsurf** needs a version-specific check before relying on remote header substitution. **Devin Local** documents remote `url`, `headers` and OAuth. Confirm substitution in headers before using it for credentials.
-- **OpenCode** uses `type: remote`, `url` and `headers` with `{env:TOKEN}`.
+| Client | Anonymous endpoint | API key header |
+| --- | --- | --- |
+| Claude Code | Native `type: http` | Native `${TOKEN}`. Use a provider-specific variable because Claude protects some names. |
+| Claude Desktop chat | Bridge | Bridge. Account connectors run remotely and cannot read local variables. |
+| Codex CLI | Native `url` | Native `bearer_token_env_var` or `env_http_headers`. The bridge handles other authorization prefixes. |
+| Cursor | Native `url` | Native `${env:TOKEN}`. The stdio `envFile` does not apply. |
+| Gemini CLI | Native `httpUrl` | Bridge until header expansion is verified. |
+| VS Code Local | Native `type: http` | Native `${env:TOKEN}`. Copilot's separate configuration uses a different syntax. |
+| Windsurf legacy | Bridge | Bridge until the installed build's header syntax is verified. |
+| OpenCode | Native `type: remote` | Native `{env:TOKEN}`. |
 
-For an unverified client, test a disposable variable against a controlled endpoint. If the client sends the reference literally or cannot access the variable, use an authenticated connector or a local bridge that resolves credentials at runtime. Never paste the token into a shared file.
+The bridge also handles named profiles, private endpoints, SSE, OAuth, keys in query parameters and credentials requiring Base64 encoding. If a variable is missing at exposure time, clitwy writes a launcher entry so it can resolve credentials at startup. Sign in before launching an OAuth provider. Restart the launcher after changing credentials.
+
+`clitwy serve` reserves standard output for protocol messages. For local servers it executes the backend command with its arguments and resolved environment. For remote servers it relays messages in both directions using the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk). The loopback test in `tests/test_agent_shim.py` checks tool discovery and invocation through the command without contacting an account.
