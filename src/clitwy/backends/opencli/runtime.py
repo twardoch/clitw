@@ -18,6 +18,7 @@ from clitwy.runtimes import node, probe
 
 PIN = tomllib.loads(files("clitwy").joinpath("catalog/pins.toml").read_text())["opencli"]
 STORE = "https://chromewebstore.google.com/detail/ildkmabpimmkaediidaifkhjpohdnifk"
+MAX_LIST_PAGES = 100
 
 
 def entry(prefix: str) -> Path:
@@ -134,23 +135,30 @@ def adapters() -> list[dict]:
     if not unknown_option(result, "--catalog"):
         if not isinstance(result.data, list):
             raise ClitwyError("Invalid OpenCLI catalog")
-        return result.data
+        return [
+            r
+            for r in result.data
+            if isinstance(r, dict) and isinstance(r.get("site"), str) and isinstance(r.get("name"), str)
+        ]
     rows = []
     offset = 0
-    while True:
+    for _ in range(MAX_LIST_PAGES):
         page = invoke(["list", "--limit", "100", "--offset", str(offset), "-f", "json"]).data
         if not isinstance(page, dict) or not isinstance(page.get("commands"), list):
             raise ClitwyError("Invalid OpenCLI list")
         for item in page["commands"]:
+            if not isinstance(item, dict) or not isinstance(item.get("command"), str):
+                continue
             site, _, name = item["command"].partition(" ")
             if name and "access" in item:
                 rows.append(dict(item, site=site, name=name))
         if "nextOffset" not in page:
             return rows
         next_offset = page["nextOffset"]
-        if not isinstance(next_offset, int) or next_offset <= offset:
+        if type(next_offset) is not int or next_offset <= offset:
             raise ClitwyError("Invalid OpenCLI list offset")
         offset = next_offset
+    raise ClitwyError("OpenCLI list exceeded the page limit")
 
 
 def additions(sites: list[Provider], plugins: list[str]) -> list[dict]:

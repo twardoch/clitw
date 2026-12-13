@@ -11,7 +11,7 @@ from typer.testing import CliRunner
 from clitwy.backends.opencli import OpenCLIBackend, runtime
 from clitwy.cli import app
 from clitwy.core.errors import WriteBlocked
-from clitwy.core.models import Profile
+from clitwy.core.models import Profile, RunResult
 from clitwy.secrets.profiles import save_profile
 
 
@@ -115,3 +115,61 @@ def test_plugin_discovery_rejects_bad_origin_access_and_bundled_commands() -> No
         {"name": "local", "access": "read"},
         {"name": "extra", "access": "write"},
     ]
+
+
+def test_commands_when_local_plugin_spans_sites_then_list_only_runtime_names(monkeypatch: pytest.MonkeyPatch) -> None:
+    pages = {
+        "0": {
+            "commands": [
+                {"command": "github login", "access": "write"},
+                {"command": "demo view", "access": "read", "description": "private"},
+            ],
+            "nextOffset": 2,
+        },
+        "2": {
+            "commands": [
+                {"command": "demo-two send", "access": "write", "origin": "plugin"},
+                {"command": "demo hidden", "access": "read", "origin": "builtin"},
+                {"command": "bad/path view", "access": "read"},
+                None,
+                {"command": 1},
+            ]
+        },
+    }
+
+    def invoke(args: list[str], **kwargs: object) -> RunResult:
+        assert args[0] == "list"
+        if "--catalog" in args:
+            return RunResult(exit_code=2, data={"error": {"code": "commander.unknownOption", "message": "--catalog"}})
+        return RunResult(exit_code=0, data=pages[args[args.index("--offset") + 1]])
+
+    monkeypatch.setattr(runtime, "invoke", invoke)
+    cli = CliRunner()
+    result = cli.invoke(app, ["--json", "opencli", "commands"])
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout) == [
+        {"site": "demo", "name": "view", "access": "read"},
+        {"site": "demo-two", "name": "send", "access": "write"},
+    ]
+    assert cli.invoke(app, ["opencli", "commands", "demo"]).stdout == "demo view\tread\n"
+    pages["2"]["nextOffset"] = 2
+    failed = cli.invoke(app, ["opencli", "commands"])
+    assert failed.exit_code == 1 and "Invalid OpenCLI list offset" in failed.output
+    monkeypatch.setattr(runtime, "MAX_LIST_PAGES", 1)
+    failed = cli.invoke(app, ["opencli", "commands"])
+    assert failed.exit_code == 1 and "page limit" in failed.output
+
+
+def test_commands_when_native_catalog_then_hide_ambiguous_and_invalid_rows(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows = [
+        {"site": "demo", "name": "show", "access": "read", "path": "private"},
+        {"site": "demo", "name": "other", "access": "read"},
+        {"site": "demo", "name": "other", "access": "write"},
+        {"site": "demo", "name": "unknown", "access": "unknown"},
+        {"site": "demo", "name": None, "access": "read"},
+        {},
+    ]
+    monkeypatch.setattr(runtime, "invoke", lambda *a, **kw: RunResult(exit_code=0, data=rows))
+    result = CliRunner().invoke(app, ["opencli", "commands"])
+    assert result.exit_code == 0 and result.stdout == "demo show\tread\n"
+    assert CliRunner().invoke(app, ["opencli", "commands", "bad/site"]).exit_code == 78

@@ -22,6 +22,17 @@ def plugin(
     _output(ctx, OpenCLIBackend().plugin(action, args or []))
 
 
+@app.command()
+def commands(ctx: typer.Context, site: Annotated[str | None, typer.Argument()] = None) -> None:
+    """List plugin and user commands, optionally for one exact site."""
+    rows = OpenCLIBackend().commands(site)
+    if ctx.obj["json"] or ctx.obj["md"]:
+        emit(ctx, rows)
+    else:
+        for row in rows:
+            typer.echo(f"{row['site']} {row['name']}\t{row['access']}")
+
+
 @app.command(context_settings={"allow_interspersed_args": False})
 def run(
     ctx: typer.Context,

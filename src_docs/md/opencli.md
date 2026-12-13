@@ -10,6 +10,7 @@ Inspect the Hacker News site adapter and its commands offline.
 clitwy info opencli:hackernews
 clitwy skill show opencli:hackernews
 clitwy opencli plugin --help
+clitwy opencli commands --help
 clitwy opencli run --help
 clitwy opencli setup-extension --help
 ```
@@ -25,6 +26,14 @@ A compatible existing runtime can be reused. Removing the last registered site c
 For browser-backed sites, use `setup-extension` to open the Chrome Web Store and check the extension. Sign in to the site in the selected browser profile. Map a clitwy profile to an OpenCLI profile with `--opencli-profile` when adding it.
 
 The pinned inventory has 918 read and 308 write commands. clitwy checks the live adapter's access classification for reads too. For a deliberate change, put `--allow-write` immediately after `run`, before the site ID. Inspect the command and selected account first.
+
+## Local plugins with several sites
+
+Review the source before installation. OpenCLI loads plugin code during discovery. Run `clitwy opencli plugin install .` in a trusted, built plugin directory and keep it in place.
+
+Use `clitwy opencli commands` to see the site, command and access level of each runtime addition. A single plugin can register several sites. Filter by exact site with `clitwy --json opencli commands example`. The list excludes bundled commands, ambiguous entries and unknown access levels. Discovery skips the browser health check.
+
+For a site called `example`, use `clitwy profile add opencli:example work --opencli-profile office` to select an existing browser profile. Replace the sample names and run `clitwy --profile work opencli run example view --help` to inspect a read command. Each site has its own profile mapping.
 
 ## Flow and GSC
 

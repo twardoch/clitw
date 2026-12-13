@@ -149,6 +149,25 @@ class OpenCLIBackend(ManagedBackend):
             install=OpenCLIInstall(backend="opencli", site=site),
         )
 
+    def commands(self, site: str | None = None) -> list[dict]:
+        """List unambiguous runtime additions without exposing plugin metadata."""
+        if site is not None and not re.fullmatch(NAME, site):
+            raise Unconfigured("Invalid OpenCLI site")
+        known = {p.install.site: {c["name"] for c in p.install.commands} for p in self.catalog_import("")}
+        unique = {}
+        for row in runtime.adapters():
+            target, name = row["site"], row["name"]
+            if (site is not None and site != target) or not re.fullmatch(NAME, target):
+                continue
+            key = (target, name)
+            unique[key] = None if key in unique else dict(row, command=f"{target} {name}")
+        return [
+            {"site": target, **command}
+            for (target, _), row in sorted(unique.items())
+            if row
+            for command in runtime.plugin_commands(target, [row], known.get(target, set()))
+        ]
+
     def plugin_site(
         self, site: str, command: str | None = None, profile: str | None = None
     ) -> tuple[Provider, Profile]:
