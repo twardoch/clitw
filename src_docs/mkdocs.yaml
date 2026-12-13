@@ -47,3 +47,4 @@ nav:
       - ADR-8. Local web interface: adr/008-gui.md
       - ADR-9. State and legacy names: adr/009-state.md
       - ADR-10. Untrusted registries: adr/010-registry.md
+      - ADR-12. GUI stack comparison: adr/012-amend-gui.md
