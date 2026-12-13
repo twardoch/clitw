@@ -11,7 +11,7 @@ import pytest
 from mcp.client import streamable_http
 
 from clitwy.backends import mcp2cli_adapter as adapter
-from clitwy.quirks import REF_RESOLVERS, STREAM_LIMITS
+from clitwy.quirks import REF_RESOLVERS, RETIREMENTS, STREAM_LIMITS
 
 SIGNATURES = {
     "_main_impl": "(argv: 'list[str]', bake_config: 'BakeConfig | None' = None)",
@@ -57,7 +57,7 @@ def test_native_dispatch_restores_resolver(monkeypatch, capsys):
     assert mcp2cli.resolve_refs is original
     spec = {"a/b": [{"~": {"type": "string"}}], "ref": {"$ref": "#/a~1b/0/~0"}}
     resolver = REF_RESOLVERS["mcx-docusign-api"]
-    assert REF_RESOLVERS["mcx-docusign"] is resolver
+    assert REF_RESOLVERS["openapi:docusign"] is REF_RESOLVERS["mcx-docusign"] is resolver
     assert resolver(spec) == original(spec)
     assert resolver(spec)["ref"] == {"type": "string"}
 
@@ -77,10 +77,14 @@ def test_stream_patch_is_scoped():
     original = streamable_http.streamable_http_client
     assert str(signature(original)) == STREAM_SIGNATURE
     url = "https://mcp.higgsfield.ai/mcp"
-    assert STREAM_LIMITS["mcx-higgsfield"] == STREAM_LIMITS["mcx-higgsfield-mcpo"]
+    assert STREAM_LIMITS["mcp:higgsfield"] == STREAM_LIMITS["mcx-higgsfield"] == STREAM_LIMITS["mcx-higgsfield-mcpo"]
     for name, endpoint in [("other", url), ("mcx-higgsfield", url + "/other")]:
         with adapter.schema_stream(name, endpoint):
             assert streamable_http.streamable_http_client is original
     with adapter.schema_stream("mcx-higgsfield-mcpo", url):
         assert streamable_http.streamable_http_client is not original
     assert streamable_http.streamable_http_client is original
+
+
+def test_retirement_migration_only_receives_launcher_names():
+    assert set(RETIREMENTS) == {"mcx-lmnt", "mcx-lmnt-apik"}

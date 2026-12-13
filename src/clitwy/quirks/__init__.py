@@ -1,5 +1,5 @@
 # this_file: src/clitwy/quirks/__init__.py
-"""Provider-specific exceptions indexed by current and historical launcher ids."""
+"""Provider-specific exceptions indexed by catalog ids and launcher names."""
 
 from . import docusign, higgsfield, lmnt
 

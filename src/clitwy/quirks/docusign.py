@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from functools import cache
 
-PROVIDERS = ("mcx-docusign", "mcx-docusign-api")
+PROVIDERS = ("openapi:docusign", "mcx-docusign", "mcx-docusign-api")
 
 
 def resolve_shared(spec: dict) -> dict:
