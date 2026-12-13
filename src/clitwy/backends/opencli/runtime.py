@@ -24,6 +24,18 @@ def entry(prefix: str) -> Path:
     return base / "node_modules/@jackwener/opencli/dist/src/main.js"
 
 
+def valid_receipt(row: dict) -> bool:
+    return (
+        isinstance(row, dict)
+        and isinstance(row.get("managed"), bool)
+        and isinstance(row.get("version"), str)
+        and bool(row["version"])
+        and isinstance(row.get("prefix"), str)
+        and Path(row["prefix"]).is_absolute()
+        and "\x00" not in row["prefix"]
+    )
+
+
 def command() -> list[str]:
     # The OpenCLIApp shim may precede the npm binary on PATH.
     prefix = probe("npm", "prefix", "-g")
@@ -46,6 +58,8 @@ def change(provider: Provider, action: str) -> None:
     with install_lock():
         path = registry_dir() / "opencli.json"
         rows = records(path)
+        if not all(valid_receipt(row) for row in rows.values()):
+            raise Unconfigured("Invalid OpenCLI registry")
         if action != "install" and provider.id not in rows:
             raise NotInstalled(provider.id)
         if provider.id in rows and rows[provider.id]["prefix"] != prefix:

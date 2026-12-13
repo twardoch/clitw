@@ -1,6 +1,7 @@
 # this_file: src/clitwy/backends/opencli/__init__.py
 """CLI-only site adapters sharing the pinned npm OpenCLI runtime."""
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -25,6 +26,26 @@ from clitwy.runtimes import chrome, node
 from clitwy.secrets.profiles import resolve_env
 
 from . import runtime
+
+
+def installed(provider: Provider, row: dict) -> bool:
+    """Check the recorded npm package without executing npm, OpenCLI or its plugins."""
+    if provider.backend != "opencli" or not runtime.valid_receipt(row):
+        return False
+    if row["version"] != runtime.PIN["version"] or provider.source.version != row["version"]:
+        return False
+    script = runtime.entry(row["prefix"])
+    try:
+        if not script.is_file():
+            return False
+        package = json.loads((script.parents[2] / "package.json").read_bytes())
+    except (OSError, ValueError):
+        return False
+    return (
+        isinstance(package, dict)
+        and package.get("name") == runtime.PIN["npm"]
+        and package.get("version") == row["version"]
+    )
 
 
 class OpenCLIBackend(ManagedBackend):
@@ -60,8 +81,9 @@ class OpenCLIBackend(ManagedBackend):
             adapters=runtime.additions(self.catalog_import(""), plugins),
         )
         row = records(registry_dir() / "opencli.json").get(provider.id)
-        installed = bool(row and row["version"] == version and runtime.entry(row["prefix"]).is_file())
-        return InstallState(installed=installed, version=version, health=health)
+        return InstallState(
+            installed=installed(provider, row) and version == row["version"], version=version, health=health
+        )
 
     def _invoke(self, provider: Provider, profile: Profile, args: list[str], timeout: float = 30) -> RunResult:
         env, secrets = resolve_env(provider, profile)

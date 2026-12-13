@@ -167,3 +167,26 @@ def test_native_catalog_and_failed_discovery(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setattr(runtime, "invoke", lambda *a, **kw: RunResult(exit_code=2, data={"error": {"code": "other"}}))
     with pytest.raises(runtime.ClitwyError):
         runtime.adapters()
+
+
+def test_installed_when_receipt_or_npm_package_changes(
+    sites: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from clitwy.backends.opencli import installed
+
+    monkeypatch.setattr(runtime, "invoke", lambda *a, **k: pytest.fail("Offline check invoked OpenCLI"))
+    site = sites["github"]
+    row = {"prefix": str(tmp_path), "version": "2.1.0", "managed": True}
+    entry = runtime.entry(row["prefix"])
+    entry.parent.mkdir(parents=True)
+    package = entry.parents[2] / "package.json"
+    package.write_text('{"name":"@jackwener/opencli","version":"2.1.0"}')
+    assert not installed(site, row)
+    entry.touch()
+    assert installed(site, row)
+    assert installed(site, row | {"managed": False})
+    for invalid in [None, [], {}, row | {"managed": 1}, row | {"version": "2.2.0"}, row | {"prefix": True}]:
+        assert not installed(site, invalid)
+    for data in ["", "[]", '{"name":"@jackwener/opencli","version":"2.2.0"}', '{"name":"other","version":"2.1.0"}']:
+        package.write_text(data)
+        assert not installed(site, row)
