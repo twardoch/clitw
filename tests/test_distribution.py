@@ -69,3 +69,15 @@ def test_release_archives_ship_public_entry_points_and_license(tmp_path: Path) -
             ".mcpproxy",
             "baked.json",
         }.isdisjoint(path.parts), path
+
+
+def test_audit_rejects_foreign_code_and_incomplete_wheels(tmp_path: Path) -> None:
+    import sys
+
+    audit = Path(__file__).resolve().parents[1] / "scripts/audit_wheel.py"
+    wheel = tmp_path / "bad.whl"
+    for name in ("clitwy/vendor/foo.py", "node_modules/foo.js", "clitwy/gui/static/app.js"):
+        with zipfile.ZipFile(wheel, "w") as archive:
+            archive.writestr(name, "")
+        result = subprocess.run([sys.executable, audit, wheel], capture_output=True, timeout=10, check=False)
+        assert result.returncode and (b"foreign" if "foo" in name else b"missing") in result.stderr

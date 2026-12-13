@@ -5,17 +5,29 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Optional integration suite (Chrome extension tests require a configured local browser)
+        type: choice
+        options: [none, agents, node, network, gui, slow]
+        default: none
 
 permissions:
   contents: read
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.12", "3.13"]
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.12"]
+        include:
+          - os: ubuntu-latest
+            python: "3.13"
     steps:
       - uses: actions/checkout@v5
         with:
@@ -23,11 +35,13 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python }}
-      - run: uv sync --locked
-      - run: uv run ruff check src tests
-      - run: uv run ruff format --check src tests
-      - run: uv run pytest -q
-      - run: uv build
+      - name: Offline tests and installed wheel
+        shell: bash
+        run: ./test.sh
+      - if: runner.os == 'Linux'
+        run: |
+          uv run --no-sync ruff check src tests scripts/audit_wheel.py scripts/check_examples.py
+          uv run --no-sync ruff format --check src tests scripts/audit_wheel.py scripts/check_examples.py
 
   gui:
     runs-on: ${{ matrix.os }}
@@ -48,3 +62,24 @@ jobs:
       - run: uv run --no-sync pytest -q -m "gui and not slow" tests/gui/e2e
       - if: runner.os == 'Linux'
         run: uv run --no-sync pytest -q -m gui tests/gui --ignore=tests/gui/e2e
+
+  integration:
+    if: github.event_name == 'workflow_dispatch' && inputs.suite != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        if: inputs.suite == 'node'
+        with:
+          node-version: "22"
+      - if: inputs.suite == 'gui' || inputs.suite == 'slow'
+        run: uv run --locked --extra gui --group gui-test playwright install --with-deps chromium
+      - env:
+          SUITE: ${{ inputs.suite }}
+        run: ./test.sh "$SUITE"
