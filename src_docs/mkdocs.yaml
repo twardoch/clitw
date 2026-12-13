@@ -32,8 +32,19 @@ markdown_extensions:
   - pymdownx.superfences
 nav:
   - Start here: index.md
-  - OpenAPI and MCP: integrations.md
-  - Python and agents: automation.md
+  - Find a service: integrations.md
+  - Backends:
+      - OpenAPI: openapi.md
+      - MCP: mcp.md
+      - GraphQL: graphql.md
+      - OpenCLI: opencli.md
+      - thenavidm: navidm.md
+      - CLI-Anything: clianything.md
+      - Local commands: local.md
+  - Profiles, secrets and environment: profiles.md
+  - Give an agent access: exposure.md
+  - Upgrade from 2.x: migration.md
+  - Python API: automation.md
   - Agent settings and skills: agents.md
   - Groups and diagnostics: operations.md
   - Architecture decisions for 3.x:

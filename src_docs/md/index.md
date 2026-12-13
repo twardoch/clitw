@@ -4,65 +4,37 @@ this_file: src_docs/md/index.md
 
 # Get started with clitwy
 
-Use `clitwy` to turn an OpenAPI operation or an MCP tool into a shell command. This example finds an archived snapshot of a public web page. It uses a bundled OpenAPI schema and needs no account.
+Choose an integration in the catalog and install it once. Shell commands, [Python](automation.md) and the web interface use the same local registry when they run with the same home.
 
-## Install clitwy
+## Install from this checkout
 
-Install the `clitwy` package in a dedicated tool environment. To install from a checkout, run `uv tool install .` in the repository root.
+Use Python 3.12 or newer and uv. In the repository root, use `uv tool install .` for the console or `uv tool install '.[gui]'` for both interfaces. The two commands installed by the wheel are `clitwy` and `mcx`. Follow the [migration guide](migration.md) if you have 2.x launchers.
+
+## In the terminal
 
 ```sh
-uv tool install clitwy
 clitwy --help
+clitwy search countries
+clitwy info graphql:countries
+clitwy install graphql:countries
+clitwy status graphql:countries
 ```
 
-If you already installed the `clitwy` package, run `uv tool upgrade clitwy`.
+The prefix in `graphql:countries` distinguishes this endpoint from similarly named site commands. Look for `installed` set to `true`. Discovering operations on [Countries](graphql.md) later requires internet access. To inspect an operation offline instead, try the [Wayback example](openapi.md).
 
-If uv reports a command conflict and your old `clitw` tool came from this project, uninstall it before installing `clitwy`. Run both offline migrations with your previous `CLITW_HOME` setting to update existing provider launchers.
+## In the browser
 
 ```sh
-uv tool uninstall clitw
-uv tool install clitwy
-clitwy openapi install --migrate-names
-clitwy mcp install --migrate-names
+clitwy gui --help
 ```
 
-Update Python imports to `clitwy`. Use `clitwy` in place of `tw` in shell commands.
+1. Start `clitwy gui`. It selects a free local port. Choose `--no-browser` to open the private URL yourself.
+2. In **Catalog**, search for **Countries** and select the GraphQL backend. Open the matching card to check its requirements.
+3. Select **Install** if needed. Follow the job log and check for **Installed** on the provider page. Return here to upgrade or uninstall.
+4. Use [profiles](profiles.md) to separate accounts and [agents and skills](exposure.md) to preview what a client will receive.
 
-For an isolated first run, set the state directory before installing a provider. Keep the same shell open for the following commands.
+Keep the login URL private and the server on loopback. Closing the tab leaves the server running. Stop it with Ctrl+C in the terminal.
 
-```sh
-export CLITW_HOME="$(mktemp -d)"
-clitwy catalog openapi
-clitwy openapi install mcx-archive-wayback-api
-clitwy run archive-wayback-api --list --json
-```
+## Where to go next
 
-The package installs a shell command for each ready-to-use catalog name, including `mcx-archive-wayback-api`. It shares the installed binding with `clitwy run archive-wayback-api`. Both forms can install a bundled provider on first use. The explicit install above keeps setup output separate from the JSON command listing.
-
-## Find a provider by task
-
-```sh
-clitwy search archive
-clitwy info mcx-archive-wayback-api
-```
-
-Search the service descriptions when you know the task but not the command name. Inspect a match for its tags, service links and available pricing. [Service metadata and personal overlays](integrations.md#service-metadata)
-
-## Look up an archived snapshot
-
-Show the operation's arguments, then ask the Internet Archive about `https://example.com/`. The second command contacts the service.
-
-```sh
-clitwy run archive-wayback-api get-wayback-v1-available --help
-clitwy run archive-wayback-api get-wayback-v1-available --url https://example.com/
-```
-
-Look for `archived_snapshots.closest` in the response. When a snapshot exists, `url` is the archived copy and `timestamp` is the capture time. An empty `archived_snapshots` object means the service returned no matching capture.
-
-The same package installation that provides `clitwy` also puts the provider launcher on your path.
-
-```sh
-mcx-archive-wayback-api --list --json
-```
-
-[Configure OpenAPI and MCP integrations](integrations.md) · [Use clitwy from Python or an agent](automation.md) · [Manage MCP groups](operations.md)
+Browse [service metadata](integrations.md), connect an [MCP server](mcp.md), add a [local tool](local.md), or choose [OpenCLI](opencli.md), [thenavidm](navidm.md) or [CLI-Anything](clianything.md). Check [diagnostics](operations.md) when a launcher or login fails.

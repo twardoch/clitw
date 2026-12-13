@@ -4,112 +4,59 @@ this_file: README.md
 
 # clitwy
 
-`clitwy` turns MCP servers and OpenAPI descriptions into named command-line tools. Browse the bundled integrations offline, install the ones you use, and pass provider arguments through to mcp2cli.
+Find a provider, install it and give a coding agent access to the same tools you use in your terminal. The shell, Python API and optional browser interface share one catalog and installation directory.
 
-```bash
-uv tool install clitwy
-clitwy catalog openapi
-clitwy catalog mcp --json
-clitwy openapi install mcx-crates-io-apik
-clitwy run crates-io-apik --list --compact
-mcx-crates-io-apik get-site-metadata
-```
+This checkout contains the 3.x development version. Use Python 3.12 or later. In the repository root, install the checkout with `uv tool install .` or include the browser interface with `uv tool install '.[gui]'`. Upgrading from 2.x? [Restore your existing launchers](src_docs/md/migration.md) before using them.
 
-The `mcx-*` console scripts and `clitwy run` use the same bindings. A bundled provider installs on first use. For a single live check, run `clitwy openapi try mcx-crates-io-apik` or `clitwy mcp try NAME` after installation. Use `--help` on either installer or try command for destinations, credentials, report files and custom integrations.
+## Shell
 
-To install a local MCP executable that speaks stdio, give it a name and a path. Quote paths that contain spaces.
+The wheel supplies `clitwy` and its alias `mcx`. Try the Countries GraphQL provider. You can register the endpoint and check local installation status offline.
 
 ```sh
-clitwy mcp install --stdio local-server "/path/to/MCP Server"
-clitwy run local-server --list --compact
+clitwy info graphql:countries
+clitwy install graphql:countries
+clitwy status graphql:countries
 ```
 
-`clitwy mcp install` also exports each installed command to `$XDG_BIN_HOME` or `~/.local/bin` on macOS and Linux, and to the Python user scripts directory on Windows. Use `--bin-dir DIR` to choose another export directory.
+For an example with a bundled schema, inspect the Wayback Machine's snapshot lookup. Listing operations here makes no request to the archive.
+
+```sh
+clitwy install openapi:archive-wayback
+clitwy run openapi:archive-wayback --list --json
+```
+
+## Python
+
+Use an interpreter with the package installed, such as the checkout's uv environment. A uv tool installation has its own interpreter.
 
 ```python
-from clitwy import catalog, run
+from clitwy.api import install, search
 
-print(catalog("mcp"))
-status = run("crates-io-apik", ["--list", "--compact"])
+assert search("countries")
+job = install("graphql:countries")
+assert job.state == "succeeded", job.state
 ```
 
-Set `CLITW_HOME` to select a separate installation directory. The default is `$XDG_DATA_HOME/clitw` or `~/.local/share/clitw`. Credentials belong in your environment or a configuration file you control. The bundled service definitions live in [the MCP catalog](src/clitwy/mcp/catalog.json) and [the OpenAPI catalog](src/clitwy/openapi/catalog.json). Bulk OpenAPI installation skips unavailable or invalid schemas and recipes that need a tenant-specific API base. To enable one of those recipes, supply its verified `--base-url` on a named install, then use `clitwy run NAME`. Swagger 2 schemas use the `swagger2openapi` converter, supplied on PATH or through npm.
-
-The auxiliary commands `clitwy groups` and `clitwy doctor` have their own help. Try commands use reviewed reads or discovery.
-
-## Check installed providers
-
-```bash
-clitwy check
-clitwy check octen deepseek --env-file ~/.env --json
-```
-
-`clitwy check` reports connectivity, authentication and remaining balance for the installed registry and `mcx-*` commands on PATH. It uses fresh MCP discovery and [bundled account probes](src/clitwy/catalog/health.json) where available. A public response may establish connectivity while leaving authentication unverified. Missing account endpoints and unsupported external launchers report an unknown status. Checks run without prompts.
-
-The exit code is 0 when every selected provider is verified, 1 when a check finds a failed connection, rejected or missing credentials, an empty balance, or a payment requirement, and 2 when results are inconclusive. Use `--json` for machine-readable results.
-
-Octen uses `OCTEN_API_KEY` with `clitwy mcp install octen`. Its monitor-list tool verifies the key. Its public API provides no balance lookup. To verify that the account can fund a Pulse Search call, run `clitwy check octen --allow-paid`. This makes one billable request and reports whether it succeeded.
-
-## Upgrade from the earlier clitw tool
-
-If you already installed the `clitwy` package, run `uv tool upgrade clitwy` and replace `tw` with `clitwy` in your shell scripts.
-
-If you installed this project with uv under its former name `clitw` and uv reports a command conflict, remove that tool before installing `clitwy`. Use the same `CLITW_HOME` as before so both offline migrations can update your existing provider launchers.
+## Browser
 
 ```sh
-uv tool uninstall clitw
-uv tool install clitwy
-clitwy openapi install --migrate-names
-clitwy mcp install --migrate-names
+clitwy gui --help
 ```
 
-Change Python imports from `clitw` to `clitwy`. Update shell scripts to call `clitwy` in place of `tw`.
+Start `clitwy gui` with the GUI extra installed. Open **Catalog**, search for **Countries** and select **Install**. If you ran either example above, the card already says **Installed**. Open the provider to manage it. Keep the local sign-in URL private. Stop the server with Ctrl+C.
 
-## Find a service
+## Choose a backend
 
-`clitwy info` shows service descriptions, links, tags and available pricing. `clitwy search` narrows the list before you install anything. Add `--json` for records keyed by canonical launcher name, or `--md` for a Markdown heading and labeled details for each tool. `clitwy catalog`, `clitwy groups list` and `clitwy groups tag` also take `--md`.
+| Source | What you can use |
+| --- | --- |
+| [OpenAPI](src_docs/md/openapi.md), [MCP](src_docs/md/mcp.md), [GraphQL](src_docs/md/graphql.md) | Generate commands with mcp2cli from schemas or a server's tools. |
+| [OpenCLI](src_docs/md/opencli.md) | Browse 171 sites and manage plugins including Flow and GSC. |
+| [thenavidm](src_docs/md/navidm.md) | Use 39 connectors including the Go-backed WhatsApp launcher and Python Instagram package. |
+| [CLI-Anything](src_docs/md/clianything.md) | Preview package installations and check which applications a harness needs. |
+| [Local](src_docs/md/local.md) | Register existing commands without copying their executables. |
 
-```sh
-clitwy info mcx-openai-apik
-clitwy search archive
-clitwy info mcx-openai-apik --json
-clitwy info --data-path
-```
-
-The last command prints the location of your optional personal YAML file. Use it to add notes, tags or costs from your own account. For a price comparison, check the currency, billing unit and source of each amount. [Service metadata and personal overlays](src_docs/md/integrations.md#service-metadata)
-
-## Standalone commands and authentication
-
-`mcxadmin-build-mcp` and `mcxadmin-build-openapi` put individual provider commands on your PATH. Provider names end in `-api` or `-mcp`. The final `k` selects key authentication and `o` selects OAuth. A bare suffix identifies a binding without service credentials. Pass one or more catalog names to build a selection, or omit names for the full inventory. On macOS and Linux the default destination is `~/.local/bin` unless you set `XDG_BIN_HOME`. Use `--bin-dir DIR` to choose another directory. Existing commands from another installation are preserved.
-
-```bash
-mcxadmin-build-mcp mcx-deepwiki-github-search-mcp
-mcx-deepwiki-github-search-mcp --list --compact
-mcxadmin-build-openapi mcx-archive-wayback-api
-mcx-archive-wayback-api get-wayback-v1-available --url https://example.com/
-```
-
-Run `mcxadmin-auth` or `clitwy auth` in a terminal to authorize installed providers. It offers browser sign-in for eligible MCP servers and prompts privately for missing API keys. A provider still controls which accounts, subscriptions and permissions it accepts.
-
-```bash
-clitwy auth --list               # Check OAuth and key status without prompting
-clitwy auth mcx-pika-mcpo        # Authorize one installed provider
-clitwy auth all --skip-through mcx-pika-mcpo  # Resume after Pika
-mcxadmin-oauth                    # Browser sign-ins only, one provider at a time
-mcxadmin-oauth mcx-pika-mcpo mcx-runway-mcpo        # Select installed MCP providers
-clitwy auth keys mcx-openai-apik  # Configure a single provider's API key
-clitwy mcp try mcx-pika-mcpo mcx-runway-mcpo       # Verify the connection after signing in
-```
-
-Run `clitwy uninstall NAME` to remove a provider's local registration and managed launchers and exclude it from future setup and authorization in the same `CLITW_HOME`.
+Browse the [getting started guide](src_docs/md/index.md), [profiles and credentials](src_docs/md/profiles.md), [agent setup and skills](src_docs/md/exposure.md) and [Python API](src_docs/md/automation.md). The [operations guide](src_docs/md/operations.md) covers groups and provider checks.
 
 ## Development
 
-```bash
-uv run clitwy --help
-uv run pytest
-uv build
-uv run --group docs properdocs build --strict -f src_docs/mkdocs.yaml
-```
-
-Agent instructions live in `skills/`. Documentation sources live in `src_docs/md/` and the built site in `docs/`. The package uses hatch-vcs for tag-derived versions. `scripts/auto-gittag-semver` previews the next tag. Its `--apply` option creates that tag locally on a clean commit. clitwy uses [mcp2cli](https://github.com/knowsuchagency/mcp2cli) and follows the [CLI-Anything](https://github.com/HKUDS/CLI-Anything) practice of verifying a tool through its real entry point.
+The [dependency notes](DEPENDENCIES.md) explain the runtime and optional extras. Edit documentation in `src_docs/md/` and agent instructions in `skills/`. The test runner exercises the examples in a temporary home. Builds derive versions from Git tags using hatch-vcs.
