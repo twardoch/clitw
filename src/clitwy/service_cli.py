@@ -9,7 +9,7 @@ from textwrap import shorten
 from yaml import YAMLError
 
 from . import markdown
-from .service_info import resolve_service, service_catalog, user_metadata_path
+from .service_info import metadata_coverage, resolve_service, service_catalog, user_metadata_path
 
 LABELS = {
     "kind": "Interface",
@@ -158,7 +158,17 @@ def info(argv: list[str]) -> int:
     parser.add_argument(
         "names", nargs="*", metavar="NAME", help="canonical name, historical name or unique service name"
     )
+    parser.add_argument("--coverage", action="store_true", help="count inventory matches to bundled services only")
     args = parser.parse_intermixed_args(argv)
+    if args.coverage:
+        if not args.file or args.names or args.data_path or args.md:
+            parser.error("--coverage requires --file FILE and accepts only --json as an output option")
+        try:
+            counts = metadata_coverage(args.file.expanduser())
+        except (ValueError, TypeError, OSError, YAMLError):
+            parser.error("cannot read service metadata; check the file format and permissions")
+        print(json.dumps(counts) if args.json else "\n".join(f"{key}\t{count}" for key, count in counts.items()))
+        return 0
     catalogue = read_catalogue(args, parser)
     if catalogue is None:
         return 0

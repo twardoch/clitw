@@ -227,3 +227,75 @@ def test_legacy_yaml_can_reference_custom_command_declared_later(tmp_path, clean
     file.write_text("EXAMPLE_VAR:\n  cli: mcx-upcoming-api\n  note: matched\nmcx-upcoming-api:\n  info: New CLI\n")
     rec = si.service_catalog(file)["mcx-upcoming-api"]
     assert rec["info"] == "New CLI" and rec["note"] == "matched"
+
+
+def test_coverage_when_private_inventory_then_counts_only(tmp_path, clean, monkeypatch):
+    from typer.testing import CliRunner
+
+    from clitwy.cli import app
+
+    monkeypatch.setattr(si, "_installed", lambda *_: pytest.fail("must ignore installed state"))
+    private = "private-fragment"
+    rows = {
+        "ONE": {"info": private, "cli": "mcx-pika-mcpo"},
+        "GODADDY_API_KEY": {"note": private},
+        "TWO": {"note": private, "mcp": {"servers": [{"catalog": ["mcx-pika-mcpo"]}]}},
+        "THREE": {"note": private, "mcp": {"servers": [{"catalog": ["mcx-pika-mcpo", "mcx-aimlapi-mcpk"]}]}},
+        "mcx-pika-mcpo": {"info": private},
+        "mcx-private-api": {"note": private},
+        "IGNORED": {"key": private},
+    }
+    path = write_yaml(tmp_path, rows)
+    original = path.read_bytes()
+    result = CliRunner().invoke(app, ["info", "--file", str(path), "--coverage", "--json"])
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout) == {
+        "records": 7,
+        "matched": 4,
+        "unmatched": 3,
+        "providers": 2,
+        "by_name": 1,
+        "by_cli": 1,
+        "by_variable": 1,
+        "by_mcp_catalog": 1,
+    }
+    assert path.read_bytes() == original
+    assert private not in result.output
+
+
+def test_nested_catalog_when_unambiguous_then_apply_as_fallback(tmp_path, clean):
+    pika = "mcx-pika-mcpo"
+    nested = {"servers": [{"catalog": [pika]}]}
+    data = {
+        "CUSTOM": {"mcp": nested, "note": "from catalog"},
+        "GODADDY_API_KEY": {"mcp": nested, "info": "from variable"},
+        "AMBIGUOUS": {"mcp": {"servers": [{"catalog": [pika, "mcx-unknown-mcp"]}]}, "info": "unsafe"},
+        "INVALID": {"mcp": {"servers": [None, {"catalog": pika}]}, "info": "unsafe"},
+    }
+    records = si.service_catalog(write_yaml(tmp_path, data), include_installed=False)
+    assert records[pika]["note"] == "from catalog"
+    assert records["mcx-godaddy-apik"]["info"] == "from variable"
+    assert records[pika]["info"] not in ("unsafe", "from variable")
+
+
+def test_coverage_when_invalid_or_empty_then_no_private_data(tmp_path, clean):
+    from typer.testing import CliRunner
+
+    from clitwy.cli import app
+
+    runner = CliRunner()
+    file = write_yaml(tmp_path, {})
+    argv = ["info", "--coverage", "--file", str(file)]
+    result = runner.invoke(app, argv)
+    assert result.exit_code == 0 and "records\t0" in result.stdout
+    file.write_text("bad: [private-fragment")
+    for args in (argv, ["info", "--coverage"], [*argv, "--data-path"], [*argv, "private-fragment"]):
+        result = runner.invoke(app, args)
+        assert result.exit_code == 2 and "private-fragment" not in result.output
+
+
+def test_metadata_when_alias_sorts_after_canonical_then_canonical_wins(tmp_path, clean):
+    key = "mcx-mailchimp-api"
+    path = write_yaml(tmp_path, {key: {"note": "canonical"}, "mcx-mailchimp-marketing": {"note": "alias"}})
+    assert si.service_catalog(path, include_installed=False)[key]["note"] == "canonical"
+    assert si.metadata_coverage(path)["by_name"] == 2

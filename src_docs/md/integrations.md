@@ -56,7 +56,9 @@ A supplied tag list replaces that record's tags. Setting any of `price`, `curren
 
 ### Reuse an older envinfo inventory
 
-Try the existing file directly with `--file`. Older inventories can key a record by a credential **variable name**. An explicit `cli` identifies a launcher. An unambiguous match to a reviewed variable name also connects the metadata to its service. A canonical launcher record takes precedence for fields that it supplies.
+Run `clitwy info --file envinfo.yaml --coverage --json` to check the inventory offline. The report prints counts only. Each usable record that maps to at least one bundled MCP or API launcher counts once. Several records can describe one provider, and an explicit command list can name several providers. The unmatched count includes records without usable metadata and records for custom launchers. The check ignores installed bindings and leaves the file unchanged.
+
+Try the existing file directly with `--file`. Older inventories can key a record by a credential **variable name**. An explicit `cli` identifies a launcher. An unambiguous match to a reviewed variable name also connects the metadata to its service. When neither a launcher nor a variable binding resolves and the variable is unknown, the reader accepts a single exact bundled MCP name across the `mcp.servers[].catalog` lists. It ignores ambiguous lists. A canonical launcher record takes precedence for fields that it supplies.
 
 ```yaml
 OPENAI_API_KEY:

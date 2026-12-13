@@ -246,7 +246,32 @@ def resolve_service(value: str, catalogue: dict | None = None) -> dict:
     return rows[resolve_provider(value, rows)]
 
 
-def _user_metadata(records: dict, data: dict, variables: dict) -> None:
+def _nested_mcp(row: dict, records: dict) -> str | None:
+    """Accept only a single exact bundled MCP name across the inventory's server lists."""
+    mcp = row.get("mcp")
+    if not isinstance(mcp, dict) or not isinstance(servers := mcp.get("servers"), list):
+        return None
+    names = set()
+    for server in servers:
+        if not isinstance(server, dict) or not isinstance(items := server.get("catalog", []), list):
+            return None
+        if not all(isinstance(item, str) for item in items):
+            return None
+        names.update(items)
+    if len(names) == 1:
+        name = names.pop()
+        record = records.get(name, {})
+        if record.get("kind") == "mcp" and record["origin"] == "bundled":
+            return name
+    return None
+
+
+# Canonical names take precedence over aliases. Both count as name matches.
+_ROUTES = ("by_mcp_catalog", "by_variable", "by_cli", "by_name", "by_name")
+
+
+def _metadata_edits(records: dict, data: dict, variables: dict) -> list:
+    """Resolve each usable row once, in increasing order of precedence."""
     edits = []
     rows = {
         outer: (row, _fields(row, private=True))
@@ -260,14 +285,14 @@ def _user_metadata(records: dict, data: dict, variables: dict) -> None:
         if not fields:
             continue
         if TYPED.fullmatch(outer):
-            edits.append((3, outer, {outer}, fields))
+            edits.append((4, outer, {outer}, fields))
             continue
         if NAME.fullmatch(outer):
             try:
                 targets = {resolve_service(outer, records)["name"]}
             except ValueError:
                 continue
-            edits.append((2, outer, targets, fields))
+            edits.append((3, outer, targets, fields))
             continue
         if not re.fullmatch(r"[A-Z_][A-Z0-9_]*", outer):
             continue
@@ -284,13 +309,27 @@ def _user_metadata(records: dict, data: dict, variables: dict) -> None:
             edits.append((2, outer, targets, fields))
         elif len(variables.get(outer, ())) == 1:
             edits.append((1, outer, variables[outer], fields))
-    for _, _, targets, fields in sorted(edits, key=lambda e: (e[0], e[1])):
-        for name in targets:
-            _merge(records[name], fields, "user")
+        elif not variables.get(outer) and (name := _nested_mcp(row, records)):
+            edits.append((0, outer, {name}, fields))
+    return sorted(edits, key=lambda e: (e[0], e[1]))
 
 
-def service_catalog(path: Path | None = None, *, include_user: bool = True, include_installed: bool = True) -> dict:
-    """Assemble public definitions, optional installed bindings and user overrides entirely offline."""
+def metadata_coverage(path: Path) -> dict[str, int]:
+    """Count inventory rows matching bundled providers without reading installed state."""
+    data = _yaml(path, missing_ok=False)
+    records, variables = _bundled_records()
+    counts = dict.fromkeys(_ROUTES, 0)
+    matched = set()
+    for priority, _, targets, _ in _metadata_edits(records, data, variables):
+        bundled = {name for name in targets if records[name]["origin"] == "bundled"}
+        if bundled:
+            counts[_ROUTES[priority]] += 1
+            matched.update(bundled)
+    total = sum(counts.values())
+    return dict(records=len(data), matched=total, unmatched=len(data) - total, providers=len(matched), **counts)
+
+
+def _bundled_records() -> tuple[dict, dict]:
     records = {}
     variables = defaultdict(set)
     for name, (tool, probe) in providers().items():
@@ -309,9 +348,17 @@ def service_catalog(path: Path | None = None, *, include_user: bool = True, incl
     for name, row in _yaml(files("clitwy").joinpath("services.yaml"), missing_ok=False).items():
         if name in records and isinstance(row, dict):
             _merge(records[name], _fields(row), "bundled")
+    return records, variables
+
+
+def service_catalog(path: Path | None = None, *, include_user: bool = True, include_installed: bool = True) -> dict:
+    """Assemble public definitions, optional installed bindings and user overrides entirely offline."""
+    records, variables = _bundled_records()
     if include_installed:
         _installed(records, variables)
     if include_user:
         data = _yaml(Path(path) if path is not None else user_metadata_path(), missing_ok=path is None)
-        _user_metadata(records, data, variables)
+        for _, _, targets, fields in _metadata_edits(records, data, variables):
+            for name in targets:
+                _merge(records[name], fields, "user")
     return dict(sorted(records.items()))
