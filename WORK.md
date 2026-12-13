@@ -98,3 +98,11 @@ Wrote `PLAN.md` (architecture decisions ADR-1…10, target layout, core contract
 ## Issue 102 baseline
 
 The isolated successor at bfc2707 with the in-flight provider checks passed all 185 tests in 53.13 seconds on Python 3.14.10. Independent review accepted the snapshot and identified two regression cases for follow-up.
+
+## Issue 102 shared contracts and compatibility
+
+The W0 suite passed all 286 tests in 49.43 seconds on Python 3.14. Ruff check and format passed for 68 files. The 48 compatibility tests passed on Python 3.12, 3.13 and 3.14. Independent review confirmed all 54 fixtures reject a one-byte mutation. The strict ProperDocs build produced all ten ADR pages. An isolated Python 3.12 wheel install returned 398 catalog entries in an empty home and loaded the pins and Provider model.
+
+L15-01 approved f843ca6 after correcting URL normalization, missing legacy install fields and package-name validation. Tests round-trip all 140 MCP and 258 OpenAPI install records. Independent review verified all 44 upstream revisions and 43 package manifests. The contributor guide, marker selection, health fixes, typed errors, protocols and compatibility fixtures passed review.
+
+Next are runtime implementations, registry and catalog conversion, profiles and the mcp2cli adapter. No external delivery, live provider, Windows or Linux acceptance is claimed.

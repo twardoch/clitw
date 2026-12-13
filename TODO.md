@@ -15,15 +15,15 @@ How to use this file:
 ## Lane L0: baseline and contracts (W0, serial, one agent)
 Owns: `AGENTS.md`, `src_docs/md/adr/`, `src/clitwy/core/models.py`, `core/errors.py`, `backends/base.py`, `secrets/store.py` (protocol), `core/jobs.py` (protocol), `src/clitwy/catalog/pins.toml`, `pyproject.toml` `[tool.pytest]`, `tests/golden/2x/`.
 
-- [ ] L0-01: Verify and land the in-flight `clitwy check` work (health*.py, catalogs, tests, docs) and record the test baseline in WORK.md (working tree as is) · depends: none · verify: `uv run pytest -q` all pass; count recorded
-- [ ] L0-02: Rewrite the stale AGENTS.md: real layout, test commands, vendor policy (git-ignored; opencli/thenavidm are symlinks into fontlab-zooco; never read at runtime) · depends: none · verify: no "specification stage" text; commands in it run
-- [ ] L0-03: Write ADR-1…ADR-10 from PLAN §2 into `src_docs/md/adr/` and add them to mkdocs nav · depends: none · verify: `properdocs build --strict` passes
-- [ ] L0-04: Add pytest markers `network,node,chrome,agents,gui,slow`; the default run deselects them · depends: none · verify: `uv run pytest -q` runs offline; `--markers` lists them
-- [ ] L0-05: Create `catalog/pins.toml` with the opencli repo SHA, CLI-Anything `34f5195`, mcp2cli `3.9.0` and each thenavidm repo HEAD and npm version · depends: none · verify: a test parses pins.toml; every key is non-empty
-- [ ] L0-06: Add `pydantic` to dependencies and write the `core/models.py` Pydantic models `Provider`, `AuthMethod`, `Setting`, `Requirement`, `SkillSource`, `Profile`, `SecretRef`, `Exposure`, `InstallState`, `AuthState`, `RunResult`, `ServeSpec`, `Job`/`JobEvent`, with the per-backend install specs as a discriminated union (PLAN §4) · depends: none · verify: unit tests for valid and invalid records per backend
-- [ ] L0-07: Define `backends/base.py` (the `Backend` Protocol and a backend registry), `secrets/store.py` (the `SecretStore` Protocol) and `core/jobs.py` (the Job API) · depends: L0-06 · verify: mypy or pyright clean; a fake backend passes a protocol conformance test
-- [ ] L0-09: Capture 2.x golden baselines from the current tree before any refactor: `--help` output of every command and subcommand, `info`/`search`/`catalog --json` and `--md` output for sample providers, Python API results (`catalog()`, `integration()`), the launcher list, and the wheel console-script list → `tests/golden/2x/` · depends: L0-01 · verify: golden test passes on the current tree and fails if one byte of fixture output changes
-- [ ] L0-08: Define `core/errors.py` typed errors (`AuthRequired`, `Unconfigured`, `RateLimited`, `BridgeUnavailable`, `PrereqMissing`, `NotInstalled`, `WriteBlocked`, …) mapped to CLI exit codes and HTTP statuses · depends: none · verify: mapping table test
+- [x] L0-01: Verify and land the in-flight `clitwy check` work (health*.py, catalogs, tests, docs) and record the test baseline in WORK.md (working tree as is) · depends: none · verify: `uv run pytest -q` all pass; count recorded
+- [x] L0-02: Rewrite the stale AGENTS.md: real layout, test commands, vendor policy (git-ignored; opencli/thenavidm are symlinks into fontlab-zooco; never read at runtime) · depends: none · verify: no "specification stage" text; commands in it run
+- [x] L0-03: Write ADR-1…ADR-10 from PLAN §2 into `src_docs/md/adr/` and add them to mkdocs nav · depends: none · verify: `properdocs build --strict` passes
+- [x] L0-04: Add pytest markers `network,node,chrome,agents,gui,slow`; the default run deselects them · depends: none · verify: `uv run pytest -q` runs offline; `--markers` lists them
+- [x] L0-05: Create `catalog/pins.toml` with the opencli repo SHA, CLI-Anything `34f5195`, mcp2cli `3.9.0` and each thenavidm repo HEAD and npm version · depends: none · verify: a test parses pins.toml; every key is non-empty
+- [x] L0-06: Add `pydantic` to dependencies and write the `core/models.py` Pydantic models `Provider`, `AuthMethod`, `Setting`, `Requirement`, `SkillSource`, `Profile`, `SecretRef`, `Exposure`, `InstallState`, `AuthState`, `RunResult`, `ServeSpec`, `Job`/`JobEvent`, with the per-backend install specs as a discriminated union (PLAN §4) · depends: none · verify: unit tests for valid and invalid records per backend
+- [x] L0-07: Define `backends/base.py` (the `Backend` Protocol and a backend registry), `secrets/store.py` (the `SecretStore` Protocol) and `core/jobs.py` (the Job API) · depends: L0-06 · verify: mypy or pyright clean; a fake backend passes a protocol conformance test
+- [x] L0-09: Capture 2.x golden baselines from the current tree before any refactor: `--help` output of every command and subcommand, `info`/`search`/`catalog --json` and `--md` output for sample providers, Python API results (`catalog()`, `integration()`), the launcher list, and the wheel console-script list → `tests/golden/2x/` · depends: L0-01 · verify: golden test passes on the current tree and fails if one byte of fixture output changes
+- [x] L0-08: Define `core/errors.py` typed errors (`AuthRequired`, `Unconfigured`, `RateLimited`, `BridgeUnavailable`, `PrereqMissing`, `NotInstalled`, `WriteBlocked`, …) mapped to CLI exit codes and HTTP statuses · depends: none · verify: mapping table test
 
 ## Lane L1: core infrastructure (W1)
 Owns: `core/catalog.py`, `core/registry.py`, `core/paths.py`, `core/fsutil.py`, `core/procs.py`, `core/jobs.py` (implementation), `src/clitwy/catalog/*.json|yaml`, `services/catalog_service.py`.
@@ -206,7 +206,7 @@ Owns: `README.md`, `CHANGELOG.md`, `DEPENDENCIES.md`, `src_docs/md/*` (except ad
 ## Lane L15: independent verification (end of every wave)
 Owns: none; read-only, reports into WORK.md.
 
-- [ ] L15-01: W0 review: contracts cover every backend's needs (check against PLAN §4 and the lane items) · depends: W0 · verify: verifier sign-off in WORK.md
+- [x] L15-01: W0 review: contracts cover every backend's needs (check against PLAN §4 and the lane items) · depends: W0 · verify: verifier sign-off in WORK.md
 - [ ] L15-02: W1 review: full suite, Ruff, docs build; grep checks (mcp2cli internals only in the adapter, single atomic(), no baked.json outside the registry) · depends: W1 · verify: sign-off with command outputs
 - [ ] L15-03: W2 review: secrets never in agent configs or logs (grep a temporary HOME after an expose of every backend); write gating works; no shell execution of registry strings · depends: W2 · verify: sign-off
 - [ ] L15-04: W3 review: GUI security (token, origin, CSRF, masking), performance targets, accessibility report · depends: W3 · verify: sign-off

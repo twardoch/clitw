@@ -267,19 +267,22 @@ These three contracts plus `Provider` and `Backend` are the only shared surface 
 
 Each phase ends with every test passing, a Ruff-clean tree, a strict docs build, and an entry in `WORK.md`. Phases 3–7 run in parallel lanes once phase 2 has landed.
 
-### Phase 0: baseline and guardrails
+### Phase 0: baseline and guardrails (verified)
 1. Finish, verify and commit (when the user asks) the in-flight `clitwy check` work. Record the test count as the baseline.
 2. Capture 2.x golden baselines (help, JSON/Markdown output, Python API, console-script list) before any refactor (L0-09).
 3. Rewrite the stale `AGENTS.md` to match reality: package exists, how to test, vendor policy, symlinked vendors.
 4. Add `src_docs/md/adr/` with ADR-1 to ADR-10 from §2.
-5. Add pytest markers `network`, `node`, `chrome` and `slow`. The default run is offline.
+5. Add pytest markers `network`, `node`, `chrome`, `agents`, `gui` and `slow`. The default run is offline.
 6. Create `pins.toml` with the current upstream commits: opencli `249b403` and its Flow and GSC plugin repositories, CLI-Anything `34f5195`, mcp2cli `3.9.0`, and each thenavidm repo's HEAD.
 
-### Phase 1: core contracts (wave 0)
-1. `core/models.py`, `core/errors.py`, `core/fsutil.py` and `core/procs.py`.
+### Phase 1: core contracts and infrastructure
+
+Wave 0 verified the models, errors and protocols. Wave 1 implements the remaining infrastructure.
+
+1. `core/fsutil.py` and `core/procs.py`.
 2. `core/catalog.py`, which converts the existing four catalogs into `providers.json` and `sources/{mcp,openapi}.json` without losing any field. A round-trip test checks that every existing entry is still present, with the same auth, URL, probe and pricing.
-3. `backends/base.py` (protocol only) and `secrets/store.py` (protocol plus FileStore).
-4. `core/jobs.py`.
+3. FileStore and keyring implementations of the secret-store protocol.
+4. Job registry and streaming in `core/jobs.py`.
 
 ### Phase 2: refactor the existing core onto the contracts
 1. **mcp2cli adapter.** Move every private call and monkeypatch into `backends/mcp2cli_adapter.py`, and add contract tests.

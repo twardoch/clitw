@@ -6,6 +6,11 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Captured the 2.x command and Python compatibility fixtures, updated contributor guidance and published ten architecture decisions in the documentation sources (L0-02, L0-03, L0-09).
+- Added provider, install, profile, job and error models and backend and secret-store protocols. Independent review verified exact preservation of install fields for all 398 legacy catalog records (L0-06 through L0-08, L15-01).
+- Fixed health checks for empty legacy launchers and trailing blank lines. An anonymous read returning HTTP 500 is now inconclusive.
+- Recorded the 2.x baseline of 185 passing tests and pinned the source revisions for 44 repositories. Added six optional pytest markers to keep the default suite offline (L0-01, L0-04, L0-05).
+
 - Added Octen's hosted search MCP as `mcx-octen-mcpk`.
 - Added `clitwy check` to report live connectivity, authentication and remaining balance across installed provider commands using bundled probes.
 - Added the Magnific OpenAPI preset as `mcx-magnific-apik`, including support for the URL-encoded background removal request.
