@@ -156,3 +156,16 @@ def test_bad_registry_stops_before_publishing_or_importing(legacy, data, capsys)
     assert "registry" in capsys.readouterr().err
     assert not (legacy.parent / "test-bin").exists()
     assert not (legacy.parent / ".migrated-3").exists()
+
+
+@pytest.mark.parametrize("row", [None, [], {"tw-doctor": None}])
+def test_bad_shim_receipt_stops_before_publishing_or_importing(legacy, row, capsys):
+    public = (legacy.parent / "test-bin").resolve()
+    ledger = legacy.parent / "registry/shim-exports.json"
+    original = json.dumps({str(public): row})
+    atomic(ledger, original)
+    assert main(["migrate", "--confirm"]) != 0
+    assert "shim" in capsys.readouterr().err
+    assert not public.exists()
+    assert ledger.read_text() == original
+    assert not (legacy.parent / ".migrated-3").exists()

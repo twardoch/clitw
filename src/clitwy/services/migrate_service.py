@@ -46,18 +46,31 @@ def detect() -> dict:
     }
 
 
+def _exports(kind: str) -> dict:
+    try:
+        exports = records(export_path(kind))
+    except (TypeError, ValueError):
+        raise ValueError(f"Invalid {kind} export registry") from None
+    for folder, entries in exports.items():
+        if (
+            not Path(folder).is_absolute()
+            or not isinstance(entries, dict)
+            or not all(isinstance(value, str) for value in entries.values())
+        ):
+            raise ValueError(f"Invalid {kind} export receipt")
+    return exports
+
+
 def _providers(kind: str, directory: Path) -> tuple[dict[Path, set[str]], list[str]]:
     """Plan all exports before any launcher is published."""
     try:
         bindings = records(binding_path(kind))
-        exports = records(export_path(kind))
     except (TypeError, ValueError):
-        raise ValueError(f"Invalid {kind} registry or export receipt") from None
+        raise ValueError(f"Invalid {kind} registry") from None
+    exports = _exports(kind)
     targets: dict[Path, set[str]] = {directory: set()}
     blocked = uninstalled_names()
     for folder, entries in exports.items():
-        if not Path(folder).is_absolute() or not isinstance(entries, dict):
-            raise ValueError("Invalid export receipt")
         targets.setdefault(Path(folder), set()).update(entries)
     if any(not isinstance(row, dict) or not isinstance(row.get("clitw_mcp", {}), dict) for row in bindings.values()):
         raise ValueError(f"Invalid {kind} registry entry")
@@ -100,6 +113,7 @@ def migrate(directory: Path | None = None, *, dry_run: bool = False, auto: bool 
     directory = (directory or default_bin()).expanduser().resolve()
     state = detect()
     with nullcontext() if dry_run else install_lock():
+        _exports("shim")
         plans = {kind: _providers(kind, directory) for kind in ("mcp", "openapi")}
         imported: list[str] = []
         retained: list[str] = []
