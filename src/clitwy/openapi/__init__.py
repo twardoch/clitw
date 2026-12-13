@@ -7,12 +7,12 @@ __all__ = ["catalog", "cli_install", "cli_try"]
 
 
 def cli_install(argv: list[str]) -> int:
-    from .install import main
+    from clitwy.backends.openapi import OpenAPIBackend
 
-    return main(argv)
+    return OpenAPIBackend.cli_install(argv)
 
 
 def cli_try(argv: list[str]) -> int:
-    from .probe import main
+    from clitwy.backends.openapi import OpenAPIBackend
 
-    return main(argv)
+    return OpenAPIBackend.cli_try(argv)
