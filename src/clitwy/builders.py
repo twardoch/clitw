@@ -241,7 +241,7 @@ def _run(kind: str, argv: list[str] | None, *, probe: bool = True) -> int:
     installed = set()
     if kind == "mcp":
         from .build_discovery import discover
-        from .mcp.install import cli_install
+        from .mcp import cli_install
 
         if probe and (not 1 <= args.jobs <= 32 or not math.isfinite(args.timeout) or args.timeout <= 0):
             parser.error("use 1–32 jobs and a positive finite timeout")

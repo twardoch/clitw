@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import concurrent.futures
 import json
 import math
 import os
@@ -14,10 +13,9 @@ import subprocess
 import sys
 import tempfile
 import time
-from collections import Counter
-from contextlib import nullcontext
 from pathlib import Path
 
+from clitwy.backends.reports import report
 from clitwy.core.registry import binding_path, records
 from clitwy.paths import provider_argv, provider_path
 
@@ -225,16 +223,8 @@ def cli_try(argv: list[str]) -> int:
         parser.error(str(exc))
     if not wrappers:
         parser.error("no matching installed MCP wrapper")
-    counts = Counter()
-    stream = opts.output.open("w") if opts.output else nullcontext(sys.stdout)
-    with stream as output, concurrent.futures.ThreadPoolExecutor(opts.jobs) as pool:
-        tasks = [pool.submit(probe, n, wrappers[n], opts.timeout) for n in sorted(set(opts.names) or wrappers)]
-        for task in concurrent.futures.as_completed(tasks):
-            result = task.result()
-            counts[result["status"]] += 1
-            if result["reason"] == "authentication_required":
-                counts["auth_required"] += 1
-            print(json.dumps(result), file=output, flush=True)
+    names = sorted(set(opts.names) or wrappers)
+    counts = report(names, lambda n: probe(n, wrappers[n], opts.timeout), opts.jobs, opts.output)
     print(
         "MCP wrappers:",
         ", ".join(f"{counts[k]} {k}" for k in ("passed", "failed", "skipped")),

@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import concurrent.futures
 import hashlib
 import json
 import logging
@@ -14,10 +13,9 @@ import subprocess
 import sys
 import tempfile
 import time
-from collections import Counter
-from contextlib import nullcontext
 from pathlib import Path
 
+from clitwy.backends.reports import report
 from clitwy.credentials import available_keys, binding_variables, reviewed_openapi
 from clitwy.paths import provider_path
 
@@ -249,24 +247,12 @@ def main(argv: list[str]) -> int:
         secrets = available_keys(opts.env_file)
     except ValueError as exc:
         parser.error(str(exc))
-    counts = Counter()
-    with (
-        (
-            open(opts.output, "w", encoding="utf-8", opener=lambda p, f: os.open(p, f, 0o600))
-            if opts.output
-            else nullcontext(sys.stdout)
-        ) as out,
-        tempfile.TemporaryDirectory(prefix="clitwy-check-") as tmp,
-        concurrent.futures.ThreadPoolExecutor(max_workers=opts.jobs) as pool,
-    ):
-        futures = [
-            pool.submit(check, name, entries[name], secrets, opts.probe_get, opts.timeout, Path(tmp) / name)
-            for name in wanted
-        ]
-        for future in concurrent.futures.as_completed(futures):
-            row = future.result()
-            counts[row["status"]] += 1
-            print(json.dumps(row), file=out, flush=True)
+    with tempfile.TemporaryDirectory(prefix="clitwy-check-") as tmp:
+
+        def probe(name: str) -> dict:
+            return check(name, entries[name], secrets, opts.probe_get, opts.timeout, Path(tmp) / name)
+
+        counts = report(wanted, probe, opts.jobs, opts.output)
     print(" ".join(f"{k}={counts[k]}" for k in ("passed", "failed", "skipped")), file=sys.stderr)
     return int(bool(counts["failed"]))
 
