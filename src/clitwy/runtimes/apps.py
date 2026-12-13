@@ -98,7 +98,7 @@ APPS: dict[str, App | None] = {
     "quietshrink": App("quietshrink", None),
     "rekordbox": App("rekordbox", None, ("/Applications/rekordbox*/rekordbox.app/Contents/MacOS/rekordbox",)),
     "renderdoc": App("renderdoccmd"),
-    "safari": App("safari-mcp", None),
+    "safari": App("npx"),
     "sbox": App("sbox-dev.exe sbox-dev", None, ("$SBOX_PATH/sbox-dev.exe",)),
     "shotcut": App("melt", "-version"),
     "sketch": App("node"),

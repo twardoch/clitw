@@ -22,7 +22,7 @@ def install(runtime: Literal["node", "uv", "chrome"], *, yes: bool = False) -> R
         case "Linux":
             manager = "dnf" if shutil.which("dnf") and not shutil.which("apt") else "apt"
             package = {"node": "nodejs npm", "uv": "uv", "chrome": "google-chrome-stable"}[runtime]
-            command = f"sudo {manager} install {package}"
+            command = f"sudo -n {manager} install -y {package}" if yes else f"sudo {manager} install {package}"
         case _:
             raise PrereqMissing(f"Install {runtime} manually on {platform.system()}")
     print(command, flush=True)

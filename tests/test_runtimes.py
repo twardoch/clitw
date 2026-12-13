@@ -87,12 +87,15 @@ def test_browser_locations(binaries, monkeypatch, system, browser, path):
 def test_hint_requires_consent(binaries, monkeypatch, capsys, system, manager, command):
     monkeypatch.setattr(hints.platform, "system", lambda: system)
     executable(binaries / manager, 'echo "$*" > "$0.called"')
-    executable(binaries / "sudo", 'exec "$@"')
+    executable(binaries / "sudo", '[ "$1" = "-n" ] || exit 1; shift; exec "$@"')
     called = binaries / f"{manager}.called"
     hints.install("node")
     assert capsys.readouterr().out.strip() == command
     assert not called.exists()
     hints.install("node", yes=True)
+    if system == "Linux":
+        command = f"sudo -n {manager} install -y nodejs npm"
+    assert capsys.readouterr().out.strip() == command
     assert called.read_text().strip() == command.split(manager + " ")[1]
 
 
@@ -121,6 +124,12 @@ def test_app_detection(binaries, monkeypatch):
     assert apps.detect("shotcut").version == "melt 7"
     monkeypatch.setenv("KRITA_PATH", str(executable(binaries / "Custom Krita", "exit 1")))
     assert apps.detect("krita") == apps.AppStatus(True, str(binaries / "Custom Krita"), None)
+
+
+def test_safari_uses_npx_without_global_server(binaries):
+    assert not apps.detect("safari").installed
+    path = executable(binaries / "npx", '[ "$1" = "--version" ] && echo 11.0.0')
+    assert apps.detect("safari") == apps.AppStatus(True, str(path), "11.0.0")
 
 
 def test_uv_argv_and_listing(binaries):
