@@ -103,6 +103,12 @@ def test_help(command: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capt
             expected.update(choices.split(","))
         assert f"Usage: {command} " in output
         assert expected <= set(re.findall(r"[a-zA-Z-]+", output))
+    elif command == "clitwy info":
+        # The added coverage option reflows argparse's usage across Python versions.
+        usage, body = output.split("\n\n", 1)
+        assert "[--coverage]" in usage and "\n  --coverage " in body
+        usage = " ".join(usage.replace("[--coverage]", "").split())
+        compare(fixture, usage + "\n\n" + re.sub(r"^  --coverage .*\n", "", body, flags=re.MULTILINE))
     else:
         compare(fixture, output)
 
