@@ -137,6 +137,21 @@ def status(
     emit(ctx, inspect(provider, profile or ctx.obj["profile"]))
 
 
+@app.command()
+def gui(
+    port: int = typer.Option(0, min=0, max=65535, help="Local port, or 0 to select a free port."),
+    no_browser: bool = typer.Option(False, "--no-browser", help="Print the private URL without opening it."),
+) -> None:
+    """Open the local administration interface."""
+    from importlib.util import find_spec
+
+    if any(find_spec(module) is None for module in ("jinja2", "uvicorn", "starlette", "python_multipart")):
+        raise typer.BadParameter("Install the GUI extra with uv tool install 'clitwy[gui]'")
+    from clitwy.gui.server import serve as launch
+
+    launch(port, no_browser)
+
+
 register(app)
 manage(app)
 app.command()(migrate)

@@ -26,12 +26,17 @@ dependencies = [
   "rich>=15,<16",
   "tomlkit>=0.13,<1",
   "jsonc-document>=2026.10.15",
+  "psutil>=6",
 ]
+
+[project.optional-dependencies]
+gui = ["starlette>=1.10,<2", "uvicorn>=0.56,<1", "jinja2>=3.1.6,<4", "python-multipart>=0.0.34,<1"]
 
 [project.urls]
 Repository = "https://github.com/twardoch/clitw"
 
 [dependency-groups]
+gui-test = ["playwright>=1.50,<2", "axe-core-python>=0.1.0,<1"]
 dev = ["pytest>=8", "ruff>=0.12"]
 docs = ["properdocs==1.6.7", "mkdocs-materialx==10.2.3"]
 
