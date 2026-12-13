@@ -35,3 +35,14 @@ nav:
   - OpenAPI and MCP: integrations.md
   - Python and agents: automation.md
   - Groups and diagnostics: operations.md
+  - Architecture decisions for 3.x:
+      - ADR-1. Providers and backends: adr/001-providers.md
+      - ADR-2. Catalog: adr/002-catalog.md
+      - ADR-3. Credentials and profiles: adr/003-profiles.md
+      - ADR-4. Shared services: adr/004-services.md
+      - ADR-5. mcp2cli adapter: adr/005-adapter.md
+      - ADR-6. Agent settings and skills: adr/006-agents.md
+      - ADR-7. Commands and launchers: adr/007-launchers.md
+      - ADR-8. Local web interface: adr/008-gui.md
+      - ADR-9. State and legacy names: adr/009-state.md
+      - ADR-10. Untrusted registries: adr/010-registry.md
