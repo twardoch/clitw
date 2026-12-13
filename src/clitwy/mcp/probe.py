@@ -155,7 +155,7 @@ def probe(name: str, row: dict, timeout: float) -> dict:
     # Check the exact configured public URL instead of trusting a selected provider name.
     preset = presets().get(name, {})
     plan = preset.get("read") if mode == "direct" and url == preset.get("url") else None
-    env = dict(os.environ, CLITW_MCP_NONINTERACTIVE="1", CI="1")
+    env = dict(os.environ, CLITWY_MCP_NONINTERACTIVE="1", CLITW_MCP_NONINTERACTIVE="1", CI="1")
     deadline = time.monotonic() + timeout
     names, reason, status = invoke(provider_argv(name), ["--refresh", "--list", "--compact", "--json"], env, deadline)
     if status:

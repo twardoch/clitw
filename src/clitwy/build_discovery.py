@@ -27,7 +27,7 @@ def check(source: str, conf: dict, name: str, row: dict, timeout: float) -> str:
         request = work / "request.json"
         request.write_text(json.dumps([source, name, pin]), encoding="utf-8")
         command = [sys.executable, "-m", "clitwy.build_discovery", str(request)]
-        env = dict(os.environ, CLITW_MCP_NONINTERACTIVE="1", CI="1")
+        env = dict(os.environ, CLITWY_MCP_NONINTERACTIVE="1", CLITW_MCP_NONINTERACTIVE="1", CI="1")
         tools, reason, status = capture(command, [], env, time.monotonic() + timeout)
         if reason:
             if status == 401 and (work / "bearer").is_file():

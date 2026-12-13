@@ -22,6 +22,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from clitwy.core.models import Profile, Provider
 from clitwy.core.registry import binding_path, records
+from clitwy.mcp.config import noninteractive
 from clitwy.secrets.oauth import cache_dir, read_record
 
 
@@ -416,10 +417,8 @@ def workflow(
         not opts.list
         and sys.stdin.isatty()
         and sys.stderr.isatty()
-        and not any(
-            os.getenv(k) == "1"
-            for k in ("CLITWY_MCP_NONINTERACTIVE", "CLITW_MCP_NONINTERACTIVE", "MCX_MCP_NONINTERACTIVE")
-        )
+        and not noninteractive()
+        and os.getenv("MCX_MCP_NONINTERACTIVE") != "1"
     )
     if not interactive:
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:

@@ -11,12 +11,21 @@ from .fsutil import atomic
 from .paths import home, registry_dir
 
 
+def pending(state: Path) -> bool:
+    if (state / ".migrated-3").exists() or (state / ".created-3").exists():
+        return False
+    return (state / "credentials.json").is_file() or any(
+        (state / "registry" / name).is_file()
+        for name in ("baked.json", "openapi.json", "mcp-exports.json", "openapi-exports.json")
+    )
+
+
 def install_lock() -> FileLock:
     state = home()
     state.mkdir(mode=0o700, parents=True, exist_ok=True)
     # New installs share 2.x registry filenames. Mark them before the first write.
     marker = state / ".created-3"
-    if not marker.exists() and not (state / "registry").exists() and not (state / "credentials.json").exists():
+    if not marker.exists() and not (state / ".migrated-3").exists() and not pending(state):
         atomic(marker, "3\n")
     return FileLock(state / "install.lock", timeout=180, is_singleton=True)
 

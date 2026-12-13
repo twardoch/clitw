@@ -29,7 +29,14 @@ def _inventory() -> dict[str, str]:
 
 
 def _invoke(prefix: list[str], args: list[str], deadline: float, capture: bool = False) -> bytes:
-    env = dict(os.environ, CLITW_MCP_NONINTERACTIVE="1", MCX_MCP_NONINTERACTIVE="1", BROWSER="false", CI="1")
+    env = dict(
+        os.environ,
+        CLITWY_MCP_NONINTERACTIVE="1",
+        CLITW_MCP_NONINTERACTIVE="1",
+        MCX_MCP_NONINTERACTIVE="1",
+        BROWSER="false",
+        CI="1",
+    )
     with tempfile.TemporaryFile() as output:
         proc = subprocess.Popen(
             [*prefix, *args],

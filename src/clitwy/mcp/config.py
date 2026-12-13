@@ -28,6 +28,10 @@ PROTOCOLS = {
 }
 
 
+def noninteractive() -> bool:
+    return os.getenv("CLITWY_MCP_NONINTERACTIVE", os.getenv("CLITW_MCP_NONINTERACTIVE")) == "1"
+
+
 def presets() -> dict[str, dict]:
     return json.loads(files(__package__).joinpath("catalog.json").read_text(encoding="utf-8"))
 

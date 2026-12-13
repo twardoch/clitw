@@ -8,6 +8,7 @@ from pathlib import Path
 
 from clitwy.core.fsutil import atomic
 from clitwy.core.paths import home
+from clitwy.core.registry import pending
 
 _ENV = ("CLITW_HOME", "CLITW_DOTENV", "CLITW_MCP_NONINTERACTIVE", "CLITW_MCPROXY_DIR")
 _COMMANDS = {
@@ -37,30 +38,22 @@ def aliases() -> None:
         deprecated(", ".join(variables), "the CLITWY_ prefix")
 
 
-def pending(state: Path) -> bool:
-    if (state / ".migrated-3").exists() or (state / ".created-3").exists():
-        return False
-    return (state / "credentials.json").is_file() or any(
-        (state / "registry" / name).is_file()
-        for name in ("baked.json", "openapi.json", "mcp-exports.json", "openapi-exports.json")
-    )
-
-
-def prompt() -> None:
-    state = home()
+def prompt(selected: Path | None = None) -> None:
+    state = selected.expanduser().resolve() if selected else home()
     if not pending(state):
         return
     marker = state / ".migration-prompt"
     session = str(os.getppid()).encode()
     try:
-        if (
-            marker.is_file()
-            and not marker.is_symlink()
-            and marker.stat().st_size == len(session)
-            and marker.read_bytes() == session
-        ):
+        # Remember recent parent shells even when two terminals alternate.
+        previous = (
+            marker.read_bytes().split()
+            if marker.is_file() and not marker.is_symlink() and marker.stat().st_size <= 4096
+            else []
+        )
+        if session in previous:
             return
-        atomic(marker, session)
+        atomic(marker, b" ".join([*previous[-127:], session]))
     except OSError:
         pass
     print("Found clitwy 2.x state. Run clitwy migrate to restore your commands.", file=sys.stderr)

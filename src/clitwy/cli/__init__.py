@@ -27,7 +27,7 @@ from .output import emit
 class Root(TyperGroup):
     def get_help(self, ctx: typer.Context) -> str:
         notices.aliases()
-        notices.prompt()
+        notices.prompt(ctx.params.get("home"))
         return super().get_help(ctx)
 
     def invoke(self, ctx: typer.Context):
@@ -47,7 +47,7 @@ def root(
     ctx: typer.Context,
     json: bool = typer.Option(False, "--json"),
     md: bool = typer.Option(False, "--md"),
-    home: Path | None = None,
+    home: Annotated[Path | None, typer.Option(is_eager=True)] = None,
     profile: str | None = None,
     verbose: bool = typer.Option(False, "--verbose", "-v"),
     version: bool = typer.Option(False, "--version"),

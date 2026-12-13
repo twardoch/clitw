@@ -85,3 +85,37 @@ def test_tw_run_alias_warns_once():
     result = invoke("run", "tw-archive-wayback-api", "--list", "--json")
     assert result.stderr.count("3.1") == 1
     assert json.loads(result.stdout)[0]["path"] == "/wayback/available"
+
+
+def test_help_uses_selected_home(tmp_path):
+    other = tmp_path / "other"
+    other.mkdir()
+    (other / "credentials.json").write_text("{}")
+    assert invoke("--home", str(other), "--help").stderr.count("clitwy migrate") == 1
+    assert not (tmp_path / ".migration-prompt").exists()
+
+
+def test_new_mcp_install_creates_registry_before_lock():
+    invoke("install", "mcp:deepwiki-github-search")
+    assert "clitwy migrate" not in invoke("status").stderr
+
+
+def test_new_noninteractive_flag_takes_precedence(monkeypatch):
+    from clitwy.mcp.config import noninteractive
+
+    monkeypatch.setenv("CLITW_MCP_NONINTERACTIVE", "1")
+    monkeypatch.delenv("CLITWY_MCP_NONINTERACTIVE", raising=False)
+    assert noninteractive()
+    monkeypatch.setenv("CLITWY_MCP_NONINTERACTIVE", "0")
+    assert not noninteractive()
+
+
+def test_interleaved_shells_each_see_one_prompt(tmp_path, monkeypatch, capsys):
+    from clitwy.notices import prompt
+
+    (tmp_path / "credentials.json").write_text("{}")
+    parents = iter([123, 456, 123])
+    monkeypatch.setattr("os.getppid", lambda: next(parents))
+    for _ in range(3):
+        prompt()
+    assert capsys.readouterr().err.count("clitwy migrate") == 2

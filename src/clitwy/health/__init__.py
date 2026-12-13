@@ -325,7 +325,9 @@ def probe_reports(
         raise ValueError("no installed mcx- providers found")
     if allow_paid and not selectors:
         raise ValueError("--allow-paid requires explicit provider names")
-    env = dict(os.environ, CI="1", CLITW_MCP_NONINTERACTIVE="1", MCX_MCP_NONINTERACTIVE="1")
+    env = dict(
+        os.environ, CI="1", CLITWY_MCP_NONINTERACTIVE="1", CLITW_MCP_NONINTERACTIVE="1", MCX_MCP_NONINTERACTIVE="1"
+    )
     env.pop("CLITW_MCP_ANONYMOUS_CHECK", None)
     if env_file:
         env["CLITWY_DOTENV"] = env["CLITW_DOTENV"] = str(env_file.resolve())
