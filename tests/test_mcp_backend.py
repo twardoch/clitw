@@ -116,6 +116,8 @@ def test_anonymous_upgrade_and_run(upstream):  # noqa: F811
     assert not backend.status(provider, profile).installed
     with pytest.raises(NotInstalled):
         backend.run(provider, profile, ["--list"], capture=True)
+    assert backend.uninstall(provider, {}).state == "failed"
+    provider.install.url = url + "/v2/mcp"
     assert backend.uninstall(provider, {}).state == "succeeded"
 
 

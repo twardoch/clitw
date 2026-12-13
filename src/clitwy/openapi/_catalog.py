@@ -17,6 +17,7 @@ class Tool:
     base: str
     auth: str
     description: str
+    provider_id: str | None = None
 
 
 @dataclass(frozen=True)

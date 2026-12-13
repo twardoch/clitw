@@ -13,7 +13,7 @@ from clitwy.backends import mcp2cli_adapter as adapter
 from clitwy.credentials import available_keys, reviewed_openapi
 from clitwy.paths import home, legacy_openapi, uninstalled_names
 
-from .state import HEADER, NO_BASE, header_args, registry, scoped_environment, valid_url
+from .state import HEADER, NO_BASE, header_args, receipt_hash, registry, scoped_environment, valid_url
 
 
 def blocked(arg: str) -> bool:
@@ -37,6 +37,8 @@ def execute(name: str, argv: list[str]) -> int:
         if name in uninstalled_names():
             raise ValueError("provider was uninstalled")
         entry = registry()[name]
+        if (expected := os.getenv("CLITWY_OPENAPI_RECEIPT")) and expected != receipt_hash(entry):
+            raise ValueError("OpenAPI binding changed before launch")
         from .upgrade import RETIRED, former_default, intact
 
         if name in RETIRED and former_default(name, entry) and intact(name, entry):

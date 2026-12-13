@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import base64
+import hashlib
+import json
 import os
 import re
 import sys
@@ -69,6 +71,11 @@ def header_args(binding: str, environment: dict[str, str]) -> list[str]:
 
 def registry() -> dict[str, dict]:
     return records(binding_path("openapi"))
+
+
+def receipt_hash(entry: dict) -> str:
+    """Bind a profile-bearing invocation to the exact receipt checked by its parent."""
+    return hashlib.sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest()
 
 
 def wrapper(name: str, executable: str | None = None, *, package: str = "clitwy") -> bytes:

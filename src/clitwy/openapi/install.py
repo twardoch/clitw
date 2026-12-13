@@ -71,6 +71,8 @@ def publish(tool: Tool, staged: Path, commands: int, preset: bool, bulk: bool) -
         defaults = providers().get(tool.name, (None,))[0]
         entries[tool.name] = {
             "source": str(snapshot),
+            "spec_sha256": hashlib.sha256(tool.source.encode()).hexdigest(),
+            "provider_id": tool.provider_id,
             "base_url": tool.base,
             "auth": tool.auth,
             "description": tool.description,

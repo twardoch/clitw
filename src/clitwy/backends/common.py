@@ -6,7 +6,6 @@ import sys
 from collections.abc import Callable
 from importlib.resources import files
 from importlib.util import find_spec
-from pathlib import Path
 
 from pydantic import TypeAdapter
 
@@ -72,35 +71,32 @@ class ManagedBackend:
         row = records(binding_path(self.id)).get(name)
         if not row or name in uninstalled_names() or not provider_path(name).is_file():
             return InstallState(installed=False)
-        if self.id == "mcp":
-            from clitwy.mcp.install import owned
+        from clitwy.mcp.install import owned
 
-            meta = row.get("clitw_mcp", {})
-            installed = not meta.get("hold") and owned(name, row, provider_path(name))
-            version = meta.get("pin")
-        else:
-            from clitwy.openapi.upgrade import intact
-
-            installed = intact(name, row)
-            version = Path(row["source"]).stem
-        return InstallState(installed=installed, version=version if installed else None)
+        meta = row.get("clitw_mcp", {})
+        installed = not meta.get("hold") and owned(name, row, provider_path(name))
+        return InstallState(installed=installed, version=meta.get("pin") if installed else None)
 
     def uninstall(self, provider: Provider, opts: Options) -> Job:
         from clitwy.uninstall import remove
 
         def uninstall() -> None:
-            name = launcher(provider)
-            if name not in records(binding_path(self.id)):
-                raise NotInstalled(provider.id)
-            remove(name)
+            with install_lock():
+                if not self.status(provider, Profile(provider_id=provider.id)).installed:
+                    raise NotInstalled(provider.id)
+                remove(launcher(provider))
 
         return job("uninstall", provider, uninstall)
 
-    def run(self, provider: Provider, profile: Profile, argv: list[str], *, capture: bool) -> RunResult:
+    def _launch_env(self, provider: Provider, profile: Profile) -> dict[str, str]:
         if not self.status(provider, profile).installed:
             raise NotInstalled(provider.id)
+        return {}
+
+    def run(self, provider: Provider, profile: Profile, argv: list[str], *, capture: bool) -> RunResult:
+        checked = self._launch_env(provider, profile)
         env, secrets = resolve_env(provider, profile)
-        env.update(CLITWY_PROFILE=profile.name, CLITWY_PROVIDER_ID=provider.id)
+        env.update(checked, CLITWY_PROFILE=profile.name, CLITWY_PROVIDER_ID=provider.id)
         result = procs.run([*self.command(provider), *argv], env=env, redact=secrets, check=False)
         if not capture:
             sys.stdout.write(result.stdout)
