@@ -157,3 +157,32 @@ def test_custom_provider_cannot_shadow_bundled_provider(tmp_path: Path, collisio
     path.write_text(yaml.safe_dump({"providers": [custom | collision]}))
     with pytest.raises(ValueError, match="overlay"):
         load_catalog(path)
+
+
+@pytest.mark.parametrize("backend", ["local", "mcp"])
+def test_installed_facet_tracks_local_command_pin(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, backend: str
+) -> None:
+    import sys
+
+    from clitwy.backends.local import LocalBackend
+    from clitwy.backends.mcp import MCPBackend
+    from clitwy.core.registry import binding_path, write
+
+    monkeypatch.setenv("CLITWY_HOME", str(tmp_path))
+    provider = Provider(
+        id=f"{backend}:demo",
+        name="mcx-demo-mcp",
+        backend=backend,
+        kind={"mcp"} if backend == "mcp" else {"cli"},
+        source={"origin": "fixture", "version": "1", "generated_at": "2026-01-01T00:00:00Z"},
+        install={"backend": backend, "command": sys.executable},
+    )
+    adapter = LocalBackend() if backend == "local" else MCPBackend()
+    catalog = {provider.id: provider}
+    assert adapter.install(provider, {}).state == "succeeded"
+    assert [row["name"] for row in CatalogService(catalog).search(installed=True)] == [provider.name]
+    provider.install.args.append("--version")
+    assert not CatalogService(catalog).search(installed=True)
+    write(binding_path("mcp"), {provider.name: {"clitw_mcp": {}}})
+    assert not CatalogService(catalog).search(installed=True)

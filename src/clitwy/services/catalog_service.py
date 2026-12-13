@@ -3,8 +3,9 @@
 
 from collections.abc import Collection, Mapping
 
+from clitwy.backends.local import LocalBackend
 from clitwy.core.catalog import load_catalog
-from clitwy.core.models import GraphQLInstall, MCPInstall, OpenAPIInstall, Provider
+from clitwy.core.models import GraphQLInstall, LocalInstall, MCPInstall, OpenAPIInstall, Profile, Provider
 from clitwy.core.registry import binding_path, records, registry_dir, uninstalled_names
 from clitwy.service_info import TYPED, _fields, _merge, _record, resolve_service
 
@@ -63,6 +64,13 @@ def _installed_names(providers: Mapping[str, Provider]) -> set[str]:
             meta = binding.get("clitw_mcp") if backend == "mcp" else binding
             if isinstance(meta, dict) and not meta.get("hold"):
                 names.add(name)
+    for provider in providers.values():
+        spec = provider.install
+        if isinstance(spec, (LocalInstall, MCPInstall)) and spec.command:
+            # A legacy launcher with the same name cannot establish a local command pin.
+            names.difference_update({provider.name, *provider.launchers})
+            if LocalBackend().status(provider, Profile(provider_id=provider.id)).installed:
+                names.add(provider.id)
     return names - uninstalled_names()
 
 
