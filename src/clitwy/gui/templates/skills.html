@@ -1,0 +1,55 @@
+{# this_file: src/clitwy/gui/templates/skills.html #}
+{% extends "base.html" %}
+{% from 'admin_forms.html' import providers, scope_picker, token, hidden with context %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<div class="stack">
+  <header class="page-head">
+    <h1>Skills</h1>
+    <form method="get" action="/skills" class="row">
+      {{ providers('Select a provider') }}
+      <button>Preview skill</button>
+    </form>
+  </header>
+  {% if markdown %}
+  <section class="panel stack">
+    <h2>{{ provider_id }}</h2>
+    <form method="post" class="row" action="/skills/install">
+      {{ token() }}{{ hidden('provider', provider_id) }}
+      <label>Agent
+        <select name="agent" required>{% for agent in agents %}<option>{{ agent }}</option>{% endfor %}</select>
+      </label>
+      {{ scope_picker() }}
+      <button>Install skill</button>
+    </form>
+    <details open>
+      <summary>SKILL.md preview</summary>
+      <pre tabindex="0" aria-label="Skill Markdown">{{ markdown }}</pre>
+    </details>
+  </section>
+  {% endif %}
+  <h2>Installed skills <span class="badge">{{ skills|length }}</span></h2>
+  {% for item in skills %}
+  <section class="panel stack">
+    <div class="page-head">
+      <h3><a href="/skills?provider={{ item.provider|urlencode }}">{{ item.provider }}</a></h3>
+      <span class="badge {{ 'warning' if item.stale else 'success' }}">{{ 'Out of sync' if item.stale else 'In sync' }}</span>
+    </div>
+    <p>{{ item.agent }} · {{ item.scope }} · {{ 'Linked' if item.link else 'Copied' }} from <code>{{ item.revision }}</code></p>
+    <code>{{ item.path }}</code>
+    <div class="row">
+      <form method="post" action="/skills/sync">
+        {{ token() }}{{ hidden('provider', item.provider) }}
+        <button>Sync provider<span class="sr-only"> {{ item.provider }}</span></button>
+      </form>
+      <form method="post" action="/skills/rm" data-confirm="Remove {{ item.provider }} from {{ item.agent }}?">
+        {{ token() }}{{ hidden('provider', item.provider) }}{{ hidden('agent', item.agent) }}{{ hidden('scope', item.scope) }}
+        <button class="secondary">Remove skill<span class="sr-only"> from {{ item.agent }}</span></button>
+      </form>
+    </div>
+  </section>
+  {% else %}
+  <p class="empty">No skills installed. Choose a provider above to preview its instructions.</p>
+  {% endfor %}
+</div>
+{% endblock %}

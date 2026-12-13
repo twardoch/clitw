@@ -1,0 +1,92 @@
+{# this_file: src/clitwy/gui/templates/provider.html #}
+{% extends "base.html" %}
+{% from 'admin_forms.html' import token, hidden with context %}
+{% block title %}{{ provider.name }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <header class="page-head">
+    <div>
+      <a href="/catalog">Catalog</a> / <code>{{ provider.id }}</code>
+      <h1>{{ provider.name }}</h1>
+    </div>
+    <div class="row">
+      {% if installed %}
+      <span class="badge success">Installed {{ version }}</span>
+      <form method="post" action="/providers/{{ provider.id }}/upgrade">{{ token() }}<button>Upgrade</button></form>
+      <form method="post" action="/providers/{{ provider.id }}/uninstall" data-confirm="Uninstall {{ provider.name }}?">
+        {{ token() }}<button class="secondary">Uninstall</button>
+      </form>
+      {% elif not manual %}
+      <form method="post" action="/providers/{{ provider.id }}/install" class="row">
+        {{ token() }}
+        {% if provider.backend == 'openapi' and not provider.install.base %}
+        <label>Base URL<input type="url" name="base_url" required></label>
+        {% endif %}
+        <button>{{ 'Restore' if restore else 'Install' }}</button>
+      </form>
+      {% endif %}
+    </div>
+  </header>
+  <p>{{ provider.description }}</p>
+  <div class="row">
+    {% for kind in provider.kind|sort %}<span class="badge">{{ kind|upper }}</span>{% endfor %}
+    <span>Catalog version <code>{{ provider.source.version or provider.source.commit }}</code></span>
+    {% if provider.license %}<span>{{ provider.license }}</span>{% endif %}
+    {% if pricing %}<span>{{ pricing }}</span>{% endif %}
+    {% for item in provider.requires %}<span>Requires {{ item.name }} {{ item.version or '' }}</span>{% endfor %}
+  </div>
+  {% if manual %}<section class="panel"><h2>Manual setup</h2><pre>{{ manual }}</pre></section>{% endif %}
+  <div class="grid">
+    <section class="panel stack">
+      <h2>Commands and tools</h2>
+      {% if provider.launchers %}<p>Launchers <code>{{ provider.launchers|join(', ') }}</code></p>{% endif %}
+      {% if commands %}
+      <details {% if commands|length <= 8 %}open{% endif %}>
+        <summary>{{ commands|length }} available</summary>
+        <ul>{% for item in commands %}<li><code>{{ item }}</code></li>{% endfor %}</ul>
+      </details>
+      {% else %}<p class="muted">No commands cached.</p>{% endif %}
+      {% if installed and discovery_available %}
+      <form method="post" action="/providers/{{ provider.id }}/discover">
+        {{ token() }}{{ hidden('profile', profile) }}<button class="secondary">Discover tools</button>
+      </form>
+      {% endif %}
+    </section>
+    <section class="panel stack">
+      <h2>Health</h2>
+      <p>{{ health }}</p>
+      {% if installed %}
+      <form method="post" action="/providers/{{ provider.id }}/check">
+        {{ token() }}{{ hidden('profile', profile) }}<button class="secondary">Check health</button>
+      </form>
+      {% endif %}
+      {% for method in provider.auth if method.env %}<p>Authentication variable <code>{{ method.env }}</code></p>{% endfor %}
+      <a href="/profiles?provider={{ provider.id }}&amp;profile={{ profile|urlencode }}">Manage dotenv files and secrets</a>
+    </section>
+  </div>
+  {% include 'identity.html' %}
+  <div class="grid">
+    <section class="panel stack">
+      <h2>Agent access</h2>
+      {% for row in exposures %}
+      <p>{{ row.agent }} · {{ row.mode }} · {{ row.profile }} {% if row.drift %}<span class="badge warning">Changed</span>{% endif %}</p>
+      {% endfor %}
+      {% if unavailable_agents %}
+      <p class="warning">Configuration unavailable for {{ unavailable_agents|join(', ') }}</p>
+      {% elif not exposures %}
+      <p class="muted">No agent access configured.</p>
+      {% endif %}
+      <div class="row">
+        <a href="/agents?provider={{ provider.id }}">Manage access</a>
+        <a href="/skills?provider={{ provider.id }}">Preview skill</a>
+      </div>
+    </section>
+    <section class="panel stack">
+      <h2>Job logs</h2>
+      {% for job in jobs %}
+      <a href="/jobs/{{ job.id }}">{{ job.kind }} · {{ job.state }}{% if job.started %} · {{ job.started.strftime('%Y-%m-%d %H:%M') }}{% endif %}</a>
+      {% else %}<p class="muted">No jobs for this provider.</p>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

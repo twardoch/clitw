@@ -1,0 +1,64 @@
+{# this_file: src/clitwy/gui/templates/profiles.html #}
+{% extends "base.html" %}
+{% from 'admin_forms.html' import providers, target, token, hidden, password with context %}
+{% block title %}Profiles and secrets{% endblock %}
+{% block content %}
+<div class="stack">
+  <header class="page-head">
+    <h1>Profiles and secrets</h1>
+    <form class="row" method="get" action="/profiles">
+      {{ providers('Global environment') }}
+      <button>View scope</button>
+    </form>
+  </header>
+  {% if provider_id %}<a href="/providers/{{ provider_id }}">Back to {{ provider_id }}</a>{% endif %}
+  {% include 'identity.html' %}
+  <div class="grid">
+    <section class="panel stack">
+      <h2>Dotenv files</h2>
+      <p class="muted">Import replaces matching variables in this scope. Export excludes keyring references.</p>
+      <form class="row" action="/env/import" method="post" enctype="multipart/form-data">
+        {{ target() }}
+        <label>Dotenv file<input type="file" name="file" required></label>
+        <button>Import .env</button>
+      </form>
+      <form class="row" action="/env/export" method="post">
+        {{ target() }}
+        <label><input type="checkbox" name="confirm" value="yes" required> Include unmasked values in the download</label>
+        <button class="secondary">Export .env</button>
+      </form>
+    </section>
+    <section class="panel stack">
+      <h2>Keyring secrets</h2>
+      {% if revealed %}
+      <div role="status" class="notice">
+        <pre>{{ revealed }}</pre>
+        <a href="/profiles?provider={{ provider_id|urlencode }}&amp;profile={{ profile|urlencode }}">Hide value</a>
+      </div>
+      {% endif %}
+      {% for ref in refs %}
+      <div class="row">
+        <code>{{ ref }} = ****</code>
+        <form action="/secrets/reveal" method="post" class="row">
+          {{ target() }}{{ hidden('ref', ref) }}
+          <label><input type="checkbox" name="confirm" value="yes" required> Show on screen</label>
+          <button class="secondary">Reveal<span class="sr-only"> {{ ref }}</span></button>
+        </form>
+        <form action="/secrets/rm" method="post" data-confirm="Delete {{ ref }} from the keyring?">
+          {{ target() }}{{ hidden('ref', ref) }}
+          <button class="secondary">Delete<span class="sr-only"> {{ ref }}</span></button>
+        </form>
+      </div>
+      {% else %}
+      <p class="muted">No secret references listed.</p>
+      {% endfor %}
+      <form action="/secrets/set" method="post" class="stack">
+        {{ target() }}
+        <label>Secret reference<input name="ref" required placeholder="clitwy/mcp:demo/default/API_KEY" spellcheck="false"></label>
+        {{ password('Secret value') }}
+        <button>Save secret</button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

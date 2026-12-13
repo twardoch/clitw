@@ -1,0 +1,20 @@
+{# this_file: src/clitwy/gui/templates/settings.html #}
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<section class="panel">
+  <h2>Local configuration</h2>
+  <dl>
+    {% for name, path in paths.items() %}
+      <dt>{{ name }}</dt><dd><code>{{ path }}</code></dd>
+    {% endfor %}
+    <dt>Keyring backend</dt><dd>{{ keyring }}</dd>
+    <dt>Migration status</dt><dd>{{ migration }}</dd>
+  </dl>
+</section>
+<form method="post" action="/settings/refresh">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <button>Refresh catalog</button>
+</form>
+{% endblock %}

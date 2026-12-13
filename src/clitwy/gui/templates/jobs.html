@@ -1,0 +1,42 @@
+{# this_file: src/clitwy/gui/templates/jobs.html #}
+{% extends "base.html" %}
+{% block title %}Jobs{% endblock %}
+{% block content %}
+<h1>Jobs</h1>
+<div class="grid">
+  {% if job %}
+    {% set live = job.state in ('pending','running') %}
+    <aside class="panel stack">
+      <div class="page-head">
+        <h2>{{ job.kind }} {{ job.provider_id or '' }}</h2>
+        <a href="/jobs">Close log</a>
+      </div>
+      <code class="muted">{{ job.id }}</code>
+      <span class="badge" id="job-status" role="status">{{ job.state }}</span>
+      <pre role="log" tabindex="0" aria-label="Job log" id="job-log" data-count="{{ job.events|length }}"
+        {% if live %}data-stream="/jobs/{{ job.id }}/events"{% endif %}>{% for event in job.events %}{{ event.message }}{{ '\n' }}{% endfor %}</pre>
+      {% if live %}
+        <form method="post" id="cancel" action="/jobs/{{ job.id }}/cancel">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="secondary">Cancel job</button>
+          <p class="muted">Cancellation is available only in this server session.</p>
+        </form>
+      {% endif %}
+    </aside>
+  {% endif %}
+  <section class="panel">
+    <h2>Job history</h2>
+    {% for item in jobs %}
+      <div class="history row">
+        <div>
+          <a href="/jobs/{{ item.id }}">{{ item.kind }} {{ item.provider_id or '' }}</a>
+          {% if item.started %}<div class="muted">{{ item.started.astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') }}</div>{% endif %}
+        </div>
+        <span class="badge"{% if job and item.id == job.id %} id="selected-status"{% endif %}>{{ item.state }}</span>
+      </div>
+    {% else %}
+      <p class="empty">No jobs yet. <a href="/catalog">Browse providers</a></p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

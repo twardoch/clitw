@@ -1,0 +1,46 @@
+{# this_file: src/clitwy/gui/templates/dashboard.html #}
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>Dashboard</h1><a class="button" href="/catalog">Browse catalog</a></div>
+<div class="grid dashboard">
+  <section class="panel">
+    <h2>Installed providers</h2>
+    <p class="metric"><strong>{{ installed }}</strong> installed · {{ total }} in catalog</p>
+    <dl>
+      {% for backend, count in counts.items() %}
+        <dt>{{ backend }}</dt>
+        <dd><a href="/catalog?installed=true&amp;backend={{ backend|urlencode }}" aria-label="{{ count }} installed for {{ backend }}">{{ count }}</a></dd>
+      {% endfor %}
+    </dl>
+  </section>
+  <section class="panel">
+    <div class="page-head"><h2>Runtime prerequisites</h2>
+      <form method="post" action="/dashboard/doctor">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="secondary">Check prerequisites</button>
+      </form>
+    </div>
+    <dl>
+      {% for name, status in runtimes.items() %}
+        <dt>{{ name }}</dt><dd><span class="badge">{{ status }}</span></dd>
+      {% endfor %}
+    </dl>
+  </section>
+  <section class="panel">
+    <h2>Needs attention</h2>
+    {% for item in attention %}
+      <p><a href="/providers/{{ item.id }}">{{ item.name }}</a> · {{ item.reason }}</p>
+    {% else %}
+      <p class="empty">No providers need attention.</p>
+    {% endfor %}
+  </section>
+  <section class="panel">
+    <div class="page-head"><h2>Running jobs</h2><a href="/jobs">Job history</a></div>
+    {% for item in jobs if item.state in ('pending','running') %}
+      <p><a href="/jobs/{{ item.id }}">{{ item.kind }} {{ item.provider_id or '' }}</a> · {{ item.state }}</p>
+    {% else %}
+      <p class="empty">No jobs running.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

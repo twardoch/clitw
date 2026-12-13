@@ -1,0 +1,79 @@
+{# this_file: src/clitwy/gui/templates/agents.html #}
+{% extends "base.html" %}
+{% from 'admin_forms.html' import providers, scope_picker, token, hidden with context %}
+{% block title %}Agents{% endblock %}
+{% block content %}
+{% if diff is defined and diff is not none %}
+<dialog open data-preview aria-labelledby="preview-title">
+  <div class="stack">
+    <h2 id="preview-title">Review changes to {{ selection.agent }}</h2>
+    <p>{{ selection.provider }} · {{ selection.scope }} · {{ selection.mode }}</p>
+    <pre tabindex="0" aria-label="Configuration diff">{{ diff or 'No changes needed.' }}</pre>
+    <div class="row">
+      <form method="dialog"><button class="secondary" autofocus>Close</button></form>
+      {% if diff %}
+      <form method="post" action="/agents/apply">
+        {{ token() }}
+        {% for key, value in selection.items() %}{{ hidden(key, value) }}{% endfor %}
+        <button>Apply changes</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</dialog>
+{% endif %}
+<div class="stack">
+  <header class="page-head">
+    <h1>Agents</h1>
+    <form method="get" action="/agents" class="row">
+      {{ providers() }}{{ scope_picker() }}<button>View access</button>
+    </form>
+  </header>
+  <h2>Access to <code>{{ provider_id }}</code></h2>
+  <p class="muted">Preview changes before applying them. Restoring a backup affects the entire agent configuration.</p>
+  {% set rows = exposures|selectattr('provider', 'equalto', provider_id)|list %}
+  {% for item in agents %}
+  {% set current = rows|selectattr('agent', 'equalto', item.agent)|first %}
+  <section class="panel stack" aria-labelledby="agent-{{ loop.index }}">
+    <div class="page-head">
+      <div class="row">
+        <h3 id="agent-{{ loop.index }}">{{ item.agent }}</h3>
+        <span class="badge {% if item.detected %}success{% endif %}">{{ 'Detected' if item.detected else 'Not detected' }}</span>
+        {% if current and current.drift %}<span class="badge warning">Changed outside clitwy</span>{% endif %}
+      </div>
+      <code>{{ item.path }}</code>
+    </div>
+    {% if item.agent in unavailable_agents %}
+    <p class="badge warning">Configuration unavailable for {{ item.agent }}</p>
+    {% else %}
+    <div class="row">
+      {% if supports_mcp or item.skills or current %}
+      <form class="row" method="post" action="/agents/preview">
+        {{ token() }}{{ hidden('agent', item.agent) }}{{ hidden('provider', provider_id) }}{{ hidden('scope', scope) }}
+        <label>Access<span class="sr-only"> for {{ item.agent }}</span>
+          <select name="mode">
+            {% for mode, name, available in [('none','Off',true),('mcp','MCP',supports_mcp),('skill','Skill',item.skills),('both','MCP and skill',supports_mcp and item.skills)] if available %}
+            <option value="{{ mode }}" {% if current and current.mode == mode %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% if supports_mcp %}
+        <label>MCP profile<span class="sr-only"> for {{ item.agent }}</span>
+          <input name="profile" placeholder="Provider default" value="{{ current.profile if current else '' }}">
+        </label>
+        {% endif %}
+        <button>Preview changes<span class="sr-only"> for {{ item.agent }}</span></button>
+      </form>
+      {% else %}<p class="muted">This agent cannot use this provider.</p>{% endif %}
+      {% if item.backup %}
+      <form method="post" action="/agents/restore" data-confirm="Restore the latest configuration backup for {{ item.agent }}?">
+        {{ token() }}{{ hidden('agent', item.agent) }}{{ hidden('scope', scope) }}{{ hidden('provider', provider_id) }}
+        <button name="confirm" value="yes" class="secondary">Restore backup<span class="sr-only"> for {{ item.agent }}</span></button>
+      </form>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+  {% else %}<p class="empty">No agents available in this scope.</p>{% endfor %}
+</div>
+{% endblock %}
