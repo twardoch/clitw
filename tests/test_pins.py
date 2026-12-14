@@ -10,7 +10,8 @@ def test_catalog_pins_cover_upstreams() -> None:
     pins = tomllib.loads(files("clitwy").joinpath("catalog/pins.toml").read_text(encoding="utf-8"))
     plugins = pins["opencli-plugins"]
     connectors = pins["thenavidm"]
-    assert set(plugins) == {"opencli-plugin-flow", "opencli-plugin-gsc"}
+    assert set(plugins) == {"opencli-plugin-flow", "opencli-plugin-gsc", "vexy-opencli-plugins"}
+    assert plugins["vexy-opencli-plugins"]["npm"] == "opencli-plugin-vexy"
     assert len(connectors) == 39
     assert pins["cli-anything"]["source_commit"].startswith("34f5195")
     assert pins["mcp2cli"]["version"] == "3.9.0"
