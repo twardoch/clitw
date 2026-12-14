@@ -2,6 +2,7 @@
 """Exercise the OpenCLI adapter against recorded envelopes and isolated installations."""
 
 import json
+import os
 import subprocess
 import sys
 import tomllib
@@ -13,7 +14,7 @@ import yaml
 
 from clitwy.backends.base import Backend
 from clitwy.backends.opencli import OpenCLIBackend, runtime
-from clitwy.core.errors import AuthRequired, BridgeUnavailable, WriteBlocked
+from clitwy.core.errors import AuthRequired, BridgeUnavailable, NotInstalled, WriteBlocked
 from clitwy.core.models import Profile, Provider, RunResult
 
 FIX = Path(__file__).parent / "fixtures/opencli"
@@ -33,6 +34,39 @@ def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CLITWY_HOME", str(tmp_path / "state"))
     monkeypatch.setenv("OPENCLI_CONFIG_DIR", str(tmp_path / ".opencli"))
     monkeypatch.setenv("npm_config_prefix", str(tmp_path / "npm"))
+
+
+def test_command_when_bun_follows_app_shim_then_select_pinned_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    shim = tmp_path / "app"
+    shim.mkdir()
+    (shim / "opencli").write_text("app shim")
+    (shim / "opencli").chmod(0o755)
+    bun = tmp_path / "custom" / "bin"
+    bun.mkdir(parents=True)
+    package = bun.parent / "install/global/node_modules/@jackwener/opencli"
+    script = package / "dist/src/main.js"
+    script.parent.mkdir(parents=True)
+    script.touch(mode=0o755)
+    (bun / "opencli").symlink_to(script)
+    monkeypatch.setenv("PATH", os.pathsep.join(map(str, (shim, bun))))
+    prefix = str(tmp_path / "npm")
+    monkeypatch.setattr(runtime, "probe", lambda *_: prefix)
+    manifest = package / "package.json"
+    for data in ("invalid", "null", '{"name":"@jackwener/opencli","version":"0.0.1"}'):
+        manifest.write_text(data)
+        with pytest.raises(NotInstalled):
+            runtime.command()
+    manifest.write_text(json.dumps({"name": runtime.PIN["npm"], "version": runtime.PIN["version"]}))
+    assert runtime.command() == ["node", str(script.resolve())]
+    monkeypatch.setattr(runtime, "probe", lambda *_: None)
+    assert runtime.command() == ["node", str(script.resolve())]
+    npm = runtime.entry(prefix)
+    npm.parent.mkdir(parents=True)
+    npm.touch()
+    monkeypatch.setattr(runtime, "probe", lambda *_: prefix)
+    assert runtime.command() == ["node", str(npm)]
 
 
 @pytest.fixture

@@ -1,6 +1,7 @@
 # this_file: src/clitwy/backends/opencli/runtime.py
 """OpenCLI npm ownership, transport and runtime discovery."""
 
+import json
 import os
 import re
 import socket
@@ -38,12 +39,31 @@ def valid_receipt(row: dict) -> bool:
     )
 
 
+def _linked_entry() -> Path | None:
+    """Find a pinned Bun link even when the OpenCLIApp shim comes first on PATH."""
+    for folder in os.get_exec_path():
+        link = Path(folder) / "opencli"
+        if not link.is_absolute() or not link.is_symlink() or not os.access(link, os.X_OK):
+            continue
+        try:
+            script = link.resolve(strict=True)
+            if not script.match("node_modules/@jackwener/opencli/dist/src/main.js") or not script.is_file():
+                continue
+            package = json.loads((script.parents[2] / "package.json").read_bytes())
+        except (OSError, RuntimeError, ValueError):
+            continue
+        if isinstance(package, dict) and package.get("name") == PIN["npm"] and package.get("version") == PIN["version"]:
+            return script
+    return None
+
+
 def command() -> list[str]:
-    # The OpenCLIApp shim may precede the npm binary on PATH.
     prefix = probe("npm", "prefix", "-g")
-    if not prefix or not entry(prefix).is_file():
-        raise NotInstalled("Install OpenCLI with clitwy install opencli:hackernews")
-    return ["node", str(entry(prefix))]
+    if prefix and entry(prefix).is_file():
+        return ["node", str(entry(prefix))]
+    if script := _linked_entry():
+        return ["node", str(script)]
+    raise NotInstalled("Install OpenCLI with clitwy install opencli:hackernews")
 
 
 def invoke(args: list[str], **kwargs) -> RunResult:
