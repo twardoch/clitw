@@ -4,6 +4,12 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-12-14 — installed launcher and Bun discovery
+
+Reproduced the missing `jsonc_document` import in an older editable Python 3.13 installation. Restored the declared dependency and verified a separate editable uv tool installation with all 54 packages compatible. The next failure came from checking only npm when the active OpenCLI package was installed by Bun.
+
+The regression failed before ac5001a and passed afterward. Both launchers returned the same three read commands for `clitwy opencli commands vexy-openai`. Confirmed invoice help without accessing account data. The offline suite passed 603 tests, 70 installed examples, the dashboard and wheel checks. Ruff, formatting, strict docs and independent review passed.
+
 ## 2026-12-14 — Vexy OpenCLI plugin
 
 Verified the Apache-2.0 Vexy 0.1.0 plugin at 8ba78f29a75f3c8b595fda5eab36bd5987d97fc5 with OpenCLI 2.1.0. A local Git archive and a separate GitHub installation produced identical discovery results. All 84 sites and 222 commands matched the JavaScript registry and JSON help, with 219 reads and three writes. The GitHub installation also passed update and removal. Vexy remains external to the bundled catalog.

@@ -21,6 +21,8 @@ OpenCLI requires Node.js 20.18.1 or later and npm. Install the site from **Catal
 
 A compatible existing runtime can be reused. Removing the last registered site can remove the managed runtime. An independently installed runtime stays in place.
 
+For an existing Bun installation, keep Bun’s bin directory on `PATH`. If npm’s global prefix lacks OpenCLI, clitwy looks past the OpenCLI desktop launcher for an executable symlink to the pinned `@jackwener/opencli` 2.1.0 package. It runs that entry with Node. The fallback leaves Bun’s installation under your control.
+
 ## Sessions and writes
 
 For browser-backed sites, use `setup-extension` to open the Chrome Web Store and check the extension. Sign in to the site in the selected browser profile. Map a clitwy profile to an OpenCLI profile with `--opencli-profile` when adding it.

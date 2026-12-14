@@ -6,6 +6,7 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- OpenCLI commands can use a pinned Bun installation on PATH when npm lacks the package, even when the desktop launcher appears first. npm installations still take precedence.
 - Added Vexy 0.1.0 to the optional OpenCLI plugin pins and documented billing, statement and Saldeo commands. Wise and PayPal statement downloads now have 90 seconds to finish. OpenCLI masks inherited `VEXY_INVOICE_URL` and `VEXY_SALDEO_PRIVATE` values during discovery and execution.
 
 - Added a count-only inventory audit with `clitwy info --file FILE --coverage`. A single exact bundled MCP reference can now resolve a record when command and variable mappings are absent.
