@@ -18,7 +18,7 @@ The issue 102 implementation is on `main`. Treat the phase descriptions below as
 
 - L11-10 still needs a CLI equivalent for cancelling an in-memory GUI job. Confirm cancellation in the issuing server session, reject unknown jobs and preserve loopback authentication before offering a copyable command.
 - L12-10 and L14-05 require green hosted runs on macOS, Linux and Windows. The Windows job currently runs portable contracts, installed examples and the browser suite. Port the remaining POSIX fixtures before claiming equivalent full-suite coverage.
-- L14-02 needs automated coverage of the inline plugin instructions as well as the fenced examples. The pinned Flow and GSC installs and commands have separate local verification.
+- L14-02 needs automated coverage of the inline plugin instructions as well as the fenced examples. The pinned Flow, GSC and Vexy installs and commands have separate local verification.
 - L15-04 remains open for consistent first paint under 300 ms. The security, interaction and accessibility reviews passed. Repeat the browser timing check without concurrent builds.
 - Release remains a separate decision. Recheck the version from the requested Git tag and rerun the wheel audit before publishing.
 

@@ -50,7 +50,7 @@ Start `clitwy gui` with the GUI extra installed. Open **Catalog**, search for **
 | Source | What you can use |
 | --- | --- |
 | [OpenAPI](src_docs/md/openapi.md), [MCP](src_docs/md/mcp.md), [GraphQL](src_docs/md/graphql.md) | Generate commands with mcp2cli from schemas or a server's tools. |
-| [OpenCLI](src_docs/md/opencli.md) | Browse 171 sites and manage plugins including Flow and GSC. |
+| [OpenCLI](src_docs/md/opencli.md) | Browse 171 sites and manage plugins including Flow, GSC and [Vexy billing adapters](src_docs/md/opencli.md#vexy-billing-and-statements). |
 | [thenavidm](src_docs/md/navidm.md) | Use 39 connectors including the Go-backed WhatsApp launcher and Python Instagram package. |
 | [CLI-Anything](src_docs/md/clianything.md) | Preview package installations and check which applications a harness needs. |
 | [Local](src_docs/md/local.md) | Register existing commands without copying their executables. |

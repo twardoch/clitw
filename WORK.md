@@ -4,6 +4,14 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-12-14 — Vexy OpenCLI plugin
+
+Verified the Apache-2.0 Vexy 0.1.0 plugin at 8ba78f29a75f3c8b595fda5eab36bd5987d97fc5 with OpenCLI 2.1.0. A local Git archive and a separate GitHub installation produced identical discovery results. All 84 sites and 222 commands matched the JavaScript registry and JSON help, with 219 reads and three writes. The GitHub installation also passed update and removal. Vexy remains external to the bundled catalog.
+
+The named browser profile reached command help. All three Saldeo writes required explicit permission even to inspect help. No account data, exports or submissions were requested. Synthetic tests cover inherited secret masking and the 90-second limit for Wise and PayPal statement downloads. The plugin's Bun suite passed 501 tests. The isolated Node and network test installed the pinned revision, checked discovery and write protection and removed the plugin. Run it with `./test.sh "node and network"` alongside any other tests marked with both.
+
+The offline suite passed 602 tests. The installed wheel passed 70 examples, the loopback dashboard check and the audit of 717 providers and two licensed assets. Ruff, formatting, strict docs and independent review passed.
+
 ## 2026-12-13 — main integration and private inventory support
 
 Fast-forwarded main through the 89 issue 102 commits at d33f2ac. Compared the in-flight provider checks with their baseline, preserved drafts locally and verified branch ancestry before removing the merged worktree.

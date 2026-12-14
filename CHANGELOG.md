@@ -6,6 +6,8 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Added Vexy 0.1.0 to the optional OpenCLI plugin pins and documented billing, statement and Saldeo commands. Wise and PayPal statement downloads now have 90 seconds to finish. OpenCLI masks inherited `VEXY_INVOICE_URL` and `VEXY_SALDEO_PRIVATE` values during discovery and execution.
+
 - Added a count-only inventory audit with `clitwy info --file FILE --coverage`. A single exact bundled MCP reference can now resolve a record when command and variable mappings are absent.
 - Added `clitwy opencli commands [SITE]` to list runtime additions and their read or write access. Site queries request only the matching pages. The OpenCLI guide covers plugins with multiple sites and helper-based registration.
 
