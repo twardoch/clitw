@@ -2,7 +2,10 @@
 """Exercise the OpenCLI adapter against recorded envelopes and isolated installations."""
 
 import json
+import subprocess
 import sys
+import tomllib
+from importlib.resources import files
 from pathlib import Path
 
 import pytest
@@ -26,6 +29,7 @@ def sites() -> dict[str, Provider]:
 @pytest.fixture(autouse=True)
 def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
     monkeypatch.setenv("CLITWY_HOME", str(tmp_path / "state"))
     monkeypatch.setenv("OPENCLI_CONFIG_DIR", str(tmp_path / ".opencli"))
     monkeypatch.setenv("npm_config_prefix", str(tmp_path / "npm"))
@@ -139,6 +143,32 @@ def test_node_install_and_run(sites: dict, tmp_path: Path) -> None:
     assert runtime.invoke(["--version"]).stdout.strip() == "2.1.0"
     assert backend.uninstall(site, {}).state == "succeeded"
     assert not (tmp_path / "npm/bin/opencli").exists()
+
+
+@pytest.mark.node
+@pytest.mark.network
+def test_vexy_when_installed_then_discover_and_guard_commands(sites: dict, tmp_path: Path) -> None:
+    pins = tomllib.loads(files("clitwy").joinpath("catalog/pins.toml").read_text(encoding="utf-8"))
+    revision = pins["opencli-plugins"]["vexy-opencli-plugins"]["source_commit"]
+    repo = "https://github.com/vexyart/vexy-opencli-plugins.git"
+    plugin = tmp_path / "vexy"
+    subprocess.run(["git", "clone", "--no-checkout", repo, plugin], check=True, timeout=90)
+    subprocess.run(["git", "checkout", "--detach", revision], cwd=plugin, check=True, timeout=30)
+    assert backend.install(sites["hackernews"], {}).state == "succeeded"
+    assert backend.plugin("install", [str(plugin)]).exit_code == 0
+    rows = backend.commands()
+    assert len({r["site"] for r in rows}) == 84
+    assert len(rows) == 222
+    assert {(r["site"], r["name"]) for r in rows if r["access"] == "write"} == {
+        ("vexy-saldeo", "contractor-add"),
+        ("vexy-saldeo", "contractor-update"),
+        ("vexy-saldeo", "document-fill"),
+    }
+    assert backend.run_plugin("vexy-openai", "invoices", ["--help"]).data["access"] == "read"
+    with pytest.raises(WriteBlocked, match="--allow-write"):
+        backend.run_plugin("vexy-saldeo", "contractor-add", ["--help"])
+    assert backend.plugin("rm", ["vexy"]).exit_code == 0
+    assert backend.plugin("ls", []).data == []
 
 
 def test_read_when_runtime_shadows_builtin_then_blocked(sites: dict, monkeypatch: pytest.MonkeyPatch) -> None:
