@@ -8,9 +8,9 @@ this_file: src_docs/md/adr/009-state.md
 splitting existing installations across two locations.
 
 1. `CLITWY_HOME`
-2. `CLITW_HOME`
-3. An existing `$XDG_DATA_HOME/clitw`, used in place without moving it
-4. `$XDG_DATA_HOME/clitwy` for a new installation
+1. `CLITW_HOME`
+1. An existing `$XDG_DATA_HOME/clitw`, used in place without moving it
+1. `$XDG_DATA_HOME/clitwy` for a new installation
 
 Route all registry access through `clitwy.core.registry`, which handles file
 locking and atomic writes. Preserve the format of `baked.json` because

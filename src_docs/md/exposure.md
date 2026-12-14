@@ -18,9 +18,9 @@ Review the paths and diff before dropping `--dry-run`. The Codex shared skills d
 ## Publish an MCP server
 
 1. Install an [MCP provider](mcp.md) and sign in using the intended profile.
-2. On the provider page, select **Manage access**. Choose the client, profile, scope and access mode. The CLI accepts `--as mcp`, `--as skill`, `--as both` or `--as none` and a comma-separated client list after `--to`.
-3. Preview the changes. Check whether the client will connect directly or launch the local bridge. Avoid raw credentials in configuration. Review project-level changes with anyone who will run them.
-4. Apply the change and restart the client. Verify discovery and one intended read from the client itself.
+1. On the provider page, select **Manage access**. Choose the client, profile, scope and access mode. The CLI accepts `--as mcp`, `--as skill`, `--as both` or `--as none` and a comma-separated client list after `--to`.
+1. Preview the changes. Check whether the client will connect directly or launch the local bridge. Avoid raw credentials in configuration. Review project-level changes with anyone who will run them.
+1. Apply the change and restart the client. Verify discovery and one intended read from the client itself.
 
 ## Maintain the files
 

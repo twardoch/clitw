@@ -1,0 +1,34 @@
+{
+	"version": 1,
+	"entries": {
+		"79a93d4a2f8f50b95f852280616242fee1855dc99a3c75211917f55e72e95fae": {
+			"last_emitted_at_ms": 1797166559220,
+			"message": "Use parallel execution for independent tasks. Use run_in_background for long operations (npm install, builds, tests)."
+		},
+		"445ed27a3872b681d98190bae61ccb84954e1bc4e140df5370be958dee776b3a": {
+			"last_emitted_at_ms": 1797166426854,
+			"message": "Verify changes work after editing. Test functionality before marking complete."
+		},
+		"4c2998604f7638b6c250c7ac56bda87d60d4ea819ae5ca5114799abaefbc25b0": {
+			"last_emitted_at_ms": 1797165995289,
+			"message": "Spawning agent: Explore (inherit) | Task: Survey mcp2cli + clitwy usage"
+		},
+		"e9162c8481e861e126f0fe8a63374d5794449774a65edd726e31b25ccd317079": {
+			"last_emitted_at_ms": 1797165988971,
+			"message": "Spawning agent: Explore (inherit) | Task: Survey vendor/CLI-Anything"
+		},
+		"9d3b1319e6463d664daa3f321be162dbe38cbf2214b55fb819129a303bb36998": {
+			"last_emitted_at_ms": 1797165984281,
+			"message": "Spawning agent: Explore (inherit) | Task: Survey vendor/thenavidm"
+		},
+		"fb4b1eacfa2015891b904629be5b5bcfc458b7bbe14b61fe077b0f0ae56ec8a8": {
+			"last_emitted_at_ms": 1797165980186,
+			"message": "Spawning agent: Explore (inherit) | Task: Survey vendor/opencli"
+		},
+		"466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
+			"last_emitted_at_ms": 1797165959711,
+			"message": "Read multiple files in parallel when possible for faster analysis."
+		}
+	},
+	"updated_at": "2026-12-13T12:55:59.220Z"
+}

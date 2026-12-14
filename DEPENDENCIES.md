@@ -6,23 +6,23 @@ this_file: DEPENDENCIES.md
 
 ## Core
 
-| Package | Role |
-| --- | --- |
-| mcp2cli | Discovers and invokes operations across MCP, OpenAPI and GraphQL. The adapter depends on the parser, registry and OAuth behaviour in 3.9.0. |
-| mcp | Implements MCP sessions and the stdio bridge for agent clients. |
-| httpx | Makes HTTP requests for schema retrieval and health probes. |
-| filelock | Serialises installers updating the same registry. |
-| distlib | Creates native Windows launchers for exported commands. |
-| python-dotenv | Parses explicitly selected environment files, including quoted values. |
-| PyYAML | Reads schemas, catalog overlays, service metadata and group configuration. |
-| platformdirs | Locates user metadata in each operating system's data directory. |
-| pydantic | Validates catalog, profile, install and job records at input boundaries. |
-| keyring | Resolves secret references via the operating system's credential store. A missing backend triggers a warning and private file fallback. |
-| typer | Builds the typed command tree, help and shell completions. |
-| rich | Displays progress and formatted CLI output. |
-| tomlkit | Edits TOML agent settings while retaining comments and formatting. |
-| jsonc-document | Updates client JSONC files without stripping unrelated comments. |
-| psutil | Finds child processes so cancelling a job also stops nested commands. |
+| Package        | Role                                                                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| mcp2cli        | Discovers and invokes operations across MCP, OpenAPI and GraphQL. The adapter depends on the parser, registry and OAuth behaviour in 3.9.0. |
+| mcp            | Implements MCP sessions and the stdio bridge for agent clients.                                                                             |
+| httpx          | Makes HTTP requests for schema retrieval and health probes.                                                                                 |
+| filelock       | Serialises installers updating the same registry.                                                                                           |
+| distlib        | Creates native Windows launchers for exported commands.                                                                                     |
+| python-dotenv  | Parses explicitly selected environment files, including quoted values.                                                                      |
+| PyYAML         | Reads schemas, catalog overlays, service metadata and group configuration.                                                                  |
+| platformdirs   | Locates user metadata in each operating system's data directory.                                                                            |
+| pydantic       | Validates catalog, profile, install and job records at input boundaries.                                                                    |
+| keyring        | Resolves secret references via the operating system's credential store. A missing backend triggers a warning and private file fallback.     |
+| typer          | Builds the typed command tree, help and shell completions.                                                                                  |
+| rich           | Displays progress and formatted CLI output.                                                                                                 |
+| tomlkit        | Edits TOML agent settings while retaining comments and formatting.                                                                          |
+| jsonc-document | Updates client JSONC files without stripping unrelated comments.                                                                            |
+| psutil         | Finds child processes so cancelling a job also stops nested commands.                                                                       |
 
 ## Browser interface
 

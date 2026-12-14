@@ -30,7 +30,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-gui = ["starlette>=1.10,<2", "uvicorn>=0.56,<1", "jinja2>=3.1.6,<4", "python-multipart>=0.0.34,<1"]
+gui = [
+  "starlette>=1.10,<2",
+  "uvicorn>=0.56,<1",
+  "jinja2>=3.1.6,<4",
+  "python-multipart>=0.0.34,<1",
+]
 
 [project.urls]
 Repository = "https://github.com/twardoch/clitw"
@@ -57,7 +62,18 @@ packages = ["src/clitwy"]
 "skills" = "share/clitwy/skills"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src/clitwy", "/skills", "/src_docs", "/tests", "/scripts", "/pyproject.toml", "/README.md", "/CHANGELOG.md", "/DEPENDENCIES.md", "/LICENSE"]
+include = [
+  "/src/clitwy",
+  "/skills",
+  "/src_docs",
+  "/tests",
+  "/scripts",
+  "/pyproject.toml",
+  "/README.md",
+  "/CHANGELOG.md",
+  "/DEPENDENCIES.md",
+  "/LICENSE",
+]
 
 [tool.uv]
 cache-keys = [

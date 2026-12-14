@@ -29,9 +29,9 @@ clitwy gui --help
 ```
 
 1. Start `clitwy gui`. It selects a free local port. Choose `--no-browser` to open the private URL yourself.
-2. In **Catalog**, search for **Countries** and select the GraphQL backend. Open the matching card to check its requirements.
-3. Select **Install** if needed. Follow the job log and check for **Installed** on the provider page. Return here to upgrade or uninstall.
-4. Use [profiles](profiles.md) to separate accounts and [agents and skills](exposure.md) to preview what a client will receive.
+1. In **Catalog**, search for **Countries** and select the GraphQL backend. Open the matching card to check its requirements.
+1. Select **Install** if needed. Follow the job log and check for **Installed** on the provider page. Return here to upgrade or uninstall.
+1. Use [profiles](profiles.md) to separate accounts and [agents and skills](exposure.md) to preview what a client will receive.
 
 Keep the login URL private and the server on loopback. Closing the tab leaves the server running. Stop it with Ctrl+C in the terminal.
 

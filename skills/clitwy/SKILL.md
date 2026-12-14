@@ -8,10 +8,10 @@ metadata:
 # Use a provider with clitwy
 
 1. Browse all backends offline with `clitwy catalog --all --json` or narrow the search with `clitwy search WORD --json`. Keep the catalog ID (such as `openapi:archive-wayback`). Use `clitwy info ID --json` to find the launcher name (such as `mcx-archive-wayback-api`).
-2. Review prerequisites and credentials before running `clitwy install ID`. Check `clitwy status ID`. For installed MCP and OpenAPI integrations, check `clitwy auth --list NAME` with the launcher name. If sign-in is needed, use `clitwy auth NAME` and let the user handle credentials.
-3. For MCP and OpenAPI providers, inspect `clitwy run NAME --list --json`. Find the operation that implements the requested action, then read `clitwy run NAME OPERATION --help` to confirm argument names and required values.
-4. Execute exactly the requested operation. Pass each argument as a separate string when using Python or a process API. For a paid, destructive or externally visible action, establish the user's intent and relevant limits first.
-5. Check the exit status and the result payload. Report the requested fields, such as the capture timestamp or job ID. State whether you verified discovery, a live read, or a completed job. If a job submission times out, check the saved ID before submitting again.
+1. Review prerequisites and credentials before running `clitwy install ID`. Check `clitwy status ID`. For installed MCP and OpenAPI integrations, check `clitwy auth --list NAME` with the launcher name. If sign-in is needed, use `clitwy auth NAME` and let the user handle credentials.
+1. For MCP and OpenAPI providers, inspect `clitwy run NAME --list --json`. Find the operation that implements the requested action, then read `clitwy run NAME OPERATION --help` to confirm argument names and required values.
+1. Execute exactly the requested operation. Pass each argument as a separate string when using Python or a process API. For a paid, destructive or externally visible action, establish the user's intent and relevant limits first.
+1. Check the exit status and the result payload. Report the requested fields, such as the capture timestamp or job ID. State whether you verified discovery, a live read, or a completed job. If a job submission times out, check the saved ID before submitting again.
 
 ## Choose an account
 

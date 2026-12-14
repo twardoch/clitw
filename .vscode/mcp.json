@@ -1,0 +1,11 @@
+{
+	"servers": {
+		"octen": {
+			"command": "npx",
+			"args": ["-y", "octen-mcp"],
+			"env": {
+				"OCTEN_API_KEY": "octen-0425d09c63e34b8098f44265ab2632c2"
+			}
+		}
+	}
+}

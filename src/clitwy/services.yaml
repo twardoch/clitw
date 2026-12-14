@@ -206,29 +206,25 @@ mcx-cloudinary-apik:
   tags: [media, assets]
   pricing_url: https://cloudinary.com/pricing
   price_model: Credit plans
-  price_note: Cloudinary publishes monthly platform credit allowances for its plans. The pricing page describes the underlying
-    media service.
+  price_note: Cloudinary publishes monthly platform credit allowances for its plans. The pricing page describes the underlying media service.
 mcx-cloudinary-asset-mgmt-mcpo:
   info: Find, organize and transform assets in the connected Cloudinary environment.
   tags: [media, assets]
   pricing_url: https://cloudinary.com/pricing
   price_model: Credit plans
-  price_note: Cloudinary publishes monthly platform credit allowances for its plans. The pricing page describes the underlying
-    media service.
+  price_note: Cloudinary publishes monthly platform credit allowances for its plans. The pricing page describes the underlying media service.
 mcx-cloudinary-env-config-mcpo:
   info: Manage settings for a Cloudinary product environment.
   tags: [media, assets]
   pricing_url: https://cloudinary.com/pricing
   price_model: Credit plans
-  price_note: Cloudinary publishes monthly platform credit allowances for its plans. The pricing page describes the underlying
-    media service.
+  price_note: Cloudinary publishes monthly platform credit allowances for its plans. The pricing page describes the underlying media service.
 mcx-cloudinary-smd-mcpo:
   info: Configure structured metadata fields used to describe Cloudinary assets.
   tags: [media, assets]
   pricing_url: https://cloudinary.com/pricing
   price_model: Credit plans
-  price_note: Cloudinary publishes monthly platform credit allowances for its plans. The pricing page describes the underlying
-    media service.
+  price_note: Cloudinary publishes monthly platform credit allowances for its plans. The pricing page describes the underlying media service.
 mcx-cloudrift-apik:
   tags: [language-models, inference]
 mcx-cohere-apik:
@@ -259,8 +255,7 @@ mcx-datalab-apik:
   tags: [documents, text]
   pricing_url: https://www.datalab.to/pricing
   price_model: Document processing
-  price_note: Conversion and extraction have different rates. Documents are metered by page, while spreadsheet processing is metered
-    by cells.
+  price_note: Conversion and extraction have different rates. Documents are metered by page, while spreadsheet processing is metered by cells.
 mcx-deapi-apik:
   tags: [language-models, inference]
   pricing_url: https://deapi.ai/pricing
@@ -423,24 +418,21 @@ mcx-g-docs-apio:
   url: https://developers.google.com/workspace/docs/api
   pricing_url: https://developers.google.com/workspace/docs/api/limits
   price_model: Quota-based
-  price_note: Standard API use within Google’s quotas carries no additional charge. The published limits describe upcoming billing
-    changes.
+  price_note: Standard API use within Google’s quotas carries no additional charge. The published limits describe upcoming billing changes.
 mcx-g-drive-apio:
   info: Search Drive files, inspect metadata and manage file permissions.
   tags: [workspaces, collaboration]
   url: https://developers.google.com/workspace/drive/api
   pricing_url: https://developers.google.com/workspace/drive/api/guides/limits
   price_model: Quota-based
-  price_note: Daily quota-unit and data-egress thresholds apply to the Drive API. Usage below the documented thresholds carries
-    no additional charge.
+  price_note: Daily quota-unit and data-egress thresholds apply to the Drive API. Usage below the documented thresholds carries no additional charge.
 mcx-g-gmail-apio:
   info: Read and manage messages, drafts, threads and labels in a Gmail mailbox.
   tags: [email, productivity]
   url: https://developers.google.com/workspace/gmail/api
   pricing_url: https://developers.google.com/workspace/gmail/api/reference/quota
   price_model: Quota-based
-  price_note: Usage below the published daily quota-unit threshold carries no additional charge. Individual Gmail methods consume
-    different numbers of quota units.
+  price_note: Usage below the published daily quota-unit threshold carries no additional charge. Individual Gmail methods consume different numbers of quota units.
 mcx-g-pagespeedonline-apik:
   info: Run PageSpeed Insights on a page and inspect performance diagnostics.
   tags: [web, performance]
@@ -461,8 +453,7 @@ mcx-g-vision-apik:
   price_unit: 1,000 text-detection units
   currency: USD
   price_as_of: '2026-11-24'
-  price_note: Standard on-demand OCR tier after the first 1,000 monthly units and up to five million. Each feature applied to an
-    image counts separately.
+  price_note: Standard on-demand OCR tier after the first 1,000 monthly units and up to five million. Each feature applied to an image counts separately.
 mcx-g-webfonts-apik:
   info: Look up Google Fonts families, styles, scripts and downloadable font files.
   tags: [fonts, typography]
@@ -499,8 +490,7 @@ mcx-google-custom-search-apik:
   price_unit: 1,000 additional queries
   currency: USD
   price_as_of: '2026-11-24'
-  price_note: Existing customers receive 100 free queries per day. The API is closed to new customers and is scheduled to discontinue
-    on January 1, 2027.
+  price_note: Existing customers receive 100 free queries per day. The API is closed to new customers and is scheduled to discontinue on January 1, 2027.
 mcx-google-drive-mcpo:
   info: Find and work with Drive files through Google's Workspace MCP endpoint.
   tags: [workspaces, collaboration]
@@ -532,8 +522,7 @@ mcx-heygen-mcpo:
   url: https://www.heygen.com/
   pricing_url: https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained
   price_model: API credits
-  price_note: HeyGen publishes pay-as-you-go API credit rates for avatar video and translation. Its web subscriptions are priced
-    separately.
+  price_note: HeyGen publishes pay-as-you-go API credit rates for avatar video and translation. Its web subscriptions are priced separately.
 mcx-hf-hub-apik:
   info: Find model and dataset repositories, inspect revisions and work with Hugging Face Spaces.
   tags: [developer-tools]
@@ -714,8 +703,7 @@ mcx-openai-apik:
   url: https://developers.openai.com/api/docs/
   pricing_url: https://developers.openai.com/api/docs/pricing
   price_model: Model usage
-  price_note: Text models have separate input, cached-input and output token rates. The model and processing tier determine the
-    rates.
+  price_note: Text models have separate input, cached-input and output token rates. The model and processing tier determine the rates.
 mcx-opencode-zen-apik:
   tags: [language-models, inference]
   pricing_url: https://opencode.ai/docs/console/models/
@@ -810,8 +798,7 @@ mcx-replicate-apik:
   tags: [language-models, inference]
   pricing_url: https://replicate.com/pricing
   price_model: Model or compute usage
-  price_note: Many models bill by hardware runtime. Other models have output-specific rates such as a price per image or second
-    of video.
+  price_note: Many models bill by hardware runtime. Other models have output-specific rates such as a price per image or second of video.
 mcx-requesty-apik:
   tags: [language-models, inference]
   pricing_url: https://www.requesty.ai/pricing
@@ -962,8 +949,7 @@ mcx-tavily-apik:
   price_unit: API credit
   currency: USD
   price_as_of: '2026-11-24'
-  price_note: Pay-as-you-go rate. The free plan includes 1,000 credits each month. The number of credits a request uses depends
-    on the operation.
+  price_note: Pay-as-you-go rate. The free plan includes 1,000 credits each month. The number of credits a request uses depends on the operation.
 mcx-tavily-search-mcpk:
   info: Run web searches and extract page content through Tavily's MCP server.
   tags: [search, web, research]
@@ -972,8 +958,7 @@ mcx-tavily-search-mcpk:
   price_unit: API credit
   currency: USD
   price_as_of: '2026-11-24'
-  price_note: Pay-as-you-go rate. The free plan includes 1,000 credits each month. The number of credits a request uses depends
-    on the operation.
+  price_note: Pay-as-you-go rate. The free plan includes 1,000 credits each month. The number of credits a request uses depends on the operation.
 mcx-telegram-bot-api:
   tags: [messaging, communications]
   url: https://core.telegram.org/bots/api
@@ -1119,301 +1104,301 @@ mcx-zyphra-apik:
   tags: [language-models, inference]
 mcx-api-ninjas-mcpk:
   tags:
-  - data
+    - data
 mcx-apify-tools-mcpk:
   tags:
-  - automation
+    - automation
 mcx-assemblyai-tools-mcpk:
   tags:
-  - audio
+    - audio
 mcx-bria-mcpk:
   tags:
-  - images
+    - images
 mcx-browser-use-mcpk:
   tags:
-  - automation
+    - automation
 mcx-browserless-mcpk:
   tags:
-  - automation
+    - automation
 mcx-capturekit-mcpk:
   tags:
-  - automation
+    - automation
 mcx-deapi-mcpk:
   tags:
-  - inference
+    - inference
 mcx-decodo-mcpk:
   tags:
-  - data
+    - data
 mcx-github-mcpk:
   tags:
-  - development
+    - development
 mcx-hasdata-mcpk:
   tags:
-  - search
+    - search
 mcx-hunter-mcpk:
   tags:
-  - email
+    - email
 mcx-jina-tools-mcpk:
   tags:
-  - search
+    - search
 mcx-keirolabs-mcpk:
   tags:
-  - data
+    - data
 mcx-linkup-tools-mcpk:
   tags:
-  - search
+    - search
 mcx-mistral-tools-mcpk:
   tags:
-  - inference
+    - inference
 mcx-modelslab-mcpk:
   tags:
-  - generation
+    - generation
 mcx-olostep-tools-mcpk:
   tags:
-  - search
+    - search
 mcx-pollinations-mcpk:
   tags:
-  - generation
+    - generation
 mcx-publicwww-mcpk:
   tags:
-  - search
+    - search
 mcx-resend-tools-mcpk:
   tags:
-  - email
+    - email
 mcx-runpod-tools-mcpk:
   tags:
-  - inference
+    - inference
 mcx-search1api-mcpk:
   tags:
-  - search
+    - search
 mcx-serpapi-mcpk:
   tags:
-  - search
+    - search
 mcx-shotstack-tools-mcpk:
   tags:
-  - video
+    - video
 mcx-steel-mcpk:
   tags:
-  - automation
+    - automation
 mcx-wavespeed-mcpk:
   tags:
-  - generation
+    - generation
 mcx-useapi-acemusic-mcpk:
   tags:
-  - music
+    - music
 mcx-useapi-dreamina-mcpk:
   tags:
-  - generation
+    - generation
 mcx-useapi-flowmusic-mcpk:
   tags:
-  - music
+    - music
 mcx-useapi-gemini-notebook-mcpk:
   tags:
-  - research
+    - research
 mcx-useapi-google-flow-mcpk:
   tags:
-  - generation
+    - generation
 mcx-useapi-google-vids-mcpk:
   tags:
-  - video
+    - video
 mcx-useapi-kling-mcpk:
   tags:
-  - video
+    - video
 mcx-useapi-minimax-mcpk:
   tags:
-  - generation
+    - generation
 mcx-useapi-mureka-mcpk:
   tags:
-  - music
+    - music
 mcx-useapi-muse-mcpk:
   tags:
-  - generation
+    - generation
 mcx-useapi-pixverse-mcpk:
   tags:
-  - video
+    - video
 mcx-useapi-runwayml-mcpk:
   tags:
-  - video
+    - video
 mcx-useapi-tempolor-mcpk:
   tags:
-  - music
+    - music
 mcx-atlas-cloud-mcpo:
   tags:
-  - inference
+    - inference
 mcx-bfl-tools-mcpo:
   tags:
-  - images
+    - images
 mcx-cartesia-mcpo:
   tags:
-  - audio
+    - audio
 mcx-cellcog-mcpo:
   tags:
-  - agents
+    - agents
 mcx-ceramic-mcpo:
   tags:
-  - data
+    - data
 mcx-cheapestinference-mcp:
   tags:
-  - inference
+    - inference
 mcx-cloudinary-analysis-mcpo:
   tags:
-  - media
+    - media
 mcx-cloudinary-video-mcpk:
   tags:
-  - video
+    - video
 mcx-deepl-tools-mcpo:
   tags:
-  - translation
+    - translation
 mcx-fish-audio-mcpo:
   tags:
-  - audio
+    - audio
 mcx-godaddy-tools-mcp:
   tags:
-  - domains
+    - domains
 mcx-kilo-mcpo:
   tags:
-  - agents
+    - agents
 mcx-myemailverifier-mcpo:
   tags:
-  - email
+    - email
 mcx-openrouter-tools-mcpo:
   tags:
-  - inference
+    - inference
 mcx-opper-mcpo:
   tags:
-  - inference
+    - inference
 mcx-partnerstack-mcpo:
   tags:
-  - marketing
+    - marketing
 mcx-pipedream-mcpo:
   tags:
-  - automation
+    - automation
 mcx-pixelbin-mcpo:
   tags:
-  - images
+    - images
 mcx-qdrant-cloud-mcpo:
   tags:
-  - data
+    - data
 mcx-quiverai-mcpo:
   tags:
-  - images
+    - images
 mcx-replicate-tools-mcpo:
   tags:
-  - inference
+    - inference
 mcx-screenshotone-mcpo:
   tags:
-  - images
+    - images
 mcx-segmind-mcpo:
   tags:
-  - generation
+    - generation
 mcx-sync-labs-mcpo:
   tags:
-  - video
+    - video
 mcx-twelvelabs-jockey-mcpo:
   tags:
-  - video
+    - video
 mcx-unstructured-transform-mcpo:
   tags:
-  - documents
+    - documents
 mcx-webshare-mcpo:
   tags:
-  - networking
+    - networking
 mcx-zerobounce-mcpo:
   tags:
-  - email
+    - email
 mcx-artificial-analysis-mcpk:
   tags:
-  - data
+    - data
 mcx-autom-mcpk:
   tags:
-  - search
+    - search
 mcx-d-id-mcpk:
   tags:
-  - video
+    - video
 mcx-eden-ai-mcpk:
   tags:
-  - inference
+    - inference
 mcx-fal-tools-mcpk:
   tags:
-  - generation
+    - generation
 mcx-interfaze-mcpk:
   tags:
-  - inference
+    - inference
 mcx-mem0-tools-mcpk:
   tags:
-  - data
+    - data
 mcx-modelslab-v8-mcpk:
   tags:
-  - generation
+    - generation
 mcx-oxylabs-mcpk:
   tags:
-  - search
+    - search
 mcx-parallel-mcpk:
   tags:
-  - search
+    - search
 mcx-perplexity-tools-mcpk:
   tags:
-  - search
+    - search
 mcx-twelvelabs-single-video-mcpk:
   tags:
-  - video
+    - video
 mcx-zai-web-reader-mcpk:
   tags:
-  - search
+    - search
 mcx-zai-web-search-mcpk:
   tags:
-  - search
+    - search
 mcx-zai-zread-mcpk:
   tags:
-  - development
+    - development
 mcx-pollinations-ask-jev-mcpk:
   tags:
-  - decision
+    - decision
 mcx-pollinations-calculators-mcpk:
   tags:
-  - data
+    - data
 mcx-pollinations-composio-mcpk:
   tags:
-  - automation
+    - automation
 mcx-pollinations-computer-mcpk:
   tags:
-  - automation
+    - automation
 mcx-pollinations-exa-mcpk:
   tags:
-  - search
+    - search
 mcx-pollinations-ffmpeg-mcpk:
   tags:
-  - video
+    - video
 mcx-pollinations-machines-mcpk:
   tags:
-  - automation
+    - automation
 mcx-pollinations-network-mcpk:
   tags:
-  - data
+    - data
 mcx-pollinations-news-mcpk:
   tags:
-  - search
+    - search
 mcx-pollinations-packages-mcpk:
   tags:
-  - development
+    - development
 mcx-pollinations-research-mcpk:
   tags:
-  - search
+    - search
 mcx-reka-research-mcpk:
   tags:
-  - search
+    - search
 mcx-emaillistverify-mcpk:
   tags:
-  - email
+    - email
 mcx-runcomfy-mcpo:
   tags:
-  - generation
+    - generation
 mcx-runcomfy-read-mcpo:
   tags:
-  - generation
+    - generation
 mcx-treg-mcpk:
   tags:
-  - automation
+    - automation
 mcx-unorouter-mcpk:
   tags:
-  - language-models
+    - language-models

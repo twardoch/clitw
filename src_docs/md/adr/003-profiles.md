@@ -13,10 +13,10 @@ Retain the mode-0600 JSON fallback with ownership and symlink checks.
 Resolve each value in priority order, taking the first defined value.
 
 1. Process environment
-2. Explicit `--env-file`
-3. Selected provider profile
-4. Global clitwy environment
-5. Catalog default
+1. Explicit `--env-file`
+1. Selected provider profile
+1. Global clitwy environment
+1. Catalog default
 
 Keep mcp2cli's `FileTokenStorage` layout and set `MCP2CLI_CACHE_DIR` per
 profile. The adapter can later support keyring-backed token storage.

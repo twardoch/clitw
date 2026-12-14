@@ -1,21 +1,19 @@
 {
-  "type": "object",
-  "properties": {
-    "actors": {
-      "minItems": 1,
-      "maxItems": 25,
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Handles (with or without @) or DIDs. Up to 25 in one call."
-    },
-    "account": {
-      "description": "Which connected account to act as, by handle (for example 'alice.bsky.social' or just 'alice'). Defaults to the first connected account. Call list_accounts to see them.",
-      "type": "string"
-    }
-  },
-  "required": [
-    "actors"
-  ]
+	"type": "object",
+	"properties": {
+		"actors": {
+			"minItems": 1,
+			"maxItems": 25,
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"description": "Handles (with or without @) or DIDs. Up to 25 in one call."
+		},
+		"account": {
+			"description": "Which connected account to act as, by handle (for example 'alice.bsky.social' or just 'alice'). Defaults to the first connected account. Call list_accounts to see them.",
+			"type": "string"
+		}
+	},
+	"required": ["actors"]
 }

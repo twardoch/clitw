@@ -1,1 +1,29 @@
-{"ok":true,"data":[{"name":"opencli-adapter-author","description":"Build or improve an OpenCLI JS adapter using observed site behavior, existing adapters and browser API evidence. For ad-hoc browser interaction, see opencli-browser.","version":"","path":"opencli-adapter-author/SKILL.md"},{"name":"opencli-autofix","description":"Automatically fix broken OpenCLI adapters when commands fail. Load this skill when an opencli command fails — it guides you through collecting a trace artifact, patching the adapter, retrying, and filing an upstream GitHub issue after a verified fix. Works with any AI agent.","version":"","path":"opencli-autofix/SKILL.md"},{"name":"opencli-browser","description":"Drive Chrome with OpenCLI to inspect pages, interact with logged-in sites, capture API evidence, and manage native tabs, groups and windows. For reusable adapters, see opencli-adapter-author.","version":"","path":"opencli-browser/SKILL.md"},{"name":"opencli-usage","description":"Discover and invoke OpenCLI capabilities for websites and Chrome. Find commands, inspect schemas, interpret results and choose browser or adapter tools.","version":"","path":"opencli-usage/SKILL.md"}]}
+{
+	"ok": true,
+	"data": [
+		{
+			"name": "opencli-adapter-author",
+			"description": "Build or improve an OpenCLI JS adapter using observed site behavior, existing adapters and browser API evidence. For ad-hoc browser interaction, see opencli-browser.",
+			"version": "",
+			"path": "opencli-adapter-author/SKILL.md"
+		},
+		{
+			"name": "opencli-autofix",
+			"description": "Automatically fix broken OpenCLI adapters when commands fail. Load this skill when an opencli command fails — it guides you through collecting a trace artifact, patching the adapter, retrying, and filing an upstream GitHub issue after a verified fix. Works with any AI agent.",
+			"version": "",
+			"path": "opencli-autofix/SKILL.md"
+		},
+		{
+			"name": "opencli-browser",
+			"description": "Drive Chrome with OpenCLI to inspect pages, interact with logged-in sites, capture API evidence, and manage native tabs, groups and windows. For reusable adapters, see opencli-adapter-author.",
+			"version": "",
+			"path": "opencli-browser/SKILL.md"
+		},
+		{
+			"name": "opencli-usage",
+			"description": "Discover and invoke OpenCLI capabilities for websites and Chrome. Find commands, inspect schemas, interpret results and choose browser or adapter tools.",
+			"version": "",
+			"path": "opencli-usage/SKILL.md"
+		}
+	]
+}

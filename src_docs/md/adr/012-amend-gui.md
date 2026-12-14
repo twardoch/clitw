@@ -17,11 +17,11 @@ run from starting a fresh Python process to reading its first HTTP 200 on
 an ephemeral loopback port. Each app rendered one minimal route. The
 first run included Python bytecode generation.
 
-| Candidate | Three starts (ms) | Environment on disk | Wheel delta |
-| --- | --- | --- | --- |
-| Starlette 1.10.0 | 396, 145, 125 | 3.4 MiB | +58 B |
-| FastAPI 0.168.0 | 697, 277, 261 | 12 MiB | +57 B |
-| NiceGUI 4.2.0 | 1562, 479, 960 | 58 MiB | +56 B |
+| Candidate        | Three starts (ms) | Environment on disk | Wheel delta |
+| ---------------- | ----------------- | ------------------- | ----------- |
+| Starlette 1.10.0 | 396, 145, 125     | 3.4 MiB             | +58 B       |
+| FastAPI 0.168.0  | 697, 277, 261     | 12 MiB              | +57 B       |
+| NiceGUI 4.2.0    | 1562, 479, 960    | 58 MiB              | +56 B       |
 
 Wheel measurements used the same archived source at commit 451bf33,
 a fixed build timestamp and version, and a 281,196-byte baseline.

@@ -35,11 +35,11 @@ clitwy info --data-path
 
 The default file lives in the platform's user data directory. Create its parent directories if needed. The table shows typical locations.
 
-| Platform | Default file |
-| --- | --- |
-| macOS | `~/Library/Application Support/com.twardoch.clitwy/data/envinfo.yaml` |
-| Linux | `$XDG_DATA_HOME/com.twardoch.clitwy/data/envinfo.yaml`, normally `~/.local/share/com.twardoch.clitwy/data/envinfo.yaml` |
-| Windows | `%LOCALAPPDATA%\com.twardoch.clitwy\data\envinfo.yaml` |
+| Platform | Default file                                                                                                            |
+| -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| macOS    | `~/Library/Application Support/com.twardoch.clitwy/data/envinfo.yaml`                                                   |
+| Linux    | `$XDG_DATA_HOME/com.twardoch.clitwy/data/envinfo.yaml`, normally `~/.local/share/com.twardoch.clitwy/data/envinfo.yaml` |
+| Windows  | `%LOCALAPPDATA%\com.twardoch.clitwy\data\envinfo.yaml`                                                                  |
 
 Copy this example into `envinfo.yaml` to record an illustrative **personal monthly cost**. Replace the amount with your own figure. The top-level name selects the OpenAI REST binding.
 

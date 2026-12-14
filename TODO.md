@@ -5,6 +5,7 @@ this_file: TODO.md
 # TODO: clitwy 3 hub (mirrors PLAN.md)
 
 How to use this file:
+
 - Each `## Lane` is assigned to one subagent. A lane owns the listed paths, and other lanes don't edit them.
 - Run waves in order: **W0** L0 → **W1** L1, L2, L3, L7 → **W2** L4, L5, L6, L8, L9, L10 → **W3** L11, L12 → **W4** L13, L14. L15 verifies at the end of each wave.
 - Item format: `- [ ] ID: task (files) · depends: … · verify: …`
@@ -13,9 +14,10 @@ How to use this file:
 - Default test command: `uv run pytest -q`. Marked suites: `-m node`, `-m chrome`, `-m network`, `-m agents`, `-m gui`.
 
 ## Lane L0: baseline and contracts (W0, serial, one agent)
+
 Owns: `AGENTS.md`, `src_docs/md/adr/`, `src/clitwy/core/models.py`, `core/errors.py`, `backends/base.py`, `secrets/store.py` (protocol), `core/jobs.py` (protocol), `src/clitwy/catalog/pins.toml`, `pyproject.toml` `[tool.pytest]`, `tests/golden/2x/`.
 
-- [x] L0-01: Verify and land the in-flight `clitwy check` work (health*.py, catalogs, tests, docs) and record the test baseline in WORK.md (working tree as is) · depends: none · verify: `uv run pytest -q` all pass; count recorded
+- [x] L0-01: Verify and land the in-flight `clitwy check` work (health\*.py, catalogs, tests, docs) and record the test baseline in WORK.md (working tree as is) · depends: none · verify: `uv run pytest -q` all pass; count recorded
 - [x] L0-02: Rewrite the stale AGENTS.md: real layout, test commands, vendor policy (git-ignored; opencli/thenavidm are symlinks into fontlab-zooco; never read at runtime) · depends: none · verify: no "specification stage" text; commands in it run
 - [x] L0-03: Write ADR-1…ADR-10 from PLAN §2 into `src_docs/md/adr/` and add them to mkdocs nav · depends: none · verify: `properdocs build --strict` passes
 - [x] L0-04: Add pytest markers `network,node,chrome,agents,gui,slow`; the default run deselects them · depends: none · verify: `uv run pytest -q` runs offline; `--markers` lists them
@@ -26,6 +28,7 @@ Owns: `AGENTS.md`, `src_docs/md/adr/`, `src/clitwy/core/models.py`, `core/errors
 - [x] L0-08: Define `core/errors.py` typed errors (`AuthRequired`, `Unconfigured`, `RateLimited`, `BridgeUnavailable`, `PrereqMissing`, `NotInstalled`, `WriteBlocked`, …) mapped to CLI exit codes and HTTP statuses · depends: none · verify: mapping table test
 
 ## Lane L1: core infrastructure (W1)
+
 Owns: `core/catalog.py`, `core/registry.py`, `core/paths.py`, `core/fsutil.py`, `core/procs.py`, `core/jobs.py` (implementation), `src/clitwy/catalog/*.json|yaml`, `services/catalog_service.py`.
 
 - [x] L1-01: `core/fsutil.py`: atomic write, timestamped backup and owner-only permission helpers; replace the 3 `atomic()` copies · depends: L0-07 · verify: grep finds no other atomic implementations; tests pass
@@ -37,6 +40,7 @@ Owns: `core/catalog.py`, `core/registry.py`, `core/paths.py`, `core/fsutil.py`, 
 - [x] L1-07: `services/catalog_service.py`: search, info and facets (backend, kind, tags, auth, license, platform, installed) over about 720 providers (opencli catalogued per site) · depends: L1-03, L0-09 · verify: search finishes in under 100 ms on the full catalog (about 720 providers; timed test); `info`/`search` outputs match the L0-09 goldens
 
 ## Lane L2: mcp2cli backends refactor (W1)
+
 Owns: `backends/mcp2cli_adapter.py`, `backends/mcp.py`, `backends/openapi.py`, `backends/graphql.py`, `backends/local.py`, `quirks/`, `health/`, old `src/clitwy/mcp/*` and `src/clitwy/openapi/*` (removed once ported).
 
 - [x] L2-01: Move every mcp2cli private symbol and monkeypatch (`_main_impl`, `_split_at_subcommand`, `_build_main_parser`, `_exc_leaves`, `_json_pointer_*`, `build_oauth_provider`, `resolve_refs`, `streamable_http_client`) into `mcp2cli_adapter.py` · depends: L0-07 · verify: grep finds `mcp2cli.` only in the adapter; all tests pass
@@ -51,6 +55,7 @@ Owns: `backends/mcp2cli_adapter.py`, `backends/mcp.py`, `backends/openapi.py`, `
 - [x] L2-10: Upstream issues or PR drafts for mcp2cli public hooks (OAuth provider factory, ref resolver, runtime-configurable dirs), saved in `issues/` · depends: L2-02 · verify: drafts exist and cite the adapter lines
 
 ## Lane L3: secrets, profiles, env, OAuth (W1)
+
 Owns: `secrets/*`, `services/profile_service.py`, `services/auth_service.py`. (The CLI wiring for these is L10-09 in W2.)
 
 - [x] L3-01: `FileStore`, ported from `credentials.py` (0600, owner check, symlink refusal) · depends: L0-07 · verify: existing test_credentials passes against FileStore
@@ -63,6 +68,7 @@ Owns: `secrets/*`, `services/profile_service.py`, `services/auth_service.py`. (T
 - [x] L3-08: Service functions for `secret`, `profile` and `env` operations, with typed results ready for the CLI and GUI (`services/profile_service.py`) · depends: L3-03, L3-07 · verify: service unit tests; `--json` result schemas defined
 
 ## Lane L7: runtimes and prerequisites (W1)
+
 Owns: `runtimes/*`.
 
 - [x] L7-01: `runtimes/node.py`: detect node, npm and npx versions and the global prefix; compare with requirements (≥20.18.1 for opencli, ≥22 for navidm) · depends: L0-06 · verify: tests with fake PATH binaries for missing, old and ok versions
@@ -72,6 +78,7 @@ Owns: `runtimes/*`.
 - [x] L7-05: `runtimes/uv.py`: detect uv and wrap `uv tool install|upgrade|uninstall|list --json` · depends: L1-05 · verify: tests with a fake uv; a real `-m slow` install of a tiny package
 
 ## Lane L4: opencli backend (W2)
+
 Owns: `backends/opencli*`, `scripts/importers/opencli.py`, `catalog/sources/opencli.json`, `tests/fixtures/opencli/`.
 
 - [x] L4-01: Record contract fixtures at the pin: `opencli --version`, `list --catalog -f json`, `doctor -f json`, `auth status -f json`, `<site> <cmd> --help -f json`, success and error envelopes · depends: L0-05 · verify: fixtures committed, no personal data (grep review)
@@ -86,6 +93,7 @@ Owns: `backends/opencli*`, `scripts/importers/opencli.py`, `catalog/sources/open
 - [x] L4-10: skills: upstream skills via `opencli skills read -f json`, plus a generated per-site skill (commands, access, login notes) · depends: L9-01 · verify: skill renders; frontmatter validates
 
 ## Lane L5: thenavidm backend (W2)
+
 Owns: `backends/navidm*`, `scripts/importers/navidm.py`, `catalog/sources/navidm.json`, `tests/fixtures/navidm/`.
 
 - [x] L5-01: Probe first: install one MIT connector (e.g. bluesky) in a temporary prefix and record `--help`, `tools --json`, `schema <cmd>`, `doctor --json` and `login --help`, plus `agent-context`. Decide whether Slipway exposes `settings` in machine-readable form and record the decision in WORK.md · depends: L7-01 · verify: fixtures committed; decision documented
@@ -100,6 +108,7 @@ Owns: `backends/navidm*`, `scripts/importers/navidm.py`, `catalog/sources/navidm
 - [x] L5-10: Guard: detect Slipway-written agent entries for the same server and report them in `agent doctor` (never delete foreign entries) · depends: L8-02 · verify: fixture config with a foreign entry is reported and left untouched
 
 ## Lane L6: CLI-Anything backend (W2)
+
 Owns: `backends/clianything*`, `scripts/importers/clianything.py`, `catalog/sources/clianything.json`, `tests/fixtures/clianything/`.
 
 - [x] L6-01: Importer: registry.json (79), public_registry.json (24), matrix_registry.json (5) at the pin → normalised categories; flags the entries with no in-repo harness; license per entry (Apache-2.0 vs MIT conflict noted) · depends: L1-03, L0-05 · verify: counts match; validation report lists the 11 dangling entries
@@ -114,6 +123,7 @@ Owns: `backends/clianything*`, `scripts/importers/clianything.py`, `catalog/sour
 - [x] L6-10: A drift report: the canonical vs packaged SKILL.md differences at the pin, written to `issues/` as an upstream note · depends: L6-01 · verify: report lists the gimp discrepancy
 
 ## Lane L8: coding-agent configuration (W2)
+
 Owns: `agents/base.py`, `agents/<client>.py`, `agents/shim.py`, `services/agent_service.py`, `cli/commands/agent.py`, `src_docs/md/agents.md`.
 
 - [x] L8-01: Research from official docs (Context7 or vendor docs) the current MCP config path, format, scope and skills dir for Claude Code, Claude Desktop, Codex CLI, Cursor, Gemini CLI, VS Code, Windsurf and OpenCode, plus the `~/.agents/skills` convention; record links and dates in `agents.md` · depends: none · verify: every agent row has a cited source and a date
@@ -130,6 +140,7 @@ Owns: `agents/base.py`, `agents/<client>.py`, `agents/shim.py`, `services/agent_
 - [x] L8-12: Backup and restore: `clitwy agent restore <agent> [--at TIMESTAMP]` · depends: L8-02 · verify: apply → restore gives a byte-identical original
 
 ## Lane L9: skills (W2)
+
 Owns: `agents/skills.py`, `skills/clitwy/SKILL.md`, `cli/commands/skill.py`.
 
 - [x] L9-01: `SkillDoc` sources: an upstream file, a path inside an installed package, generated, and a manual command; frontmatter validation · depends: L0-06 · verify: unit tests per source type
@@ -142,6 +153,7 @@ Owns: `agents/skills.py`, `skills/clitwy/SKILL.md`, `cli/commands/skill.py`.
 - [x] L9-08: Self-exposure: `clitwy agent expose clitwy --as skill` · depends: L9-06, L8-10 · verify: skill appears in a temporary Claude Code skills dir
 
 ## Lane L10: CLI rewrite, services and Python API (W2)
+
 Owns: `cli/app.py`, `cli/render.py`, `cli/commands/{catalog,search,info,install,uninstall,upgrade,run,status,check,doctor,groups,gui,mcp,openapi,auth,secret,profile,env}.py`, `services/{install,run,health}_service.py`, `api.py`, `hatch_build.py`, `pyproject.toml` scripts.
 
 - [x] L10-01: Validate Typer vs Click vs cyclopts against our needs (passthrough argv for `run`, help quality, completion, CliRunner) and record the choice in an ADR amendment; add the chosen framework plus `rich` to dependencies; build the root app with global `--json/--md/--home/--profile/--verbose` · depends: L0-03 · verify: ADR updated; `clitwy --help` renders
@@ -155,6 +167,7 @@ Owns: `cli/app.py`, `cli/render.py`, `cli/commands/{catalog,search,info,install,
 - [x] L10-08: Shell completion install (`clitwy --install-completion`) documented · depends: L10-01 · verify: completion script generated for bash, zsh, fish and PowerShell
 
 ## Lane L11: web GUI backend (W3)
+
 Owns: `gui/server.py`, `gui/routes/*`, `gui/security.py`, `tests/gui/` (except `tests/gui/e2e/`).
 
 - [x] L11-01: Stack decision spike: Starlette or FastAPI with htmx and Alpine (recommended) vs NiceGUI vs a release-built SPA. Criteria: no Node build, cold start under 1 s, wheel size, SSE support, Windows behaviour. Record an ADR amendment · depends: L0-03 · verify: ADR records measured start time and wheel delta
@@ -169,6 +182,7 @@ Owns: `gui/server.py`, `gui/routes/*`, `gui/security.py`, `tests/gui/` (except `
 - [ ] L11-10: Each mutating route returns its equivalent CLI command string for the "copy command" hint · depends: L11-05…L11-08 · verify: a test runs the returned command through CliRunner and gets the same effect
 
 ## Lane L12: web GUI frontend (W3)
+
 Owns: `gui/templates/*`, `gui/static/*`, `tests/gui/e2e/`.
 
 - [x] L12-01: Vendor htmx and Alpine (pinned versions, license files) and a small CSS system with light and dark themes; no Node build · depends: L11-01 · verify: assets load offline; licenses present in the wheel
@@ -183,6 +197,7 @@ Owns: `gui/templates/*`, `gui/static/*`, `tests/gui/e2e/`.
 - [ ] L12-10: Cross-platform CI smoke test (macOS, Windows, Linux): start the GUI headless, load the dashboard, run one fake install job · depends: L12-02 · verify: CI matrix green
 
 ## Lane L13: migration from 2.x (W4)
+
 Owns: `migrate/*`, `services/migrate_service.py`, `cli/commands/migrate.py`.
 
 - [x] L13-01: Detect 2.x state: registry, baked.json, credentials.json, exports ledger, legacy console scripts and launchers on PATH · depends: L1-04 · verify: fixture of a 2.0.1 home is detected completely
@@ -194,6 +209,7 @@ Owns: `migrate/*`, `services/migrate_service.py`, `cli/commands/migrate.py`.
 - [x] L13-06: Platformdirs id `com.twardoch.clitwy` with a read fallback to `com.twardoch.clitw` · depends: L1-02 · verify: the old overlay file is still read
 
 ## Lane L14: docs, packaging, release (W4)
+
 Owns: `README.md`, `CHANGELOG.md`, `DEPENDENCIES.md`, `src_docs/md/*` (except adr and agents), `pyproject.toml` deps/extras, `test.sh`, CI workflows.
 
 - [x] L14-01: DEPENDENCIES.md: record why each dependency added by earlier lanes (pydantic L0-06, keyring L3-02, CLI framework and rich L10-01, tomlkit L8-02, the gui extra L11-02) was chosen · depends: W3 · verify: `uv sync` and `uv sync --extra gui`; every `[project.dependencies]` entry has a reason
@@ -204,6 +220,7 @@ Owns: `README.md`, `CHANGELOG.md`, `DEPENDENCIES.md`, `src_docs/md/*` (except ad
 - [x] L14-06: Release audit: the wheel contains no vendor code, license files for the vendored static assets, catalogs carry provenance; version 3.0.0 through a hatch-vcs tag (on user request) · depends: all lanes · verify: an audit script passes; `uv build` succeeds
 
 ## Lane L15: independent verification (end of every wave)
+
 Owns: none; read-only, reports into WORK.md.
 
 - [x] L15-01: W0 review: contracts cover every backend's needs (check against PLAN §4 and the lane items) · depends: W0 · verify: verifier sign-off in WORK.md

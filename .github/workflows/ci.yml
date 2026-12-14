@@ -1,6 +1,5 @@
 # this_file: .github/workflows/ci.yml
 name: CI
-
 on:
   push:
     branches: [main]
@@ -12,10 +11,8 @@ on:
         type: choice
         options: [none, agents, node, network, gui, slow]
         default: none
-
 permissions:
   contents: read
-
 jobs:
   test:
     runs-on: ${{ matrix.os }}
@@ -42,7 +39,6 @@ jobs:
         run: |
           uv run --no-sync ruff check src tests scripts/audit_wheel.py scripts/check_examples.py
           uv run --no-sync ruff format --check src tests scripts/audit_wheel.py scripts/check_examples.py
-
   gui:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
@@ -62,7 +58,6 @@ jobs:
       - run: uv run --no-sync pytest -q -m "gui and not slow" tests/gui/e2e
       - if: runner.os == 'Linux'
         run: uv run --no-sync pytest -q -m gui tests/gui --ignore=tests/gui/e2e
-
   integration:
     if: github.event_name == 'workflow_dispatch' && inputs.suite != 'none'
     runs-on: ubuntu-latest

@@ -1,50 +1,40 @@
 {
-  "mcx-crates-io-apik": {
-    "aliases": [
-      "mcx-crates-io-api"
-    ],
-    "auth": "key",
-    "availability": "bundled",
-    "info": "Look up Rust crates and inspect the metadata for individual releases.",
-    "kind": "api",
-    "name": "mcx-crates-io-apik",
-    "openapi": "https://crates.io/api/openapi.json",
-    "origin": "bundled",
-    "sources": {
-      "info": "bundled",
-      "openapi": "bundled",
-      "tags": "bundled",
-      "url": "bundled"
-    },
-    "tags": [
-      "developer-tools"
-    ],
-    "url": "https://crates.io/"
-  },
-  "mcx-octen-mcpk": {
-    "aliases": [
-      "mcx-octen"
-    ],
-    "auth": "key",
-    "availability": "bundled",
-    "docs": "https://docs.octen.ai/integrations/octen-mcp-server",
-    "info": "Search the live web and news, extract page content, and monitor changes with Octen.",
-    "kind": "mcp",
-    "name": "mcx-octen-mcpk",
-    "origin": "bundled",
-    "pricing_url": "https://octen.ai/pricing",
-    "sources": {
-      "docs": "bundled",
-      "info": "bundled",
-      "pricing_url": "bundled",
-      "tags": "bundled",
-      "url": "bundled"
-    },
-    "tags": [
-      "search",
-      "web",
-      "research"
-    ],
-    "url": "https://mcp.octen.ai/mcp"
-  }
+	"mcx-crates-io-apik": {
+		"aliases": ["mcx-crates-io-api"],
+		"auth": "key",
+		"availability": "bundled",
+		"info": "Look up Rust crates and inspect the metadata for individual releases.",
+		"kind": "api",
+		"name": "mcx-crates-io-apik",
+		"openapi": "https://crates.io/api/openapi.json",
+		"origin": "bundled",
+		"sources": {
+			"info": "bundled",
+			"openapi": "bundled",
+			"tags": "bundled",
+			"url": "bundled"
+		},
+		"tags": ["developer-tools"],
+		"url": "https://crates.io/"
+	},
+	"mcx-octen-mcpk": {
+		"aliases": ["mcx-octen"],
+		"auth": "key",
+		"availability": "bundled",
+		"docs": "https://docs.octen.ai/integrations/octen-mcp-server",
+		"info": "Search the live web and news, extract page content, and monitor changes with Octen.",
+		"kind": "mcp",
+		"name": "mcx-octen-mcpk",
+		"origin": "bundled",
+		"pricing_url": "https://octen.ai/pricing",
+		"sources": {
+			"docs": "bundled",
+			"info": "bundled",
+			"pricing_url": "bundled",
+			"tags": "bundled",
+			"url": "bundled"
+		},
+		"tags": ["search", "web", "research"],
+		"url": "https://mcp.octen.ai/mcp"
+	}
 }

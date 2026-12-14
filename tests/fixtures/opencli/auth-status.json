@@ -1,1 +1,557 @@
-{"ok":true,"data":[{"site":"12306","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"1688","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"1point3acres","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"amazon","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"band","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"bilibili","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"boss","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"chaoxing","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"chatgpt","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"claude","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"coupang","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"ctrip","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"deepseek","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"dianping","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"douban","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"doubao","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"douyin","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"dribbble","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"facebook","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"flomo","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"gemini","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"gitee","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"github","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"gmail","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"grok","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"hf","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"hupu","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"instagram","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"jd","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"jianyu","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"jike","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"jimeng","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"ke","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"kimi","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"linkedin","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"linkedin-learning","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"linux-do","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"maimai","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"manus","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"midjourney","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"notebooklm","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"nowcoder","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"pixiv","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"powerchina","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"proton","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"quark","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"qwen","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"reddit","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"rednote","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"reuters","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"slock","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"},{"site":"suno","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"taobao","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"tiktok","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"toutiao","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"twitter","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"upwork","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"v2ex","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"wechat-channels","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"weibo","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"weread","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"xianyu","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"xiaoe","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"xiaohongshu","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"xueqiu","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"youtube","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"yuanbao","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"zhihu","status":"error","logged_in":"","identity":"","checked":"quick","error":"Access to this API has been restricted. Use --allow-child-process to manage permissions."},{"site":"zsxq","status":"unknown","logged_in":"","identity":"","checked":"skipped","error":"quickCheck not implemented; use --full to run whoami"}]}
+{
+	"ok": true,
+	"data": [
+		{
+			"site": "12306",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "1688",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "1point3acres",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "amazon",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "band",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "bilibili",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "boss",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "chaoxing",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "chatgpt",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "claude",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "coupang",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "ctrip",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "deepseek",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "dianping",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "douban",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "doubao",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "douyin",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "dribbble",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "facebook",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "flomo",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "gemini",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "gitee",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "github",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "gmail",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "grok",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "hf",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "hupu",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "instagram",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "jd",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "jianyu",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "jike",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "jimeng",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "ke",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "kimi",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "linkedin",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "linkedin-learning",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "linux-do",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "maimai",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "manus",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "midjourney",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "notebooklm",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "nowcoder",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "pixiv",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "powerchina",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "proton",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "quark",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "qwen",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "reddit",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "rednote",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "reuters",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "slock",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		},
+		{
+			"site": "suno",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "taobao",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "tiktok",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "toutiao",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "twitter",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "upwork",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "v2ex",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "wechat-channels",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "weibo",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "weread",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "xianyu",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "xiaoe",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "xiaohongshu",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "xueqiu",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "youtube",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "yuanbao",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "zhihu",
+			"status": "error",
+			"logged_in": "",
+			"identity": "",
+			"checked": "quick",
+			"error": "Access to this API has been restricted. Use --allow-child-process to manage permissions."
+		},
+		{
+			"site": "zsxq",
+			"status": "unknown",
+			"logged_in": "",
+			"identity": "",
+			"checked": "skipped",
+			"error": "quickCheck not implemented; use --full to run whoami"
+		}
+	]
+}

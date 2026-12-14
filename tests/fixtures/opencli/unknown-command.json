@@ -1,1 +1,8 @@
-{"ok":false,"error":{"code":"commander.unknownCommand","message":"error: unknown command 'nosuchcommand'","exitCode":2}}
+{
+	"ok": false,
+	"error": {
+		"code": "commander.unknownCommand",
+		"message": "error: unknown command 'nosuchcommand'",
+		"exitCode": 2
+	}
+}

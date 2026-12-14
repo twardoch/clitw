@@ -1,1 +1,469 @@
-{"ok":true,"data":{"commands":[{"command":"xiaohongshu whoami","description":"Show the current logged-in xiaohongshu account","access":"read"},{"command":"xiaoyuzhou download","description":"Download Xiaoyuzhou episode audio","access":"read"},{"command":"xiaoyuzhou episode","description":"View details of a Xiaoyuzhou podcast episode","access":"read"},{"command":"xiaoyuzhou history","description":"List playback history for the logged-in Xiaoyuzhou account","access":"read"},{"command":"xiaoyuzhou podcast","description":"View a Xiaoyuzhou podcast profile","access":"read"},{"command":"xiaoyuzhou podcast-episodes","description":"List episodes of a Xiaoyuzhou podcast","access":"read"},{"command":"xiaoyuzhou transcript","description":"Download Xiaoyuzhou transcript as JSON and text (requires local credentials)","access":"read"},{"command":"xueqiu comments","description":"获取单只股票的讨论动态","access":"read"},{"command":"xueqiu earnings-date","description":"获取股票预计财报发布日期（公司大事）","access":"read"},{"command":"xueqiu feed","description":"获取雪球首页时间线（关注用户的动态）","access":"read"},{"command":"xueqiu fund-holdings","description":"获取蛋卷基金持仓明细（可用 --account 按子账户过滤）","access":"read"},{"command":"xueqiu fund-snapshot","description":"获取蛋卷基金快照（总资产、子账户、持仓，推荐 -f json 输出）","access":"read"},{"command":"xueqiu groups","description":"获取雪球自选股分组列表（含模拟组合）","access":"read"},{"command":"xueqiu hot","description":"获取雪球热门动态","access":"read"},{"command":"xueqiu hot-stock","description":"获取雪球热门股票榜","access":"read"},{"command":"xueqiu kline","description":"获取雪球股票K线（历史行情）数据","access":"read"},{"command":"xueqiu login","description":"Open xueqiu login and wait until the browser session is authenticated","access":"write"},{"command":"xueqiu search","description":"搜索雪球股票（代码或名称）","access":"read"},{"command":"xueqiu stock","description":"获取雪球股票实时行情","access":"read"},{"command":"xueqiu watchlist","description":"获取雪球自选股/模拟组合股票列表","access":"read"},{"command":"xueqiu whoami","description":"Show the current logged-in xueqiu account","access":"read"},{"command":"yahoo search","description":"Search Yahoo (powered by Bing)","access":"read"},{"command":"yahoo-finance quote","description":"Yahoo Finance 股票行情","access":"read"},{"command":"yollomi background","description":"Generate AI background for a product/object image (5 credits)","access":"write"},{"command":"yollomi edit","description":"Edit images with AI text prompts (Qwen image edit)","access":"write"},{"command":"yollomi face-swap","description":"Swap faces between two photos (3 credits)","access":"write"},{"command":"yollomi generate","description":"Generate images with AI (text-to-image or image-to-image)","access":"write"},{"command":"yollomi models","description":"List available Yollomi AI models (image, video, tools)","access":"read"},{"command":"yollomi object-remover","description":"Remove unwanted objects from images (3 credits)","access":"write"},{"command":"yollomi remove-bg","description":"Remove image background with AI (free)","access":"write"},{"command":"yollomi restore","description":"Restore old or damaged photos with AI (4 credits)","access":"write"},{"command":"yollomi try-on","description":"Virtual try-on — see how clothes look on a person (3 credits)","access":"write"},{"command":"yollomi upload","description":"Upload an image or video to Yollomi (returns URL for other commands)","access":"write"},{"command":"yollomi upscale","description":"Upscale image resolution with AI (1 credit)","access":"write"},{"command":"yollomi video","description":"Generate videos with AI (text-to-video or image-to-video)","access":"write"},{"command":"youdao note","description":"Read a public shared Youdao Note","access":"read"},{"command":"youtube channel","description":"Get YouTube channel info and recent videos","access":"read"},{"command":"youtube comment","description":"Post a top-level comment on a YouTube video (requires --execute)","access":"write"},{"command":"youtube comments","description":"Get YouTube video comments","access":"read"},{"command":"youtube feed","description":"Get YouTube homepage recommended videos","access":"read"},{"command":"youtube history","description":"Get YouTube watch history","access":"read"},{"command":"youtube like","description":"Like a YouTube video","access":"write"},{"command":"youtube login","description":"Open youtube login and wait until the browser session is authenticated","access":"write"},{"command":"youtube playlist","description":"Get YouTube playlist info and video list","access":"read"},{"command":"youtube search","description":"Search YouTube videos, Shorts, channels, and playlists","access":"read"},{"command":"youtube subscribe","description":"Subscribe to a YouTube channel","access":"write"},{"command":"youtube subscriptions","description":"List subscribed YouTube channels","access":"read"},{"command":"youtube transcript","description":"Get YouTube video transcript/subtitles","access":"read"},{"command":"youtube unlike","description":"Remove like from a YouTube video","access":"write"},{"command":"youtube unsubscribe","description":"Unsubscribe from a YouTube channel","access":"write"},{"command":"youtube video","description":"Get YouTube video metadata (title, views, description, etc.)","access":"read"},{"command":"youtube watch-later","description":"Get your YouTube Watch Later queue","access":"read"},{"command":"youtube whoami","description":"Show the current logged-in youtube account","access":"read"},{"command":"yuanbao ask","description":"Send a prompt to Yuanbao web chat and wait for the assistant response","access":"write"},{"command":"yuanbao detail","description":"Open a Yuanbao conversation by ID and read its messages","access":"read"},{"command":"yuanbao history","description":"List recent Yuanbao conversations from the sidebar (requires login)","access":"read"},{"command":"yuanbao login","description":"Open yuanbao login and wait until the browser session is authenticated","access":"write"},{"command":"yuanbao new","description":"Start a new conversation in Yuanbao web chat","access":"read"},{"command":"yuanbao read","description":"Read messages in the current Yuanbao conversation","access":"read"},{"command":"yuanbao send","description":"Fire-and-forget: send a prompt to Yuanbao without waiting for the reply","access":"write"},{"command":"yuanbao status","description":"Check Yuanbao page availability, login state, current session and model","access":"read"},{"command":"yuanbao whoami","description":"Show the current logged-in yuanbao account","access":"read"},{"command":"zhihu answer","description":"Answer a Zhihu question","access":"write"},{"command":"zhihu answer-comments","description":"知乎回答评论列表（保留回复层级）","access":"read"},{"command":"zhihu answer-detail","description":"知乎单个回答完整内容（按 answer ID 获取）","access":"read"},{"command":"zhihu collection","description":"知乎收藏夹内容列表（需要登录）","access":"read"},{"command":"zhihu collections","description":"知乎收藏夹列表（需要登录）","access":"read"},{"command":"zhihu comment","description":"Create a top-level comment on a Zhihu answer or article","access":"write"},{"command":"zhihu download","description":"导出知乎专栏文章或回答为 Markdown 格式","access":"read"},{"command":"zhihu favorite","description":"Favorite a Zhihu answer or article into a specific collection","access":"write"},{"command":"zhihu follow","description":"Follow a Zhihu user or question","access":"write"},{"command":"zhihu followers","description":"知乎某用户的粉丝列表","access":"read"},{"command":"zhihu following","description":"知乎某用户关注的人列表","access":"read"},{"command":"zhihu hot","description":"知乎热榜","access":"read"},{"command":"zhihu like","description":"Like a Zhihu answer or article","access":"write"},{"command":"zhihu login","description":"Open zhihu login and wait until the browser session is authenticated","access":"write"},{"command":"zhihu pins","description":"知乎某用户的想法（短内容）列表","access":"read"},{"command":"zhihu question","description":"知乎问题详情和回答","access":"read"},{"command":"zhihu recommend","description":"知乎首页推荐","access":"read"},{"command":"zhihu search","description":"知乎搜索","access":"read"},{"command":"zhihu user","description":"知乎用户主页资料（粉丝/关注/回答/文章/获赞数）","access":"read"},{"command":"zhihu user-answers","description":"知乎某用户的回答列表","access":"read"},{"command":"zhihu user-articles","description":"知乎某用户的文章/专栏列表","access":"read"},{"command":"zhihu whoami","description":"Show the current logged-in zhihu account","access":"read"},{"command":"zlibrary info","description":"Get book details and available download formats from a Z-Library book page","access":"read"},{"command":"zlibrary search","description":"Search Z-Library for books by title, author, ISBN, or keyword","access":"read"},{"command":"zsxq dynamics","description":"获取所有星球的最新动态","access":"read"},{"command":"zsxq groups","description":"列出当前账号加入的星球","access":"read"},{"command":"zsxq login","description":"Open zsxq login and wait until the browser session is authenticated","access":"write"},{"command":"zsxq search","description":"搜索星球内容","access":"read"},{"command":"zsxq topic","description":"获取单个话题详情和评论","access":"read"},{"command":"zsxq topics","description":"获取当前星球的话题列表","access":"read"},{"command":"zsxq whoami","description":"Show the current logged-in zsxq account","access":"read"}],"total":1293}}
+{
+	"ok": true,
+	"data": {
+		"commands": [
+			{
+				"command": "xiaohongshu whoami",
+				"description": "Show the current logged-in xiaohongshu account",
+				"access": "read"
+			},
+			{
+				"command": "xiaoyuzhou download",
+				"description": "Download Xiaoyuzhou episode audio",
+				"access": "read"
+			},
+			{
+				"command": "xiaoyuzhou episode",
+				"description": "View details of a Xiaoyuzhou podcast episode",
+				"access": "read"
+			},
+			{
+				"command": "xiaoyuzhou history",
+				"description": "List playback history for the logged-in Xiaoyuzhou account",
+				"access": "read"
+			},
+			{
+				"command": "xiaoyuzhou podcast",
+				"description": "View a Xiaoyuzhou podcast profile",
+				"access": "read"
+			},
+			{
+				"command": "xiaoyuzhou podcast-episodes",
+				"description": "List episodes of a Xiaoyuzhou podcast",
+				"access": "read"
+			},
+			{
+				"command": "xiaoyuzhou transcript",
+				"description": "Download Xiaoyuzhou transcript as JSON and text (requires local credentials)",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu comments",
+				"description": "获取单只股票的讨论动态",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu earnings-date",
+				"description": "获取股票预计财报发布日期（公司大事）",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu feed",
+				"description": "获取雪球首页时间线（关注用户的动态）",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu fund-holdings",
+				"description": "获取蛋卷基金持仓明细（可用 --account 按子账户过滤）",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu fund-snapshot",
+				"description": "获取蛋卷基金快照（总资产、子账户、持仓，推荐 -f json 输出）",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu groups",
+				"description": "获取雪球自选股分组列表（含模拟组合）",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu hot",
+				"description": "获取雪球热门动态",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu hot-stock",
+				"description": "获取雪球热门股票榜",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu kline",
+				"description": "获取雪球股票K线（历史行情）数据",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu login",
+				"description": "Open xueqiu login and wait until the browser session is authenticated",
+				"access": "write"
+			},
+			{
+				"command": "xueqiu search",
+				"description": "搜索雪球股票（代码或名称）",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu stock",
+				"description": "获取雪球股票实时行情",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu watchlist",
+				"description": "获取雪球自选股/模拟组合股票列表",
+				"access": "read"
+			},
+			{
+				"command": "xueqiu whoami",
+				"description": "Show the current logged-in xueqiu account",
+				"access": "read"
+			},
+			{
+				"command": "yahoo search",
+				"description": "Search Yahoo (powered by Bing)",
+				"access": "read"
+			},
+			{
+				"command": "yahoo-finance quote",
+				"description": "Yahoo Finance 股票行情",
+				"access": "read"
+			},
+			{
+				"command": "yollomi background",
+				"description": "Generate AI background for a product/object image (5 credits)",
+				"access": "write"
+			},
+			{
+				"command": "yollomi edit",
+				"description": "Edit images with AI text prompts (Qwen image edit)",
+				"access": "write"
+			},
+			{
+				"command": "yollomi face-swap",
+				"description": "Swap faces between two photos (3 credits)",
+				"access": "write"
+			},
+			{
+				"command": "yollomi generate",
+				"description": "Generate images with AI (text-to-image or image-to-image)",
+				"access": "write"
+			},
+			{
+				"command": "yollomi models",
+				"description": "List available Yollomi AI models (image, video, tools)",
+				"access": "read"
+			},
+			{
+				"command": "yollomi object-remover",
+				"description": "Remove unwanted objects from images (3 credits)",
+				"access": "write"
+			},
+			{
+				"command": "yollomi remove-bg",
+				"description": "Remove image background with AI (free)",
+				"access": "write"
+			},
+			{
+				"command": "yollomi restore",
+				"description": "Restore old or damaged photos with AI (4 credits)",
+				"access": "write"
+			},
+			{
+				"command": "yollomi try-on",
+				"description": "Virtual try-on — see how clothes look on a person (3 credits)",
+				"access": "write"
+			},
+			{
+				"command": "yollomi upload",
+				"description": "Upload an image or video to Yollomi (returns URL for other commands)",
+				"access": "write"
+			},
+			{
+				"command": "yollomi upscale",
+				"description": "Upscale image resolution with AI (1 credit)",
+				"access": "write"
+			},
+			{
+				"command": "yollomi video",
+				"description": "Generate videos with AI (text-to-video or image-to-video)",
+				"access": "write"
+			},
+			{
+				"command": "youdao note",
+				"description": "Read a public shared Youdao Note",
+				"access": "read"
+			},
+			{
+				"command": "youtube channel",
+				"description": "Get YouTube channel info and recent videos",
+				"access": "read"
+			},
+			{
+				"command": "youtube comment",
+				"description": "Post a top-level comment on a YouTube video (requires --execute)",
+				"access": "write"
+			},
+			{
+				"command": "youtube comments",
+				"description": "Get YouTube video comments",
+				"access": "read"
+			},
+			{
+				"command": "youtube feed",
+				"description": "Get YouTube homepage recommended videos",
+				"access": "read"
+			},
+			{
+				"command": "youtube history",
+				"description": "Get YouTube watch history",
+				"access": "read"
+			},
+			{
+				"command": "youtube like",
+				"description": "Like a YouTube video",
+				"access": "write"
+			},
+			{
+				"command": "youtube login",
+				"description": "Open youtube login and wait until the browser session is authenticated",
+				"access": "write"
+			},
+			{
+				"command": "youtube playlist",
+				"description": "Get YouTube playlist info and video list",
+				"access": "read"
+			},
+			{
+				"command": "youtube search",
+				"description": "Search YouTube videos, Shorts, channels, and playlists",
+				"access": "read"
+			},
+			{
+				"command": "youtube subscribe",
+				"description": "Subscribe to a YouTube channel",
+				"access": "write"
+			},
+			{
+				"command": "youtube subscriptions",
+				"description": "List subscribed YouTube channels",
+				"access": "read"
+			},
+			{
+				"command": "youtube transcript",
+				"description": "Get YouTube video transcript/subtitles",
+				"access": "read"
+			},
+			{
+				"command": "youtube unlike",
+				"description": "Remove like from a YouTube video",
+				"access": "write"
+			},
+			{
+				"command": "youtube unsubscribe",
+				"description": "Unsubscribe from a YouTube channel",
+				"access": "write"
+			},
+			{
+				"command": "youtube video",
+				"description": "Get YouTube video metadata (title, views, description, etc.)",
+				"access": "read"
+			},
+			{
+				"command": "youtube watch-later",
+				"description": "Get your YouTube Watch Later queue",
+				"access": "read"
+			},
+			{
+				"command": "youtube whoami",
+				"description": "Show the current logged-in youtube account",
+				"access": "read"
+			},
+			{
+				"command": "yuanbao ask",
+				"description": "Send a prompt to Yuanbao web chat and wait for the assistant response",
+				"access": "write"
+			},
+			{
+				"command": "yuanbao detail",
+				"description": "Open a Yuanbao conversation by ID and read its messages",
+				"access": "read"
+			},
+			{
+				"command": "yuanbao history",
+				"description": "List recent Yuanbao conversations from the sidebar (requires login)",
+				"access": "read"
+			},
+			{
+				"command": "yuanbao login",
+				"description": "Open yuanbao login and wait until the browser session is authenticated",
+				"access": "write"
+			},
+			{
+				"command": "yuanbao new",
+				"description": "Start a new conversation in Yuanbao web chat",
+				"access": "read"
+			},
+			{
+				"command": "yuanbao read",
+				"description": "Read messages in the current Yuanbao conversation",
+				"access": "read"
+			},
+			{
+				"command": "yuanbao send",
+				"description": "Fire-and-forget: send a prompt to Yuanbao without waiting for the reply",
+				"access": "write"
+			},
+			{
+				"command": "yuanbao status",
+				"description": "Check Yuanbao page availability, login state, current session and model",
+				"access": "read"
+			},
+			{
+				"command": "yuanbao whoami",
+				"description": "Show the current logged-in yuanbao account",
+				"access": "read"
+			},
+			{
+				"command": "zhihu answer",
+				"description": "Answer a Zhihu question",
+				"access": "write"
+			},
+			{
+				"command": "zhihu answer-comments",
+				"description": "知乎回答评论列表（保留回复层级）",
+				"access": "read"
+			},
+			{
+				"command": "zhihu answer-detail",
+				"description": "知乎单个回答完整内容（按 answer ID 获取）",
+				"access": "read"
+			},
+			{
+				"command": "zhihu collection",
+				"description": "知乎收藏夹内容列表（需要登录）",
+				"access": "read"
+			},
+			{
+				"command": "zhihu collections",
+				"description": "知乎收藏夹列表（需要登录）",
+				"access": "read"
+			},
+			{
+				"command": "zhihu comment",
+				"description": "Create a top-level comment on a Zhihu answer or article",
+				"access": "write"
+			},
+			{
+				"command": "zhihu download",
+				"description": "导出知乎专栏文章或回答为 Markdown 格式",
+				"access": "read"
+			},
+			{
+				"command": "zhihu favorite",
+				"description": "Favorite a Zhihu answer or article into a specific collection",
+				"access": "write"
+			},
+			{
+				"command": "zhihu follow",
+				"description": "Follow a Zhihu user or question",
+				"access": "write"
+			},
+			{
+				"command": "zhihu followers",
+				"description": "知乎某用户的粉丝列表",
+				"access": "read"
+			},
+			{
+				"command": "zhihu following",
+				"description": "知乎某用户关注的人列表",
+				"access": "read"
+			},
+			{ "command": "zhihu hot", "description": "知乎热榜", "access": "read" },
+			{
+				"command": "zhihu like",
+				"description": "Like a Zhihu answer or article",
+				"access": "write"
+			},
+			{
+				"command": "zhihu login",
+				"description": "Open zhihu login and wait until the browser session is authenticated",
+				"access": "write"
+			},
+			{
+				"command": "zhihu pins",
+				"description": "知乎某用户的想法（短内容）列表",
+				"access": "read"
+			},
+			{
+				"command": "zhihu question",
+				"description": "知乎问题详情和回答",
+				"access": "read"
+			},
+			{
+				"command": "zhihu recommend",
+				"description": "知乎首页推荐",
+				"access": "read"
+			},
+			{
+				"command": "zhihu search",
+				"description": "知乎搜索",
+				"access": "read"
+			},
+			{
+				"command": "zhihu user",
+				"description": "知乎用户主页资料（粉丝/关注/回答/文章/获赞数）",
+				"access": "read"
+			},
+			{
+				"command": "zhihu user-answers",
+				"description": "知乎某用户的回答列表",
+				"access": "read"
+			},
+			{
+				"command": "zhihu user-articles",
+				"description": "知乎某用户的文章/专栏列表",
+				"access": "read"
+			},
+			{
+				"command": "zhihu whoami",
+				"description": "Show the current logged-in zhihu account",
+				"access": "read"
+			},
+			{
+				"command": "zlibrary info",
+				"description": "Get book details and available download formats from a Z-Library book page",
+				"access": "read"
+			},
+			{
+				"command": "zlibrary search",
+				"description": "Search Z-Library for books by title, author, ISBN, or keyword",
+				"access": "read"
+			},
+			{
+				"command": "zsxq dynamics",
+				"description": "获取所有星球的最新动态",
+				"access": "read"
+			},
+			{
+				"command": "zsxq groups",
+				"description": "列出当前账号加入的星球",
+				"access": "read"
+			},
+			{
+				"command": "zsxq login",
+				"description": "Open zsxq login and wait until the browser session is authenticated",
+				"access": "write"
+			},
+			{
+				"command": "zsxq search",
+				"description": "搜索星球内容",
+				"access": "read"
+			},
+			{
+				"command": "zsxq topic",
+				"description": "获取单个话题详情和评论",
+				"access": "read"
+			},
+			{
+				"command": "zsxq topics",
+				"description": "获取当前星球的话题列表",
+				"access": "read"
+			},
+			{
+				"command": "zsxq whoami",
+				"description": "Show the current logged-in zsxq account",
+				"access": "read"
+			}
+		],
+		"total": 1293
+	}
+}
