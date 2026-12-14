@@ -209,6 +209,9 @@ class OpenCLIBackend(ManagedBackend):
             raise WriteBlocked("OpenCLI help does not confirm the listed command and access")
         if args == ["--help"]:
             return help_result
+        if command == "statement-download" and site in {"vexy-wise", "vexy-paypal"}:
+            # Vexy waits up to 60 seconds for the operator to start the export.
+            return self._invoke(provider, selected, [site, command, *args], timeout=90)
         return self._invoke(provider, selected, [site, command, *args])
 
     def plugin(self, action: str, args: list[str]) -> RunResult:

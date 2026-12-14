@@ -47,6 +47,11 @@ def command() -> list[str]:
 
 
 def invoke(args: list[str], **kwargs) -> RunResult:
+    # Discovery loads plugins too, even when no profile was selected.
+    env = kwargs.get("env") or os.environ
+    sensitive = [env[key] for key in ("VEXY_INVOICE_URL", "VEXY_SALDEO_PRIVATE") if key in env]
+    if sensitive:
+        kwargs["redact"] = [*kwargs.get("redact", ()), *sensitive]
     try:
         return procs.run([*command(), *args], **kwargs)
     except BridgeUnavailable as exc:
