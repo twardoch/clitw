@@ -4,6 +4,10 @@ this_file: CHANGELOG.md
 
 # Changelog
 
+## Unreleased
+
+- Added an offline inventory of the Vexy OpenCLI plugin at 1.0.2 plus the unreleased Mellow adapter (85 sites, 225 commands, including `vexy-mellow`): `clitwy opencli vexy [SITE]`, `clitwy.api.vexy_commands()` and `scripts/importers/vexy.py`. Plugin calls now get their own `--timeout` plus 30 seconds, and Mellow reads get 60 or 90 seconds.
+
 ## 3.0.0
 
 - Added Fizen company MCP with OAuth (`mcx-fizen-mcpo`) and Fizen Open Banking (`mcx-fizen-apik`) with `FIZEN_API_KEY` and `FIZEN_TOKEN`.

@@ -1,0 +1,5195 @@
+{
+  "plugin": "vexy",
+  "npm": "opencli-plugin-vexy",
+  "version": "1.0.2",
+  "license": "Apache-2.0",
+  "source": {
+    "origin": "https://github.com/vexyart/vexy-opencli-plugins/tree/2cae572f9342c3241af3ce40e7bd9313f1b5950b",
+    "commit": "2cae572f9342c3241af3ce40e7bd9313f1b5950b",
+    "generated_at": "2026-12-18T22:08:41+01:00"
+  },
+  "commands": [
+    {
+      "site": "vexy-1password",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "host",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Customer billing host from the installation registry"
+        }
+      ],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-1password",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "host",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Customer billing host from the installation registry"
+        },
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-1password",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "host",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Customer billing host from the installation registry"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-2checkout",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-2checkout",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-2checkout",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-a2hosting",
+      "name": "invoices",
+      "description": "List hosting.com (A2 Hosting) invoices (number, date, total, remaining, status, products)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "remaining",
+        "status",
+        "products"
+      ]
+    },
+    {
+      "site": "vexy-abacus",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-abacus",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-abacus",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-adobe",
+      "name": "invoices",
+      "description": "List Adobe Admin Console invoices of the open organisation (id, date, gross and net amount, period, PDF link)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "net",
+        "currency",
+        "status",
+        "type",
+        "period_start",
+        "period_end",
+        "pdf_url",
+        "number_missing"
+      ]
+    },
+    {
+      "site": "vexy-allegro",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-allegro",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-allegro",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-amazon",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-amazon",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-amazon",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-anthropic",
+      "name": "credits",
+      "description": "Read purchased credit balance and currency",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-anthropic",
+      "name": "invoice-pdf",
+      "description": "Download one billing invoice to an exclusive output file",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Stripe invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number from the invoices list"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute output PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-anthropic",
+      "name": "invoices",
+      "description": "List downloadable billing invoices",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-appsumo",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-appsumo",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-appsumo",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-aws",
+      "name": "invoices",
+      "description": "List AWS invoices of the recent billing months (number, date, amount, status)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "months",
+          "type": "int",
+          "default": 36,
+          "required": false,
+          "help": "Billing months to read, counting back from this one"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 300,
+          "required": false,
+          "help": "Command timeout in seconds (one request per month)"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "type",
+        "marketplace"
+      ]
+    },
+    {
+      "site": "vexy-backblaze",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-backblaze",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-backblaze",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-bluehost",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-bluehost",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-bluehost",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-bouncify",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-bouncify",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-bouncify",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-brave",
+      "name": "invoices",
+      "description": "List Brave Search API invoices (number, date, amount, type, status)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 900,
+          "required": false,
+          "help": "Command timeout in seconds (one Stripe page per invoice)"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "type",
+        "status"
+      ]
+    },
+    {
+      "site": "vexy-brightdata",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-brightdata",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-brightdata",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-ccihosting",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-ccihosting",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-ccihosting",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-cerebras",
+      "name": "invoices",
+      "description": "List Cerebras Cloud invoices (number, date, amount, status)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 900,
+          "required": false,
+          "help": "Command timeout in seconds (one dialog and one Stripe page per invoice)"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status"
+      ]
+    },
+    {
+      "site": "vexy-chutes",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-chutes",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-chutes",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-cloudflare",
+      "name": "invoices",
+      "description": "List Cloudflare invoices of every account (number, date, amount, status)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "type",
+        "status"
+      ]
+    },
+    {
+      "site": "vexy-cloudinary",
+      "name": "invoice-pdf",
+      "description": "Save one listed Cloudinary invoice or receipt",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Listed download URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Document number (INVIL-… or CPIL-…)"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-cloudinary",
+      "name": "invoices",
+      "description": "List Cloudinary invoices and payment receipts (number, date, amount, type)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "type",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-codeweavers",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-codeweavers",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-codeweavers",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-cursor",
+      "name": "invoice-pdf",
+      "description": "Download one billing invoice to an exclusive output file",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Stripe invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number from the invoices list"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute output PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-cursor",
+      "name": "invoices",
+      "description": "List downloadable billing invoices",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-deepinfra",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-deepinfra",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-deepinfra",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-deepl",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-deepl",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-deepl",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-dreamhost",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-dreamhost",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-dreamhost",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-dropbox",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-dropbox",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-dropbox",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-edenai",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-edenai",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-edenai",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-elevenlabs",
+      "name": "credits",
+      "description": "Read the remaining ElevenLabs credits and the plan quota",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "unit",
+        "quota"
+      ]
+    },
+    {
+      "site": "vexy-elevenlabs",
+      "name": "invoice-pdf",
+      "description": "Save one listed ElevenLabs invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Listed Stripe invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice ID"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-elevenlabs",
+      "name": "invoices",
+      "description": "List ElevenLabs workspace invoices (ID, date, amount, status)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-fal",
+      "name": "credits",
+      "description": "Read the Fal current balance; plan and renewal are optional and omitted when absent",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency",
+        "plan",
+        "renews_on"
+      ]
+    },
+    {
+      "site": "vexy-fal",
+      "name": "invoice-pdf",
+      "description": "Download one Fal invoice PDF from the Orb invoice page",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "out",
+          "type": "string",
+          "default": null,
+          "required": true,
+          "help": ""
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-fal",
+      "name": "invoices",
+      "description": "List Fal invoices; status is optional and number_missing marks rows without a visible invoice number",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "number_missing",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-featherless",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-featherless",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-featherless",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-firecrawl",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-firecrawl",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-firecrawl",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-freshworks",
+      "name": "invoices",
+      "description": "List the invoices of every subscription of a Freshworks organisation (number, dates, amount, status)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "host",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Organisation admin host (<org>.freshworks.com) from the installation registry"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "due_date",
+        "amount",
+        "amount_due",
+        "currency",
+        "status"
+      ]
+    },
+    {
+      "site": "vexy-generic",
+      "name": "credits",
+      "description": "Read explicitly labelled page credits and plan evidence",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "target",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Registered HTTPS page URL"
+        },
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Registered HTTPS page URL for programmatic calls"
+        },
+        {
+          "name": "observation",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Include the final page relation for service diagnostics"
+        },
+        {
+          "name": "origins",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Comma-separated registered HTTPS origins for this service"
+        }
+      ],
+      "columns": [
+        "balance",
+        "unit",
+        "currency",
+        "label",
+        "credit_kind",
+        "plan",
+        "plan_kind",
+        "renewal_date",
+        "trial_end_date",
+        "cancellation_date",
+        "plan_status",
+        "billing_period",
+        "confidence",
+        "generic",
+        "diagnostics"
+      ]
+    },
+    {
+      "site": "vexy-generic",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "target",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Registered HTTPS page URL"
+        },
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Registered HTTPS page URL for programmatic calls"
+        },
+        {
+          "name": "follow-tabs",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Set true to activate one safe invoice navigation control"
+        },
+        {
+          "name": "observation",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Include the final page relation for service diagnostics"
+        },
+        {
+          "name": "origins",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Comma-separated registered HTTPS origins for this service"
+        }
+      ],
+      "columns": [
+        "number",
+        "number_missing",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url",
+        "target",
+        "generic",
+        "diagnostics"
+      ]
+    },
+    {
+      "site": "vexy-generic",
+      "name": "keys-page",
+      "description": "Check sign-in and the visible create-key control",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "target",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Registered HTTPS page URL"
+        },
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Registered HTTPS page URL for programmatic calls"
+        },
+        {
+          "name": "origins",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Comma-separated registered HTTPS origins for this service"
+        }
+      ],
+      "columns": [
+        "login_required",
+        "create_key_visible"
+      ]
+    },
+    {
+      "site": "vexy-generic",
+      "name": "subscriptions",
+      "description": "Read explicitly labelled subscription information",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "target",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Registered HTTPS page URL"
+        },
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Registered HTTPS page URL for programmatic calls"
+        },
+        {
+          "name": "observation",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Include the final page relation for service diagnostics"
+        },
+        {
+          "name": "origins",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Comma-separated registered HTTPS origins for this service"
+        }
+      ],
+      "columns": [
+        "plan",
+        "plan_kind",
+        "renewal_date",
+        "trial_end_date",
+        "cancellation_date",
+        "plan_status",
+        "billing_period",
+        "price",
+        "currency",
+        "confidence",
+        "generic",
+        "diagnostics"
+      ]
+    },
+    {
+      "site": "vexy-github",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-github",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-github",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-godaddy",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-godaddy",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-godaddy",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-google",
+      "name": "invoices",
+      "description": "List Google Cloud billing documents (issue date, type, amount) for every billing account",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "billing_account",
+        "date",
+        "type",
+        "amount",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-groq",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-groq",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-groq",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-heygen",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-heygen",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-heygen",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-huggingface",
+      "name": "invoice-pdf",
+      "description": "Save one listed Hugging Face invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Listed Stripe invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 600,
+          "required": false,
+          "help": "Command timeout in seconds"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-huggingface",
+      "name": "invoices",
+      "description": "List Hugging Face invoices (Stripe number, date, amount) across all pages",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 600,
+          "required": false,
+          "help": "Command timeout in seconds"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-impact",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-impact",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-impact",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-ionos",
+      "name": "invoice-pdf",
+      "description": "Save one listed IONOS invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Listed invoice download URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-ionos",
+      "name": "invoices",
+      "description": "List IONOS invoices (number, date, total, service) across all pages",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "service",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-joker",
+      "name": "invoices",
+      "description": "List Joker.com account top-up invoices of the recent months (number, date, amount, PDF link)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "months",
+          "type": "int",
+          "default": 24,
+          "required": false,
+          "help": "Months to read, counting back from this one"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 300,
+          "required": false,
+          "help": "Command timeout in seconds (one API page per 20 orders, one header read per invoice)"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "order",
+        "pdf_url",
+        "number_missing"
+      ]
+    },
+    {
+      "site": "vexy-klingai",
+      "name": "invoices",
+      "description": "List Kling orders (purchase code, date, price, tax, channel, invoice state); never issues an invoice",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "tax",
+        "currency",
+        "product",
+        "via",
+        "invoice",
+        "number_missing"
+      ]
+    },
+    {
+      "site": "vexy-lambda",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-lambda",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-lambda",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-lemonsqueezy",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-lemonsqueezy",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-lemonsqueezy",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-linkedin",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-linkedin",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-linkedin",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-luma",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-luma",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-luma",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-magnific",
+      "name": "credits",
+      "description": "Read Magnific subscription and available credits; all columns are optional when absent",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency",
+        "plan",
+        "renews_on",
+        "price",
+        "price_currency"
+      ]
+    },
+    {
+      "site": "vexy-magnific",
+      "name": "invoice-pdf",
+      "description": "Download one Magnific invoice PDF from the same-origin billing endpoint",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "out",
+          "type": "string",
+          "default": null,
+          "required": true,
+          "help": ""
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-magnific",
+      "name": "invoices",
+      "description": "List Magnific subscription invoices; status is optional when absent",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-mailchimp",
+      "name": "invoices",
+      "description": "List Mailchimp receipts (number, date, amount, type)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "type",
+        "description"
+      ]
+    },
+    {
+      "site": "vexy-mellow",
+      "name": "invoice-pdf",
+      "description": "Save one listed Mellow document (invoice, report or certificate) as a PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Listed download URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Listed document number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        },
+        {
+          "name": "tab",
+          "type": "str",
+          "default": "reports",
+          "required": false,
+          "help": "Documents page tab (the part after #), e.g. reports"
+        },
+        {
+          "name": "source",
+          "type": "str",
+          "default": "auto",
+          "required": false,
+          "help": "auto (page JSON, then tables), api or dom"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-mellow",
+      "name": "invoices",
+      "description": "List Mellow documents: invoices, reports and acceptance certificates (number, date, type, amount)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "tab",
+          "type": "str",
+          "default": "reports",
+          "required": false,
+          "help": "Documents page tab (the part after #), e.g. reports"
+        },
+        {
+          "name": "source",
+          "type": "str",
+          "default": "auto",
+          "required": false,
+          "help": "auto (page JSON, then tables), api or dom"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "type",
+        "title",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url",
+        "source"
+      ]
+    },
+    {
+      "site": "vexy-mellow",
+      "name": "tasks",
+      "description": "List Mellow tasks (id, title, status, amount, date)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "source",
+          "type": "str",
+          "default": "auto",
+          "required": false,
+          "help": "auto (page JSON, then tables), api or dom"
+        }
+      ],
+      "columns": [
+        "id",
+        "title",
+        "status",
+        "amount",
+        "currency",
+        "date",
+        "source"
+      ]
+    },
+    {
+      "site": "vexy-meta",
+      "name": "invoices",
+      "description": "List Meta ads transactions of one ad account (VAT invoice id, date, amount, status)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "account",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Numeric ad account id (from the installation config, not stored here)"
+        },
+        {
+          "name": "business",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Numeric business id owning the ad account (optional)"
+        },
+        {
+          "name": "months",
+          "type": "int",
+          "default": 12,
+          "required": false,
+          "help": "Months to read, counting back from this one"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 600,
+          "required": false,
+          "help": "Command timeout in seconds"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "transaction",
+        "number_missing"
+      ]
+    },
+    {
+      "site": "vexy-microsoft",
+      "name": "invoices",
+      "description": "List Microsoft 365 invoices of the recent months (number, date, amount, status)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "months",
+          "type": "int",
+          "default": 24,
+          "required": false,
+          "help": "Months to read, counting back from this one"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "type"
+      ]
+    },
+    {
+      "site": "vexy-midjourney",
+      "name": "invoice-pdf",
+      "description": "Save one listed Midjourney invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Listed Stripe invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 600,
+          "required": false,
+          "help": "Command timeout in seconds"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-midjourney",
+      "name": "invoices",
+      "description": "List Midjourney invoices (number, payment date, amount) from its billing portal",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 600,
+          "required": false,
+          "help": "Command timeout in seconds"
+        }
+      ],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-mistral",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-mistral",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-mistral",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-moonshot",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-moonshot",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-moonshot",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-myfonts",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-myfonts",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-myfonts",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-nlpcloud",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-nlpcloud",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-nlpcloud",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-nordaccount",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-nordaccount",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-nordaccount",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-nounproject",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-nounproject",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-nounproject",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-openai",
+      "name": "credits",
+      "description": "Read purchased credit balance and currency",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-openai",
+      "name": "invoice-pdf",
+      "description": "Download one billing invoice to an exclusive output file",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Stripe invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number from the invoices list"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute output PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-openai",
+      "name": "invoices",
+      "description": "List downloadable billing invoices",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-openrouter",
+      "name": "credits",
+      "description": "Read purchased credit balance and currency",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-openrouter",
+      "name": "invoice-pdf",
+      "description": "Download one billing invoice to an exclusive output file",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Stripe invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number from the invoices list"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute output PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-openrouter",
+      "name": "invoices",
+      "description": "List downloadable billing invoices",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-opper",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-opper",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-opper",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-paddle",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-paddle",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-paddle",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-paypal",
+      "name": "statement-download",
+      "description": "Wait for the operator’s export download (UNVERIFIED-LIVE)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "downloaded",
+        "filename",
+        "source_origin"
+      ]
+    },
+    {
+      "site": "vexy-paypal",
+      "name": "statement-page",
+      "description": "Open the export page for a human-selected period (UNVERIFIED-LIVE)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "month",
+          "type": "string",
+          "default": null,
+          "required": true,
+          "help": "Period to select manually, YYYY-MM"
+        }
+      ],
+      "columns": [
+        "month"
+      ]
+    },
+    {
+      "site": "vexy-perplexity",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-perplexity",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-perplexity",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-pika",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-pika",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-pika",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-qt",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-qt",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-qt",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-replicate",
+      "name": "credits",
+      "description": "Read the unused prepaid credit and the open invoice balance of that organisation",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "unused_credit",
+        "outstanding_balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-replicate",
+      "name": "invoices",
+      "description": "List the Replicate usage invoices of the organisation the billing page shows (id, period start, total, status, page link)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "period_end",
+        "amount",
+        "currency",
+        "status",
+        "type",
+        "url",
+        "number_missing"
+      ]
+    },
+    {
+      "site": "vexy-runway",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-runway",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-runway",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "automation-config",
+      "description": "Read sensitive automation settings, including the PIN. Keep output local.",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "document_address",
+        "whitelist",
+        "pin"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "cash-documents",
+      "description": "Read the cash documents SaldeoSMART lists for one month: the month its shared period filter shows (column period)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "saldeo_id",
+        "period",
+        "number",
+        "date",
+        "type",
+        "contractor",
+        "amount"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "contractor-add",
+      "description": "Check for a duplicate or explicitly add a contractor",
+      "access": "write",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": ""
+        },
+        {
+          "name": "short_name",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": ""
+        },
+        {
+          "name": "country",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": ""
+        },
+        {
+          "name": "contractor_type",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": ""
+        },
+        {
+          "name": "address",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "postal_code",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "city",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "contact_person",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "bank_name",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "apply",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "help": "Apply the change. The default preview never submits a form."
+        }
+      ],
+      "columns": [
+        "saldeo_id",
+        "name",
+        "short_name",
+        "verified",
+        "outcome"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "contractor-update",
+      "description": "Preview or explicitly update a contractor’s basic data by ID",
+      "access": "write",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "saldeo_id",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": ""
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": ""
+        },
+        {
+          "name": "short_name",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": ""
+        },
+        {
+          "name": "country",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": ""
+        },
+        {
+          "name": "contractor_type",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": ""
+        },
+        {
+          "name": "address",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "postal_code",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "city",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "apply",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "help": "Apply the change. The default preview never submits a form."
+        }
+      ],
+      "columns": [
+        "saldeo_id",
+        "name",
+        "short_name",
+        "verified",
+        "outcome"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "contractors",
+      "description": "Read the complete SaldeoSMART contractor list",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "resolve-details",
+          "type": "boolean",
+          "default": true,
+          "required": false,
+          "help": "Open details only when needed to obtain a contractor ID or country"
+        }
+      ],
+      "columns": [
+        "saldeo_id",
+        "name",
+        "short_name",
+        "nip",
+        "country",
+        "address",
+        "email"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "document-fill",
+      "description": "Verify an exact supplier suggestion for one document or explicitly apply it",
+      "access": "write",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "doc_id",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": ""
+        },
+        {
+          "name": "contractor",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": ""
+        },
+        {
+          "name": "apply",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "help": "Apply the change. The default preview never submits a form."
+        }
+      ],
+      "columns": [
+        "doc_id",
+        "before",
+        "after",
+        "verified",
+        "outcome",
+        "suggestion_exists"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "documents",
+      "description": "Read the complete SaldeoSMART document archive (document search page)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "only-missing-contractor",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "help": "Return documents with an empty contractor field"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 900,
+          "required": false,
+          "help": "Command timeout in seconds (the archive pages 100 documents at a time)"
+        }
+      ],
+      "columns": [
+        "doc_id",
+        "number",
+        "date",
+        "period",
+        "type",
+        "contractor",
+        "file_name"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "financial-results",
+      "description": "Read the monthly financial summary (revenue, costs, result) of the year the page shows and the years before it",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "years",
+          "type": "int",
+          "default": 1,
+          "required": false,
+          "help": "Years to read: the one the page shows, then back one year at a time (the filter is put back)"
+        }
+      ],
+      "columns": [
+        "period",
+        "revenue",
+        "costs",
+        "result",
+        "cumulative",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "sales-invoices",
+      "description": "Read the sales invoices issued in SaldeoSMART for the month the list shows and the months before it",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "type",
+          "type": "str",
+          "default": "all",
+          "required": false,
+          "help": "List filter: all, invoice, advance, correction, advance-correction, proforma"
+        },
+        {
+          "name": "months",
+          "type": "int",
+          "default": 1,
+          "required": false,
+          "help": "Months to read: the one the list shows, then back one month at a time (the filter is put back)"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 900,
+          "required": false,
+          "help": "Command timeout in seconds"
+        }
+      ],
+      "columns": [
+        "saldeo_id",
+        "number",
+        "issue_date",
+        "sale_date",
+        "contractor",
+        "net",
+        "gross",
+        "currency",
+        "status"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "statements",
+      "description": "Read the bank statements SaldeoSMART lists for one month: the month its shared period filter shows (column period)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "saldeo_id",
+        "period",
+        "number",
+        "name",
+        "added",
+        "account_suffix",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "tasks",
+      "description": "Read the tasks and requests from the accounting office",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "saldeo_id",
+        "title",
+        "status",
+        "created",
+        "due",
+        "author",
+        "assignee"
+      ]
+    },
+    {
+      "site": "vexy-sonnox",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-sonnox",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-sonnox",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-stripe",
+      "name": "invoice-pdf",
+      "description": "Download one Stripe-hosted invoice PDF",
+      "access": "read",
+      "strategy": "public",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Stripe-hosted invoice URL; alternatively use VEXY_INVOICE_URL"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-supabase",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-supabase",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-supabase",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-tavily",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-tavily",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-tavily",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-techivation",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-techivation",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-techivation",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-together",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-together",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-together",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-vagon",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-vagon",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-vagon",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-waproduction",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-waproduction",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-waproduction",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-wavespeed",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-wavespeed",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-wavespeed",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-webflow",
+      "name": "invoice-pdf",
+      "description": "Save one listed Webflow invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Listed Stripe PDF URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-webflow",
+      "name": "invoices",
+      "description": "List Webflow invoices of every workspace (number, date, total, workspace)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "workspace",
+        "number_missing",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-webshare",
+      "name": "invoices",
+      "description": "List Webshare payment transactions (transaction id, date, amount, status, plan)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "reason",
+        "number_missing"
+      ]
+    },
+    {
+      "site": "vexy-wise",
+      "name": "statement-download",
+      "description": "Wait for the operator’s export download (UNVERIFIED-LIVE)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "downloaded",
+        "filename",
+        "source_origin"
+      ]
+    },
+    {
+      "site": "vexy-wise",
+      "name": "statement-page",
+      "description": "Open the export page for a human-selected period (UNVERIFIED-LIVE)",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "month",
+          "type": "string",
+          "default": null,
+          "required": true,
+          "help": "Period to select manually, YYYY-MM"
+        }
+      ],
+      "columns": [
+        "month"
+      ]
+    },
+    {
+      "site": "vexy-xai",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-xai",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-xai",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-zenhub",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-zenhub",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-zenhub",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    },
+    {
+      "site": "vexy-zoom",
+      "name": "credits",
+      "description": "Read the visible credit balance when available",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "balance",
+        "currency"
+      ]
+    },
+    {
+      "site": "vexy-zoom",
+      "name": "invoice-pdf",
+      "description": "Save one invoice PDF",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "url",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice URL"
+        },
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Invoice number"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    {
+      "site": "vexy-zoom",
+      "name": "invoices",
+      "description": "List visible billing document links",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [],
+      "columns": [
+        "number",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "pdf_url"
+      ]
+    }
+  ]
+}

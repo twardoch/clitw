@@ -41,12 +41,25 @@ OpenCLI 2.1 can skip an entry that delegates registration to a helper because it
 
 ## Vexy billing and statements
 
-[Vexy 0.1.0](https://github.com/vexyart/vexy-opencli-plugins/tree/8ba78f29a75f3c8b595fda5eab36bd5987d97fc5) is one optional JavaScript plugin. The tested revision adds 222 commands across 84 sites. The bundled catalog stays unchanged. Use OpenCLI 2.1.0 and connect Browser Bridge to the Chrome profile you intend to use for billing.
+Vexy is one optional JavaScript plugin. clitwy pins [1.0.2 plus the unreleased Mellow adapter](https://github.com/vexyart/vexy-opencli-plugins/tree/2cae572f9342c3241af3ce40e7bd9313f1b5950b). That revision adds 225 commands across 85 sites: 222 reads and the three SaldeoSMART writes. The published 1.0.2 package has 222 commands and no `vexy-mellow`. Use OpenCLI 2.1.0 and connect Browser Bridge to the Chrome profile you intend to use for billing.
 
-1. Check `clitwy opencli plugin ls` for an existing `vexy` installation. For the tested revision, extract the linked source to a persistent directory, review it and run `clitwy opencli plugin install .` there. No TypeScript build is needed. OpenCLI links the directory and may install dependencies in it.
+clitwy packages an offline inventory of that revision. It lists every site and command with its access level and arguments without starting OpenCLI. The bundled provider catalog stays unchanged, and runtime discovery still decides what runs.
+
+```sh
+clitwy opencli vexy vexy-mellow
+clitwy --json opencli vexy vexy-mellow
+```
+
+`clitwy opencli vexy` without a site lists all 225 commands. Python callers use `clitwy.api.vexy_commands("vexy-mellow")`.
+
+1. Check `clitwy opencli plugin ls` for an existing `vexy` installation. For the pinned revision, extract the linked source to a persistent directory, review it and run `clitwy opencli plugin install .` there. No TypeScript build is needed. OpenCLI links the directory and may install dependencies in it.
 1. Alternatively, `clitwy opencli plugin install github:vexyart/vexy-opencli-plugins` installs the current upstream branch. Use `clitwy opencli plugin update vexy` to update that installation. Remove either installation with `clitwy opencli plugin rm vexy`.
 1. Run `clitwy opencli commands vexy-openai` and inspect `clitwy opencli run vexy-openai invoices --help`. The plugin name is `vexy`, while the site name includes the provider.
 1. Choose a connected browser profile explicitly. Replace `office` with its alias in `clitwy profile add opencli:vexy-openai billing --opencli-profile office`. Check the signed-in account before running `clitwy --profile billing opencli run vexy-openai invoices`. Repeat the mapping for each site.
+
+Each call is limited to 30 seconds unless the command waits longer. Readers with a `--timeout` argument, such as `vexy-aws invoices`, get their own limit plus 30 seconds. Wise and PayPal statement downloads get 90 seconds. Mellow `invoices` and `tasks` get 60 seconds and `invoice-pdf` gets 90.
+
+`vexy-mellow` reads a client company account at Mellow: `invoices` lists invoices, reports and acceptance certificates, `tasks` lists tasks and `invoice-pdf` saves one listed document. It was written without a signed-in session, so check its first results against the site.
 
 Sites offer different operations. Inspect `invoice-pdf --help` for the required reference and use an absolute output path in an existing directory. Keep signed links out of shell history by supplying `VEXY_INVOICE_URL` through a secret manager where supported. For Wise or PayPal, open `statement-page` with `--month YYYY-MM`, select the period manually and start `statement-download` before triggering the export in Chrome.
 

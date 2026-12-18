@@ -59,6 +59,13 @@ def info(name: str) -> dict:
     return CatalogService().info(resolve(name).id)
 
 
+def vexy_commands(site: str | None = None) -> list[dict]:
+    """Return the pinned Vexy OpenCLI plugin's commands offline, optionally for one site."""
+    from .backends.opencli.plugins import vexy_commands as rows
+
+    return rows(site)
+
+
 def install(name: str, **options) -> Job:
     from .services.install_service import change
 

@@ -3,12 +3,17 @@
 
 import json
 import sys
+import tomllib
+from importlib.resources import files
 from pathlib import Path
 
 import pytest
+from typer.testing import CliRunner
 
-from clitwy.backends.opencli import OpenCLIBackend, runtime
-from clitwy.core.errors import WriteBlocked
+from clitwy import api
+from clitwy.backends.opencli import OpenCLIBackend, plugins, runtime
+from clitwy.cli import app
+from clitwy.core.errors import Unconfigured, WriteBlocked
 from clitwy.core.models import Profile
 from clitwy.secrets.profiles import save_profile
 
@@ -75,3 +80,58 @@ def test_vexy_when_inherited_secrets_then_mask_discovery_and_output(
 def test_vexy_when_write_then_require_permission(vexy: OpenCLIBackend) -> None:
     with pytest.raises(WriteBlocked, match="--allow-write"):
         vexy.run_plugin("vexy-saldeo", "contractor-add", ["--apply=true"])
+
+
+def test_vexy_inventory_when_loaded_then_cover_pinned_sites_and_writes() -> None:
+    inventory = plugins.vexy()
+    pins = tomllib.loads(files("clitwy").joinpath("catalog/pins.toml").read_text(encoding="utf-8"))
+    pin = pins["opencli-plugins"]["vexy-opencli-plugins"]
+    assert inventory["source"]["commit"] == pin["source_commit"]
+    assert inventory["version"] == pin["version"] and inventory["npm"] == pin["npm"]
+    sites = plugins.vexy_sites()
+    assert len(sites) == 85 and sum(map(len, sites.values())) == 225
+    assert sites["vexy-mellow"] == ["invoice-pdf", "invoices", "tasks"]
+    writes = {(row["site"], row["name"]) for row in plugins.vexy_commands() if row["access"] != "read"}
+    assert writes == {("vexy-saldeo", name) for name in ("contractor-add", "contractor-update", "document-fill")}
+    assert all(row["access"] in {"read", "write"} for row in plugins.vexy_commands())
+
+
+def test_vexy_commands_when_site_filtered_then_exact_and_validated() -> None:
+    rows = plugins.vexy_commands("vexy-mellow")
+    assert [row["name"] for row in rows] == ["invoice-pdf", "invoices", "tasks"]
+    assert {arg["name"] for arg in rows[0]["args"]} >= {"number", "out", "url"}
+    assert plugins.vexy_commands("vexy-nope") == []
+    assert api.vexy_commands("vexy-mellow") == rows
+    with pytest.raises(Unconfigured):
+        plugins.vexy_commands("bad site")
+
+
+@pytest.mark.parametrize(
+    ("site", "command", "args", "expected"),
+    [
+        ("vexy-wise", "statement-download", [], 90),
+        ("vexy-mellow", "invoice-pdf", ["--number", "DEMO-1"], 90),
+        ("vexy-aws", "invoices", [], 330),
+        ("vexy-aws", "invoices", ["--timeout", "60"], 90),
+        ("vexy-aws", "invoices", ["--timeout=5"], 35),
+        ("vexy-aws", "invoices", ["--timeout", "99999"], 3600),
+        ("vexy-aws", "invoices", ["--timeout", "soon"], 330),
+        ("vexy-openai", "invoices", ["--timeout", "600"], 30),
+        ("other", "anything", [], 30),
+    ],
+)
+def test_timeout_when_command_known_then_allow_its_wait(
+    site: str, command: str, args: list[str], expected: float
+) -> None:
+    assert plugins.timeout(site, command, args) == expected
+
+
+def test_vexy_cli_when_listing_then_offline_rows(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(runtime, "command", lambda: pytest.fail("the inventory must not start OpenCLI"))
+    cli = CliRunner()
+    rows = json.loads(cli.invoke(app, ["--json", "opencli", "vexy", "vexy-mellow"]).stdout)
+    assert [row["name"] for row in rows] == ["invoice-pdf", "invoices", "tasks"]
+    assert rows[1]["access"] == "read" and rows[1]["args"] == ["tab", "source"]
+    text = cli.invoke(app, ["opencli", "vexy"])
+    assert text.exit_code == 0 and "vexy-saldeo contractor-add\twrite" in text.stdout
+    assert cli.invoke(app, ["opencli", "vexy", "vexy-nope"]).exit_code != 0

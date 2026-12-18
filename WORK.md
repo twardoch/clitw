@@ -4,6 +4,12 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-12-18 — Vexy inventory and Mellow
+
+Pinned Vexy 1.0.2 plus the unreleased Mellow adapter at 2cae572. The published 1.0.2 package lacks it. The revision adds the read-only `vexy-mellow` site (`invoices`, `tasks`, `invoice-pdf`). `scripts/importers/vexy.py` exported the pinned commit with `git archive` and loaded every root module through OpenCLI 2.1.0's own registry in Node: 85 sites and 225 commands, with the three SaldeoSMART writes as the only writes. `clitwy opencli vexy` and `clitwy.api.vexy_commands()` read the packaged inventory without starting OpenCLI. `run_plugin` now takes per-command limits from it: a command's own `--timeout` plus 30 seconds (at most an hour), 90 seconds for Wise and PayPal statement downloads, 60 for Mellow `invoices` and `tasks` and 90 for `invoice-pdf`. The bundled provider catalog is unchanged. No site was contacted. Mellow is untested against a signed-in account (L4-12), and the pinned commit is local until the plugin repository is pushed.
+
+`bash test.sh` on this commit alone passed 616 tests with 69 deselected, the wheel audit of 719 providers, the dashboard and 75 installed examples. Strict ProperDocs and Ruff passed.
+
 ## 2026-12-18 — Fizen
 
 Added `mcp:fizen` and `openapi:fizen`. Verified the live MCP 401 challenge and OAuth metadata. In an isolated home, installed both presets and listed 43 commands from the live schema. The two bundle payment initiation routes use top-level arrays, which the current adapter omits. A loopback wrapper using the catalog headers sent both dummy credentials and the AIS operation type to `GET /banks/list`. Browser consent and authenticated production access remain untested.

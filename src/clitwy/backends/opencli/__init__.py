@@ -30,7 +30,7 @@ from clitwy.core.registry import records, registry_dir
 from clitwy.runtimes import chrome, node
 from clitwy.secrets.profiles import get_profile, resolve_env
 
-from . import runtime
+from . import plugins, runtime
 
 
 def installed(provider: Provider, row: dict) -> bool:
@@ -209,10 +209,8 @@ class OpenCLIBackend(ManagedBackend):
             raise WriteBlocked("OpenCLI help does not confirm the listed command and access")
         if args == ["--help"]:
             return help_result
-        if command == "statement-download" and site in {"vexy-wise", "vexy-paypal"}:
-            # Vexy waits up to 60 seconds for the operator to start the export.
-            return self._invoke(provider, selected, [site, command, *args], timeout=90)
-        return self._invoke(provider, selected, [site, command, *args])
+        # Vexy statement downloads wait for the operator; some readers take a --timeout.
+        return self._invoke(provider, selected, [site, command, *args], timeout=plugins.timeout(site, command, args))
 
     def plugin(self, action: str, args: list[str]) -> RunResult:
         actions = {"install": "install", "ls": "list", "rm": "uninstall", "update": "update"}

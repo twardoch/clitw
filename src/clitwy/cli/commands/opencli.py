@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 
 import typer
 
-from clitwy.backends.opencli import OpenCLIBackend
+from clitwy.backends.opencli import OpenCLIBackend, plugins
 from clitwy.core.models import RunResult
 
 from ..output import emit
@@ -26,6 +26,23 @@ def plugin(
 def commands(ctx: typer.Context, site: Annotated[str | None, typer.Argument()] = None) -> None:
     """List plugin and user commands, optionally for one exact site."""
     rows = OpenCLIBackend().commands(site)
+    if ctx.obj["json"] or ctx.obj["md"]:
+        emit(ctx, rows)
+    else:
+        for row in rows:
+            typer.echo(f"{row['site']} {row['name']}\t{row['access']}")
+
+
+@app.command()
+def vexy(ctx: typer.Context, site: Annotated[str | None, typer.Argument()] = None) -> None:
+    """List the pinned Vexy plugin's sites and commands offline, optionally for one site."""
+    rows = [
+        {key: row[key] for key in ("site", "name", "access", "description")}
+        | {"args": [arg["name"] for arg in row["args"]]}
+        for row in plugins.vexy_commands(site)
+    ]
+    if site is not None and not rows:
+        raise typer.BadParameter(f"{site} is not a Vexy site", param_hint="SITE")
     if ctx.obj["json"] or ctx.obj["md"]:
         emit(ctx, rows)
     else:
