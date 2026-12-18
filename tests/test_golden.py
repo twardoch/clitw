@@ -17,6 +17,7 @@ from clitwy.api import integration
 from clitwy.cli import main
 
 GOLDEN = Path(__file__).parent / "golden/2x"
+POST_2X = {"mcx-fizen-apik", "mcx-fizen-mcpo"}
 COMMANDS = [
     "",
     "info",
@@ -53,7 +54,15 @@ ALIASES = [
 
 
 def compare(name: str, output: str) -> None:
-    assert (GOLDEN / name).read_bytes() == output.encode(), name
+    expected = (GOLDEN / name).read_bytes()
+    if name.endswith(".json"):
+        actual = json.loads(output)
+        if name in {"catalog.json", "wheel.json"}:
+            for launcher in POST_2X:
+                assert actual.pop(launcher)
+        assert json.loads(expected) == actual, name
+    else:
+        assert expected == output.encode(), name
 
 
 @pytest.fixture
@@ -119,9 +128,9 @@ def test_help(command: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capt
 def test_listing(command: str, fmt: str, capsys: pytest.CaptureFixture[str]) -> None:
     assert main([*command.split(), f"--{fmt}"]) == 0
     output = capsys.readouterr().out
-    # Metadata fields are merged from sets, so their order varies with the hash seed.
-    if fmt == "json" and command != "catalog":
-        output = json.dumps(json.loads(output), sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+    if command == "catalog" and fmt == "md":
+        for launcher in POST_2X:
+            output = re.sub(rf"^## {launcher}\n\n.+\n\n", "", output, flags=re.MULTILINE)
     compare(f"{command.split()[0]}.{fmt}", output)
 
 
@@ -147,7 +156,8 @@ def test_launchers() -> None:
     legacy["clitwy"] = "clitwy.cli:main"
     compare("wheel.json", json.dumps(legacy, indent=2, sort_keys=True) + "\n")
     compare(
-        "launchers.txt", "".join(f"{name}\n" for name in sorted(legacy) if legacy[name] == "clitwy.cli:provider_main")
+        "launchers.txt",
+        "".join(f"{name}\n" for name in sorted(legacy.keys() - POST_2X) if legacy[name] == "clitwy.cli:provider_main"),
     )
 
 

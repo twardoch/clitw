@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1] / "src/clitwy"
 # Pinned revision of the four legacy inputs, also used as their snapshot timestamp.
 SOURCE = {"commit": "4a09c6f8371b34c002eeedbbc129343deb54c9ec", "generated_at": "2026-12-13T15:44:55Z"}
 
+FIZEN_SOURCE = {"version": "2026-12-18", "generated_at": "2026-12-18T14:37:00Z"}
+
 
 def authentication(backend: str, row: dict) -> list[dict]:
     if backend == "mcp":
@@ -36,6 +38,7 @@ def convert(backend: str, name: str, row: dict) -> dict:
     if backend == "openapi":
         install["spec"] = install.pop("source")
     enabled = backend == "mcp" or bool(row["base"])
+    source = FIZEN_SOURCE if name in {"mcx-fizen-mcpo", "mcx-fizen-apik"} else SOURCE
     provider = Provider(
         id=f"{backend}:{name[4:].rsplit('-', 1)[0]}",
         name=name,
@@ -43,7 +46,7 @@ def convert(backend: str, name: str, row: dict) -> dict:
         kind={"cli", "mcp"} if backend == "mcp" else {"cli"},
         description=install.pop("description"),
         docs=install.pop("docs", None),
-        source=dict(SOURCE, origin=f"{backend}/catalog.json"),
+        source=dict(source, origin=f"{backend}/catalog.json"),
         auth=authentication(backend, row),
         install=install,
         launchers=[name] if enabled else [],

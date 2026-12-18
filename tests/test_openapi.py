@@ -88,8 +88,8 @@ def install(base, name="sample"):
 
 def test_public_catalog_when_offline_then_all_bindings_are_safe():
     data = catalog()
-    assert len(data) == 258
-    assert sum(bool(tool.base) for tool, _ in providers().values()) == 236
+    assert len(data) == 259
+    assert sum(bool(tool.base) for tool, _ in providers().values()) == 237
     from clitwy.migrate.upgrade import RETIRED
 
     assert len(RETIRED) == 14 and not (set(RETIRED) & data.keys())

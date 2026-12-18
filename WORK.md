@@ -4,6 +4,12 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-12-18 — Fizen
+
+Added `mcp:fizen` and `openapi:fizen`. Verified the live MCP 401 challenge and OAuth metadata. In an isolated home, installed both presets and listed 43 commands from the live schema. The two bundle payment initiation routes use top-level arrays, which the current adapter omits. A loopback wrapper using the catalog headers sent both dummy credentials and the AIS operation type to `GET /banks/list`. Browser consent and authenticated production access remain untested.
+
+Fixed nine baseline formatting failures by comparing parsed catalog data and restoring escaped Markdown fixtures. `bash test.sh` passed 604 tests, with 69 deselected, plus the wheel audit, dashboard and 73 installed examples. Strict ProperDocs, CLI help, Python catalog checks, Ruff and independent review passed.
+
 ## 2026-12-14 — installed launcher and Bun discovery
 
 Reproduced the missing `jsonc_document` import in an older editable Python 3.13 installation. Restored the declared dependency and verified a separate editable uv tool installation with all 54 packages compatible. The next failure came from checking only npm when the active OpenCLI package was installed by Bun.

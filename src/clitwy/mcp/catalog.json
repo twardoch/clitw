@@ -129,6 +129,13 @@
 		"docs": "https://github.com/firecrawl/firecrawl-mcp-server",
 		"url": "https://mcp.firecrawl.dev/v2/mcp"
 	},
+	"mcx-fizen-mcpo": {
+		"legacy": "mcx-fizen",
+		"auth_mode": "oauth",
+		"description": "Access company accounts and transactions through Fizen MCP.",
+		"docs": "https://fizen.com/docs",
+		"url": "https://company.fizen.com/mcp"
+	},
 	"mcx-gmail-mcpo": {
 		"legacy": "mcx-gmail",
 		"auth_mode": "oauth",

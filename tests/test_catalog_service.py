@@ -29,12 +29,15 @@ def test_conversion_preserves_presets_metadata_and_probes(tmp_path: Path) -> Non
 
     subprocess.run([sys.executable, "scripts/convert_catalog.py", str(tmp_path)], cwd=ROOT, check=True)
     for artifact in ("sources/mcp.json", "sources/openapi.json", "pricing.yaml", "health.json", "providers.json"):
-        assert (tmp_path / "catalog" / artifact).read_bytes() == (PACKAGE / "catalog" / artifact).read_bytes()
+        load = json.loads if artifact.endswith(".json") else yaml.safe_load
+        assert load((tmp_path / "catalog" / artifact).read_bytes()) == load(
+            (PACKAGE / "catalog" / artifact).read_bytes()
+        )
     providers = load_catalog(include_user=False)
     metadata = yaml.safe_load((PACKAGE / "services.yaml").read_text())
     recipes = health.catalog()
     assert json.loads((tmp_path / "catalog/health.json").read_bytes()) == recipes
-    for backend, count in (("mcp", 140), ("openapi", 258)):
+    for backend, count in (("mcp", 141), ("openapi", 259)):
         path = f"{backend}/catalog.json"
         old = json.loads((PACKAGE / path).read_bytes())
         assert len(old) == count
@@ -46,6 +49,19 @@ def test_conversion_preserves_presets_metadata_and_probes(tmp_path: Path) -> Non
             assert provider.tags == metadata[name]["tags"]
             assert provider.description == metadata[name].get("info", row["description"])
             assert bool(provider.launchers) == (backend == "mcp" or bool(row["base"]))
+
+
+def test_fizen_authentication() -> None:
+    providers = load_catalog(include_user=False)
+    mcp = providers["mcp:fizen"]
+    assert mcp.launchers == ["mcx-fizen-mcpo"]
+    assert mcp.install.url == "https://company.fizen.com/mcp"
+    assert mcp.install.auth_mode == "oauth"
+    api = providers["openapi:fizen"]
+    assert api.launchers == ["mcx-fizen-apik"]
+    assert api.install.spec == "https://fizen.com/docs/openapi.json"
+    assert api.install.base == "https://api.app.fizen.com"
+    assert api.install.auth == "apiKey:env:FIZEN_API_KEY,token:env:FIZEN_TOKEN"
 
 
 def test_overlay_custom_provider_and_note(tmp_path: Path) -> None:

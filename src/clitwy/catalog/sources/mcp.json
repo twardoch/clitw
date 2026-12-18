@@ -432,6 +432,32 @@
 		"legacy_names": ["mcx-firecrawl"]
 	},
 	{
+		"id": "mcp:fizen",
+		"name": "mcx-fizen-mcpo",
+		"backend": "mcp",
+		"kind": ["cli", "mcp"],
+		"description": "Access company accounts and transactions through Fizen MCP.",
+		"docs": "https://fizen.com/docs",
+		"source": {
+			"origin": "mcp/catalog.json",
+			"version": "2026-12-18",
+			"generated_at": "2026-12-18T14:37:00Z"
+		},
+		"auth": [
+			{
+				"kind": "oauth",
+				"flow": "mcp2cli"
+			}
+		],
+		"install": {
+			"backend": "mcp",
+			"url": "https://company.fizen.com/mcp",
+			"auth_mode": "oauth"
+		},
+		"launchers": ["mcx-fizen-mcpo"],
+		"legacy_names": ["mcx-fizen"]
+	},
+	{
 		"id": "mcp:gmail",
 		"name": "mcx-gmail-mcpo",
 		"backend": "mcp",

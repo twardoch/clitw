@@ -6,7 +6,7 @@ this_file: README.md
 
 Find a provider, install it and give a coding agent access to the same tools you use in your terminal. The shell, Python API and optional browser interface share one catalog and installation directory.
 
-This checkout contains the 3.x development version. Use Python 3.12 or later. In the repository root, install the checkout with `uv tool install .` or include the browser interface with `uv tool install '.[gui]'`. Upgrading from 2.x? [Restore your existing launchers](src_docs/md/migration.md) before using them.
+This checkout contains clitwy 3.x. Use Python 3.12 or later. In the repository root, install the checkout with `uv tool install .` or include the browser interface with `uv tool install '.[gui]'`. Upgrading from 2.x? [Restore your existing launchers](src_docs/md/migration.md) before using them.
 
 For an editable checkout, run `uv tool install --editable '.[gui]'` from the repository root. After a dependency change, run `uv tool install --reinstall --editable '.[gui]'` to refresh the isolated environment. Check `command -v clitwy` if an older launcher still runs.
 

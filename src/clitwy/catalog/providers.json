@@ -714,6 +714,44 @@
     }
   },
   {
+    "id": "mcp:fizen",
+    "name": "mcx-fizen-mcpo",
+    "backend": "mcp",
+    "kind": [
+      "cli",
+      "mcp"
+    ],
+    "description": "Access company accounts and transactions through Fizen MCP.",
+    "docs": "https://fizen.com/docs",
+    "source": {
+      "origin": "mcp/catalog.json",
+      "version": "2026-12-18",
+      "generated_at": "2026-12-18T14:37:00Z"
+    },
+    "auth": [
+      {
+        "kind": "oauth",
+        "flow": "mcp2cli"
+      }
+    ],
+    "install": {
+      "backend": "mcp",
+      "url": "https://company.fizen.com/mcp",
+      "auth_mode": "oauth"
+    },
+    "launchers": [
+      "mcx-fizen-mcpo"
+    ],
+    "legacy_names": [
+      "mcx-fizen"
+    ],
+    "tags": [
+      "finance",
+      "banking"
+    ],
+    "homepage": "https://company.fizen.com/"
+  },
+  {
     "id": "mcp:gmail",
     "name": "mcx-gmail-mcpo",
     "backend": "mcp",
@@ -9537,6 +9575,53 @@
       "unit": "credits",
       "url": "https://api.fish.audio/wallet/self/api-credit"
     }
+  },
+  {
+    "id": "openapi:fizen",
+    "name": "mcx-fizen-apik",
+    "backend": "openapi",
+    "kind": [
+      "cli"
+    ],
+    "description": "Access bank account data and initiate payments with Fizen Open Banking.",
+    "source": {
+      "origin": "openapi/catalog.json",
+      "version": "2026-12-18",
+      "generated_at": "2026-12-18T14:37:00Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "FIZEN_API_KEY"
+      },
+      {
+        "kind": "api_key",
+        "env": "FIZEN_TOKEN"
+      }
+    ],
+    "install": {
+      "backend": "openapi",
+      "spec": "https://fizen.com/docs/openapi.json",
+      "base": "https://api.app.fizen.com",
+      "auth": "apiKey:env:FIZEN_API_KEY,token:env:FIZEN_TOKEN",
+      "probe": {
+        "method": "GET",
+        "route": "/fizen-consents/consents",
+        "arguments": []
+      }
+    },
+    "launchers": [
+      "mcx-fizen-apik"
+    ],
+    "legacy_names": [
+      "mcx-fizen-api"
+    ],
+    "tags": [
+      "finance",
+      "banking",
+      "payments"
+    ],
+    "homepage": "https://fizen.com/docs"
   },
   {
     "id": "openapi:fly",

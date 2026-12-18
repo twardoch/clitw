@@ -4,7 +4,9 @@ this_file: CHANGELOG.md
 
 # Changelog
 
-## Unreleased
+## 3.0.0
+
+- Added Fizen company MCP with OAuth (`mcx-fizen-mcpo`) and Fizen Open Banking (`mcx-fizen-apik`) with `FIZEN_API_KEY` and `FIZEN_TOKEN`.
 
 - OpenCLI commands can use a pinned Bun installation on PATH when npm lacks the package, even when the desktop launcher appears first. npm installations still take precedence.
 

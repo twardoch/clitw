@@ -380,6 +380,12 @@ mcx-fireworks-apik:
   pricing_url: https://fireworks.ai/pricing
 mcx-fish-apik:
   tags: [audio, speech]
+mcx-fizen-apik:
+  tags: [finance, banking, payments]
+  url: https://fizen.com/docs
+mcx-fizen-mcpo:
+  tags: [finance, banking]
+  url: https://company.fizen.com/
 mcx-fly-apik:
   tags: [cloud, infrastructure]
   pricing_url: https://docs.fly.io/about/pricing

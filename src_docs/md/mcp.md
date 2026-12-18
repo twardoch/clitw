@@ -36,3 +36,16 @@ Replace the illustrative URL before importing. Set `--bin-dir` to choose where t
 ## Authentication
 
 Names ending in `-mcp` use anonymous access, `-mcpk` needs a key and `-mcpo` uses OAuth. Configure the [selected profile](profiles.md) first. For example, Octen reads `OCTEN_API_KEY`. Its monitor-list check tests access to a monitor read. It cannot establish the remaining search balance.
+
+## Fizen company accounts
+
+Inspect and register the company MCP server.
+
+```sh
+mcx install mcp:fizen
+mcx info mcp:fizen
+```
+
+Run `mcx mcp login mcx-fizen-mcpo` and approve access in your browser. Then run `mcx run mcp:fizen --list` to see the tools available to your account.
+
+For the separate bank data and payments API, see [Fizen Open Banking](openapi.md#fizen-open-banking).

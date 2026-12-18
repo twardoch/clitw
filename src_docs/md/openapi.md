@@ -14,6 +14,18 @@ clitwy run openapi:archive-wayback get-wayback-v1-available --help
 
 To query the live archive, replace `--help` with `--url` and a public URL. Read `archived_snapshots.closest.timestamp` and `url` in the response. An empty `archived_snapshots` means there was no matching capture.
 
+## Fizen Open Banking
+
+```sh
+mcx info openapi:fizen
+```
+
+Run `mcx install openapi:fizen` to fetch the [Fizen schema](https://fizen.com/docs/openapi.json). See available commands with `mcx run openapi:fizen --list`. The current list omits the two bundle payment initiation routes.
+
+The `mcx-fizen-apik` launcher targets production at `https://api.app.fizen.com`. Before making requests, set `FIZEN_API_KEY` for the `apiKey` header and `FIZEN_TOKEN` for the `token` header. [Fizen requires a registered source IP](https://fizen.com/docs) in production. To list banks that support account information, run `mcx run openapi:fizen banks-list --operation-type AIS`.
+
+For browser sign-in, see [Fizen company accounts](mcp.md#fizen-company-accounts).
+
 ## Other schemas
 
 ```sh

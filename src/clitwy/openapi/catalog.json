@@ -996,6 +996,18 @@
 		},
 		"legacy": ["mcx-fish"]
 	},
+	"mcx-fizen-apik": {
+		"source": "https://fizen.com/docs/openapi.json",
+		"base": "https://api.app.fizen.com",
+		"auth": "apiKey:env:FIZEN_API_KEY,token:env:FIZEN_TOKEN",
+		"description": "Access bank account data and initiate payments with Fizen Open Banking.",
+		"probe": {
+			"method": "GET",
+			"route": "/fizen-consents/consents",
+			"arguments": []
+		},
+		"legacy": ["mcx-fizen-api"]
+	},
 	"mcx-fly-apik": {
 		"source": "https://docs.fly.io/api/machines/openapi.json",
 		"base": "https://api.machines.dev",

@@ -8,7 +8,7 @@ Agno — agent cloud (runs, teams, memory)
 
 ## mcx-aihorde-apik
 
-AI Horde — crowdsourced text & image gen
+AI Horde — crowdsourced text &amp; image gen
 
 ## mcx-aimlapi-apik
 
@@ -52,7 +52,7 @@ APIs.guru — directory of public OpenAPI specs
 
 ## mcx-apivideo-apik
 
-api.video — video hosting & delivery
+api.video — video hosting &amp; delivery
 
 ## mcx-archive-search-api
 
@@ -240,7 +240,7 @@ Chutes.ai — decentralized GPU inference
 
 ## mcx-circleci-apik
 
-CircleCI — pipelines & projects
+CircleCI — pipelines &amp; projects
 
 ## mcx-cloudflare-api-mcpo
 
@@ -404,7 +404,7 @@ Dropbox API
 
 ## mcx-ebay-account-apio
 
-eBay Sell Account — policies & settings
+eBay Sell Account — policies &amp; settings
 
 ## mcx-eden-ai-mcpk
 
@@ -488,11 +488,11 @@ Friendli inference
 
 ## mcx-g-adsense-apio
 
-Google AdSense — accounts & reports
+Google AdSense — accounts &amp; reports
 
 ## mcx-g-analyticsadmin-apio
 
-GA4 Admin — properties & data streams
+GA4 Admin — properties &amp; data streams
 
 ## mcx-g-analyticsdata-apio
 
@@ -500,15 +500,15 @@ GA4 Data — run reports
 
 ## mcx-g-analyticshub-api
 
-Analytics Hub — data exchanges & listings
+Analytics Hub — data exchanges &amp; listings
 
 ## mcx-g-books-apik
 
-Google Books — volumes & bookshelves
+Google Books — volumes &amp; bookshelves
 
 ## mcx-g-cloudsearch-apio
 
-Google Cloud Search — indexing & query
+Google Cloud Search — indexing &amp; query
 
 ## mcx-g-docs-apio
 
@@ -700,7 +700,7 @@ Access Keiro Labs hosted API tools.
 
 ## mcx-kickbox-apik
 
-Kickbox — email verification & quality
+Kickbox — email verification &amp; quality
 
 ## mcx-kilo-mcpo
 
@@ -740,7 +740,7 @@ Search the web using LangSearch.
 
 ## mcx-linkup-apik
 
-Linkup — web search & research
+Linkup — web search &amp; research
 
 ## mcx-linkup-tools-mcpk
 
@@ -828,7 +828,7 @@ Generate media with ModelsLab v8.
 
 ## mcx-monday-apik
 
-monday.com — boards & items
+monday.com — boards &amp; items
 
 ## mcx-monster-apik
 
@@ -1100,7 +1100,7 @@ Qwen chat via Model Studio
 
 ## mcx-ragie-apik
 
-Ragie — RAG document ingestion & retrieval
+Ragie — RAG document ingestion &amp; retrieval
 
 ## mcx-redpill-apik
 
@@ -1120,7 +1120,7 @@ remove.bg — background removal
 
 ## mcx-replicate-apik
 
-Replicate — run & host ML models
+Replicate — run &amp; host ML models
 
 ## mcx-replicate-tools-mcpo
 
@@ -1164,7 +1164,7 @@ Discover RunComfy models and inspect deployments and balances.
 
 ## mcx-runpod-apik
 
-RunPod — GPU cloud pods & endpoints
+RunPod — GPU cloud pods &amp; endpoints
 
 ## mcx-runpod-tools-mcpk
 
@@ -1252,7 +1252,7 @@ Setapp AI Gateway
 
 ## mcx-shipengine-apik
 
-ShipEngine — shipping labels & rates
+ShipEngine — shipping labels &amp; rates
 
 ## mcx-shopify-api
 
@@ -1276,11 +1276,11 @@ Slack Web API
 
 ## mcx-snyk-apik
 
-Snyk — security scanning & orgs
+Snyk — security scanning &amp; orgs
 
 ## mcx-spoonacular-apik
 
-Spoonacular — recipes & nutrition data
+Spoonacular — recipes &amp; nutrition data
 
 ## mcx-square-apik
 
@@ -1544,11 +1544,11 @@ xAI Grok — chat, images, video, models
 
 ## mcx-ydc-apik
 
-You.com — search & research API
+You.com — search &amp; research API
 
 ## mcx-ynab-apik
 
-YNAB — budgets & transactions
+YNAB — budgets &amp; transactions
 
 ## mcx-youcom-search-mcpk
 
