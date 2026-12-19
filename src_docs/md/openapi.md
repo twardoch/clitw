@@ -14,7 +14,21 @@ clitwy run openapi:archive-wayback get-wayback-v1-available --help
 
 To query the live archive, replace `--help` with `--url` and a public URL. Read `archived_snapshots.closest.timestamp` and `url` in the response. An empty `archived_snapshots` means there was no matching capture.
 
+## Fizen Company API
+
+Use the [read-only Company API](https://fizen.com/docs#company-api) for your own company. Set `FIZEN_COMPANY_API_KEY` to the raw key from [Connections → API](https://company.fizen.com/connections/api). The launcher adds the Bearer prefix. No second token is required.
+
+```sh
+mcx install openapi:fizen-company
+mcx run openapi:fizen-company --list
+mcx run openapi:fizen-company transactions --help
+```
+
+The schema ships with mcx. Run `mcx run openapi:fizen-company accounts` to find account IDs, then `mcx run openapi:fizen-company balance --id ID`. The other commands are `transactions`, `transactions-search`, `spending`, `recurring-payments`, `forecast` and `invoices`.
+
 ## Fizen Open Banking
+
+Use this [developer integration](https://company.fizen.com/developer) for clients who grant access to their bank data or initiate payments. Keep the company key out of `FIZEN_API_KEY`. This preset uses production credentials even if you have a separate sandbox account.
 
 ```sh
 mcx info openapi:fizen

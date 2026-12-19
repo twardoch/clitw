@@ -48,4 +48,4 @@ mcx info mcp:fizen
 
 Run `mcx mcp login mcx-fizen-mcpo` and approve access in your browser. Then run `mcx run mcp:fizen --list` to see the tools available to your account.
 
-For the separate bank data and payments API, see [Fizen Open Banking](openapi.md#fizen-open-banking).
+For key-based access, see the [read-only Company API](openapi.md#fizen-company-api) or [Open Banking for developers](openapi.md#fizen-open-banking).

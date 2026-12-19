@@ -9624,6 +9624,48 @@
     "homepage": "https://fizen.com/docs"
   },
   {
+    "id": "openapi:fizen-company",
+    "name": "mcx-fizen-company-apik",
+    "backend": "openapi",
+    "kind": [
+      "cli"
+    ],
+    "description": "Read your company's accounts, balances, transactions, forecasts and invoices with Fizen.",
+    "source": {
+      "origin": "openapi/catalog.json",
+      "version": "2026-12-18",
+      "generated_at": "2026-12-18T17:27:02Z"
+    },
+    "auth": [
+      {
+        "kind": "api_key",
+        "env": "FIZEN_COMPANY_API_KEY"
+      }
+    ],
+    "install": {
+      "backend": "openapi",
+      "spec": "package:fizen-company.json",
+      "base": "https://company.fizen.com/api/v1",
+      "auth": "Authorization:Bearer env:FIZEN_COMPANY_API_KEY",
+      "probe": {
+        "method": "GET",
+        "route": "/accounts",
+        "arguments": []
+      }
+    },
+    "launchers": [
+      "mcx-fizen-company-apik"
+    ],
+    "legacy_names": [
+      "mcx-fizen-company"
+    ],
+    "tags": [
+      "finance",
+      "banking"
+    ],
+    "homepage": "https://company.fizen.com/connections/api"
+  },
+  {
     "id": "openapi:fly",
     "name": "mcx-fly-apik",
     "backend": "openapi",

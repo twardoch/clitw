@@ -41,7 +41,7 @@ OpenCLI 2.1 can skip an entry that delegates registration to a helper because it
 
 ## Vexy billing and statements
 
-Vexy is one optional JavaScript plugin. clitwy pins [1.0.2 plus the unreleased Mellow adapter](https://github.com/vexyart/vexy-opencli-plugins/tree/2cae572f9342c3241af3ce40e7bd9313f1b5950b). That revision adds 225 commands across 85 sites: 222 reads and the three SaldeoSMART writes. The published 1.0.2 package has 222 commands and no `vexy-mellow`. Use OpenCLI 2.1.0 and connect Browser Bridge to the Chrome profile you intend to use for billing.
+Vexy is one optional JavaScript plugin. clitwy pins [1.0.3](https://github.com/vexyart/vexy-opencli-plugins/tree/f272fbc7049b357610d67bdc059e7f2cd6568af0): 226 commands across 85 sites, 223 reads and the three SaldeoSMART writes. Use OpenCLI 2.1.0 and connect Browser Bridge to the Chrome profile you intend to use for billing.
 
 clitwy packages an offline inventory of that revision. It lists every site and command with its access level and arguments without starting OpenCLI. The bundled provider catalog stays unchanged, and runtime discovery still decides what runs.
 
@@ -50,7 +50,7 @@ clitwy opencli vexy vexy-mellow
 clitwy --json opencli vexy vexy-mellow
 ```
 
-`clitwy opencli vexy` without a site lists all 225 commands. Python callers use `clitwy.api.vexy_commands("vexy-mellow")`.
+`clitwy opencli vexy` without a site lists all 226 commands. Python callers use `clitwy.api.vexy_commands("vexy-mellow")`.
 
 1. Check `clitwy opencli plugin ls` for an existing `vexy` installation. For the pinned revision, extract the linked source to a persistent directory, review it and run `clitwy opencli plugin install .` there. No TypeScript build is needed. OpenCLI links the directory and may install dependencies in it.
 1. Alternatively, `clitwy opencli plugin install github:vexyart/vexy-opencli-plugins` installs the current upstream branch. Use `clitwy opencli plugin update vexy` to update that installation. Remove either installation with `clitwy opencli plugin rm vexy`.

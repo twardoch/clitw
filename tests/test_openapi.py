@@ -88,8 +88,8 @@ def install(base, name="sample"):
 
 def test_public_catalog_when_offline_then_all_bindings_are_safe():
     data = catalog()
-    assert len(data) == 259
-    assert sum(bool(tool.base) for tool, _ in providers().values()) == 237
+    assert len(data) == 260
+    assert sum(bool(tool.base) for tool, _ in providers().values()) == 238
     from clitwy.migrate.upgrade import RETIRED
 
     assert len(RETIRED) == 14 and not (set(RETIRED) & data.keys())
@@ -105,10 +105,41 @@ def test_public_catalog_when_offline_then_all_bindings_are_safe():
     assert magnific.auth == "x-magnific-api-key:env:MAGNIFIC_API_KEY"
     for name, (tool, read) in providers().items():
         assert name.startswith("mcx-")
-        assert tool.source == "package:wayback.json" or valid_url(tool.source)
+        assert tool.source in {"package:wayback.json", "package:fizen-company.json"} or valid_url(tool.source)
         assert not tool.base or valid_url(tool.base, base=True)
         header_args(tool.auth, {})
         assert read.method in {"-", "GET", "POST"}
+
+
+def test_fizen_company_uses_only_its_bearer_key(provider, monkeypatch):
+    base, events, _ = provider
+    tool, _ = providers()["mcx-fizen-company-apik"]
+    assert tool.base == "https://company.fizen.com/api/v1"
+    assert tool.auth == "Authorization:Bearer env:FIZEN_COMPANY_API_KEY"
+    args = ["--name", "company-test", "--spec", tool.source, "--base-url", base + "/api/v1"]
+    assert cli_install([*args, "--auth-header", tool.auth]) == 0
+    exe = provider_argv("mcx-company-test-apik")
+    listing = subprocess.run([*exe, "--list", "--json"], check=True, capture_output=True)
+    assert {(op["method"], op["path"]) for op in json.loads(listing.stdout)} == {
+        ("GET", path)
+        for path in (
+            "/accounts",
+            "/accounts/{id}/balance",
+            "/transactions",
+            "/transactions/search",
+            "/spending",
+            "/recurring-payments",
+            "/forecast",
+            "/invoices",
+        )
+    }
+    monkeypatch.setenv("FIZEN_API_KEY", "developer-key")
+    monkeypatch.delenv("FIZEN_COMPANY_API_KEY", raising=False)
+    subprocess.run([*exe, "accounts"], check=True, capture_output=True)
+    assert events[-1] == ("/api/v1/accounts", {}, None)
+    monkeypatch.setenv("FIZEN_COMPANY_API_KEY", FAKE)
+    subprocess.run([*exe, "balance", "--id", "42"], check=True, capture_output=True)
+    assert events[-1] == ("/api/v1/accounts/42/balance", {}, "Bearer " + FAKE)
 
 
 def test_install_and_native_execution_when_authenticated_then_protect_source_and_pins(provider):

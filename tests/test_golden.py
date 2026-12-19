@@ -17,7 +17,7 @@ from clitwy.api import integration
 from clitwy.cli import main
 
 GOLDEN = Path(__file__).parent / "golden/2x"
-POST_2X = {"mcx-fizen-apik", "mcx-fizen-mcpo"}
+POST_2X = {"mcx-fizen-apik", "mcx-fizen-company-apik", "mcx-fizen-mcpo"}
 COMMANDS = [
     "",
     "info",

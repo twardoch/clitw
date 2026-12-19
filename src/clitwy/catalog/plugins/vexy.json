@@ -1,12 +1,12 @@
 {
   "plugin": "vexy",
   "npm": "opencli-plugin-vexy",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "license": "Apache-2.0",
   "source": {
-    "origin": "https://github.com/vexyart/vexy-opencli-plugins/tree/2cae572f9342c3241af3ce40e7bd9313f1b5950b",
-    "commit": "2cae572f9342c3241af3ce40e7bd9313f1b5950b",
-    "generated_at": "2026-12-18T22:08:41+01:00"
+    "origin": "https://github.com/vexyart/vexy-opencli-plugins/tree/f272fbc7049b357610d67bdc059e7f2cd6568af0",
+    "commit": "f272fbc7049b357610d67bdc059e7f2cd6568af0",
+    "generated_at": "2026-12-19T01:16:05+01:00"
   },
   "commands": [
     {
@@ -2419,6 +2419,34 @@
         "order",
         "pdf_url",
         "number_missing"
+      ]
+    },
+    {
+      "site": "vexy-klingai",
+      "name": "invoice-pdf",
+      "description": "Save the PDF of one order whose invoice is already issued; never issues an invoice",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "number",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Purchase code from `invoices`"
+        },
+        {
+          "name": "out",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Absolute destination PDF path"
+        }
+      ],
+      "columns": [
+        "path",
+        "bytes",
+        "sha256"
       ]
     },
     {

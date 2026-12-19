@@ -52,8 +52,8 @@ class _PublicRedirect(HTTPRedirectHandler):
 
 
 def load_source(source: str) -> bytes:
-    if source == "package:wayback.json":
-        path = Path(__file__).with_name("wayback.json")
+    if source in {"package:wayback.json", "package:fizen-company.json"}:
+        path = Path(__file__).with_name(source.removeprefix("package:"))
     elif valid_url(source):
         from urllib.request import Request
 

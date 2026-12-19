@@ -89,7 +89,7 @@ def test_vexy_inventory_when_loaded_then_cover_pinned_sites_and_writes() -> None
     assert inventory["source"]["commit"] == pin["source_commit"]
     assert inventory["version"] == pin["version"] and inventory["npm"] == pin["npm"]
     sites = plugins.vexy_sites()
-    assert len(sites) == 85 and sum(map(len, sites.values())) == 225
+    assert len(sites) == 85 and sum(map(len, sites.values())) == 226
     assert sites["vexy-mellow"] == ["invoice-pdf", "invoices", "tasks"]
     writes = {(row["site"], row["name"]) for row in plugins.vexy_commands() if row["access"] != "read"}
     assert writes == {("vexy-saldeo", name) for name in ("contractor-add", "contractor-update", "document-fill")}

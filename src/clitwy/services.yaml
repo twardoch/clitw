@@ -383,6 +383,9 @@ mcx-fish-apik:
 mcx-fizen-apik:
   tags: [finance, banking, payments]
   url: https://fizen.com/docs
+mcx-fizen-company-apik:
+  tags: [finance, banking]
+  url: https://company.fizen.com/connections/api
 mcx-fizen-mcpo:
   tags: [finance, banking]
   url: https://company.fizen.com/

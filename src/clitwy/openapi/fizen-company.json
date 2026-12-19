@@ -1,0 +1,103 @@
+{
+	"openapi": "3.0.3",
+	"x-this-file": "src/clitwy/openapi/fizen-company.json",
+	"info": { "title": "Fizen Company API", "version": "v1" },
+	"externalDocs": { "url": "https://fizen.com/docs#company-api" },
+	"servers": [{ "url": "https://company.fizen.com/api/v1" }],
+	"security": [{ "bearer": [] }],
+	"components": {
+		"securitySchemes": { "bearer": { "type": "http", "scheme": "bearer" } },
+		"parameters": {
+			"accounts": {
+				"name": "account_ids",
+				"in": "query",
+				"description": "Comma-separated account IDs",
+				"schema": { "type": "string" }
+			}
+		}
+	},
+	"paths": {
+		"/accounts": {
+			"get": {
+				"operationId": "accounts",
+				"summary": "List accessible company accounts",
+				"responses": { "200": { "description": "Company accounts" } }
+			}
+		},
+		"/accounts/{id}/balance": {
+			"get": {
+				"operationId": "balance",
+				"summary": "Get available and booked balances",
+				"parameters": [
+					{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+				],
+				"responses": { "200": { "description": "Account balances and timestamp" } }
+			}
+		},
+		"/transactions": {
+			"get": {
+				"operationId": "transactions",
+				"summary": "List transactions by account and date",
+				"parameters": [
+					{ "$ref": "#/components/parameters/accounts" },
+					{ "name": "from", "in": "query", "schema": { "type": "string", "format": "date" } },
+					{ "name": "to", "in": "query", "schema": { "type": "string", "format": "date" } },
+					{ "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 200 } },
+					{ "name": "cursor", "in": "query", "schema": { "type": "string" } }
+				],
+				"responses": { "200": { "description": "Transaction page" } }
+			}
+		},
+		"/transactions/search": {
+			"get": {
+				"operationId": "transactions-search",
+				"summary": "Search transactions by text or counterparty",
+				"parameters": [
+					{ "name": "text", "in": "query", "schema": { "type": "string" } },
+					{ "name": "counterparty", "in": "query", "schema": { "type": "string" } }
+				],
+				"responses": { "200": { "description": "Matching transactions" } }
+			}
+		},
+		"/spending": {
+			"get": {
+				"operationId": "spending",
+				"summary": "Group spending by category, counterparty or month",
+				"parameters": [
+					{ "name": "group_by", "in": "query", "schema": { "type": "string" } },
+					{ "name": "direction", "in": "query", "schema": { "type": "string", "enum": ["in", "out"] } }
+				],
+				"responses": { "200": { "description": "Spending totals" } }
+			}
+		},
+		"/recurring-payments": {
+			"get": {
+				"operationId": "recurring-payments",
+				"summary": "List recurring payments and monthly totals",
+				"parameters": [{ "$ref": "#/components/parameters/accounts" }],
+				"responses": { "200": { "description": "Recurring payments" } }
+			}
+		},
+		"/forecast": {
+			"get": {
+				"operationId": "forecast",
+				"summary": "View the 13-week cash forecast",
+				"parameters": [{ "$ref": "#/components/parameters/accounts" }],
+				"responses": { "200": { "description": "Cash forecast" } }
+			}
+		},
+		"/invoices": {
+			"get": {
+				"operationId": "invoices",
+				"summary": "Find KSeF invoices",
+				"parameters": [
+					{ "name": "direction", "in": "query", "schema": { "type": "string" } },
+					{ "name": "status", "in": "query", "schema": { "type": "string" } },
+					{ "name": "search", "in": "query", "schema": { "type": "string" } },
+					{ "name": "limit", "in": "query", "schema": { "type": "integer" } }
+				],
+				"responses": { "200": { "description": "Matching invoices" } }
+			}
+		}
+	}
+}

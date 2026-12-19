@@ -25,9 +25,9 @@ npm = "opencli-plugin-gsc"
 version = "0.1.0"
 
 [opencli-plugins.vexy-opencli-plugins]
-source_commit = "2cae572f9342c3241af3ce40e7bd9313f1b5950b"
+source_commit = "f272fbc7049b357610d67bdc059e7f2cd6568af0"
 npm = "opencli-plugin-vexy"
-version = "1.0.2"
+version = "1.0.3"
 
 [thenavidm.apple-photos-mcp-cli]
 source_commit = "7aa1220e5a1175a7d8d4362eac4d0169fdfaeefe"

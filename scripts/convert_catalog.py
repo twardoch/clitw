@@ -39,6 +39,8 @@ def convert(backend: str, name: str, row: dict) -> dict:
         install["spec"] = install.pop("source")
     enabled = backend == "mcp" or bool(row["base"])
     source = FIZEN_SOURCE if name in {"mcx-fizen-mcpo", "mcx-fizen-apik"} else SOURCE
+    if name == "mcx-fizen-company-apik":
+        source = {"version": "2026-12-18", "generated_at": "2026-12-18T17:27:02Z"}
     provider = Provider(
         id=f"{backend}:{name[4:].rsplit('-', 1)[0]}",
         name=name,

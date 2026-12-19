@@ -1008,6 +1008,18 @@
 		},
 		"legacy": ["mcx-fizen-api"]
 	},
+	"mcx-fizen-company-apik": {
+		"source": "package:fizen-company.json",
+		"base": "https://company.fizen.com/api/v1",
+		"auth": "Authorization:Bearer env:FIZEN_COMPANY_API_KEY",
+		"description": "Read your company's accounts, balances, transactions, forecasts and invoices with Fizen.",
+		"probe": {
+			"method": "GET",
+			"route": "/accounts",
+			"arguments": []
+		},
+		"legacy": ["mcx-fizen-company"]
+	},
 	"mcx-fly-apik": {
 		"source": "https://docs.fly.io/api/machines/openapi.json",
 		"base": "https://api.machines.dev",

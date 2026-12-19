@@ -6,9 +6,17 @@ this_file: WORK.md
 
 ## 2026-12-18 — Vexy inventory and Mellow
 
+Repinned Vexy to the released 1.0.3 (f272fbc, GitHub release v1.0.3), which adds Kling `invoice-pdf`: regenerated inventory has 85 sites and 226 commands, still three writes.
+
 Pinned Vexy 1.0.2 plus the unreleased Mellow adapter at 2cae572. The published 1.0.2 package lacks it. The revision adds the read-only `vexy-mellow` site (`invoices`, `tasks`, `invoice-pdf`). `scripts/importers/vexy.py` exported the pinned commit with `git archive` and loaded every root module through OpenCLI 2.1.0's own registry in Node: 85 sites and 225 commands, with the three SaldeoSMART writes as the only writes. `clitwy opencli vexy` and `clitwy.api.vexy_commands()` read the packaged inventory without starting OpenCLI. `run_plugin` now takes per-command limits from it: a command's own `--timeout` plus 30 seconds (at most an hour), 90 seconds for Wise and PayPal statement downloads, 60 for Mellow `invoices` and `tasks` and 90 for `invoice-pdf`. The bundled provider catalog is unchanged. No site was contacted. Mellow is untested against a signed-in account (L4-12), and the pinned commit is local until the plugin repository is pushed.
 
 `bash test.sh` on this commit alone passed 616 tests with 69 deselected, the wheel audit of 719 providers, the dashboard and 75 installed examples. Strict ProperDocs and Ruff passed.
+
+## 2026-12-18 — Fizen Company API
+
+Added the packaged read-only `openapi:fizen-company` schema. The live public resource index matched all eight paths. Loopback calls verified all eight commands with dummy credentials, including path and query arguments, the Bearer header and isolation from the developer key and token. No private Fizen data was requested.
+
+`bash test.sh` passed 605 tests with 69 deselected, the wheel audit, dashboard and 76 installed examples. Strict ProperDocs, Ruff, Python catalog, CLI discovery and independent review passed. Search amount and date filters and spending date filters lack published parameter names. Confirm them before extending the schema.
 
 ## 2026-12-18 — Fizen
 
