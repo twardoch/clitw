@@ -1,12 +1,12 @@
 {
   "plugin": "vexy",
   "npm": "opencli-plugin-vexy",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "license": "Apache-2.0",
   "source": {
-    "origin": "https://github.com/vexyart/vexy-opencli-plugins/tree/f272fbc7049b357610d67bdc059e7f2cd6568af0",
-    "commit": "f272fbc7049b357610d67bdc059e7f2cd6568af0",
-    "generated_at": "2026-12-19T01:16:05+01:00"
+    "origin": "https://github.com/vexyart/vexy-opencli-plugins/tree/9bcd15483a9f3adeccad9ba08f93b7f8995f1e6f",
+    "commit": "9bcd15483a9f3adeccad9ba08f93b7f8995f1e6f",
+    "generated_at": "2026-12-19T01:52:39+01:00"
   },
   "commands": [
     {
@@ -4364,6 +4364,35 @@
     },
     {
       "site": "vexy-saldeo",
+      "name": "statement-index",
+      "description": "List the bank statements SaldeoSMART holds for one month (--month YYYY-MM): statement id, account suffix and linked transaction count; the period is restored",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "month",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Month to read, YYYY-MM"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 600,
+          "required": false,
+          "help": "Command timeout in seconds"
+        }
+      ],
+      "columns": [
+        "month",
+        "saldeo_id",
+        "account_suffix",
+        "linked"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
       "name": "statements",
       "description": "Read the bank statements SaldeoSMART lists for one month: the month its shared period filter shows (column period)",
       "access": "read",
@@ -4394,6 +4423,57 @@
         "due",
         "author",
         "assignee"
+      ]
+    },
+    {
+      "site": "vexy-saldeo",
+      "name": "transactions",
+      "description": "Read the bank transactions SaldeoSMART lists for one month (--month YYYY-MM), optionally for one account (--account, its last four digits); refuses while other filters are set; the period is restored; the last row (kind summary) reports the period, account suffix and list totals",
+      "access": "read",
+      "strategy": "cookie",
+      "args": [
+        {
+          "name": "month",
+          "type": "str",
+          "default": null,
+          "required": true,
+          "help": "Month to read, YYYY-MM"
+        },
+        {
+          "name": "account",
+          "type": "str",
+          "default": null,
+          "required": false,
+          "help": "Last four digits of the account to match on bank statements"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 900,
+          "required": false,
+          "help": "Command timeout in seconds"
+        }
+      ],
+      "columns": [
+        "kind",
+        "month",
+        "account",
+        "row_id",
+        "ordinal",
+        "operation_date",
+        "accounting_date",
+        "bank_ref",
+        "description",
+        "bank_description",
+        "counterparty",
+        "contractor",
+        "type",
+        "amount",
+        "currency",
+        "linked_document",
+        "amount_after_settlement",
+        "settlement_status",
+        "period"
       ]
     },
     {

@@ -91,7 +91,7 @@ Owns: `backends/opencli*`, `scripts/importers/opencli.py`, `catalog/sources/open
 - [x] L4-08: plugins: `clitwy opencli plugin install|ls|rm|update` passes through; status from `plugins.lock.json` · depends: L4-03 · verify: fixture test; `-m node` install of both `opencli-plugin-gsc` and `opencli-plugin-flow` from local paths
 - [x] L4-09: Runtime catalog refresh from `list --catalog` or paginated `list` on unknown-option errors that merges user and plugin adapters into status (not into the shipped catalog) · depends: L4-02, L4-05 · verify: user adapter fixture appears with origin "user"
 - [x] L4-10: skills: upstream skills via `opencli skills read -f json`, plus a generated per-site skill (commands, access, login notes) · depends: L9-01 · verify: skill renders; frontmatter validates
-- [x] L4-11: Offline Vexy inventory: `scripts/importers/vexy.py` → `catalog/plugins/vexy.json` at the pinned revision, `clitwy opencli vexy [SITE]`, `api.vexy_commands` and per-command time limits in `run_plugin` · depends: L4-08 · verify: 85 sites and 226 commands, exactly three writes; timeout table tests; listing never starts OpenCLI
+- [x] L4-11: Offline Vexy inventory: `scripts/importers/vexy.py` → `catalog/plugins/vexy.json` at the pinned revision, `clitwy opencli vexy [SITE]`, `api.vexy_commands` and per-command time limits in `run_plugin` · depends: L4-08 · verify: 85 sites and 228 commands, exactly three writes; timeout table tests; listing never starts OpenCLI
 - [ ] L4-12: Check `vexy-mellow invoices`, `tasks` and `invoice-pdf` against a signed-in Mellow client account and correct the inventory if commands change · depends: L4-11 · verify: help and one read in a named profile recorded in WORK.md without account data
 
 ## Lane L5: thenavidm backend (W2)
