@@ -305,7 +305,7 @@ def test_install_when_nothing_present_then_bun_wheel_and_opencli(
     def run(argv: list[str], **_: object) -> RunResult:
         ran.append(argv)
         if argv[-1] == "bun-wheel":
-            bun = machine / "bun/bin/bun"
+            bun = machine / "bun/bin" / ("bun.exe" if os.name == "nt" else "bun")
             bun.parent.mkdir(parents=True)
             bun.touch(mode=0o755)
         else:
