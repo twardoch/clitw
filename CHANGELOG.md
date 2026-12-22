@@ -6,6 +6,15 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+## 3.2.0
+
+- Added the `clitwy.opencli` Python API and made `clitwy opencli run` a replacement for any `opencli` command, with the same streams and exit codes. It installs OpenCLI through Bun, and Bun through bun-wheel, when missing, and runs OpenCLI under Bun when Node.js is absent.
+- **Changed: `clitwy opencli run SITE COMMAND` no longer blocks writes by default.** Start with `--allow-write`, or put `--profile` or `--json` before `opencli`, for the previous checks, stored environment and secret masking. `--profile` after `run` now names an OpenCLI profile. `clitwy run opencli:SITE` is unchanged.
+- Added `clitwy opencli setup`, `profiles` and `use NAME [--site SITE]`. With several Chrome profiles connected, clitwy asks which to use or lists the ways to choose. A name that is not connected fails at once instead of hanging.
+- Fixed `clitwy opencli setup-extension` with OpenCLI 2.2, with Bun installations and with several connected profiles. It can add the extension to a chosen Chrome profile and prints the connected profiles.
+- The newest compatible OpenCLI is used when several are installed. The error for a missing one no longer suggests installing an unrelated site.
+- `clitwy opencli plugin` explains how to link adapters on OpenCLI 2.2, which removed that command.
+
 ## 3.1.1
 
 - Pinned the Vexy inventory to 1.0.4 (228 commands): adds read-only `vexy-saldeo transactions` and `statement-index`.

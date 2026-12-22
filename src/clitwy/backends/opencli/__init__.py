@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 from clitwy.backends.common import ManagedBackend, job
-from clitwy.core.errors import NotInstalled, Unconfigured, WriteBlocked
+from clitwy.core.errors import ClitwyError, NotInstalled, Unconfigured, WriteBlocked
 from clitwy.core.models import (
     NAME,
     AuthState,
@@ -218,7 +218,16 @@ class OpenCLIBackend(ManagedBackend):
             raise Unconfigured("Expected install, ls, rm or update")
         if action == "install" and args and Path(args[0]).is_dir():
             args = [Path(args[0]).resolve().as_uri(), *args[1:]]
-        return runtime.invoke(["plugin", actions[action], *args], timeout=180)
+        result = runtime.invoke(["plugin", actions[action], *args], timeout=180, check=False)
+        error = result.data.get("error") if isinstance(result.data, dict) else None
+        if isinstance(error, dict) and error.get("code") == "unknown_command":
+            raise Unconfigured(
+                "OpenCLI 2.2 has no plugin command. It loads adapters from folders in ~/.opencli/clis: "
+                "link a plugin there with ln -s /path/to/plugin ~/.opencli/clis/NAME, or delete the link to remove it"
+            )
+        if result.exit_code or error:
+            raise ClitwyError(f"OpenCLI plugin command failed: {(result.stderr or result.stdout).strip()}")
+        return result
 
     def upstream_skill(self, name: str) -> SkillDoc:
         data = runtime.invoke(["skills", "read", name, "-f", "json"]).data

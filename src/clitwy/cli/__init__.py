@@ -177,8 +177,14 @@ app.add_typer(opencli.app, name="opencli")
 
 
 def main(argv: list[str] | None = None) -> int:
+    given = sys.argv[1:] if argv is None else argv
     try:
-        return app(args=argv, prog_name="clitwy", standalone_mode=False) or 0
+        # On Windows Typer expands * ~ and %VAR%. OpenCLI must get its arguments as typed.
+        expand = argv is None and "opencli" not in given
+        return app(args=None if expand else given, prog_name="clitwy", standalone_mode=False) or 0
+    except typer.Abort:  # Ctrl+C or Ctrl+D at a question.
+        typer.echo("Cancelled", err=True)
+        return 130
     except typer.TyperException as exc:
         typer.echo(str(exc), err=True)
         raise SystemExit(getattr(exc, "exit_code", 2)) from None

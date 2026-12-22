@@ -1,7 +1,6 @@
 # this_file: src/clitwy/backends/opencli/runtime.py
 """OpenCLI npm ownership, transport and runtime discovery."""
 
-import json
 import os
 import re
 import socket
@@ -11,6 +10,7 @@ import webbrowser
 from importlib.resources import files
 from pathlib import Path
 
+from clitwy import opencli
 from clitwy.core import procs
 from clitwy.core.errors import BridgeUnavailable, ClitwyError, NotInstalled, Unconfigured
 from clitwy.core.models import NAME, Provider, RunResult
@@ -18,7 +18,7 @@ from clitwy.core.registry import install_lock, records, registry_dir, write
 from clitwy.runtimes import node, probe
 
 PIN = tomllib.loads(files("clitwy").joinpath("catalog/pins.toml").read_text())["opencli"]
-STORE = "https://chromewebstore.google.com/detail/ildkmabpimmkaediidaifkhjpohdnifk"
+STORE = opencli.STORE
 MAX_LIST_PAGES = 100
 
 
@@ -39,31 +39,18 @@ def valid_receipt(row: dict) -> bool:
     )
 
 
-def _linked_entry() -> Path | None:
-    """Find a pinned Bun link even when the OpenCLIApp shim comes first on PATH."""
-    for folder in os.get_exec_path():
-        link = Path(folder) / "opencli"
-        if not link.is_absolute() or not link.is_symlink() or not os.access(link, os.X_OK):
-            continue
-        try:
-            script = link.resolve(strict=True)
-            if not script.match("node_modules/@jackwener/opencli/dist/src/main.js") or not script.is_file():
-                continue
-            package = json.loads((script.parents[2] / "package.json").read_bytes())
-        except (OSError, RuntimeError, ValueError):
-            continue
-        if isinstance(package, dict) and package.get("name") == PIN["npm"] and package.get("version") == PIN["version"]:
-            return script
-    return None
-
-
 def command() -> list[str]:
+    """Run the npm copy, or a newer compatible one such as a Bun installation."""
     prefix = probe("npm", "prefix", "-g")
-    if prefix and entry(prefix).is_file():
-        return ["node", str(entry(prefix))]
-    if script := _linked_entry():
-        return ["node", str(script)]
-    raise NotInstalled("Install OpenCLI with clitwy install opencli:hackernews")
+    owned = entry(prefix) if prefix and entry(prefix).is_file() else None
+    found = opencli.find()
+    if found and not opencli.version_of(found.path):
+        found = None  # A launcher of unknown origin is not enough for the checked inventory.
+    if owned and (not found or opencli.newer_or_equal(opencli.version_of(owned) or PIN["version"], found.version)):
+        return ["node", str(owned)]
+    if found:
+        return list(found.command)
+    raise NotInstalled("OpenCLI is not installed. Run: clitwy opencli setup")
 
 
 def invoke(args: list[str], **kwargs) -> RunResult:
@@ -135,7 +122,9 @@ def setup_extension(timeout: float = 120) -> dict:
     opened = False
     while time.monotonic() < deadline:
         report = doctor()
-        if report.get("extensionConnected") is True:
+        # With several profiles connected, only their own entries say so.
+        states = [report, *(p for p in report.get("profiles") or [] if isinstance(p, dict))]
+        if any(state.get("extensionConnected") is True for state in states):
             return report
         if not opened:
             webbrowser.open(STORE)

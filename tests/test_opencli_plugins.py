@@ -56,7 +56,9 @@ def test_write_when_permission_required_then_only_explicit_flag_runs(
     monkeypatch.setenv("LIST_ACCESS", "write")
     monkeypatch.setenv("LIVE_ACCESS", "write")
     cli = CliRunner()
-    denied = cli.invoke(app, ["opencli", "run", "flow", "models", "--allow-write"])
+    with pytest.raises(WriteBlocked):
+        OpenCLIBackend().run_plugin("flow", "models", ["--allow-write"])
+    denied = cli.invoke(app, ["--json", "opencli", "run", "flow", "models", "--allow-write"])
     assert denied.exit_code == 77 and "--allow-write" in denied.output
     assert all("list" in line or "--help" in line for line in calls.read_text().splitlines())
     allowed = cli.invoke(app, ["opencli", "run", "--allow-write", "flow", "models"])
@@ -87,7 +89,7 @@ def test_settings_when_runtime_site_then_discover_and_use_profile(calls: Path) -
     assert result.exit_code == 0, result.output
     result = cli.invoke(app, ["--profile", "demo", "env", "set", "EXAMPLE", "private", "--provider", "opencli:flow"])
     assert result.exit_code == 0 and "private" not in result.output
-    result = cli.invoke(app, ["opencli", "run", "--profile", "demo", "flow", "models"])
+    result = cli.invoke(app, ["--profile", "demo", "opencli", "run", "flow", "models"])
     assert result.exit_code == 0, result.output
     assert json.loads(result.stdout) == {"example": "[REDACTED]"}
     assert json.loads(calls.read_text().splitlines()[-1])[:2] == ["--profile", "browser"]

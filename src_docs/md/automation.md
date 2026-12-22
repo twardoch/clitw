@@ -34,6 +34,10 @@ assert any(op["name"] == "get-wayback-v1-available" for op in result.data)
 
 Pass arguments as separate strings. By default `run` streams output and returns an exit code. With `capture=True` it returns a result with `stdout`, `stderr`, `exit_code` and `data` for parsed JSON. Use `profile=` for one account. Supply `allow_write=True` only for an intentional change on a backend that checks it.
 
+## Run OpenCLI
+
+`clitwy.opencli` runs any OpenCLI command, installs what is missing and helps to choose a Chrome profile. See [the OpenCLI guide](opencli.md#use-it-from-python).
+
 ## Manage installations
 
 `install` and `uninstall` return jobs. Check the final state before relying on a change. Use `profiles` and `auth_status` to inspect accounts. The `check` function probes installed providers and may contact external services. Use `expose` with `dry_run=True` to preview [agent settings](exposure.md).

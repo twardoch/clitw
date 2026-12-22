@@ -4,6 +4,12 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-12-23 — OpenCLI replacement and Python API
+
+Added `src/clitwy/opencli.py` and rebuilt `clitwy opencli run` on it. Checked against OpenCLI 2.2.0 with three connected Chrome profiles: a public read, a browser read with an explicit profile, the ambiguous and unknown profile cases, `setup-extension`, `profiles` and `commands`. An unknown profile name fails in about one second; OpenCLI alone was still waiting after 40. OpenCLI and its daemon started under Bun with Node.js absent from PATH, and one browser command succeeded. bun-wheel was installed with uv into a temporary folder. Not exercised live: installing the extension from scratch, the pip fallback, Windows and Linux.
+
+An npm copy of the pinned 2.1.0 had shadowed a newer Bun copy after a user followed the old "Install OpenCLI with clitwy install opencli:hackernews" message. Lookup now prefers the newest compatible version.
+
 ## 2026-12-18 — Vexy inventory and Mellow
 
 Repinned Vexy to 1.0.4 (9bcd154): 85 sites, 228 commands, still three writes (Saldeo `transactions` and `statement-index` added, both read-only).

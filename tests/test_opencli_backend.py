@@ -34,6 +34,7 @@ def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CLITWY_HOME", str(tmp_path / "state"))
     monkeypatch.setenv("OPENCLI_CONFIG_DIR", str(tmp_path / ".opencli"))
     monkeypatch.setenv("npm_config_prefix", str(tmp_path / "npm"))
+    monkeypatch.setenv("BUN_INSTALL", str(tmp_path / "bun"))
 
 
 def test_command_when_bun_follows_app_shim_then_select_pinned_entry(
@@ -52,6 +53,7 @@ def test_command_when_bun_follows_app_shim_then_select_pinned_entry(
     (bun / "opencli").symlink_to(script)
     monkeypatch.setenv("PATH", os.pathsep.join(map(str, (shim, bun))))
     prefix = str(tmp_path / "npm")
+    monkeypatch.setattr(runtime.opencli, "_node", lambda: "node")
     monkeypatch.setattr(runtime, "probe", lambda *_: prefix)
     manifest = package / "package.json"
     for data in ("invalid", "null", '{"name":"@jackwener/opencli","version":"0.0.1"}'):
@@ -67,6 +69,8 @@ def test_command_when_bun_follows_app_shim_then_select_pinned_entry(
     npm.touch()
     monkeypatch.setattr(runtime, "probe", lambda *_: prefix)
     assert runtime.command() == ["node", str(npm)]
+    manifest.write_text(json.dumps({"name": runtime.PIN["npm"], "version": "2.99.0"}))
+    assert runtime.command() == ["node", str(script.resolve())]  # A newer copy wins over the pinned one.
 
 
 @pytest.fixture

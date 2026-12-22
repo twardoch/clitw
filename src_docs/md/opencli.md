@@ -15,13 +15,66 @@ clitwy opencli run --help
 clitwy opencli setup-extension --help
 ```
 
+## Replace opencli with clitwy
+
+`clitwy opencli run` takes exactly what you would type after `opencli`, with the same input, output and exit codes.
+
+```console
+clitwy opencli run hackernews top --limit 3
+clitwy opencli run browser open https://example.com --session demo
+alias opencli='clitwy opencli run'
+```
+
+**It runs commands as given, including ones that change data.** For [checked mode](#checked-mode), which blocks writes, start with `--allow-write` or put `--profile` or `--json` before `opencli`.
+
+It adds three things:
+
+- **Installation.** If OpenCLI is missing, it is installed with `bun install --global @jackwener/opencli@^2.1.0`. If Bun is missing too, the [bun-wheel](https://pypi.org/project/bun-wheel/) package comes first, through uv or pip. With several copies on the machine, the newest 2.x from 2.1.0 is used. Without Node.js 20.18.1 or later, OpenCLI runs under Bun.
+- **Profile checks.** A profile name that is not connected fails at once with the connected ones listed. With several profiles connected and none chosen, you are asked which to use. They can hold different accounts, so clitwy never guesses.
+- **Advice.** When Chrome is unreachable, the message says whether to install the extension, open a certain Chrome profile or restart the daemon.
+
+`clitwy opencli run --help` describes the wrapper. Use `clitwy opencli run help` for OpenCLI's own help.
+
+### Set up Chrome
+
+```console
+clitwy opencli setup
+clitwy opencli setup-extension --chrome-profile Work
+clitwy opencli profiles
+clitwy opencli use office --site github
+clitwy opencli use office
+```
+
+`setup` installs what is missing and lists the connected profiles. If there are none, it opens the [extension's page](https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk) in Chrome and waits for it to connect. Chrome requires you to approve the installation yourself. `--chrome-profile` adds the extension to one more Chrome profile, by the name shown in Chrome. `setup --upgrade` installs the latest OpenCLI 2.x.
+
+A profile is chosen in this order: `--profile` on the command, `OPENCLI_PROFILE`, `use NAME --site SITE`, `use NAME`, the only one connected.
+
+### Use it from Python
+
+```py
+from clitwy.opencli import OpenCLI, OpenCLIError, ProfileError
+
+client = OpenCLI()  # or OpenCLI("office")
+try:
+    stories = client.run("hackernews", "top", "--limit", "3").data
+except ProfileError as exc:
+    print("Choose one of", [p.name for p in exc.profiles])
+except OpenCLIError as exc:
+    print(exc.code, exc.message, exc.hint)
+```
+
+- `run(*args, profile=None, timeout=120, check=True)` returns `data`, `stdout`, `stderr` and `exit_code`. It never repeats a command. After a `TIMEOUT` error the outcome is unknown.
+- `find_profile(*args, match=...)` runs a read-only command in each connected profile and returns the first whose data matches, such as the account that owns a project.
+- `profiles()`, `connected()`, `remember(name, site=None)`, `setup_extension()` and `advice()` match the shell commands.
+- `install()` and `find()` manage the installation. `OpenCLI(auto_install=False)` never installs anything.
+
 ## Shared installation
 
-OpenCLI requires Node.js 20.18.1 or later and npm. Install the site from **Catalog** or use the install command with `opencli:hackernews`. The 171 sites share a pinned runtime in npm's active **global prefix**. Set `npm_config_prefix` to a writable directory before starting clitwy if you want an isolated installation. Keep that setting for later runs, upgrades and removal. Changing `CLITWY_HOME` alone leaves the npm destination unchanged.
+This section and the rest of the page describe the checked provider backend. OpenCLI requires Node.js 20.18.1 or later and npm. Install the site from **Catalog** or use the install command with `opencli:hackernews`. The 171 sites share a pinned runtime in npm's active **global prefix**. Set `npm_config_prefix` to a writable directory before starting clitwy if you want an isolated installation. Keep that setting for later runs, upgrades and removal. Changing `CLITWY_HOME` alone leaves the npm destination unchanged.
 
 A compatible existing runtime can be reused. Removing the last registered site can remove the managed runtime. An independently installed runtime stays in place.
 
-For an existing Bun installation, keep Bun’s bin directory on `PATH`. If npm’s global prefix lacks OpenCLI, clitwy looks past the OpenCLI desktop launcher for an executable symlink to the pinned `@jackwener/opencli` 2.1.0 package. It runs that entry with Node. The fallback leaves Bun’s installation under your control.
+For an existing Bun installation, keep Bun’s bin directory on `PATH`. If npm’s global prefix lacks OpenCLI, clitwy looks past the OpenCLI desktop launcher for an executable symlink to a compatible `@jackwener/opencli` 2.x package. It runs that entry with Node. A newer compatible Bun installation is preferred to an older npm one. The fallback leaves Bun’s installation under your control.
 
 ## Sessions and writes
 
@@ -29,7 +82,13 @@ For browser-backed sites, use `setup-extension` to open the Chrome Web Store and
 
 The pinned inventory has 918 read and 308 write commands. clitwy checks the live adapter's access classification for reads too. For a deliberate change, put `--allow-write` immediately after `run`, before the site ID. Inspect the command and selected account first.
 
+## Checked mode
+
+`clitwy opencli run --allow-write SITE COMMAND`, `clitwy --profile NAME opencli run SITE COMMAND` and `clitwy --json opencli run SITE COMMAND` run installed plugins and user adapters through the checked backend. It confirms the command's access level, requires `--allow-write` for changes, uses the clitwy profile's stored environment and masks its secrets. `clitwy run opencli:SITE COMMAND` does the same for bundled sites.
+
 ## Local plugins with several sites
+
+**OpenCLI 2.2 removed its plugin command.** Link the plugin's folder instead: `ln -s /path/to/plugin ~/.opencli/clis/NAME`. The `clitwy opencli plugin` steps below apply to OpenCLI 2.1.
 
 Review the source before installation. OpenCLI loads plugin code during discovery. Run `clitwy opencli plugin install .` in a trusted, built plugin directory and keep it in place.
 
@@ -41,7 +100,7 @@ OpenCLI 2.1 can skip an entry that delegates registration to a helper because it
 
 ## Vexy billing and statements
 
-Vexy is one optional JavaScript plugin. clitwy pins [1.0.4](https://github.com/vexyart/vexy-opencli-plugins/tree/9bcd15483a9f3adeccad9ba08f93b7f8995f1e6f): 228 commands across 85 sites, 225 reads and the three SaldeoSMART writes. Use OpenCLI 2.1.0 and connect Browser Bridge to the Chrome profile you intend to use for billing.
+Vexy is one optional JavaScript plugin. clitwy pins [1.0.4](https://github.com/vexyart/vexy-opencli-plugins/tree/9bcd15483a9f3adeccad9ba08f93b7f8995f1e6f): 228 commands across 85 sites, 225 reads and the three SaldeoSMART writes. Connect Browser Bridge to the Chrome profile you intend to use for billing.
 
 clitwy packages an offline inventory of that revision. It lists every site and command with its access level and arguments without starting OpenCLI. The bundled provider catalog stays unchanged, and runtime discovery still decides what runs.
 
@@ -63,7 +122,7 @@ Each call is limited to 30 seconds unless the command waits longer. Readers with
 
 Sites offer different operations. Inspect `invoice-pdf --help` for the required reference and use an absolute output path in an existing directory. Keep signed links out of shell history by supplying `VEXY_INVOICE_URL` through a secret manager where supported. For Wise or PayPal, open `statement-page` with `--month YYYY-MM`, select the period manually and start `statement-download` before triggering the export in Chrome.
 
-SaldeoSMART classifies `document-fill`, `contractor-add` and `contractor-update` as writes. Even a preview needs `--allow-write` before `vexy-saldeo`. Inspect the command with `clitwy opencli run --allow-write vexy-saldeo document-fill --help`. **Passing `--apply=true` submits the change.** Check the site before retrying an uncertain outcome. Supply private contractor fields through `VEXY_SALDEO_PRIVATE`. Keep returned data, especially `automation-config`, out of logs. Discovery and help checks do not establish live portal support.
+SaldeoSMART classifies `document-fill`, `contractor-add` and `contractor-update` as writes. Even a preview needs `--allow-write` before `vexy-saldeo`. That protection applies in [checked mode](#checked-mode) only. Inspect the command with `clitwy opencli run --allow-write vexy-saldeo document-fill --help`. **Passing `--apply=true` submits the change.** Check the site before retrying an uncertain outcome. Supply private contractor fields through `VEXY_SALDEO_PRIVATE`. Keep returned data, especially `automation-config`, out of logs. Discovery and help checks do not establish live portal support.
 
 ## Flow and GSC
 
@@ -76,4 +135,4 @@ SaldeoSMART classifies `document-fill`, `contractor-add` and `contractor-update`
 
 Use the OpenCLI-specific run command for installed plugins and user adapters. For example, `clitwy opencli run flow models` lists Flow models and `clitwy opencli run gsc sites --help` inspects the GSC sites command.
 
-Select a profile with `--profile work` before `opencli` to use an existing work profile. For a write such as Flow's `project-use`, put `--allow-write` between `run` and `flow`. The plugin command must appear in runtime discovery and match the live help. Unknown or inconsistent access remains blocked even with that flag.
+Select a profile with `--profile work` before `opencli` to use an existing work profile. In checked mode, for a write such as Flow's `project-use`, put `--allow-write` between `run` and `flow`. The plugin command must appear in runtime discovery and match the live help. Unknown or inconsistent access remains blocked even with that flag.
