@@ -34,7 +34,7 @@ def test_conversion_preserves_presets_metadata_and_probes(tmp_path: Path) -> Non
             (PACKAGE / "catalog" / artifact).read_bytes()
         )
     providers = load_catalog(include_user=False)
-    metadata = yaml.safe_load((PACKAGE / "services.yaml").read_text())
+    metadata = yaml.safe_load((PACKAGE / "services.yaml").read_text(encoding="utf-8"))
     recipes = health.catalog()
     assert json.loads((tmp_path / "catalog/health.json").read_bytes()) == recipes
     for backend, count in (("mcp", 141), ("openapi", 260)):

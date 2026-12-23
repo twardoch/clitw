@@ -2,9 +2,11 @@
 """Offline connector catalog and pinned launches, plus isolated live lifecycle tests."""
 
 import json
+import os
 from pathlib import Path
 
 import pytest
+from fakes import SH, executable
 
 from clitwy.backends.navidm import NavidmBackend
 from clitwy.core import errors
@@ -40,6 +42,7 @@ def isolated(tmp_path, monkeypatch):
     ):
         monkeypatch.setenv(key, str(tmp_path / key))
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
     monkeypatch.setenv("CLITWY_HOME", str(tmp_path / "state"))
     monkeypatch.delenv("WISE_READ_ONLY", raising=False)
 
@@ -53,18 +56,19 @@ def fake(tmp_path, monkeypatch):
     monkeypatch.setattr(node, "probe", lambda binary, *args: "v22.14.0" if binary == "node" else "10.0.0")
     monkeypatch.setattr(profiles, "KeyringStore", store.FileStore)
     monkeypatch.setattr(auth, "KeyringStore", store.FileStore)
-    npx = tmp_path / "npx"
-    npx.write_text("""#!/bin/sh
-if [ "$5" = doctor ]; then
+    executable(
+        tmp_path / "npx",
+        """if [ "$5" = doctor ]; then
     test "$6" = --json && test "$npm_config_offline" = true || exit 1
     cat "$FIXTURE"
     exit 10
 fi
 echo "<output>$* $WISE_API_TOKEN</output>"
 exit "${EXIT:-0}"
-""")
-    npx.chmod(0o755)
-    monkeypatch.setenv("PATH", str(tmp_path) + ":/usr/bin:/bin")
+""",
+    )
+    system = [str(Path(SH).parent)] if os.name == "nt" else ["/usr/bin", "/bin"]
+    monkeypatch.setenv("PATH", os.pathsep.join([str(tmp_path), *system]))
     monkeypatch.setenv("FIXTURE", str(Path(__file__).parent / "fixtures/navidm/bluesky/doctor.json"))
     return Profile(provider_id="navidm:wise")
 
@@ -192,11 +196,13 @@ def test_account_values_in_subprocess_output_are_masked(fake, monkeypatch, tmp_p
         provider_id=p.id,
         env={"BLUESKY_ACCOUNTS": json.dumps([{"app_password": "sensitive", "extra": {"token": "nested-test"}}])},
     )
-    (tmp_path / "npx").write_text("""#!/bin/sh
-echo '{"token":"nested-test"}'
+    executable(
+        tmp_path / "npx",
+        """echo '{"token":"nested-test"}'
 echo sensitive >&2
 exit "${EXIT:-0}"
-""")
+""",
+    )
     result = backend.run(p, profile, ["tools"], capture=True)
     assert result.data == {"token": "[REDACTED]"}
     assert result.stderr.strip() == "[REDACTED]"
@@ -241,7 +247,7 @@ def test_replaced_launcher_cannot_receive_profile_credentials(fake, tmp_path, mo
     monkeypatch.setattr("clitwy.backends.navidm.install._npm", simulate_install)
     assert backend.install(p, {"mode": "global"}).state == "succeeded"
     assert installed(p)
-    (tmp_path / "bin/wise-cli").write_text("#!/bin/sh\necho changed")
+    binary({"mode": "global", "prefix": str(tmp_path)}, "wise-cli").write_text("#!/bin/sh\necho changed")
     assert not installed(p)
     assert not backend.status(p, fake).installed
     with pytest.raises(errors.NotInstalled):

@@ -6,6 +6,12 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Fixed on Windows: installed OpenAPI commands printed nothing, `npx` and other `.cmd` tools were not found, linked agent skills counted as modified, the migration notice appeared on every run and `clitwy gui` could hang on exit. Arguments containing `& | < > ^ %` or a line break are refused for `.cmd` tools, because Windows would interpret them. **Known limit:** URLs containing `&` or `%` therefore do not work with `npx` connectors on Windows.
+- The dashboard's catalog search now picks up text typed before the page finished loading.
+- When the last OpenCLI site moves from clitwy's npm copy to a newer one, such as Bun's, clitwy prints the old copy's path and the command to remove it. `install` and `upgrade` never remove an OpenCLI, and work when npm is missing or its prefix changed, as long as a compatible copy exists. A copy you replaced with another version is no longer treated as clitwy's.
+- OpenCLI is installed with Bun as `@jackwener/opencli@2.1.0 - 2`, because `bun.cmd` on Windows cannot take `^2.1.0`.
+- The Vexy, Flow and GSC guides link adapters into `~/.opencli/clis`, as OpenCLI 2.2 requires.
+
 ## 3.2.1
 
 - Fixed `clitwy install opencli:SITE` installing OpenCLI 2.1.0 through npm in front of a newer copy. It now uses any compatible 2.x already on the machine, from npm or Bun, and leaves that copy alone. It installs a copy only if there is none, and `upgrade` never downgrades one.

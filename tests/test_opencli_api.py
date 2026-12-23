@@ -315,7 +315,7 @@ def test_install_when_nothing_present_then_bun_wheel_and_opencli(
     monkeypatch.setattr(opencli.procs, "run", run)
     assert opencli.install(notify=lambda _: None).version == "2.2.0"
     assert ran[0][-3:] == (["tool", "install", "bun-wheel"] if has_uv else ["pip", "install", "bun-wheel"])
-    assert ran[1][1:] == ["install", "--global", "@jackwener/opencli@^2.1.0"]
+    assert ran[1][1:] == ["install", "--global", "@jackwener/opencli@2.1.0 - 2"]
     opencli.install(notify=lambda _: None)
     assert len(ran) == 2
 
@@ -323,7 +323,9 @@ def test_install_when_nothing_present_then_bun_wheel_and_opencli(
 def test_install_when_it_fails_then_show_the_command(machine: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(opencli, "find_bun", lambda: "/x/bun")
     monkeypatch.setattr(opencli.procs, "run", lambda *a, **k: RunResult(exit_code=1, stderr="offline"))
-    with pytest.raises(OpenCLIError, match="offline\nTry it yourself: /x/bun install") as caught:
+    with pytest.raises(
+        OpenCLIError, match="offline\nTry it yourself: /x/bun install --global '@jackwener/opencli@2.1.0 - 2'"
+    ) as caught:
         opencli.install(notify=lambda _: None)
     assert caught.value.code == "INSTALL_FAILED"
     with pytest.raises(OpenCLIError, match="not installed"):
@@ -417,3 +419,31 @@ def test_main_when_question_is_cancelled_then_130_and_windows_keeps_arguments(mo
     monkeypatch.setattr(sys, "argv", ["clitwy", "info", "*"])
     cli.main()
     assert seen == [["opencli", "run", "x", "*.toml"], None]
+
+
+@pytest.fixture
+def batch_bun(monkeypatch: pytest.MonkeyPatch) -> OpenCLI:
+    """OpenCLI on Windows, run by the bun.cmd that npm installs."""
+    client = OpenCLI()
+    client._found = opencli.Installation(Path("main.js"), "2.2.0", ("bun.CMD", "main.js"))
+    monkeypatch.setattr(client, "choose", lambda *_: None)
+    monkeypatch.setattr(opencli.subprocess, "Popen", lambda *_, **__: pytest.fail("started a batch file"))
+    monkeypatch.setattr(opencli.procs.shutil, "which", lambda name, path=None: name)
+    monkeypatch.setattr(opencli.procs.os, "name", "nt")
+    return client
+
+
+@pytest.mark.parametrize("how", ["run", "stream"])
+def test_command_when_batch_file_would_interpret_argument_then_explained(batch_bun: OpenCLI, how: str) -> None:
+    args = ["web", "read", "https://example.com/?a=1&calc"]
+    with pytest.raises(OpenCLIError, match="Windows would interpret") as caught:
+        batch_bun.run(*args) if how == "run" else batch_bun.stream(args)
+    assert caught.value.code == "ARGUMENT_REFUSED" and "Node.js" in caught.value.hint
+
+
+def test_install_when_bun_is_a_batch_file_then_range_is_accepted_and_refusal_keeps_hint(batch_bun: OpenCLI) -> None:
+    argv = ["bun.CMD", "install", "--global", opencli.RELEASES]
+    assert opencli.procs.startable(argv) == argv
+    with pytest.raises(OpenCLIError, match="Windows would interpret") as caught:
+        opencli._install(["bun.CMD", "a&b"], "OpenCLI", lambda _: None)
+    assert caught.value.code == "INSTALL_FAILED" and caught.value.hint == "Try it yourself: bun.CMD a&b"

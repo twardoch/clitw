@@ -9,6 +9,17 @@ document.addEventListener("submit", (event) => {
 	if (prompt && !confirm(prompt)) event.preventDefault();
 });
 
+// htmx loads after the search box appears. Search for text typed before it was ready.
+document.addEventListener(
+	"htmx:load",
+	() => {
+		const search = document.querySelector('form[role="search"] [name="q"]');
+		if (search && search.value !== search.defaultValue)
+			search.form.requestSubmit();
+	},
+	{ once: true },
+);
+
 const copy = document.querySelector("#copy");
 if (copy && navigator.clipboard) {
 	copy.hidden = false;

@@ -10,7 +10,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
-from clitwy.core.fsutil import atomic
+from clitwy.core.fsutil import atomic, link_target
 from clitwy.core.paths import home
 
 ALIASES = {
@@ -29,7 +29,7 @@ def outfile(directory: Path, name: str) -> Path:
 
 def identity(path: Path, source: Path | None = None) -> str | None:
     if path.is_symlink():
-        return "link" if source and os.readlink(path) == str(source) else None
+        return "link" if source and link_target(path) == str(source) else None
     if path.is_file() and path.stat().st_size < 8_000_000:
         return hashlib.sha256(path.read_bytes()).hexdigest()
     return None

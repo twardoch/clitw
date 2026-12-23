@@ -3,6 +3,7 @@
 
 import os
 import sys
+from contextlib import suppress
 from functools import cache
 from pathlib import Path
 
@@ -38,12 +39,28 @@ def aliases() -> None:
         deprecated(", ".join(variables), "the CLITWY_ prefix")
 
 
+def _shell() -> int:
+    """The parent shell. On Windows, console scripts and venvs start Python through a new launcher process each time."""
+    parent = os.getppid()
+    if os.name == "nt":
+        import psutil
+
+        launchers = {os.path.normcase(os.path.abspath(p)) for p in (sys.executable, sys.argv[0], sys.argv[0] + ".exe")}
+        with suppress(psutil.Error):
+            process = psutil.Process(parent)
+            while process and os.path.normcase(process.exe()) in launchers:
+                process = process.parent()
+            if process:
+                return process.pid
+    return parent
+
+
 def prompt(selected: Path | None = None) -> None:
     state = selected.expanduser().resolve() if selected else home()
     if not pending(state):
         return
     marker = state / ".migration-prompt"
-    session = str(os.getppid()).encode()
+    session = str(_shell()).encode()
     try:
         # Remember recent parent shells even when two terminals alternate.
         previous = (

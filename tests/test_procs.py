@@ -10,7 +10,7 @@ from threading import Event
 
 import pytest
 
-from clitwy.core import errors
+from clitwy.core import errors, procs
 from clitwy.core.procs import run
 
 
@@ -66,7 +66,7 @@ print(json.dumps(dict(ok=True, data=[os.environ['TOKEN'], os.getcwd()])))
 
 def test_run_when_raw_or_unchecked_then_preserves_output():
     command = [sys.executable, "-c"]
-    assert run([*command, "print('<post>hello</post>')"]).stdout == "<post>hello</post>\n"
+    assert run([*command, "print('<post>hello</post>')"]).stdout == "<post>hello</post>" + os.linesep
     assert run([*command, "print('[1,2]')"]).data == [1, 2]
     script = """import sys; print('{"error":"denied"}', file=sys.stderr); sys.exit(4)"""
     result = run([*command, script], check=False)
@@ -171,3 +171,40 @@ def test_run_when_process_inspection_fails_then_still_stops_command(monkeypatch)
     with pytest.raises(TimeoutError):
         run([sys.executable, "-c", "import time; time.sleep(5)"], timeout=0.1)
     assert time.monotonic() - start < 3
+
+
+@pytest.fixture
+def windows(monkeypatch):
+    launchers = {"npx": "tools/npx.CMD", "old": "tools/old.bat", "node": "tools/node.EXE"}
+    monkeypatch.setattr(procs.os, "name", "nt")
+    monkeypatch.setattr(procs.shutil, "which", lambda name, path: launchers.get(name) if path == "tools" else None)
+    return {"PATH": "tools"}
+
+
+@pytest.mark.parametrize("name", ["npx", "old"])
+@pytest.mark.parametrize("character", list("&|<>^%\r\n"))
+def test_startable_when_batch_file_and_shell_syntax_then_refused(windows, name, character):
+    with pytest.raises(errors.ClitwyError, match="Windows"):
+        procs.startable([name, "--url", f"a{character}b"], windows)
+
+
+@pytest.mark.parametrize(
+    ("argv", "expected"),
+    [
+        (["npx", "-y", "@scope/tool@1.0", 'a "b" (c)!'], "tools/npx.CMD"),
+        (["old", "/a b"], "tools/old.bat"),
+        (["node", "a&b%c"], "tools/node.EXE"),
+        (["missing", "a&b"], "missing"),
+    ],
+)
+def test_startable_when_windows_and_safe_then_only_resolves_the_name(windows, argv, expected):
+    assert procs.startable(argv, windows) == [expected, *argv[1:]]
+
+
+def test_replace_when_windows_then_waits_and_returns_exit_code(monkeypatch, capfd):
+    monkeypatch.setattr(procs.os, "name", "nt")
+    monkeypatch.setattr(procs.shutil, "which", lambda name, path: name)
+    with pytest.raises(SystemExit) as exit_:
+        procs.replace([sys.executable, "-c", "print('done'); raise SystemExit(7)"], dict(os.environ))
+    assert exit_.value.code == 7
+    assert capfd.readouterr().out.strip() == "done"

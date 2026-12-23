@@ -1,6 +1,7 @@
 # this_file: tests/test_vendor_run.py
 """Preserve subprocess failures across the backend and public API boundary."""
 
+import os
 import sys
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def test_run_when_vendor_fails_then_preserves_output(
     monkeypatch.setattr(navidm, "_command", lambda *args: command)
     args = ["top"] if provider.startswith("opencli:") else ["tools"]
     result = run(provider, args, allow_write=True, capture=True)
-    assert result == RunResult(exit_code=code, stdout="123\n", stderr="failure\n", data=123)
+    assert result == RunResult(exit_code=code, stdout=f"123{os.linesep}", stderr=f"failure{os.linesep}", data=123)
     assert capsys.readouterr() == ("", "")
     assert run(provider, args, allow_write=True) == code
     assert capsys.readouterr() == (result.stdout, result.stderr)

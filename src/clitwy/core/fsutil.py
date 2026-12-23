@@ -30,6 +30,11 @@ def atomic(path: Path, data: bytes | str, mode: int = 0o600) -> None:
         Path(temporary).unlink(missing_ok=True)
 
 
+def link_target(path: Path) -> str:
+    """Windows reports an absolute link target with an extended-length prefix."""
+    return os.readlink(path).removeprefix("\\\\?\\")
+
+
 def backup(path: Path) -> Path:
     """Save a private, timestamped sibling before updating a configuration."""
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")

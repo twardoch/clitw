@@ -24,6 +24,8 @@ from clitwy.secrets.profiles import save_profile
 def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     for key in ("HOME", "XDG_DATA_HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA"):
         monkeypatch.setenv(key, str(tmp_path))
+    # platformdirs asks the Windows shell, which ignores LOCALAPPDATA.
+    monkeypatch.setenv("WIN_PD_OVERRIDE_LOCAL_APPDATA", str(tmp_path))
     monkeypatch.delenv("CLITW_DOTENV", raising=False)
     monkeypatch.setenv("CLITWY_HOME", str(tmp_path / "state"))
 
@@ -39,7 +41,17 @@ async def ping(provider: Provider, state_key: str = "CLITWY_HOME") -> None:
     params = StdioServerParameters(
         command=sys.executable,
         args=["-m", "clitwy", "serve", provider.id, "--profile", "work"],
-        env={k: os.environ[k] for k in (state_key, "XDG_DATA_HOME", "APPDATA", "LOCALAPPDATA", "USERPROFILE")},
+        env={
+            k: os.environ[k]
+            for k in (
+                state_key,
+                "XDG_DATA_HOME",
+                "APPDATA",
+                "LOCALAPPDATA",
+                "USERPROFILE",
+                "WIN_PD_OVERRIDE_LOCAL_APPDATA",
+            )
+        },
     )
     async with asyncio.timeout(15), stdio_client(params) as streams, ClientSession(*streams) as client:
         await client.initialize()

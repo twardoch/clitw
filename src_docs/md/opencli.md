@@ -29,7 +29,7 @@ alias opencli='clitwy opencli run'
 
 It adds three things:
 
-- **Installation.** If OpenCLI is missing, it is installed with `bun install --global @jackwener/opencli@^2.1.0`. If Bun is missing too, the [bun-wheel](https://pypi.org/project/bun-wheel/) package comes first, through uv or pip. With several copies on the machine, the newest 2.x from 2.1.0 is used. Without Node.js 20.18.1 or later, OpenCLI runs under Bun.
+- **Installation.** If OpenCLI is missing, it is installed with `bun install --global "@jackwener/opencli@2.1.0 - 2"`. If Bun is missing too, the [bun-wheel](https://pypi.org/project/bun-wheel/) package comes first, through uv or pip. With several copies on the machine, the newest 2.x from 2.1.0 is used. Without Node.js 20.18.1 or later, OpenCLI runs under Bun.
 - **Profile checks.** A profile name that is not connected fails at once with the connected ones listed. With several profiles connected and none chosen, you are asked which to use. They can hold different accounts, so clitwy never guesses.
 - **Advice.** When Chrome is unreachable, the message says whether to install the extension, open a certain Chrome profile or restart the daemon.
 
@@ -72,9 +72,13 @@ except OpenCLIError as exc:
 
 This section and the rest of the page describe the checked provider backend. Each of the 176 sites is a separate catalog entry, such as `opencli:github` or `opencli:reddit`, and all of them share one OpenCLI. Installing any site from **Catalog** or with `clitwy install opencli:github` registers that site and makes sure OpenCLI is there.
 
-**A compatible OpenCLI already on the machine is used as it is**, whether npm or Bun installed it. The newest 2.x copy wins. clitwy does not upgrade or remove it.
+**A compatible OpenCLI already on the machine is used as it is**, whether npm or Bun installed it. The newest 2.x copy wins. clitwy does not upgrade or remove it. If you replace clitwy's own copy with another version, that copy is yours too.
 
-If there is none, clitwy installs 2.2.0 with npm, which needs Node.js 20.18.1 or later. It goes to npm's active **global prefix**. Set `npm_config_prefix` to a writable directory before starting clitwy if you want an isolated installation, and keep that setting for later runs, upgrades and removal. Changing `CLITWY_HOME` alone leaves the npm destination unchanged. Removing the last registered site removes this copy.
+If there is none, clitwy installs 2.2.0 with npm, which needs Node.js 20.18.1 or later. It goes to npm's active **global prefix**. Set `npm_config_prefix` to a writable directory before starting clitwy if you want an isolated installation, and keep that setting for later runs, upgrades and removal. Changing `CLITWY_HOME` alone leaves the npm destination unchanged. Removing the last site that uses this copy removes it.
+
+**`install` and `upgrade` never remove an OpenCLI.** When the last site moves from clitwy's npm copy to a newer one, such as Bun's, the old copy stays, and clitwy prints its path and the `npm uninstall` command for it. clitwy no longer tracks it after that.
+
+On Windows, connectors that start through `npx` refuse arguments containing `&`, `|`, `<`, `>`, `^`, `%` or a line break, so most URLs with a query or percent-encoding do not work there. `cmd.exe` would interpret those characters. OpenCLI itself is affected only when it runs under npm's `bun.cmd`: install Node.js or Bun from bun.sh to avoid it.
 
 ## Sessions and writes
 
@@ -88,15 +92,15 @@ The pinned inventory has 956 read and 321 write commands. clitwy checks the live
 
 ## Local plugins with several sites
 
-**OpenCLI 2.2 removed its plugin command.** Link the plugin's folder instead: `ln -s /path/to/plugin ~/.opencli/clis/NAME`. The `clitwy opencli plugin` steps below apply to OpenCLI 2.1.
+**OpenCLI 2.2 removed its plugin command.** Link the plugin's folder instead: run `mkdir -p ~/.opencli/clis`, then `ln -sfn /path/to/plugin ~/.opencli/clis/NAME`. Delete the link to remove the plugin. Keep `-n`: without it, a second run puts a link inside the plugin's own folder. Steps marked **OpenCLI 2.1 only** use the removed `clitwy opencli plugin` command.
 
-Review the source before installation. OpenCLI loads plugin code during discovery. Run `clitwy opencli plugin install .` in a trusted, built plugin directory and keep it in place.
+Review the source before installation. OpenCLI loads plugin code during discovery. Link a trusted, built plugin directory and keep it in place. **OpenCLI 2.1 only:** run `clitwy opencli plugin install .` in that directory instead.
 
 Use `clitwy opencli commands` to see the site, command and access level of each runtime addition. A single plugin can register several sites. Filter by exact site with `clitwy --json opencli commands example`. The list excludes bundled commands, ambiguous entries and unknown access levels. Discovery skips the browser health check.
 
 For a site called `example`, use `clitwy profile add opencli:example work --opencli-profile office` to select an existing browser profile. Replace the sample names and run `clitwy --profile work opencli run example view --help` to inspect a read command. Each site has its own profile mapping.
 
-OpenCLI 2.1 can skip an entry that delegates registration to a helper because it detects no top-level `cli(...)` call. If a site is missing, make a fresh staging copy of the plugin, including its manifests and helpers. In that copy, replace `entry.js` with the affected filename and run `esbuild entry.js --bundle --platform=node --format=esm --packages=external --outdir=compiled`. Copy the bundled file from `compiled/` over the matching entry in the staging copy only. Install from that directory and check `clitwy opencli commands example` again. Keep the staging directory and leave the original source untouched.
+OpenCLI 2.1 can skip an entry that delegates registration to a helper because it detects no top-level `cli(...)` call. If a site is missing, make a fresh staging copy of the plugin, including its manifests and helpers. In that copy, replace `entry.js` with the affected filename and run `esbuild entry.js --bundle --platform=node --format=esm --packages=external --outdir=compiled`. Copy the bundled file from `compiled/` over the matching entry in the staging copy only. Link that directory (**OpenCLI 2.1 only:** install from it) and check `clitwy opencli commands example` again. Keep the staging directory and leave the original source untouched.
 
 ## Vexy billing and statements
 
@@ -111,8 +115,9 @@ clitwy --json opencli vexy vexy-mellow
 
 `clitwy opencli vexy` without a site lists all 228 commands. Python callers use `clitwy.api.vexy_commands("vexy-mellow")`.
 
-1. Check `clitwy opencli plugin ls` for an existing `vexy` installation. For the pinned revision, extract the linked source to a persistent directory, review it and run `clitwy opencli plugin install .` there. No TypeScript build is needed. OpenCLI links the directory and may install dependencies in it.
-1. Alternatively, `clitwy opencli plugin install github:vexyart/vexy-opencli-plugins` installs the current upstream branch. Use `clitwy opencli plugin update vexy` to update that installation. Remove either installation with `clitwy opencli plugin rm vexy`.
+1. Extract the pinned revision to a persistent directory and review it. No TypeScript build is needed.
+1. In that directory, run `mkdir -p ~/.opencli/clis`, then `ln -sfn "$PWD" ~/.opencli/clis/vexy`. To change revisions, repeat this in the new directory. To remove Vexy, run `rm ~/.opencli/clis/vexy`.
+1. **OpenCLI 2.1 only,** instead of linking: check `clitwy opencli plugin ls` for an existing `vexy` installation, then run `clitwy opencli plugin install .` in the same directory. OpenCLI links it and may install dependencies in it. `clitwy opencli plugin install github:vexyart/vexy-opencli-plugins` installs the current upstream branch, and `clitwy opencli plugin update vexy` updates that. Remove either with `clitwy opencli plugin rm vexy`.
 1. Run `clitwy opencli commands vexy-openai` and inspect `clitwy opencli run vexy-openai invoices --help`. The plugin name is `vexy`, while the site name includes the provider.
 1. Choose a connected browser profile explicitly. Replace `office` with its alias in `clitwy profile add opencli:vexy-openai billing --opencli-profile office`. Check the signed-in account before running `clitwy --profile billing opencli run vexy-openai invoices`. Repeat the mapping for each site.
 
@@ -128,10 +133,11 @@ SaldeoSMART classifies `document-fill`, `contractor-add` and `contractor-update`
 
 [Flow](https://github.com/LingJingAI-Labs/opencli-plugin-flow/tree/96562531c1aa1ad8974cb027192d9bc9a4ac3ba0) and [GSC](https://github.com/lukeisontheroad/opencli-plugin-gsc/tree/e0042b21cb50550b635fdbaf1d302e13ee20afcc) are separate plugins, outside the 176 sites. The linked revisions contain TypeScript adapters. The following local installation used OpenCLI 2.1.0 and esbuild 0.28.2. It requires no browser sign-in.
 
-1. Review the plugin source. A plugin executes code and can change an adapter's behaviour. Run `clitwy opencli plugin ls` and check for an existing `flow` or `gsc` installation before proceeding.
+1. Review the plugin source. A plugin executes code and can change an adapter's behaviour. Check `ls -l ~/.opencli/clis` for an existing `flow` or `gsc` before proceeding.
 1. Extract each linked revision to a **new, persistent directory**, one per plugin. Keep the manifests and helper files. Leave the original checkouts and any existing plugin directories untouched.
 1. In each copy, next to `opencli-plugin.json`, run `esbuild *.ts --format=esm --outdir=.` in a shell that expands wildcards. This writes JavaScript beside every top-level TypeScript file, including the shared helpers. Existing JavaScript with matching names can be overwritten.
-1. From each compiled directory, run `clitwy opencli plugin install .`. Keep both directories in place because local installs use file URLs. Check `clitwy opencli plugin ls` for `flow` and `gsc`. Use the plugin subcommand's `update` or `rm` action to maintain installations.
+1. Run `mkdir -p ~/.opencli/clis`. From the compiled Flow directory, run `ln -sfn "$PWD" ~/.opencli/clis/flow`. From the GSC one, run `ln -sfn "$PWD" ~/.opencli/clis/gsc`. Keep both directories in place. Check `clitwy opencli commands flow` and `clitwy opencli commands gsc`. To remove one, delete its link.
+1. **OpenCLI 2.1 only,** instead of linking: check `clitwy opencli plugin ls` for existing installations, then run `clitwy opencli plugin install .` from each compiled directory. Use the plugin subcommand's `update` or `rm` action to maintain them.
 
 Use the OpenCLI-specific run command for installed plugins and user adapters. For example, `clitwy opencli run flow models` lists Flow models and `clitwy opencli run gsc sites --help` inspects the GSC sites command.
 

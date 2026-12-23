@@ -8,6 +8,7 @@ from getpass import getpass
 from pathlib import Path
 
 from clitwy.backends.common import job
+from clitwy.core import procs
 from clitwy.core.errors import Unconfigured
 from clitwy.core.models import Job, Options, Profile, Provider, SecretRef
 from clitwy.secrets.profiles import resolve_env, save_profile
@@ -50,7 +51,7 @@ def login(p: Provider, profile: Profile, opts: Options, command: Callable[[Provi
             return
         if any(a.kind == "oauth" for a in p.auth) or p.id == "navidm:whatsapp":
             # The connector opens a browser or prints a QR code. Never persist its output in a job.
-            subprocess.run([*command(p, "cli"), "login"], env=env, check=True, timeout=600)
+            subprocess.run(procs.startable([*command(p, "cli"), "login"], env), env=env, check=True, timeout=600)
             if p.id in {"navidm:google-photos", "navidm:tiktok"}:
                 key = "GOOGLE_PHOTOS_REFRESH_TOKEN" if p.id.endswith("google-photos") else "TIKTOK_REFRESH_TOKEN"
                 _save(p, profile, {key: getpass(f"Paste {key}: ")})

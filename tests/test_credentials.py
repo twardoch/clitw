@@ -104,11 +104,11 @@ def test_runtime_resolution_respects_origin_and_source_precedence(bindings, monk
     credentials.save_key("AIMLAPI_KEY", "saved-fixture")
     recorded = []
 
-    def capture(executable, args, env):
+    def capture(args, env):
         assert not any("fixture" in word for word in args if word.startswith("Bearer "))
         recorded.append(env.get("CLITW_OPENAPI_HEADER_0"))
 
-    monkeypatch.setattr(os, "execve", capture)
+    monkeypatch.setattr("clitwy.core.procs.replace", capture)
     execute(tool.name, ["--list"])
     assert recorded[-1] == "Bearer saved-fixture"
     env_file = tmp_path / "selected.env"

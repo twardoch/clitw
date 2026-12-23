@@ -8,6 +8,7 @@ from base64 import b64encode
 from typing import Any
 from urllib.parse import urlencode
 
+from clitwy.core import procs
 from clitwy.core.errors import AuthRequired, BridgeUnavailable, Unconfigured
 from clitwy.core.models import MCPInstall, Profile, Provider
 from clitwy.credentials import available_keys
@@ -136,4 +137,4 @@ def serve(provider: str, profile: str | None = None) -> None:
         return
     command = get_backend(record.backend).serve_command(record, selected)
     env, _ = resolve_env(record, selected)
-    os.execvpe(command.command, [command.command, *command.args], {**env, **command.env})
+    procs.replace([command.command, *command.args], {**env, **command.env})

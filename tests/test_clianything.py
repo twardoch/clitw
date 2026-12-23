@@ -2,8 +2,10 @@
 """CLI-Anything uses only the pinned snapshot and isolated tool environments."""
 
 import os
+from pathlib import Path
 
 import pytest
+from fakes import executable
 
 from clitwy.backends import clianything as cla
 from clitwy.backends.base import Backend
@@ -114,12 +116,12 @@ def test_harness_json_auth_and_error(isolated, monkeypatch, tmp_path):
     p = isolated["exa"]
     monkeypatch.delenv("EXA_API_KEY", raising=False)
     profile = Profile(provider_id=p.id, env={"EXA_API_KEY": "test-credential"})
-    tool = tmp_path / p.launchers[0]
+    tool = tmp_path / (p.launchers[0] + (".cmd" if os.name == "nt" else ""))
+    harness = tmp_path / "harness.py"
 
     def create(package):
-        tool.write_text(
-            f"#!{sys.executable}\n"
-            + """
+        harness.write_text(
+            """
 import os, sys, json
 if sys.argv[1:] == ["--json", "ok"]:
     print(json.dumps({"key":os.environ["EXA_API_KEY"]}))
@@ -128,7 +130,7 @@ else:
     sys.exit(2)
 """
         )
-        tool.chmod(0o755)
+        executable(tmp_path / p.launchers[0], f'exec "{Path(sys.executable).as_posix()}" "{harness.as_posix()}" "$@"')
 
     monkeypatch.setattr(runtime, "location", lambda p: tool if tool.is_file() else None)
     monkeypatch.setattr(runtime.uv, "list_tools", lambda: {"cli-anything-exa": "1"} if tool.exists() else {})

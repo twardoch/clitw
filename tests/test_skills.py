@@ -233,3 +233,12 @@ def test_bad_frontmatter_name(name):
 
     with pytest.raises(Unconfigured, match="name"):
         parse(DOC.replace("name: demo", f"name: {name}"))
+
+
+def test_linked_skill_when_windows_reports_extended_path_then_still_owned(monkeypatch):
+    readlink = skills.os.readlink
+    monkeypatch.setattr(skills.os, "readlink", lambda path: "\\\\?\\" + readlink(path).removeprefix("\\\\?\\"))
+    skills.install("clitwy", "claude-code")
+    assert skills.installed("clitwy", "claude-code")
+    skills.remove("clitwy", "claude-code")
+    assert not skills.installed("clitwy", "claude-code")

@@ -4,6 +4,8 @@
 import json
 import math
 import os
+import shlex
+import shutil
 import signal
 import subprocess
 import time
@@ -105,6 +107,28 @@ def _communicate(proc: subprocess.Popen, deadline: float, cancel: Event | None) 
         raise
 
 
+def startable(argv: Sequence[str], env: Mapping[str, str] | None = None) -> list[str]:
+    """Find .cmd launchers such as npx on Windows, where starting a process by name only finds .exe files."""
+    if os.name != "nt":
+        return list(argv)
+    binary = shutil.which(argv[0], path=(os.environ if env is None else env).get("PATH")) or argv[0]
+    if binary.lower().endswith((".cmd", ".bat")) and any(set("&|<>^%\r\n") & set(arg) for arg in argv[1:]):
+        raise errors.ClitwyError("Windows would interpret & | < > ^ % or a line break in an argument to this command")
+    return [binary, *argv[1:]]
+
+
+def shown(argv: Sequence[str]) -> str:
+    """A command as the user would type it."""
+    return subprocess.list2cmdline(argv) if os.name == "nt" else shlex.join(argv)
+
+
+def replace(argv: Sequence[str], env: Mapping[str, str]) -> None:
+    """Become another command. On Windows exec returns to the caller at once, so wait and pass the exit code on."""
+    if os.name == "nt":
+        raise SystemExit(subprocess.run(startable(argv, env), env=env, check=False).returncode)
+    os.execvpe(argv[0], argv, env)
+
+
 def run(
     argv: Sequence[str],
     *,
@@ -124,7 +148,7 @@ def run(
     deadline = time.monotonic() + timeout
     try:
         proc = subprocess.Popen(
-            argv,
+            startable(argv, env),
             cwd=cwd,
             env=env,
             stdin=subprocess.DEVNULL,

@@ -4,6 +4,16 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-12-23 — hosted CI
+
+Linux and macOS failed because Typer forces styled help under `GITHUB_ACTIONS`; seven failures reproduced locally with that variable and pass now. The Windows job was meant to run four portable test files, but Git Bash reports `OSTYPE=cygwin` instead of `msys`, so it ran the whole suite. The fixtures are ported and the suite stays whole there. The fixes for Windows were tested on macOS by simulation only. `test_groups_unix_socket_get_and_patch` is skipped on Windows, where Python has no Unix socket server.
+
+After an independent review, `install` and `upgrade` of an OpenCLI site never remove a copy. clitwy treats a copy as its own only if it installed it, or if the version still matches its receipt. When the last site leaves clitwy's npm copy, it prints the copy's path and the removal command. Tests cover a copy replaced by the user, a linked prefix, a changed prefix and missing npm.
+
+Bun gets the range `2.1.0 - 2`, because `bun.cmd` on Windows cannot take `^2.1.0`. Bun 1.5.0 accepted it in a dry run. Known limit: on Windows, `npx` connectors refuse arguments with `&` or `%`, which includes most URLs with a query.
+
+`GITHUB_ACTIONS=true ./test.sh` passed 697 tests, the wheel audit, the dashboard and 78 installed examples. The browser suite passed 9 tests, the other GUI tests 40. Hosted runs are still to be confirmed.
+
 ## 2026-12-23 — OpenCLI 2.2.0 inventory and reuse of existing copies
 
 Regenerated the site inventory from the upstream v2.2.0 tag (b5f7624). Its `cli-manifest.json` is byte-identical to the one in the npm package. No site or command disappeared and no other provider changed. The recorded fixtures stay at 2.1.0, the oldest supported version; the node suite runs the pinned one.

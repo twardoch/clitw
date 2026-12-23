@@ -39,11 +39,14 @@ def server(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[tuple[st
     monkeypatch.setenv("CLITWY_HOME", str(tmp_path / "state"))
     monkeypatch.chdir(tmp_path)
 
-    from clitwy.gui.server import create_app
+    from clitwy.gui.server import SHUTDOWN_SECONDS, create_app
 
     with socket.create_server(("127.0.0.1", 0)) as sock:
         api = create_app()
-        app = uvicorn.Server(uvicorn.Config(api, log_level="warning", proxy_headers=False, ws="none"))
+        config = uvicorn.Config(
+            api, log_level="warning", proxy_headers=False, ws="none", timeout_graceful_shutdown=SHUTDOWN_SECONDS
+        )
+        app = uvicorn.Server(config)
         thread = Thread(target=app.run, kwargs={"sockets": [sock]}, daemon=True)
         thread.start()
         try:

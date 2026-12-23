@@ -14,7 +14,7 @@ UV_CACHE_DIR=$(uv cache dir)
 UV_PYTHON_INSTALL_DIR=$(uv python dir)
 case "$OSTYPE" in
   darwin*) PLAYWRIGHT_BROWSERS_PATH=${PLAYWRIGHT_BROWSERS_PATH:-"$HOME/Library/Caches/ms-playwright"} ;;
-  msys*) scratch=$(cygpath -m "$scratch"); PLAYWRIGHT_BROWSERS_PATH=${PLAYWRIGHT_BROWSERS_PATH:-"$LOCALAPPDATA/ms-playwright"} ;;
+  msys*|cygwin*) scratch=$(cygpath -m "$scratch"); PLAYWRIGHT_BROWSERS_PATH=${PLAYWRIGHT_BROWSERS_PATH:-"$LOCALAPPDATA/ms-playwright"} ;;
   *) PLAYWRIGHT_BROWSERS_PATH=${PLAYWRIGHT_BROWSERS_PATH:-"${XDG_CACHE_HOME:-$HOME/.cache}/ms-playwright"} ;;
 esac
 for key in ${!CLITW_@} ${!CLITWY_@}; do
@@ -39,12 +39,7 @@ if (( $# )); then
   exit
 fi
 export UV_OFFLINE=1
-# Many legacy tests launch POSIX shell fixtures. Exercise portable contracts on Windows.
-tests=(tests)
-if [[ $OSTYPE == msys* ]]; then
-  tests=(tests/test_contracts.py tests/test_distribution.py tests/test_pins.py tests/test_opencli_fixtures.py)
-fi
-uv run --no-sync pytest -q "${tests[@]}"
+uv run --no-sync pytest -q tests
 uv build --out-dir "$scratch/dist"
 uv run --no-sync python scripts/audit_wheel.py "$scratch"/dist/*.whl
 

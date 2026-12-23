@@ -4,9 +4,11 @@
 import os
 import re
 import socket
+import sys
 import time
 import tomllib
 import webbrowser
+from contextlib import suppress
 from importlib.resources import files
 from pathlib import Path
 
@@ -88,13 +90,30 @@ def change(provider: Provider, action: str) -> None:
         if action == "uninstall":
             _remove(rows, provider.id)
         else:
+            old = rows.get(provider.id)
             rows[provider.id] = _receipt(rows, upgrade=action == "upgrade")
         write(path, rows)
+        if action != "uninstall" and old:
+            _mention_leftover(rows, old)
+
+
+def _real(path: Path) -> str:
+    """Compare copies by their real location: an npm prefix can be a link."""
+    return os.path.normcase(os.path.realpath(path))
+
+
+def _in_use(rows: dict, path: Path) -> bool:
+    return any(_real(script(row)) == _real(path) for row in rows.values())
 
 
 def _receipt(rows: dict, *, upgrade: bool) -> dict:
+    """Describe the copy to use. It is ours only if we install it here, or a receipt has this very version of it."""
     found = locate()
-    ours = [row for row in rows.values() if row["managed"] and found and script(row) == found.path]
+    ours = [
+        row
+        for row in rows.values()
+        if found and row["managed"] and row["version"] == found.version and _real(script(row)) == _real(found.path)
+    ]
     outdated = found and not opencli.newer_or_equal(found.version, PIN["version"])
     if found and not (ours and upgrade and outdated):
         if ours:
@@ -104,26 +123,37 @@ def _receipt(rows: dict, *, upgrade: bool) -> dict:
     prefix = node.require("opencli").details["prefix"]
     if not prefix:
         raise Unconfigured("Cannot determine npm prefix")
-    if ours and ours[0]["prefix"] != prefix:
-        raise Unconfigured("npm prefix changed")
-    if entry(prefix).exists() and not ours:
+    target = entry(prefix)
+    replaced = [row for row in ours if _real(script(row)) == _real(target)]
+    if target.exists() and not replaced:
         raise Unconfigured("npm has an incompatible OpenCLI. Run: clitwy opencli setup --upgrade")
     procs.run(["npm", "i", "-g", f"{PIN['npm']}@{PIN['version']}"], timeout=180)
-    if probe("node", str(entry(prefix)), "--version") != PIN["version"]:
+    if probe("node", str(target), "--version") != PIN["version"]:
         raise Unconfigured("OpenCLI version mismatch")
-    for row in ours:
+    for row in replaced:
         row["version"] = PIN["version"]
     return {"prefix": prefix, "version": PIN["version"], "managed": True}
+
+
+def _mention_leftover(rows: dict, old: dict) -> None:
+    """Say how to remove a copy of ours that no site uses any more. Only the user removes it."""
+    path = script(old)
+    if not old["managed"] or _in_use(rows, path) or opencli.version_of(path) != old["version"]:
+        return
+    argv = ["npm", "uninstall", "-g", "--prefix", old["prefix"], PIN["npm"]]
+    with suppress(OSError, ValueError):  # The site has moved already.
+        print(
+            f"clitwy no longer uses the OpenCLI it installed at {path}. To remove it: {procs.shown(argv)}",
+            file=sys.stderr,
+        )
 
 
 def _remove(rows: dict, provider_id: str) -> None:
     """Drop a site, and with the last one the npm copy that clitwy installed."""
     receipt = rows.pop(provider_id)
-    if not receipt["managed"] or any(row["managed"] and row["prefix"] == receipt["prefix"] for row in rows.values()):
+    if not receipt["managed"] or _in_use(rows, script(receipt)) or not script(receipt).is_file():
         return
-    if not script(receipt).is_file():
-        return
-    if node.require("opencli").details["prefix"] != receipt["prefix"]:
+    if _real(node.require("opencli").details["prefix"] or "") != _real(receipt["prefix"]):
         raise Unconfigured("npm prefix changed")
     if probe("node", str(script(receipt)), "--version") == receipt["version"]:
         procs.run(["npm", "uninstall", "-g", PIN["npm"]], timeout=180)

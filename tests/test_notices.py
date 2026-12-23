@@ -2,6 +2,7 @@
 """Exercise the 2.x migration boundary through the public entry points."""
 
 import json
+import os
 import subprocess
 import sys
 
@@ -119,3 +120,31 @@ def test_interleaved_shells_each_see_one_prompt(tmp_path, monkeypatch, capsys):
     for _ in range(3):
         prompt()
     assert capsys.readouterr().err.count("clitwy migrate") == 2
+
+
+def test_shell_when_windows_launchers_intervene_then_identifies_their_parent(monkeypatch):
+    import psutil
+
+    from clitwy import notices
+
+    command = os.path.abspath("/tools/clitwy")
+    tree = {3: (sys.executable, 2), 2: (command + ".exe", 1), 1: ("/bin/shell", None)}
+
+    class Process:
+        def __init__(self, pid):
+            if pid not in tree:
+                raise psutil.NoSuchProcess(pid)
+            self.pid = pid
+
+        def exe(self):
+            return tree[self.pid][0]
+
+        def parent(self):
+            return Process(tree[self.pid][1])
+
+    monkeypatch.setattr(psutil, "Process", Process)
+    monkeypatch.setattr(sys, "argv", [command])
+    monkeypatch.setattr(notices.os, "name", "nt")
+    for parent, shell in ((3, 1), (1, 1), (99, 99)):
+        monkeypatch.setattr(notices.os, "getppid", lambda parent=parent: parent)
+        assert notices._shell() == shell

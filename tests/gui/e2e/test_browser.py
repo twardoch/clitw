@@ -57,6 +57,29 @@ def test_dashboard_install(page: Page, monkeypatch: pytest.MonkeyPatch, outcome:
     expect(page.locator("main")).to_contain_text("graphql:countries")
 
 
+def test_search_typed_before_htmx_loads(page: Page) -> None:
+    from playwright.sync_api import expect
+
+    held = []
+    page.route("**/static/htmx-*", held.append)
+    with page.expect_request("**/static/htmx-*"):
+        page.goto("/catalog", wait_until="commit")
+    page.get_by_role("searchbox").fill("countries")
+    held[0].continue_()
+    expect(page.locator("#results")).to_contain_text("graphql:countries")
+
+
+def test_server_stops_when_a_connection_is_never_released(page: Page, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Windows skips the server's detach step when a browser resets a connection."""
+    import asyncio
+
+    async def wait_closed(server: asyncio.Server) -> None:
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(asyncio.Server, "wait_closed", wait_closed)
+    assert page.goto("/").ok  # The server fixture checks that the server stops.
+
+
 @pytest.mark.parametrize("scheme", ["light", "dark"])
 def test_accessibility(page: Page, scheme: str) -> None:
     from axe_core_python.sync_playwright import Axe

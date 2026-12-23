@@ -37,7 +37,8 @@ from clitwy.runtimes import chrome, probe
 from clitwy.runtimes.node import MINIMUM
 
 PACKAGE = "@jackwener/opencli"
-RELEASES = f"{PACKAGE}@^2.1.0"  # The versions that find() accepts.
+# The versions that find() accepts. Windows batch files, such as npm's bun.cmd, cannot take ^2.1.0.
+RELEASES = f"{PACKAGE}@2.1.0 - 2"
 EXTENSION = "ildkmabpimmkaediidaifkhjpohdnifk"
 STORE = f"https://chromewebstore.google.com/detail/opencli/{EXTENSION}"
 OLDEST = (2, 1, 0)
@@ -193,7 +194,7 @@ def find() -> Installation | None:
 
 
 def _install(argv: list[str], what: str, notify: Callable[[str], None]) -> None:
-    notify(f"Installing {what}: {' '.join(argv)}")
+    notify(f"Installing {what}: {procs.shown(argv)}")
     try:
         # Installer output goes to stderr on failure only: stdout belongs to the command.
         result = procs.run(argv, timeout=INSTALL_TIMEOUT, check=False)
@@ -204,7 +205,7 @@ def _install(argv: list[str], what: str, notify: Callable[[str], None]) -> None:
         raise OpenCLIError(
             f"Could not install {what}: {problem}",
             code="INSTALL_FAILED",
-            hint=f"Try it yourself: {' '.join(argv)}",
+            hint=f"Try it yourself: {procs.shown(argv)}",
             exit_code=UNAVAILABLE,
         )
 
@@ -395,6 +396,15 @@ def _not_started(problem: Exception) -> OpenCLIError:
     )
 
 
+def _refused(problem: ClitwyError) -> OpenCLIError:
+    return OpenCLIError(
+        str(problem),
+        code="ARGUMENT_REFUSED",
+        hint="Install Node.js 20.18.1 or later, or Bun from bun.sh, so that OpenCLI does not start from a batch file.",
+        exit_code=2,
+    )
+
+
 class OpenCLI:
     """Runs OpenCLI commands.
 
@@ -439,6 +449,8 @@ class OpenCLI:
             return procs.run(argv, env=self.env, timeout=timeout, check=False)
         except PrereqMissing as exc:
             raise _not_started(exc) from exc
+        except ClitwyError as exc:
+            raise _refused(exc) from exc
         except TimeoutError:
             raise OpenCLIError(
                 f"opencli {args[0]} did not finish in {timeout:g} seconds",
@@ -487,9 +499,11 @@ class OpenCLI:
             chosen = None  # Already among the arguments.
         argv = [*self.installation.command, *(["--profile", chosen] if chosen else []), *rest]
         try:
-            process = subprocess.Popen(argv, env=self.env)
+            process = subprocess.Popen(procs.startable(argv, self.env), env=self.env)
         except OSError as exc:
             raise _not_started(exc) from exc
+        except ClitwyError as exc:
+            raise _refused(exc) from exc
         with process, _forwarded(process):
             while True:
                 try:

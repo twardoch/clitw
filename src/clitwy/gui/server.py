@@ -23,6 +23,9 @@ from .catalog import Snapshot
 from .routes import agents, catalog, dashboard, jobs, profiles
 from .security import LocalAccess
 
+# A connection reset on Windows is never released, so an unbounded shutdown would wait for it forever.
+SHUTDOWN_SECONDS = 3
+
 
 @asynccontextmanager
 async def lifespan(app: Starlette) -> AsyncIterator[None]:
@@ -58,7 +61,15 @@ def serve(port: int, no_browser: bool) -> None:
     with socket.create_server(("127.0.0.1", port)) as sock:
         host, port = sock.getsockname()
         url = f"http://{host}:{port}/?token={app.state.token}"
-        config = uvicorn.Config(app, host=host, port=port, access_log=False, proxy_headers=False, ws="none")
+        config = uvicorn.Config(
+            app,
+            host=host,
+            port=port,
+            access_log=False,
+            proxy_headers=False,
+            ws="none",
+            timeout_graceful_shutdown=SHUTDOWN_SECONDS,
+        )
         print(url, flush=True)
         if not no_browser:
             webbrowser.open(url)

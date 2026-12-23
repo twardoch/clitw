@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from clitwy.core.errors import WriteBlocked
-from clitwy.core.fsutil import atomic, private_dir
+from clitwy.core.fsutil import atomic, link_target, private_dir
 from clitwy.core.models import Provider
 from clitwy.core.paths import home, registry_dir
 from clitwy.core.registry import install_lock, records, write
@@ -43,7 +43,7 @@ def _source(path: Path) -> Path:
 def _matches(path: Path, row: dict) -> bool:
     if path.parent.is_symlink() or not path.is_file() or path.is_symlink() != row["link"]:
         return False
-    if row["link"] and path.readlink() != _source(path):
+    if row["link"] and Path(link_target(path)) != _source(path):
         return False
     return sha256(path.read_bytes()).hexdigest() == row["digest"]
 

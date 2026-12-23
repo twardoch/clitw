@@ -2,6 +2,7 @@
 """Exercise the auxiliary CLIs through their public argv dispatcher, without provider access."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -139,9 +140,11 @@ def test_doctor_checks_command_help_without_executing_command(tmp_path, monkeypa
     assert cli(["doctor", "--only", "fixture", "--kind", "spec"]) == 0
     assert calls.read_text().splitlines() == ["['--list', '--compact', '--json']", "['remove-everything', '--help']"]
     assert cli(["doctor", "--only", "missing"]) == 1
-    assert "FileNotFoundError" in capsys.readouterr().out
+    # On Windows Python starts the wrapper, and reports the missing file itself.
+    assert ("exit 2" if os.name == "nt" else "FileNotFoundError") in capsys.readouterr().out
 
 
+@pytest.mark.skipif(os.name == "nt", reason="Python has no Unix socket server on Windows")
 def test_groups_unix_socket_get_and_patch(tmp_path, monkeypatch, capsys):
     import socketserver
     import threading

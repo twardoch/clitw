@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from clitwy.backends import mcp2cli_adapter as adapter
+from clitwy.core import procs
 from clitwy.credentials import available_keys, reviewed_openapi
 from clitwy.paths import home, legacy_openapi, uninstalled_names
 
@@ -81,7 +82,7 @@ def execute(name: str, argv: list[str]) -> int:
             *header_args(auth, env),
             *argv,
         ]
-        os.execve(sys.executable, native, env)
+        procs.replace(native, env)
     except (KeyError, OSError, ValueError) as exc:
         print(f"{name}: {exc}", file=sys.stderr)
         return 2

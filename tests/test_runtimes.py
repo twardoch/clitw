@@ -1,20 +1,13 @@
 # this_file: tests/test_runtimes.py
 """Local probes use fake executables and isolated installation directories."""
 
-from pathlib import Path
 from zipfile import ZipFile
 
 import pytest
+from fakes import executable
 
 from clitwy.core.errors import ClitwyError, PrereqMissing
 from clitwy.runtimes import apps, chrome, hints, node, uv
-
-
-def executable(path: Path, script: str = "exit 0") -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(f"#!/bin/sh\n{script}\n")
-    path.chmod(0o755)
-    return path
 
 
 @pytest.fixture
@@ -79,6 +72,8 @@ def test_browser_locations(binaries, monkeypatch, system, browser, path):
     monkeypatch.setattr(chrome.platform, "system", lambda: system)
     monkeypatch.setattr(chrome, "MAC_ROOTS", (binaries,))
     monkeypatch.setenv("LOCALAPPDATA", str(binaries))
+    for key in ("PROGRAMFILES", "PROGRAMFILES(X86)"):  # Ignore the browsers of a Windows host.
+        monkeypatch.delenv(key, raising=False)
     target = executable(binaries / path)
     assert chrome.detect()[browser] == str(target)
 
@@ -131,8 +126,9 @@ def test_app_detection(binaries, monkeypatch):
     assert apps.detect("audacity") == apps.AppStatus(True, str(path), "sox 14.4")
     executable(binaries / "melt", '[ "$1" = "-version" ] && echo "melt 7" >&2')
     assert apps.detect("shotcut").version == "melt 7"
-    monkeypatch.setenv("KRITA_PATH", str(executable(binaries / "Custom Krita", "exit 1")))
-    assert apps.detect("krita") == apps.AppStatus(True, str(binaries / "Custom Krita"), None)
+    krita = str(executable(binaries / "Custom Krita", "exit 1"))
+    monkeypatch.setenv("KRITA_PATH", krita)
+    assert apps.detect("krita") == apps.AppStatus(True, krita, None)
 
 
 def test_safari_uses_npx_without_global_server(binaries):
