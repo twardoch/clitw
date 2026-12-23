@@ -323,11 +323,12 @@ def test_install_when_nothing_present_then_bun_wheel_and_opencli(
 def test_install_when_it_fails_then_show_the_command(machine: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(opencli, "find_bun", lambda: "/x/bun")
     monkeypatch.setattr(opencli.procs, "run", lambda *a, **k: RunResult(exit_code=1, stderr="offline"))
-    with pytest.raises(
-        OpenCLIError, match="offline\nTry it yourself: /x/bun install --global '@jackwener/opencli@2.1.0 - 2'"
-    ) as caught:
+    with pytest.raises(OpenCLIError, match="offline") as caught:
         opencli.install(notify=lambda _: None)
     assert caught.value.code == "INSTALL_FAILED"
+    quote = '"' if os.name == "nt" else "'"
+    command = f"/x/bun install --global {quote}@jackwener/opencli@2.1.0 - 2{quote}"
+    assert caught.value.hint == f"Try it yourself: {command}"
     with pytest.raises(OpenCLIError, match="not installed"):
         OpenCLI(auto_install=False).run("list")
 
