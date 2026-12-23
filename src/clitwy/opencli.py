@@ -132,6 +132,11 @@ def version_of(script: Path) -> str | None:
     return str(package.get("version"))
 
 
+def compatible(version: str | None) -> bool:
+    """Whether clitwy can work with this OpenCLI version."""
+    return OLDEST <= _number(version or "") < NEWEST
+
+
 def newer_or_equal(version: str, other: str) -> bool:
     return _number(version) >= _number(other)
 
@@ -147,7 +152,7 @@ def _scripts() -> list[Path]:
         found.append(folder / "node_modules" / MAIN)  # npm on Windows
     found.append(_bun_home() / "install/global/node_modules" / MAIN)
     if prefix := os.environ.get("npm_config_prefix"):
-        found.append(Path(prefix) / "lib/node_modules" / MAIN)
+        found.append(Path(prefix) / ("node_modules" if os.name == "nt" else "lib/node_modules") / MAIN)
     return list(dict.fromkeys(found))
 
 
@@ -166,7 +171,7 @@ def find_bun() -> str | None:
 def find() -> Installation | None:
     """Return the newest compatible OpenCLI on this machine. PATH order breaks ties."""
     copies = [(version, script) for script in _scripts() if (version := version_of(script))]
-    usable = [copy for copy in copies if OLDEST <= _number(copy[0]) < NEWEST]
+    usable = [copy for copy in copies if compatible(copy[0])]
     if usable:
         version, script = max(usable, key=lambda copy: _number(copy[0]))
         if node := _node():

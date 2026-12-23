@@ -70,17 +70,17 @@ except OpenCLIError as exc:
 
 ## Shared installation
 
-This section and the rest of the page describe the checked provider backend. OpenCLI requires Node.js 20.18.1 or later and npm. Install the site from **Catalog** or use the install command with `opencli:hackernews`. The 171 sites share a pinned runtime in npm's active **global prefix**. Set `npm_config_prefix` to a writable directory before starting clitwy if you want an isolated installation. Keep that setting for later runs, upgrades and removal. Changing `CLITWY_HOME` alone leaves the npm destination unchanged.
+This section and the rest of the page describe the checked provider backend. Each of the 176 sites is a separate catalog entry, such as `opencli:github` or `opencli:reddit`, and all of them share one OpenCLI. Installing any site from **Catalog** or with `clitwy install opencli:github` registers that site and makes sure OpenCLI is there.
 
-A compatible existing runtime can be reused. Removing the last registered site can remove the managed runtime. An independently installed runtime stays in place.
+**A compatible OpenCLI already on the machine is used as it is**, whether npm or Bun installed it. The newest 2.x copy wins. clitwy does not upgrade or remove it.
 
-For an existing Bun installation, keep Bun’s bin directory on `PATH`. If npm’s global prefix lacks OpenCLI, clitwy looks past the OpenCLI desktop launcher for an executable symlink to a compatible `@jackwener/opencli` 2.x package. It runs that entry with Node. A newer compatible Bun installation is preferred to an older npm one. The fallback leaves Bun’s installation under your control.
+If there is none, clitwy installs 2.2.0 with npm, which needs Node.js 20.18.1 or later. It goes to npm's active **global prefix**. Set `npm_config_prefix` to a writable directory before starting clitwy if you want an isolated installation, and keep that setting for later runs, upgrades and removal. Changing `CLITWY_HOME` alone leaves the npm destination unchanged. Removing the last registered site removes this copy.
 
 ## Sessions and writes
 
 For browser-backed sites, use `setup-extension` to open the Chrome Web Store and check the extension. Sign in to the site in the selected browser profile. Map a clitwy profile to an OpenCLI profile with `--opencli-profile` when adding it.
 
-The pinned inventory has 918 read and 308 write commands. clitwy checks the live adapter's access classification for reads too. For a deliberate change, put `--allow-write` immediately after `run`, before the site ID. Inspect the command and selected account first.
+The pinned inventory has 956 read and 321 write commands. clitwy checks the live adapter's access classification for reads too. For a deliberate change, put `--allow-write` immediately after `run`, before the site ID. Inspect the command and selected account first.
 
 ## Checked mode
 
@@ -126,7 +126,7 @@ SaldeoSMART classifies `document-fill`, `contractor-add` and `contractor-update`
 
 ## Flow and GSC
 
-[Flow](https://github.com/LingJingAI-Labs/opencli-plugin-flow/tree/96562531c1aa1ad8974cb027192d9bc9a4ac3ba0) and [GSC](https://github.com/lukeisontheroad/opencli-plugin-gsc/tree/e0042b21cb50550b635fdbaf1d302e13ee20afcc) are separate plugins, outside the 171 sites. The linked revisions contain TypeScript adapters. The following local installation used OpenCLI 2.1.0 and esbuild 0.28.2. It requires no browser sign-in.
+[Flow](https://github.com/LingJingAI-Labs/opencli-plugin-flow/tree/96562531c1aa1ad8974cb027192d9bc9a4ac3ba0) and [GSC](https://github.com/lukeisontheroad/opencli-plugin-gsc/tree/e0042b21cb50550b635fdbaf1d302e13ee20afcc) are separate plugins, outside the 176 sites. The linked revisions contain TypeScript adapters. The following local installation used OpenCLI 2.1.0 and esbuild 0.28.2. It requires no browser sign-in.
 
 1. Review the plugin source. A plugin executes code and can change an adapter's behaviour. Run `clitwy opencli plugin ls` and check for an existing `flow` or `gsc` installation before proceeding.
 1. Extract each linked revision to a **new, persistent directory**, one per plugin. Keep the manifests and helper files. Leave the original checkouts and any existing plugin directories untouched.

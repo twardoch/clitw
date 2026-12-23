@@ -50,7 +50,7 @@ Treat `vendor/mcp2cli/` and `vendor/CLI-Anything/` as read-only references.
 `vendor/opencli` and `vendor/thenavidm` are symlinks into `fontlab-zooco/vendor/`.
 Changes through either link affect another repository. At the issue 102 baseline:
 
-- OpenCLI has 171 distinct sites in `opencli/cli-manifest.json` plus separate
+- OpenCLI has 176 distinct sites in `opencli/cli-manifest.json` plus separate
   `opencli-plugin-flow` and `opencli-plugin-gsc` repositories.
 - Count all 39 thenavidm repositories. WhatsApp wraps Go via
   `whatsapp-mcp/npm/package.json`. Instagram uses `instagram-mcp/pyproject.toml`

@@ -28,27 +28,36 @@ def entry(prefix: str) -> Path:
 
 
 def valid_receipt(row: dict) -> bool:
+    paths = [row.get("prefix"), row.get("script", row.get("prefix"))] if isinstance(row, dict) else [None]
     return (
-        isinstance(row, dict)
+        all(isinstance(path, str) and Path(path).is_absolute() and "\x00" not in path for path in paths)
         and isinstance(row.get("managed"), bool)
         and isinstance(row.get("version"), str)
         and bool(row["version"])
-        and isinstance(row.get("prefix"), str)
-        and Path(row["prefix"]).is_absolute()
-        and "\x00" not in row["prefix"]
     )
 
 
-def command() -> list[str]:
-    """Run the npm copy, or a newer compatible one such as a Bun installation."""
+def script(row: dict) -> Path:
+    """The OpenCLI entry point a receipt refers to: ours in npm, or one that was already there."""
+    return Path(row["script"]) if "script" in row else entry(row["prefix"])
+
+
+def locate() -> opencli.Installation | None:
+    """Find the npm copy, or a newer compatible one such as a Bun installation."""
     prefix = probe("npm", "prefix", "-g")
     owned = entry(prefix) if prefix and entry(prefix).is_file() else None
     found = opencli.find()
     if found and not opencli.version_of(found.path):
         found = None  # A launcher of unknown origin is not enough for the checked inventory.
-    if owned and (not found or opencli.newer_or_equal(opencli.version_of(owned) or PIN["version"], found.version)):
-        return ["node", str(owned)]
-    if found:
+    if owned:
+        version = opencli.version_of(owned) or PIN["version"]
+        if opencli.compatible(version) and (not found or opencli.newer_or_equal(version, found.version)):
+            return opencli.Installation(owned, version, ("node", str(owned)))
+    return found
+
+
+def command() -> list[str]:
+    if found := locate():
         return list(found.command)
     raise NotInstalled("OpenCLI is not installed. Run: clitwy opencli setup")
 
@@ -68,9 +77,7 @@ def invoke(args: list[str], **kwargs) -> RunResult:
 
 
 def change(provider: Provider, action: str) -> None:
-    prefix = node.require("opencli").details["prefix"]
-    if not prefix:
-        raise Unconfigured("Cannot determine npm prefix")
+    """Register a site. Use the OpenCLI that is there; install the pinned one only if there is none."""
     with install_lock():
         path = registry_dir() / "opencli.json"
         rows = records(path)
@@ -78,24 +85,48 @@ def change(provider: Provider, action: str) -> None:
             raise Unconfigured("Invalid OpenCLI registry")
         if action != "install" and provider.id not in rows:
             raise NotInstalled(provider.id)
-        if provider.id in rows and rows[provider.id]["prefix"] != prefix:
-            raise Unconfigured("npm prefix changed")
-        shared = [row for row in rows.values() if row["prefix"] == prefix]
-        version = probe("node", str(entry(prefix)), "--version") if entry(prefix).is_file() else None
-        managed = shared[0]["managed"] if shared else not entry(prefix).exists()
         if action == "uninstall":
-            receipt = rows.pop(provider.id)
-            if managed and len(shared) == 1 and version and version == receipt["version"]:
-                procs.run(["npm", "uninstall", "-g", PIN["npm"]], timeout=180)
+            _remove(rows, provider.id)
         else:
-            if not managed and version != PIN["version"]:
-                raise Unconfigured("Existing npm OpenCLI does not match the pin")
-            if managed and (action == "upgrade" or version != PIN["version"]):
-                procs.run(["npm", "i", "-g", f"{PIN['npm']}@{PIN['version']}"], timeout=180)
-                if probe("node", str(entry(prefix)), "--version") != PIN["version"]:
-                    raise Unconfigured("OpenCLI version mismatch")
-            rows[provider.id] = {"prefix": prefix, "version": PIN["version"], "managed": managed}
+            rows[provider.id] = _receipt(rows, upgrade=action == "upgrade")
         write(path, rows)
+
+
+def _receipt(rows: dict, *, upgrade: bool) -> dict:
+    found = locate()
+    ours = [row for row in rows.values() if row["managed"] and found and script(row) == found.path]
+    outdated = found and not opencli.newer_or_equal(found.version, PIN["version"])
+    if found and not (ours and upgrade and outdated):
+        if ours:
+            return {"prefix": ours[0]["prefix"], "version": found.version, "managed": True}
+        package = str(found.path.parents[2])
+        return {"prefix": package, "version": found.version, "managed": False, "script": str(found.path)}
+    prefix = node.require("opencli").details["prefix"]
+    if not prefix:
+        raise Unconfigured("Cannot determine npm prefix")
+    if ours and ours[0]["prefix"] != prefix:
+        raise Unconfigured("npm prefix changed")
+    if entry(prefix).exists() and not ours:
+        raise Unconfigured("npm has an incompatible OpenCLI. Run: clitwy opencli setup --upgrade")
+    procs.run(["npm", "i", "-g", f"{PIN['npm']}@{PIN['version']}"], timeout=180)
+    if probe("node", str(entry(prefix)), "--version") != PIN["version"]:
+        raise Unconfigured("OpenCLI version mismatch")
+    for row in ours:
+        row["version"] = PIN["version"]
+    return {"prefix": prefix, "version": PIN["version"], "managed": True}
+
+
+def _remove(rows: dict, provider_id: str) -> None:
+    """Drop a site, and with the last one the npm copy that clitwy installed."""
+    receipt = rows.pop(provider_id)
+    if not receipt["managed"] or any(row["managed"] and row["prefix"] == receipt["prefix"] for row in rows.values()):
+        return
+    if not script(receipt).is_file():
+        return
+    if node.require("opencli").details["prefix"] != receipt["prefix"]:
+        raise Unconfigured("npm prefix changed")
+    if probe("node", str(script(receipt)), "--version") == receipt["version"]:
+        procs.run(["npm", "uninstall", "-g", PIN["npm"]], timeout=180)
 
 
 def unknown_option(result: RunResult, flag: str) -> bool:

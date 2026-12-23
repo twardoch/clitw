@@ -2,8 +2,6 @@
 """Replay pinned OpenCLI stdout without Node, a browser or an account."""
 
 import sys
-import tomllib
-from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
@@ -21,9 +19,9 @@ def replay(name: str, code: int = 0) -> Any:
 
 
 def test_opencli_when_offline_then_success_can_contain_failed_checks() -> None:
-    pins = tomllib.loads(files("clitwy").joinpath("catalog/pins.toml").read_text(encoding="utf-8"))
+    # The recordings are from the oldest supported version. The node suite runs the pinned one.
     doctor = replay("doctor")
-    assert doctor["cliVersion"] == pins["opencli"]["version"] == (FIXTURES / "version.txt").read_text().strip()
+    assert doctor["cliVersion"] == (FIXTURES / "version.txt").read_text().strip() == "2.1.0"
     assert doctor["extensionConnected"] is False
     assert doctor["connectivity"]["ok"] is False
     assert {row["status"] for row in replay("auth-status")} == {"unknown", "error"}

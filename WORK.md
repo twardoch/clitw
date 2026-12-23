@@ -4,6 +4,12 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-12-23 — OpenCLI 2.2.0 inventory and reuse of existing copies
+
+Regenerated the site inventory from the upstream v2.2.0 tag (b5f7624). Its `cli-manifest.json` is byte-identical to the one in the npm package. No site or command disappeared and no other provider changed. The recorded fixtures stay at 2.1.0, the oldest supported version; the node suite runs the pinned one.
+
+`./test.sh` passed 660 tests, the wheel audit and 78 installed examples. With no Bun copy on PATH, the node suite installed and removed 2.2.0 through npm and discovered the 228 Vexy commands from a linked folder. Six thenavidm install tests in that suite (`test_isolated_global_lifecycle`) fail, and fail the same way on the previous commit.
+
 ## 2026-12-23 — OpenCLI replacement and Python API
 
 Added `src/clitwy/opencli.py` and rebuilt `clitwy opencli run` on it. Checked against OpenCLI 2.2.0 with three connected Chrome profiles: a public read, a browser read with an explicit profile, the ambiguous and unknown profile cases, `setup-extension`, `profiles` and `commands`. An unknown profile name fails in about one second; OpenCLI alone was still waiting after 40. OpenCLI and its daemon started under Bun with Node.js absent from PATH, and one browser command succeeded. bun-wheel was installed with uv into a temporary folder. Not exercised live: installing the extension from scratch, the pip fallback, Windows and Linux.

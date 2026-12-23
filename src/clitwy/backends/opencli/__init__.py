@@ -1,7 +1,6 @@
 # this_file: src/clitwy/backends/opencli/__init__.py
 """CLI-only site adapters sharing the pinned npm OpenCLI runtime."""
 
-import json
 import os
 import re
 import sys
@@ -10,6 +9,7 @@ from pathlib import Path
 
 import yaml
 
+from clitwy import opencli
 from clitwy.backends.common import ManagedBackend, job
 from clitwy.core.errors import ClitwyError, NotInstalled, Unconfigured, WriteBlocked
 from clitwy.core.models import (
@@ -34,22 +34,11 @@ from . import plugins, runtime
 
 
 def installed(provider: Provider, row: dict) -> bool:
-    """Check the recorded npm package without executing npm, OpenCLI or its plugins."""
-    if provider.backend != "opencli" or not runtime.valid_receipt(row):
-        return False
-    if row["version"] != runtime.PIN["version"] or provider.source.version != row["version"]:
-        return False
-    script = runtime.entry(row["prefix"])
-    try:
-        if not script.is_file():
-            return False
-        package = json.loads((script.parents[2] / "package.json").read_bytes())
-    except (OSError, ValueError):
-        return False
+    """Check the recorded package without executing npm, OpenCLI or its plugins."""
     return (
-        isinstance(package, dict)
-        and package.get("name") == runtime.PIN["npm"]
-        and package.get("version") == row["version"]
+        provider.backend == "opencli"
+        and runtime.valid_receipt(row)
+        and opencli.compatible(opencli.version_of(runtime.script(row)))
     )
 
 
@@ -86,9 +75,7 @@ class OpenCLIBackend(ManagedBackend):
             adapters=runtime.additions(self.catalog_import(""), plugins),
         )
         row = records(registry_dir() / "opencli.json").get(provider.id)
-        return InstallState(
-            installed=installed(provider, row) and version == row["version"], version=version, health=health
-        )
+        return InstallState(installed=installed(provider, row), version=version, health=health)
 
     def _invoke(self, provider: Provider, profile: Profile, args: list[str], timeout: float = 30) -> RunResult:
         env, secrets = resolve_env(provider, profile)

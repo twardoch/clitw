@@ -13,9 +13,9 @@ import pytest
 import yaml
 
 from clitwy.backends.base import Backend
-from clitwy.backends.opencli import OpenCLIBackend, runtime
-from clitwy.core.errors import AuthRequired, BridgeUnavailable, NotInstalled, WriteBlocked
-from clitwy.core.models import Profile, Provider, RunResult
+from clitwy.backends.opencli import OpenCLIBackend, installed, runtime
+from clitwy.core.errors import AuthRequired, BridgeUnavailable, NotInstalled, Unconfigured, WriteBlocked
+from clitwy.core.models import Profile, Provider, RunResult, RuntimeReport
 
 FIX = Path(__file__).parent / "fixtures/opencli"
 backend = OpenCLIBackend()
@@ -24,7 +24,7 @@ backend = OpenCLIBackend()
 @pytest.fixture(scope="module")
 def sites() -> dict[str, Provider]:
     assert isinstance(backend, Backend)
-    return {p.install.site: p for p in backend.catalog_import("2.1.0")}
+    return {p.install.site: p for p in backend.catalog_import("2.2.0")}
 
 
 @pytest.fixture(autouse=True)
@@ -172,13 +172,13 @@ def test_node_install_and_run(sites: dict, tmp_path: Path) -> None:
     site = sites["hackernews"]
     assert backend.install(site, {}).state == "succeeded"
     assert backend.upgrade(site, {}).state == "succeeded"
-    assert runtime.invoke(["--version"]).stdout.strip() == "2.1.0"
+    assert runtime.invoke(["--version"]).stdout.strip() == runtime.PIN["version"]
     assert backend.upstream_skill("opencli-usage").markdown.startswith("---")
     assert backend.run(site, Profile(provider_id=site.id), ["top"], capture=True).data[0]["title"]
     other = sites["github"]
     assert backend.install(other, {}).state == "succeeded"
     assert backend.uninstall(other, {}).state == "succeeded"
-    assert runtime.invoke(["--version"]).stdout.strip() == "2.1.0"
+    assert runtime.invoke(["--version"]).stdout.strip() == runtime.PIN["version"]
     assert backend.uninstall(site, {}).state == "succeeded"
     assert not (tmp_path / "npm/bin/opencli").exists()
 
@@ -193,10 +193,12 @@ def test_vexy_when_installed_then_discover_and_guard_commands(sites: dict, tmp_p
     subprocess.run(["git", "clone", "--no-checkout", repo, plugin], check=True, timeout=90)
     subprocess.run(["git", "checkout", "--detach", revision], cwd=plugin, check=True, timeout=30)
     assert backend.install(sites["hackernews"], {}).state == "succeeded"
-    assert backend.plugin("install", [str(plugin)]).exit_code == 0
+    links = tmp_path / ".opencli/clis"
+    links.mkdir(parents=True, exist_ok=True)
+    (links / "vexy").symlink_to(plugin)
     rows = backend.commands()
-    assert len({r["site"] for r in rows}) == 84
-    assert len(rows) == 222
+    assert len({r["site"] for r in rows}) == 85
+    assert len(rows) == 228
     assert {(r["site"], r["name"]) for r in rows if r["access"] == "write"} == {
         ("vexy-saldeo", "contractor-add"),
         ("vexy-saldeo", "contractor-update"),
@@ -205,8 +207,10 @@ def test_vexy_when_installed_then_discover_and_guard_commands(sites: dict, tmp_p
     assert backend.run_plugin("vexy-openai", "invoices", ["--help"]).data["access"] == "read"
     with pytest.raises(WriteBlocked, match="--allow-write"):
         backend.run_plugin("vexy-saldeo", "contractor-add", ["--help"])
-    assert backend.plugin("rm", ["vexy"]).exit_code == 0
-    assert backend.plugin("ls", []).data == []
+    (links / "vexy").unlink()
+    assert backend.commands() == []
+    with pytest.raises(Unconfigured, match="no plugin command"):
+        backend.plugin("ls", [])
 
 
 def test_read_when_runtime_shadows_builtin_then_blocked(sites: dict, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -240,8 +244,6 @@ def test_native_catalog_and_failed_discovery(monkeypatch: pytest.MonkeyPatch) ->
 def test_installed_when_receipt_or_npm_package_changes(
     sites: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from clitwy.backends.opencli import installed
-
     monkeypatch.setattr(runtime, "invoke", lambda *a, **k: pytest.fail("Offline check invoked OpenCLI"))
     site = sites["github"]
     row = {"prefix": str(tmp_path), "version": "2.1.0", "managed": True}
@@ -253,8 +255,91 @@ def test_installed_when_receipt_or_npm_package_changes(
     entry.touch()
     assert installed(site, row)
     assert installed(site, row | {"managed": False})
-    for invalid in [None, [], {}, row | {"managed": 1}, row | {"version": "2.2.0"}, row | {"prefix": True}]:
+    for invalid in [None, [], {}, row | {"managed": 1}, row | {"version": ""}, row | {"prefix": True}]:
         assert not installed(site, invalid)
-    for data in ["", "[]", '{"name":"@jackwener/opencli","version":"2.2.0"}', '{"name":"other","version":"2.1.0"}']:
+    for data in ["", "[]", '{"name":"@jackwener/opencli","version":"3.0.0"}', '{"name":"other","version":"2.1.0"}']:
         package.write_text(data)
         assert not installed(site, row)
+
+
+@pytest.fixture
+def npm(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[list[str]]:
+    """A machine with npm and no OpenCLI. Records npm calls instead of running them."""
+    prefix, calls = tmp_path / "npm", []
+    monkeypatch.setenv("PATH", str(tmp_path / "none"))
+    monkeypatch.setattr(runtime.opencli, "_node", lambda: "node")
+
+    def probe(binary: str, *args: str) -> str | None:
+        return str(prefix) if binary == "npm" else runtime.opencli.version_of(Path(args[0]))
+
+    def run(argv: list[str], **_: object) -> RunResult:
+        calls.append(argv[1:])
+        if argv[1] == "i":
+            put(runtime.entry(str(prefix)), argv[-1].rpartition("@")[2])
+        else:
+            runtime.entry(str(prefix)).unlink()
+        return RunResult(exit_code=0)
+
+    monkeypatch.setattr(runtime, "probe", probe)
+    monkeypatch.setattr(runtime.procs, "run", run)
+    monkeypatch.setattr(
+        runtime.node, "require", lambda _: RuntimeReport(available=True, details={"prefix": str(prefix)})
+    )
+    return calls
+
+
+def put(script: Path, version: str) -> Path:
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.touch()
+    package = {"name": "@jackwener/opencli", "version": version}
+    (script.parents[2] / "package.json").write_text(json.dumps(package))
+    return script
+
+
+@pytest.mark.parametrize("version", ["2.1.0", "2.99.0"])
+def test_install_when_bun_copy_exists_then_npm_is_never_used(
+    sites: dict, npm: list, tmp_path: Path, version: str
+) -> None:
+    script = put(tmp_path / "bun/install/global/node_modules" / runtime.opencli.MAIN, version)
+    site = sites["hackernews"]
+    for action in ("install", "upgrade"):
+        runtime.change(site, action)
+        assert installed(site, receipts()[site.id])
+    assert runtime.command() == ["node", str(script)]
+    put(script, "2.100.0")  # The owner upgrades it.
+    assert installed(site, receipts()[site.id])
+    runtime.change(site, "uninstall")
+    assert npm == [] and script.is_file() and receipts() == {}
+
+
+def test_install_when_nothing_exists_then_managed_until_last_site(sites: dict, npm: list) -> None:
+    first, second = sites["hackernews"], sites["github"]
+    runtime.change(first, "install")
+    runtime.change(second, "install")
+    assert npm == [["i", "-g", f"@jackwener/opencli@{runtime.PIN['version']}"]]
+    assert all(row["managed"] for row in receipts().values())
+    runtime.change(first, "uninstall")
+    assert len(npm) == 1
+    runtime.change(second, "uninstall")
+    assert npm[1:] == [["uninstall", "-g", "@jackwener/opencli"]]
+
+
+def test_upgrade_when_our_npm_copy_is_older_then_pin_but_never_downgrade(
+    sites: dict, npm: list, tmp_path: Path
+) -> None:
+    first, second = sites["hackernews"], sites["github"]
+    runtime.change(first, "install")
+    runtime.change(second, "install")
+    npm.clear()
+    script = put(runtime.entry(str(tmp_path / "npm")), "2.1.0")
+    runtime.change(first, "install")
+    assert npm == []
+    runtime.change(first, "upgrade")
+    assert len(npm) == 1 and {row["version"] for row in receipts().values()} == {runtime.PIN["version"]}
+    put(script, "2.99.0")
+    runtime.change(first, "upgrade")
+    assert len(npm) == 1
+
+
+def receipts() -> dict:
+    return runtime.records(runtime.registry_dir() / "opencli.json")

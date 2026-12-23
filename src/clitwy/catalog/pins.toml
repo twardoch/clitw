@@ -10,9 +10,9 @@ python = "mcp2cli"
 version = "3.9.0"
 
 [opencli]
-source_commit = "249b403e4ba5f3fd899fa94f8571237e4b9afcbf"
+source_commit = "b5f7624f6fe6b77e13ea64216cb700a00c59b48d"
 npm = "@jackwener/opencli"
-version = "2.1.0"
+version = "2.2.0"
 
 [opencli-plugins.opencli-plugin-flow]
 source_commit = "96562531c1aa1ad8974cb027192d9bc9a4ac3ba0"

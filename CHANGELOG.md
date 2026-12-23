@@ -6,6 +6,11 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+## 3.2.1
+
+- Fixed `clitwy install opencli:SITE` installing OpenCLI 2.1.0 through npm in front of a newer copy. It now uses any compatible 2.x already on the machine, from npm or Bun, and leaves that copy alone. It installs a copy only if there is none, and `upgrade` never downgrades one.
+- Moved the OpenCLI inventory to 2.2.0: 176 sites and 1277 commands (956 read, 321 write). New sites: `hongguo`, `ohpm`, `tencent-map`, `threads` and `unicloud`. `deepseek new` now counts as a write and needs `--allow-write` in checked mode.
+
 ## 3.2.0
 
 - Added the `clitwy.opencli` Python API and made `clitwy opencli run` a replacement for any `opencli` command, with the same streams and exit codes. It installs OpenCLI through Bun, and Bun through bun-wheel, when missing, and runs OpenCLI under Bun when Node.js is absent.
