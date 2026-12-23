@@ -3,6 +3,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -14,7 +15,7 @@ import yaml
 
 from clitwy.backends.base import Backend
 from clitwy.backends.opencli import OpenCLIBackend, installed, runtime
-from clitwy.core.errors import AuthRequired, BridgeUnavailable, NotInstalled, Unconfigured, WriteBlocked
+from clitwy.core.errors import AuthRequired, BridgeUnavailable, NotInstalled, PrereqMissing, Unconfigured, WriteBlocked
 from clitwy.core.models import Profile, Provider, RunResult, RuntimeReport
 
 FIX = Path(__file__).parent / "fixtures/opencli"
@@ -273,11 +274,15 @@ def npm(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[list[str]]:
         return str(prefix) if binary == "npm" else runtime.opencli.version_of(Path(args[0]))
 
     def run(argv: list[str], **_: object) -> RunResult:
+        active = runtime.probe("npm", "prefix", "-g")
+        if not active:
+            raise PrereqMissing("npm")
         calls.append(argv[1:])
         if argv[1] == "i":
-            put(runtime.entry(str(prefix)), argv[-1].rpartition("@")[2])
+            put(runtime.entry(active), argv[-1].rpartition("@")[2])
         else:
-            runtime.entry(str(prefix)).unlink()
+            package = runtime.entry(argv[argv.index("--prefix") + 1]).parents[2]
+            package.unlink() if package.is_symlink() else shutil.rmtree(package)
         return RunResult(exit_code=0)
 
     monkeypatch.setattr(runtime, "probe", probe)
@@ -312,7 +317,7 @@ def test_install_when_bun_copy_exists_then_npm_is_never_used(
     assert npm == [] and script.is_file() and receipts() == {}
 
 
-def test_install_when_nothing_exists_then_managed_until_last_site(sites: dict, npm: list) -> None:
+def test_install_when_nothing_exists_then_managed_until_last_site(sites: dict, npm: list, tmp_path: Path) -> None:
     first, second = sites["hackernews"], sites["github"]
     runtime.change(first, "install")
     runtime.change(second, "install")
@@ -321,7 +326,7 @@ def test_install_when_nothing_exists_then_managed_until_last_site(sites: dict, n
     runtime.change(first, "uninstall")
     assert len(npm) == 1
     runtime.change(second, "uninstall")
-    assert npm[1:] == [["uninstall", "-g", "@jackwener/opencli"]]
+    assert npm[1:] == [removal(tmp_path / "npm")]
 
 
 def test_upgrade_when_our_npm_copy_is_older_then_pin_but_never_downgrade(
@@ -339,6 +344,10 @@ def test_upgrade_when_our_npm_copy_is_older_then_pin_but_never_downgrade(
     put(script, "2.99.0")
     runtime.change(first, "upgrade")
     assert len(npm) == 1
+
+
+def removal(prefix: Path) -> list[str]:
+    return ["uninstall", "-g", "--prefix", os.path.realpath(prefix), "@jackwener/opencli"]
 
 
 def receipts() -> dict:
@@ -442,7 +451,7 @@ def test_change_when_npm_prefix_is_a_link_then_still_managed(
         runtime.change(site, action)
         assert receipts()[site.id]["managed"] and len(npm) == 1 and capsys.readouterr().err == ""
     runtime.change(site, "uninstall")
-    assert npm[1:] == [["uninstall", "-g", "@jackwener/opencli"]]
+    assert npm[1:] == [removal(real)]
 
 
 @pytest.mark.parametrize("action", ["install", "upgrade"])
@@ -469,6 +478,151 @@ def test_change_when_npm_moved_or_is_missing_then_succeeds_and_keeps_our_copy(
     assert str(ours) in capsys.readouterr().err
 
 
+def test_install_when_npm_has_an_older_layout_then_refused_and_kept(sites: dict, npm: list, tmp_path: Path) -> None:
+    package = runtime.entry(str(tmp_path / "npm")).parents[2]
+    (package / "dist").mkdir(parents=True)
+    (package / "dist/main.js").touch()  # OpenCLI 1.0 to 1.6
+    (package / "package.json").write_text('{"name":"@jackwener/opencli","version":"1.5.0"}')
+    with pytest.raises(Unconfigured, match="incompatible"):
+        runtime.change(sites["hackernews"], "install")
+    assert npm == [] and (package / "dist/main.js").is_file() and receipts() == {}
+
+
+def test_install_when_npm_has_a_broken_link_then_refused(sites: dict, npm: list, tmp_path: Path) -> None:
+    package = runtime.entry(str(tmp_path / "npm")).parents[2]
+    package.parent.mkdir(parents=True)
+    package.symlink_to(tmp_path / "missing", target_is_directory=True)
+    with pytest.raises(Unconfigured, match="incompatible"):
+        runtime.change(sites["hackernews"], "install")
+    assert npm == [] and package.is_symlink()
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+@pytest.mark.parametrize("action", ["upgrade", "uninstall"])
+def test_change_when_prefix_link_moved_then_the_new_target_is_never_touched(
+    sites: dict,
+    npm: list,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    action: str,
+    legacy: bool,
+) -> None:
+    site, old, new, link = sites["hackernews"], tmp_path / "node20", tmp_path / "node22", tmp_path / "current"
+    old.mkdir()
+    new.mkdir()
+    link.symlink_to(old, target_is_directory=True)
+    move_npm(monkeypatch, str(link))
+    runtime.change(site, "install")
+    if legacy:
+        make_legacy(str(link))
+    link.unlink()
+    link.symlink_to(new, target_is_directory=True)
+    theirs = put(runtime.entry(str(new)), runtime.PIN["version"])
+    bun(tmp_path, "2.99.0")
+    runtime.change(site, action)
+    assert theirs.is_file()
+    message = capsys.readouterr().err
+    assert str(new) not in message and str(link) not in message
+    if legacy:
+        assert message == "" and len(npm) == 1
+    elif action == "uninstall":  # Our copy is still where we put it.
+        assert npm[1:] == [removal(old)] and message == ""
+    else:
+        assert len(npm) == 1 and str(old) in message
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_uninstall_when_user_linked_a_checkout_in_place_of_ours_then_it_is_kept(
+    sites: dict, npm: list, tmp_path: Path, capsys: pytest.CaptureFixture[str], legacy: bool
+) -> None:
+    site = sites["hackernews"]
+    runtime.change(site, "install")
+    if legacy:
+        make_legacy(str(tmp_path / "npm"))
+    package = runtime.entry(str(tmp_path / "npm")).parents[2]
+    shutil.rmtree(package)
+    put(tmp_path / "checkout/dist/src/main.js", runtime.PIN["version"])
+    package.symlink_to(tmp_path / "checkout", target_is_directory=True)
+    runtime.change(sites["github"], "install")
+    assert not receipts()[sites["github"].id]["managed"]
+    runtime.change(sites["github"], "uninstall")
+    runtime.change(site, "uninstall")
+    assert package.is_symlink() and len(npm) == 1 and receipts() == {} and capsys.readouterr().err == ""
+
+
+def test_uninstall_when_another_record_spells_the_path_differently_then_it_is_kept(
+    sites: dict, npm: list, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    first, second = sites["hackernews"], sites["github"]
+    runtime.change(first, "install")
+    other = tmp_path / "NPM"
+    if not other.exists():  # On a case-sensitive disk, use a link as the other spelling.
+        other.symlink_to(tmp_path / "npm", target_is_directory=True)
+    rows = receipts()
+    script = str(runtime.entry(str(other)))
+    rows[second.id] = {"prefix": str(other), "version": runtime.PIN["version"], "managed": False, "script": script}
+    runtime.write(runtime.registry_dir() / "opencli.json", rows)
+    runtime.change(first, "uninstall")
+    assert len(npm) == 1 and Path(script).is_file()
+
+
+@pytest.mark.parametrize("prefix", ["node22", None])
+def test_uninstall_when_npm_moved_or_is_missing_then_never_blocked(
+    sites: dict,
+    npm: list,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    prefix: str | None,
+) -> None:
+    site = sites["hackernews"]
+    ours = runtime.entry(str(tmp_path / "npm"))
+    runtime.change(site, "install")
+    move_npm(monkeypatch, str(tmp_path / prefix) if prefix else None)
+    runtime.change(site, "uninstall")
+    assert receipts() == {}
+    message = capsys.readouterr().err
+    if prefix:
+        assert npm[1:] == [removal(tmp_path / "npm")] and not ours.exists() and message == ""
+    else:
+        assert len(npm) == 1 and ours.is_file() and message.count("\n") == 1 and str(ours) in message
+
+
+def test_uninstall_when_user_replaced_ours_and_npm_is_missing_then_only_the_record_goes(
+    sites: dict, npm: list, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    site = sites["hackernews"]
+    runtime.change(site, "install")
+    theirs = put(runtime.entry(str(tmp_path / "npm")), "2.50.0")
+    move_npm(monkeypatch, None)
+    runtime.change(site, "uninstall")
+    assert theirs.is_file() and receipts() == {} and capsys.readouterr().err == ""
+
+
+def test_change_when_receipt_is_from_an_older_clitwy_then_kept_and_named(
+    sites: dict, npm: list, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    first, second = sites["hackernews"], sites["github"]
+    runtime.change(first, "install")
+    make_legacy(str(tmp_path / "npm"))
+    ours = outdate(runtime.entry(str(tmp_path / "npm")))
+    assert installed(first, receipts()[first.id])
+    runtime.change(second, "install")
+    runtime.change(first, "upgrade")  # Without proof it is not replaced either.
+    runtime.change(first, "uninstall")
+    assert capsys.readouterr().err == ""
+    runtime.change(second, "uninstall")
+    assert len(npm) == 1 and ours.is_file() and receipts() == {}
+    assert str(ours) in capsys.readouterr().err
+
+
+def make_legacy(prefix: str) -> None:
+    """Write receipts as clitwy 3.2 did, with the prefix that npm reported."""
+    rows = {k: {"prefix": prefix, "version": v["version"], "managed": True} for k, v in receipts().items()}
+    runtime.write(runtime.registry_dir() / "opencli.json", rows)
+
+
 def test_upgrade_when_ours_is_old_and_npm_moved_then_installs_there_and_keeps_both(
     sites: dict, npm: list, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -476,7 +630,7 @@ def test_upgrade_when_ours_is_old_and_npm_moved_then_installs_there_and_keeps_bo
     runtime.change(site, "install")
     ours = outdate(runtime.entry(str(tmp_path / "npm")))
     move_npm(monkeypatch, moved)
-    monkeypatch.setattr(runtime.procs, "run", lambda *_, **__: put(runtime.entry(moved), runtime.PIN["version"]))
     runtime.change(site, "upgrade")
-    assert receipts()[site.id] == {"prefix": moved, "version": runtime.PIN["version"], "managed": True}
+    row = receipts()[site.id]
+    assert row["managed"] and row["prefix"] == os.path.realpath(moved) and row["version"] == runtime.PIN["version"]
     assert ours.is_file() and str(ours) in capsys.readouterr().err

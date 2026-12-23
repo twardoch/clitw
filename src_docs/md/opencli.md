@@ -74,9 +74,13 @@ This section and the rest of the page describe the checked provider backend. Eac
 
 **A compatible OpenCLI already on the machine is used as it is**, whether npm or Bun installed it. The newest 2.x copy wins. clitwy does not upgrade or remove it. If you replace clitwy's own copy with another version, that copy is yours too.
 
-If there is none, clitwy installs 2.2.0 with npm, which needs Node.js 20.18.1 or later. It goes to npm's active **global prefix**. Set `npm_config_prefix` to a writable directory before starting clitwy if you want an isolated installation, and keep that setting for later runs, upgrades and removal. Changing `CLITWY_HOME` alone leaves the npm destination unchanged. Removing the last site that uses this copy removes it.
+If there is none, clitwy installs 2.2.0 with npm, which needs Node.js 20.18.1 or later. It goes to npm's active **global prefix**. Set `npm_config_prefix` to a writable directory before starting clitwy if you want an isolated installation, and keep that setting for later runs and upgrades. Changing `CLITWY_HOME` alone leaves the npm destination unchanged. If npm already has an incompatible OpenCLI there, clitwy stops and leaves it alone.
 
-**`install` and `upgrade` never remove an OpenCLI.** When the last site moves from clitwy's npm copy to a newer one, such as Bun's, the old copy stays, and clitwy prints its path and the `npm uninstall` command for it. clitwy no longer tracks it after that.
+Removing the last site that uses clitwy's copy removes it, but only if it is still the version clitwy installed, in the same real folder. Otherwise clitwy forgets the site and deletes nothing. If its own copy has to stay, for example because npm is missing, it prints the path and the `npm uninstall` command.
+
+**`install` and `upgrade` never remove an OpenCLI.** When the last site moves from clitwy's npm copy to a newer one, such as Bun's, the old copy stays, and clitwy prints the same two things. clitwy no longer tracks it after that.
+
+clitwy 3.2.1 and older did not record enough to prove which copy they installed. Such a copy is used, but never upgraded or removed automatically. Use `clitwy opencli setup --upgrade` for a newer version.
 
 On Windows, connectors that start through `npx` refuse arguments containing `&`, `|`, `<`, `>`, `^`, `%` or a line break, so most URLs with a query or percent-encoding do not work there. `cmd.exe` would interpret those characters. OpenCLI itself is affected only when it runs under npm's `bun.cmd`: install Node.js or Bun from bun.sh to avoid it.
 

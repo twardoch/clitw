@@ -87,76 +87,80 @@ def change(provider: Provider, action: str) -> None:
             raise Unconfigured("Invalid OpenCLI registry")
         if action != "install" and provider.id not in rows:
             raise NotInstalled(provider.id)
+        old = rows.get(provider.id)
         if action == "uninstall":
-            _remove(rows, provider.id)
+            del rows[provider.id]
         else:
-            old = rows.get(provider.id)
             rows[provider.id] = _receipt(rows, upgrade=action == "upgrade")
         write(path, rows)
-        if action != "uninstall" and old:
-            _mention_leftover(rows, old)
+        if old and _is_ours(old) and not _in_use(rows, script(old)):
+            _leave(old, remove=action == "uninstall")
 
 
-def _real(path: Path) -> str:
-    """Compare copies by their real location: an npm prefix can be a link."""
-    return os.path.normcase(os.path.realpath(path))
+def _same(path: Path, other: Path) -> bool:
+    try:
+        return os.path.samefile(path, other)
+    except OSError:  # One of them is gone.
+        return os.path.realpath(path) == os.path.realpath(other)
+
+
+def _is_ours(row: dict) -> bool:
+    """Whether the copy that clitwy installed is still there, unchanged and not behind a link made since.
+
+    Receipts hold resolved paths. Those of clitwy 3.2 and older have no script and may hold a link,
+    which can lead to another copy by now. They pass only without one, and never prove enough to delete.
+    """
+    path = script(row)
+    return (
+        row["managed"]
+        and os.path.normcase(os.path.realpath(entry(row["prefix"]))) == os.path.normcase(path)
+        and opencli.version_of(path) == row["version"]
+    )
 
 
 def _in_use(rows: dict, path: Path) -> bool:
-    return any(_real(script(row)) == _real(path) for row in rows.values())
+    return any(_same(script(row), path) for row in rows.values())
 
 
 def _receipt(rows: dict, *, upgrade: bool) -> dict:
-    """Describe the copy to use. It is ours only if we install it here, or a receipt has this very version of it."""
+    """Describe the copy to use: ours if we install it here or a receipt proves it, otherwise someone else's."""
     found = locate()
-    ours = [
-        row
-        for row in rows.values()
-        if found and row["managed"] and row["version"] == found.version and _real(script(row)) == _real(found.path)
-    ]
+    ours = [row for row in rows.values() if found and _is_ours(row) and _same(script(row), found.path)]
+    proven = [row for row in ours if "script" in row]
     outdated = found and not opencli.newer_or_equal(found.version, PIN["version"])
-    if found and not (ours and upgrade and outdated):
+    if found and not (proven and upgrade and outdated):
         if ours:
-            return {"prefix": ours[0]["prefix"], "version": found.version, "managed": True}
+            return dict((proven or ours)[0])
         package = str(found.path.parents[2])
         return {"prefix": package, "version": found.version, "managed": False, "script": str(found.path)}
     prefix = node.require("opencli").details["prefix"]
     if not prefix:
         raise Unconfigured("Cannot determine npm prefix")
+    prefix = os.path.realpath(prefix)
     target = entry(prefix)
-    replaced = [row for row in ours if _real(script(row)) == _real(target)]
-    if target.exists() and not replaced:
+    replaced = ours if found and _same(found.path, target) else []
+    if os.path.lexists(target.parents[2]) and not replaced:
         raise Unconfigured("npm has an incompatible OpenCLI. Run: clitwy opencli setup --upgrade")
     procs.run(["npm", "i", "-g", f"{PIN['npm']}@{PIN['version']}"], timeout=180)
     if probe("node", str(target), "--version") != PIN["version"]:
         raise Unconfigured("OpenCLI version mismatch")
     for row in replaced:
         row["version"] = PIN["version"]
-    return {"prefix": prefix, "version": PIN["version"], "managed": True}
+    return {"prefix": prefix, "version": PIN["version"], "managed": True, "script": os.path.realpath(target)}
 
 
-def _mention_leftover(rows: dict, old: dict) -> None:
-    """Say how to remove a copy of ours that no site uses any more. Only the user removes it."""
-    path = script(old)
-    if not old["managed"] or _in_use(rows, path) or opencli.version_of(path) != old["version"]:
-        return
+def _leave(old: dict, *, remove: bool) -> None:
+    """Remove our unused copy if we may and can, otherwise say how to. The site has gone already, so never fail."""
     argv = ["npm", "uninstall", "-g", "--prefix", old["prefix"], PIN["npm"]]
-    with suppress(OSError, ValueError):  # The site has moved already.
-        print(
-            f"clitwy no longer uses the OpenCLI it installed at {path}. To remove it: {procs.shown(argv)}",
-            file=sys.stderr,
-        )
-
-
-def _remove(rows: dict, provider_id: str) -> None:
-    """Drop a site, and with the last one the npm copy that clitwy installed."""
-    receipt = rows.pop(provider_id)
-    if not receipt["managed"] or _in_use(rows, script(receipt)) or not script(receipt).is_file():
-        return
-    if _real(node.require("opencli").details["prefix"] or "") != _real(receipt["prefix"]):
-        raise Unconfigured("npm prefix changed")
-    if probe("node", str(script(receipt)), "--version") == receipt["version"]:
-        procs.run(["npm", "uninstall", "-g", PIN["npm"]], timeout=180)
+    if remove and "script" in old:
+        with suppress(ClitwyError, TimeoutError, OSError):
+            procs.run(argv, timeout=180)
+    if _is_ours(old):
+        with suppress(OSError, ValueError):
+            print(
+                f"clitwy no longer uses the OpenCLI it installed at {script(old)}. To remove it: {procs.shown(argv)}",
+                file=sys.stderr,
+            )
 
 
 def unknown_option(result: RunResult, flag: str) -> bool:

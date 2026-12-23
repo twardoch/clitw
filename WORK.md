@@ -4,6 +4,12 @@ this_file: WORK.md
 
 # Implementation and verification
 
+## 2026-12-23 — OpenCLI ownership proof
+
+Receipts for clitwy's npm copy now store the resolved prefix and script. One check, `_is_ours`, requires that the script still resolves there and has the recorded version. Only then can uninstall delete it, with an explicit `--prefix`. Older receipts stay valid but never lead to deletion or replacement. Tests cover the 1.x layout, a moved prefix link, a checkout linked over the package, another spelling of the path, missing npm and older receipts. npm was simulated throughout.
+
+With `GITHUB_ACTIONS=true`, 710 tests passed in shards, plus 40 GUI and 9 browser tests. Ruff and the strict docs build are clean. The hosted run, including Windows, is still to come.
+
 ## 2026-12-23 — hosted CI
 
 Linux and macOS failed because Typer forces styled help under `GITHUB_ACTIONS`; seven failures reproduced locally with that variable and pass now. The Windows job was meant to run four portable test files, but Git Bash reports `OSTYPE=cygwin` instead of `msys`, so it ran the whole suite. The fixtures are ported and the suite stays whole there. The fixes for Windows were tested on macOS by simulation only. `test_groups_unix_socket_get_and_patch` is skipped on Windows, where Python has no Unix socket server.
@@ -12,7 +18,7 @@ After an independent review, `install` and `upgrade` of an OpenCLI site never re
 
 Bun gets the range `2.1.0 - 2`, because `bun.cmd` on Windows cannot take `^2.1.0`. Bun 1.5.0 accepted it in a dry run. Known limit: on Windows, `npx` connectors refuse arguments with `&` or `%`, which includes most URLs with a query.
 
-`GITHUB_ACTIONS=true ./test.sh` passed 697 tests, the wheel audit, the dashboard and 78 installed examples. The browser suite passed 9 tests, the other GUI tests 40. Hosted runs are still to be confirmed.
+`GITHUB_ACTIONS=true ./test.sh` passed 697 tests, the wheel audit, the dashboard and 78 installed examples. The browser suite passed 9 tests, the other GUI tests 40. Hosted CI passed at b476a21.
 
 ## 2026-12-23 — OpenCLI 2.2.0 inventory and reuse of existing copies
 
